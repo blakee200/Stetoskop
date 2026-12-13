@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hub do nauki</title>
+<title>Stetoskop – hub do nauki</title>
+<meta name="description" content="Stetoskop – notatki, mapy pojęć i quizy do nauki medycyny w jednym miejscu.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
 /* stare linki typu /#quiz albo /#nw07 prowadzą dalej do patomorfologii */
 if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/'+location.hash);
@@ -12,66 +14,144 @@ if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/'+loc
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--card:light-dark(#ffffff,#222428)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--card:light-dark(#ffffff,#222428);--ok:light-dark(#4f7a63,#9cc2ab)}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",Inter,system-ui,sans-serif}
 a{color:inherit}
-.top{background:light-dark(#3f5566,#263039);color:#fff}
-.top .in,.main{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}
-.top .in{padding-top:clamp(32px,6vw,64px);padding-bottom:clamp(28px,5vw,52px);display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
-.top small{display:block;opacity:.75;letter-spacing:.04em;text-transform:uppercase;font-size:13px;font-weight:700}
-h1{font:600 clamp(34px,5.5vw,54px)/1.05 "Source Serif 4",Georgia,serif;margin:6px 0 8px}
-.top p{margin:0;max-width:56ch;color:#dfe6eb}
-.acct{font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 14px}
-.acct b{font-weight:700}
-.main{padding-top:32px;padding-bottom:64px}
-h2{font:600 26px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:8px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.card .tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--eo);background:var(--eo-bg);border-radius:999px;padding:2px 10px}
-.card h3{font:600 25px/1.15 "Source Serif 4",Georgia,serif;margin:0;color:var(--he)}
+.in{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}
+/* pasek */
+.nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:3}
+.nav .in{display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 23px/1 "Source Serif 4",Georgia,serif;color:var(--he)}
+.brand svg{width:34px;height:34px;flex:none}
+.nav .sp{flex:1}
+.acct{font-size:14.5px;color:var(--mute)}
+.acct b{color:var(--ink)}
+/* hero */
+.hero{padding:clamp(36px,7vw,80px) 0 clamp(20px,4vw,36px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eo);background:var(--eo-bg);border-radius:999px;padding:3px 12px}
+h1{font:600 clamp(40px,7vw,68px)/1.02 "Source Serif 4",Georgia,serif;color:var(--he);margin:14px 0 12px;letter-spacing:-.01em}
+.hero p{margin:0;max-width:52ch;color:var(--mute);font-size:18.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 20px;border:1.5px solid var(--he)}
+.btn.pri{background:var(--he);color:light-dark(#fff,#191b1e)}
+.btn.sec{color:var(--he)}
+.art{justify-self:center;width:min(340px,100%)}
+.art svg{width:100%;height:auto;display:block}
+/* linia EKG */
+.ekg{display:block;width:100%;height:46px;color:var(--line)}
+.ekg path{stroke:currentColor}
+/* sekcje */
+main{padding-bottom:64px}
+h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--he-bg);display:grid;place-items:center;color:var(--he)}
+.card .ic svg{width:28px;height:28px}
+.card .tag{position:absolute;top:22px;right:22px;font-size:12.5px;font-weight:700;color:var(--eo);background:var(--eo-bg);border-radius:999px;padding:2px 10px}
+.card h3{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:4px 0 0;color:var(--he)}
 .card h3 a{text-decoration:none}
 .card p{margin:0;color:var(--mute);font-size:15.5px}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.links a{text-decoration:none;font-size:14.5px;background:var(--he-bg);color:var(--he);border-radius:10px;padding:5px 11px}
-.links a:hover{outline:1px solid var(--he)}
-.go{margin-top:auto;align-self:flex-start;text-decoration:none;font-weight:700;background:var(--he);color:light-dark(#fff,#191b1e);border-radius:12px;padding:9px 18px}
-.card.soon{background:transparent;border-style:dashed;box-shadow:none;justify-content:center}
+.links a{text-decoration:none;font-size:14.5px;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:5px 11px}
+.links a:hover{border-color:var(--he);color:var(--he)}
+.card .go{margin-top:auto;align-self:flex-start}
+.card.soon{background:transparent;border-style:dashed;justify-content:center;align-items:flex-start}
 .card.soon h3{color:var(--mute)}
-footer{color:var(--mute);font-size:14px;margin-top:40px}
+.card.soon .ic{background:var(--side);color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.how div{border-left:3px solid var(--he);background:var(--side);border-radius:0 14px 14px 0;padding:12px 16px}
+.how b{display:block;color:var(--he);margin-bottom:2px}
+.how span{color:var(--mute);font-size:15.5px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 30px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{width:min(220px,70%);order:-1;justify-self:start}.acct{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-<div><small>III rok</small><h1>Hub do nauki</h1><p>Notatki, mapy pojęć i quizy w jednym miejscu. Jedno konto dla wszystkich przedmiotów: postęp zapisuje się automatycznie.</p></div>
-<div class="acct" id="acct">Nie jesteś zalogowany – zalogujesz się na stronie przedmiotu.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 48 48">
+  <path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/>
+  <path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/>
+  <circle cx="40" cy="26" r="1.8" fill="currentColor"/>
+ </symbol>
+</svg>
+
+<header class="nav"><div class="in">
+ <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <span class="sp"></span>
+ <span class="acct" id="acct">Logowanie na stronie przedmiotu</span>
+ <a class="btn sec" href="#przedmioty" style="padding:7px 14px;font-size:15px">Przedmioty</a>
 </div></header>
-<main class="main">
-<h2>Przedmioty</h2>
-<div class="grid">
-<article class="card">
-<span class="tag">Kolokwium 2</span>
-<h3><a href="/patomorfologia/">Patomorfologia</a></h3>
-<p>Układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.</p>
-<div class="links">
-<a href="/patomorfologia/#nw-start">Nowa wersja notatek</a>
-<a href="/patomorfologia/#spis">Pełne</a>
-<a href="/patomorfologia/#lite-start">80/20</a>
-<a href="/patomorfologia/#mapa-start">Mapa</a>
-<a href="/patomorfologia/#quiz">Quiz – 603 pytania</a>
-</div>
-<a class="go" href="/patomorfologia/">Otwórz</a>
-</article>
-<article class="card soon">
-<h3>Kolejny przedmiot</h3>
-<p>Tu pojawią się następne przedmioty.</p>
-</article>
-</div>
-<footer>Strona do nauki własnej. Treści ze slajdów wykładowych; dodatki oznaczone jako [uzupełnienie].</footer>
+
+<section class="hero"><div class="in">
+ <div>
+  <span class="kick">Hub do nauki · III rok</span>
+  <h1>Stetoskop</h1>
+  <p>Notatki, mapy pojęć i quizy z każdego przedmiotu w jednym miejscu, z postępem zapisanym na Twoim koncie.</p>
+  <div class="cta"><a class="btn pri" href="/patomorfologia/">Otwórz patomorfologię</a><a class="btn sec" href="/patomorfologia/#quiz">Szybki quiz</a></div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 320 260">
+   <circle cx="160" cy="130" r="118" fill="var(--he-bg)"/>
+   <path d="M30 150h60l14-34 18 70 16-54 10 18h122" fill="none" stroke="var(--eo)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+   <g fill="none" stroke="var(--he)" stroke-width="9" stroke-linecap="round">
+    <path d="M110 40v62a50 50 0 0 0 100 0V40"/>
+    <path d="M160 152v28a40 40 0 0 0 80 0v-18"/>
+   </g>
+   <circle cx="110" cy="40" r="9" fill="var(--he)"/><circle cx="210" cy="40" r="9" fill="var(--he)"/>
+   <circle cx="240" cy="138" r="27" fill="var(--card)" stroke="var(--he)" stroke-width="9"/>
+   <circle cx="240" cy="138" r="9" fill="var(--eo)" opacity=".7"/>
+  </svg>
+ </div>
+</div></section>
+
+<div class="in"><svg class="ekg" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26h420l14-14 12 30 14-40 12 36 10-12h518" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+
+<main class="in">
+ <h2 id="przedmioty">Przedmioty</h2>
+ <p class="lead">Wybierz przedmiot. Każdy ma notatki w kilku trybach i quiz z puli pytań.</p>
+ <div class="grid">
+  <article class="card">
+   <span class="tag">Kolokwium 2</span>
+   <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/><circle cx="11" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+   <h3><a href="/patomorfologia/">Patomorfologia</a></h3>
+   <p>Układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.</p>
+   <div class="links">
+    <a href="/patomorfologia/#nw-start">Nowa wersja notatek</a>
+    <a href="/patomorfologia/#spis">Pełne</a>
+    <a href="/patomorfologia/#lite-start">80/20</a>
+    <a href="/patomorfologia/#mapa-start">Mapa</a>
+    <a href="/patomorfologia/#quiz">Quiz – 603 pytania</a>
+   </div>
+   <a class="btn pri go" href="/patomorfologia/">Otwórz</a>
+  </article>
+  <article class="card soon">
+   <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 8v16M8 16h16"/></svg></div>
+   <h3>Kolejny przedmiot</h3>
+   <p>Tu pojawią się następne przedmioty.</p>
+  </article>
+ </div>
+
+ <h2>Jak się tu uczyć</h2>
+ <div class="how">
+  <div><b>Notatki</b><span>Pełne albo w nowej wersji: rozdziały, kroki i wyraźne przejścia między tematami.</span></div>
+  <div><b>80/20</b><span>Tylko to, o co pytano w puli, z najważniejszą teorią.</span></div>
+  <div><b>Mapa</b><span>Piramida od narządu do guza – co z czego wychodzi.</span></div>
+  <div><b>Quiz</b><span>Pytania z puli z wyjaśnieniem; błędne wracają do powtórki.</span></div>
+ </div>
 </main>
+
+<footer><div class="in"><span>Stetoskop · strona do nauki własnej</span><span>Treści ze slajdów wykładowych; dodatki oznaczone jako [uzupełnienie].</span></div></footer>
+
 <script>
 try{const u=localStorage.getItem('pato-user'),t=localStorage.getItem('pato-token');
-if(u&&t)document.getElementById('acct').innerHTML='Zalogowano jako <b></b>';document.querySelector('#acct b')&&(document.querySelector('#acct b').textContent=u);}catch(e){}
+if(u&&t){const a=document.getElementById('acct');a.textContent='Zalogowano jako ';const b=document.createElement('b');b.textContent=u;a.appendChild(b);}}catch(e){}
 </script>
 </body>
 </html>
