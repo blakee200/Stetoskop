@@ -1,0 +1,52 @@
+name: Aktualizacja planu zajęć
+
+# Co 12 h sprawdza stronę PUM z harmonogramami. Gdy pojawi się nowy PDF dla III roku,
+# przebudowuje kalendarz/plan.json i commituje na main – Vercel sam wdraża zmianę.
+# Na gałęziach roboczych (push) robi tylko próbę: pobiera i parsuje, ale nic nie commituje.
+
+on:
+  schedule:
+    - cron: '15 4,14 * * *'   # ok. 5:15 i 15:15 czasu polskiego zimą (6:15 / 16:15 latem)
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['zrodla/plan/**', '.github/workflows/plan.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pdfplumber==0.11.4 certifi
+      - name: Próba – pobierz i przetwórz harmonogram od nowa
+        if: github.ref != 'refs/heads/main'
+        run: |
+          rm -f zrodla/plan/*.pdf
+          python3 zrodla/plan/aktualizuj.py
+          git status --short
+      - name: Pobierz harmonogram i przebuduj plan
+        if: github.ref == 'refs/heads/main'
+        run: python3 zrodla/plan/aktualizuj.py
+      - name: Zapisz zmiany (Vercel wdroży je sam)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain zrodla/plan kalendarz/plan.json)" ]; then
+            git config user.name "stetoskop-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A zrodla/plan kalendarz/plan.json
+            git commit -m "Plan zajęć: nowy harmonogram z pum.edu.pl"
+            git push
+          else
+            echo "Brak zmian w planie."
+          fi
