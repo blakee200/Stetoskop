@@ -6,20 +6,20 @@
 <title>Pula patomorfologia – quiz</title>
 <meta name="claude:search" content="Interaktywny quiz z puli pytań z patomorfologii (pierś, ciąża, macica, jajnik, układ płciowy męski, skóra, nadnercza, tarczyca). Wybierasz działy, losujesz pytania wielokrotnego wyboru, zaznaczasz odpowiedzi i sprawdzasz je z krótkim wyjaśnieniem. Wygląda jak spokojna karta egzaminacyjna w stonowanych, szaro-lawendowych barwach; jest też tryb przeglądania z wyszukiwarką.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm, low-contrast, easy on the eyes
    IDEA a stained slide box: hematoxylin purple and eosin pink on a white glass slide
    PICTURE the live question card itself, large, with tick boxes that turn green/pink on check
-   COLOUR soft grey ground, muted lavender-indigo #5d5790 lead, dusty rose for wrong, sage green for correct
+   COLOUR soft grey ground, muted lavender-indigo #3f5566 lead, dusty rose for wrong, sage green for correct
    TYPE Sora 700 display + Inter text
    LAYOUT purple band with title + section chips; card full width under it; stats strip beside on wide screens, under on phone */
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f8,#17171b);--top:light-dark(#ecebf2,#1e1e24);--ink:light-dark(#25232c,#e4e2ea);--mut:light-dark(#6c6978,#9e9ba8);--h:light-dark(#5d5790,#a49dd6);--hon:light-dark(#ffffff,#17171b);--hl:light-dark(#e9e7f2,#292731);--e:light-dark(#b0566d,#d8909f);--el:light-dark(#f6eaed,#33242a);--ok:light-dark(#2f7a59,#86c7a6);--okl:light-dark(#e6f1ea,#1c2a24);--line:light-dark(#dfdde7,#2d2b35);--card:light-dark(#ffffff,#1f1f25);--warn:light-dark(#8a5a12,#dcb57a);--warnl:light-dark(#f7efe0,#2e271c)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--top:light-dark(#efede8,#1f2124);--ink:light-dark(#2b2d31,#e2e2de);--mut:light-dark(#686c73,#a0a5ab);--h:light-dark(#3f5566,#a7b9c7);--hon:light-dark(#ffffff,#191b1e);--hl:light-dark(#e9edf0,#222a30);--e:light-dark(#9a6450,#cfa28e);--el:light-dark(#f3ebe6,#2b2420);--ok:light-dark(#4f7a63,#9cc2ab);--okl:light-dark(#e9f0eb,#1f2a24);--line:light-dark(#e1ded8,#32353a);--card:light-dark(#ffffff,#222428);--warn:light-dark(#7d6135,#d2b88c);--warnl:light-dark(#f3ede2,#2b2620)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--e);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
@@ -128,7 +128,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .side{display:grid;gap:16px;position:sticky;top:16px}
 @media(max-width:900px){.side{position:static;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
 .panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
-.big{font-family:Sora,Inter,sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--h)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--h)}
 .bar{height:10px;border-radius:99px;background:var(--hl);overflow:hidden;margin:12px 0 6px;display:flex}
 .bar i{display:block;height:100%}
 .small{font-size:14px;color:var(--mut)}
@@ -137,7 +137,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .row .t{height:6px;border-radius:9px;background:var(--hl);grid-column:1/3;overflow:hidden}
 .row .t i{display:block;height:100%;background:var(--ok)}
 .bi{border-top:1px solid var(--line);padding:16px 0}
-.bi h3{font-size:17px;font-family:Inter,sans-serif;letter-spacing:0;font-weight:600;margin-bottom:8px}
+.bi h3{font-size:17px;font-family:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;letter-spacing:0;font-weight:600;margin-bottom:8px}
 .bi ul{margin:0;padding-left:20px}.bi li.c{color:var(--ok);font-weight:600}
 .bi p{margin:8px 0 0;font-size:14px;color:var(--mut)}
 mark{background:var(--el);color:inherit;border-radius:3px}
