@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oceny – Stetoskop</title>
+<meta name="description" content="Oceny ze wszystkich lat studiów, pogrupowane według przedmiotów, ze średnią.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/naglowek.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/baza.css">
+<style>
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content;max-width:100%;margin:6px 0 16px}
+.tabs button{border:0;background:none;border-radius:9px;padding:7px 13px;font-weight:700;font-size:15px;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sum{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.sum .card{padding:12px 18px;min-width:150px}
+.sum b{display:block;font:600 30px "Source Serif 4",Georgia,serif;color:var(--he)}
+.sum span{font-size:13.5px;color:var(--mute);font-weight:700}
+.subj{display:flex;flex-direction:column;gap:12px}
+.su{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.su header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.su h3{flex:1 1 14ch}
+.su .meta{font-size:14px;color:var(--mute)}
+.grades{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;align-items:center}
+.gr{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:3px 4px 3px 10px;font-size:14.5px;background:var(--bg)}
+.gr b{font-size:16px}
+.gr.low b{color:var(--eo)}
+.gr button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;line-height:1;padding:2px 5px}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.add input,.add select{width:auto;flex:1 1 120px;padding:6px 9px;font-size:15px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:span 2}
+@media(max-width:520px){.form .wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/><path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="40" cy="26" r="1.8" fill="currentColor"/></symbol></svg>
+<header class="nav"><div class="in">
+ <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <nav class="navl" aria-label="Sekcje"><a href="/#przedmioty">Przedmioty</a><a href="/kalendarz/">Kalendarz</a><a href="/oceny/" aria-current="page">Oceny</a></nav>
+ <span class="sp"></span>
+ <button class="thm" type="button" data-motyw-btn></button>
+ <span class="acct" id="acct"></span>
+</div></header>
+
+<main class="in">
+ <h1>Oceny</h1>
+ <p class="lead">Oceny ze wszystkich lat, pogrupowane według przedmiotów. To wersja wstępna: dodajesz przedmiot, potem jego oceny, a średnie liczą się same. Zapisuje się na Twoim koncie.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="sum" id="sum"></div>
+ <div class="subj" id="list"></div>
+
+ <h2>Dodaj przedmiot</h2>
+ <form class="form card" id="sf">
+  <label class="f wide">Nazwa<input type="text" id="sN" required autocomplete="off" placeholder="np. Patomorfologia"></label>
+  <label class="f">Rok<select id="sR"></select></label>
+  <label class="f">Semestr<select id="sS"><option value="zimowy">zimowy</option><option value="letni">letni</option><option value="roczny">cały rok</option></select></label>
+  <label class="f">ECTS<input type="number" id="sE" min="0" max="60" step="0.5" placeholder="opcjonalnie"></label>
+  <button class="btn" type="submit">Dodaj</button>
+ </form>
+</main>
+<footer><div class="in">Średnia ważona liczy się z ocen końcowych i punktów ECTS (gdy są podane), a bez ECTS jest zwykłą średnią.</div></footer>
+
+<script>
+{
+const S = window.Stetoskop, $ = id => document.getElementById(id);
+const ROKI = ['I', 'II', 'III', 'IV', 'V', 'VI'], SKALA = ['2', '3', '3.5', '4', '4.5', '5'];
+let rok = +(new URLSearchParams(location.search).get('rok') || 0); // 0 = wszystkie
+const data = () => S.getJSON('oceny', 'dane', { przedmioty: [] });
+const save = d => S.set('oceny', 'dane', JSON.stringify(d));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const num = x => { const v = parseFloat(String(x).replace(',', '.')); return isFinite(v) ? v : null; };
+const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const f2 = v => v == null ? '–' : v.toFixed(2).replace('.', ',');
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+
+function tabs() {
+  const t = $('tabs'); t.textContent = '';
+  [['Wszystkie', 0], ...ROKI.map((r, i) => [r + ' rok', i + 1])].forEach(([n, v]) => {
+    const b = el('button', v === rok ? 'on' : '', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', v === rok);
+    b.onclick = () => { rok = v; const u = new URL(location.href); if (v) u.searchParams.set('rok', v); else u.searchParams.delete('rok'); history.replaceState(null, '', u); render(); };
+    t.append(b);
+  });
+  const sr = $('sR'); if (!sr.length) ROKI.forEach((r, i) => sr.append(new Option(r + ' rok', i + 1)));
+  sr.value = rok || 3;
+}
+function final(p) { return num(p.koncowa) ?? avg(p.oceny.map(o => num(o.ocena)).filter(v => v != null)); }
+function render() {
+  tabs();
+  const d = data(), list = d.przedmioty.filter(p => !rok || p.rok === rok).sort((a, b) => a.rok - b.rok || a.nazwa.localeCompare(b.nazwa, 'pl'));
+  // podsumowanie
+  const fin = list.map(p => ({ v: num(p.koncowa), e: num(p.ects) })).filter(x => x.v != null);
+  const w = fin.filter(x => x.e), ws = w.reduce((s, x) => s + x.e, 0);
+  const sum = $('sum'); sum.textContent = '';
+  const box = (v, l) => { const c = el('div', 'card'); c.append(el('b', null, v), el('span', null, l)); sum.append(c); };
+  box(f2(avg(fin.map(x => x.v))), 'średnia ocen końcowych');
+  if (ws) box(f2(w.reduce((s, x) => s + x.v * x.e, 0) / ws), 'średnia ważona ECTS');
+  box(String(list.length), 'przedmiotów');
+  box(String(list.reduce((s, p) => s + p.oceny.length, 0)), 'ocen cząstkowych');
+  // przedmioty
+  const L = $('list'); L.textContent = '';
+  if (!list.length) L.append(el('p', 'muted', rok ? 'Brak przedmiotów na ' + ROKI[rok - 1] + ' roku. Dodaj pierwszy formularzem poniżej.' : 'Brak przedmiotów. Dodaj pierwszy formularzem poniżej.'));
+  for (const p of list) {
+    const c = el('article', 'su'), h = el('header');
+    h.append(el('h3', null, p.nazwa), el('span', 'meta', ROKI[p.rok - 1] + ' rok · ' + (p.sem === 'roczny' ? 'cały rok' : 'sem. ' + p.sem) + (num(p.ects) ? ' · ' + p.ects + ' ECTS' : '')));
+    const a = avg(p.oceny.map(o => num(o.ocena)).filter(v => v != null));
+    h.append(el('span', 'pill' + (a != null && a < 3 ? ' eo' : ''), 'średnia ' + f2(a)));
+    c.append(h);
+    const g = el('div', 'grades');
+    if (!p.oceny.length) g.append(el('span', 'muted', 'Brak ocen cząstkowych.'));
+    for (const o of p.oceny) {
+      const v = num(o.ocena), x = el('span', 'gr' + (v != null && v < 3 ? ' low' : ''));
+      x.append(el('b', null, String(o.ocena).replace('.', ',')), document.createTextNode(o.nazwa || ''));
+      const del = el('button', null, '×'); del.type = 'button'; del.title = 'Usuń ocenę'; del.setAttribute('aria-label', 'Usuń ocenę ' + o.ocena + ' ' + (o.nazwa || ''));
+      del.onclick = () => { const d = data(); const q = d.przedmioty.find(y => y.id === p.id); q.oceny = q.oceny.filter(y => y.id !== o.id); save(d); render(); };
+      x.append(del); g.append(x);
+    }
+    c.append(g);
+    const f = el('form', 'add');
+    const vi = el('select'); vi.setAttribute('aria-label', 'Ocena'); vi.append(new Option('ocena', '')); SKALA.forEach(v => vi.append(new Option(v.replace('.', ','), v)));
+    const ni = el('input'); ni.type = 'text'; ni.placeholder = 'za co (np. kolokwium 1)'; ni.setAttribute('aria-label', 'Za co');
+    const fi = el('select'); fi.setAttribute('aria-label', 'Ocena końcowa'); fi.append(new Option('końcowa: –', '')); SKALA.forEach(v => fi.append(new Option('końcowa: ' + v.replace('.', ','), v))); fi.value = p.koncowa || '';
+    fi.onchange = () => { const d = data(); d.przedmioty.find(y => y.id === p.id).koncowa = fi.value; save(d); render(); };
+    const b = el('button', 'btn sm', 'Dodaj ocenę'); b.type = 'submit';
+    const x = el('button', 'btn sm danger', 'Usuń przedmiot'); x.type = 'button';
+    x.onclick = () => { if (!confirm('Usunąć przedmiot „' + p.nazwa + '” razem z ocenami?')) return; const d = data(); d.przedmioty = d.przedmioty.filter(y => y.id !== p.id); save(d); render(); };
+    f.onsubmit = e => { e.preventDefault(); if (!vi.value) { vi.focus(); return; } const d = data(); d.przedmioty.find(y => y.id === p.id).oceny.push({ id: uid(), ocena: vi.value, nazwa: ni.value.trim() }); save(d); render(); };
+    f.append(vi, ni, b, fi, x); c.append(f); L.append(c);
+  }
+}
+$('sf').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('sN').value.trim(); if (!n) return;
+  const d = data(); d.przedmioty.push({ id: uid(), nazwa: n, rok: +$('sR').value, sem: $('sS').value, ects: $('sE').value, koncowa: '', oceny: [] });
+  save(d); $('sN').value = ''; $('sE').value = ''; rok = +$('sR').value; render();
+});
+S.on(ev => { if (ev.type === 'auth' || (ev.type === 'sync' && ev.synced)) render(); });
+render();
+if (S.token) S.pull().catch(() => {});
+}
+</script>
+</body>
+</html>

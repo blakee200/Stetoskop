@@ -1,0 +1,49 @@
+/* Stetoskop – wspólny wygląd podstron huba (kalendarz, oceny). Paleta jak na stronie głównej. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--card:light-dark(#ffffff,#222428);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e8f0eb,#1f2a24)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--he)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--eo);outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}
+h1{font:600 clamp(34px,6vw,52px)/1.05 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 0 6px;letter-spacing:-.01em}
+h2{font:600 26px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:30px 0 8px}
+h3{font:600 20px/1.25 "Source Serif 4",Georgia,serif;color:var(--he);margin:0}
+.lead{color:var(--mute);margin:0 0 18px;max-width:65ch}
+/* pasek */
+.nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav .in{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:600 22px/1 "Source Serif 4",Georgia,serif;color:var(--he)}
+.brand svg{width:32px;height:32px;flex:none}
+.navl{display:flex;gap:4px;flex-wrap:wrap}
+.navl a{text-decoration:none;font-weight:700;font-size:15px;color:var(--mute);padding:6px 11px;border-radius:9px}
+.navl a:hover{color:var(--he);background:var(--he-bg)}
+.navl a[aria-current=page]{color:var(--he);background:var(--he-bg)}
+.nav .sp{flex:1}
+.acct{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--mute)}
+.acct b{color:var(--ink)}
+.thm{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--side);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;flex:none}
+/* przyciski i pola */
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;border-radius:10px;padding:8px 15px;border:1.5px solid var(--he);background:var(--he);color:light-dark(#fff,#191b1e);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--he)}
+.btn.sm{padding:5px 10px;font-size:14px}
+.btn.danger{border-color:var(--eo);color:var(--eo);background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px;font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.muted{color:var(--mute)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--he-bg);color:var(--he)}
+.pill.eo{background:var(--eo-bg);color:var(--eo)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.note{border-left:3px solid var(--eo);background:var(--eo-bg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:15px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+main{padding-bottom:64px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 30px}
+@media(max-width:700px){.acct .lbl{display:none}.nav .in{gap:8px;padding-block:6px}.navl a{padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
