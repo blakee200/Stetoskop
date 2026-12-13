@@ -26,8 +26,27 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 23px/1 "Source Serif 4",Georgia,serif;color:var(--he)}
 .brand svg{width:34px;height:34px;flex:none}
 .nav .sp{flex:1}
-.acct{font-size:14.5px;color:var(--mute)}
+.acct{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--mute)}
 .acct b{color:var(--ink)}
+.sbtn{font:700 15px "Atkinson Hyperlegible",Inter,sans-serif;border-radius:10px;padding:7px 14px;cursor:pointer;border:1.5px solid var(--he);background:var(--he);color:light-dark(#fff,#191b1e)}
+.sbtn.ghost{background:transparent;color:var(--he)}
+.prog{font-size:14.5px;color:var(--ok);font-weight:700}
+/* okno logowania */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,.18);position:relative}
+.mbox h2{margin:0 0 4px;font-size:26px}
+.mbox p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.mx{position:absolute;top:12px;right:12px;border:0;background:none;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:6px}
+.mt{display:flex;gap:4px;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.mt button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font:700 15px "Atkinson Hyperlegible",Inter,sans-serif;color:var(--mute);cursor:pointer}
+.mt button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mbox label{display:block;font-size:14.5px;font-weight:700;margin:10px 0 4px}
+.mbox input{width:100%;font:16px "Atkinson Hyperlegible",Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mbox input:focus{outline:2px solid var(--he);outline-offset:1px}
+.mbox .sbtn{width:100%;margin-top:16px;padding:11px}
+.merr{color:var(--eo);font-size:14px;min-height:20px;margin-top:8px}
+.mnote{font-size:13.5px;color:var(--mute);margin-top:6px}
 /* hero */
 .hero{padding:clamp(36px,7vw,80px) 0 clamp(20px,4vw,36px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
@@ -68,7 +87,7 @@ h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 
 .how span{color:var(--mute);font-size:15.5px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 30px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{width:min(220px,70%);order:-1;justify-self:start}.acct{display:none}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{width:min(220px,70%);order:-1;justify-self:start}.acct .lbl{display:none}.acct{font-size:14px}}
 </style>
 </head>
 <body>
@@ -85,8 +104,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
 <header class="nav"><div class="in">
  <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
  <span class="sp"></span>
- <span class="acct" id="acct">Logowanie na stronie przedmiotu</span>
- <a class="btn sec" href="#przedmioty" style="padding:7px 14px;font-size:15px">Przedmioty</a>
+ <span class="acct" id="acct"><button class="sbtn" id="loginBtn" type="button">Zaloguj się</button></span>
 </div></header>
 
 <section class="hero"><div class="in">
@@ -122,6 +140,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
    <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/><circle cx="11" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
    <h3><a href="/patomorfologia/">Patomorfologia</a></h3>
    <p>Układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.</p>
+   <div class="prog" id="progPato" hidden></div>
    <div class="links">
     <a href="/patomorfologia/#nw-start">Nowa wersja notatek</a>
     <a href="/patomorfologia/#spis">Pełne</a>
@@ -147,11 +166,63 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  </div>
 </main>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+ <form class="mbox" id="mform" novalidate>
+  <button class="mx" type="button" id="mclose" aria-label="Zamknij">×</button>
+  <h2 id="mtitle">Twoje konto</h2>
+  <p>Jedno konto dla wszystkich przedmiotów. Bez e-maila – wystarczy nazwa i hasło.</p>
+  <div class="mt" role="tablist"><button type="button" data-m="login" class="on">Logowanie</button><button type="button" data-m="register">Nowe konto</button></div>
+  <label for="mu">Nazwa użytkownika</label><input id="mu" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="mp">Hasło</label><input id="mp" type="password" autocomplete="current-password" required>
+  <div class="mnote" id="mnote" hidden>Nazwa: 3–30 znaków (litery, cyfry, _ . -). Hasło: min. 6 znaków. Zapamiętaj je – nie da się go odzyskać.</div>
+  <button class="sbtn" id="mbtn" type="submit">Zaloguj się</button>
+  <div class="merr" id="merr" role="alert"></div>
+ </form>
+</div>
+
 <footer><div class="in"><span>Stetoskop · strona do nauki własnej</span><span>Treści ze slajdów wykładowych; dodatki oznaczone jako [uzupełnienie].</span></div></footer>
 
 <script>
-try{const u=localStorage.getItem('pato-user'),t=localStorage.getItem('pato-token');
-if(u&&t){const a=document.getElementById('acct');a.textContent='Zalogowano jako ';const b=document.createElement('b');b.textContent=u;a.appendChild(b);}}catch(e){}
+{
+ const SB='https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/',KEY='sb_publishable_qWmWbt5qHpUQDul3pSaUhQ_EvM8_RKf';
+ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
+ const SYNCED=k=>k.startsWith('patq_')||k==='pato-mode';
+ const $=id=>document.getElementById(id);
+ async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||'Błąd serwera ('+r.status+')');return j}
+ const snapshot=()=>{const d={};for(const k of LS.keys())if(SYNCED(k))d[k]=LS.get(k);return d};
+ const apply=d=>{for(const k of LS.keys())if(SYNCED(k))LS.del(k);for(const k in (d||{}))if(SYNCED(k))LS.set(k,d[k])};
+ let token=LS.get('pato-token'),user=LS.get('pato-user'),mode='login';
+ function progress(){const el=$('progPato');let h={};try{h=JSON.parse(LS.get('patq_hist')||'{}')||{}}catch(e){}
+  const n=Object.keys(h).length;el.hidden=!token||!n;el.textContent=n?`Przerobione pytania: ${n} z 603`:'';}
+ function show(){const a=$('acct');a.textContent='';
+  if(token){const t=document.createElement('span');t.className='lbl';t.textContent='Zalogowano jako ';a.append(t);const b=document.createElement('b');b.textContent=user;a.append(b);
+   const o=document.createElement('button');o.className='sbtn ghost';o.type='button';o.textContent='Wyloguj';o.onclick=logout;a.append(o);}
+  else{const l=document.createElement('button');l.className='sbtn';l.type='button';l.textContent='Zaloguj się';l.onclick=()=>openM('login');a.append(l);}
+  progress();}
+ function setMode(m){mode=m;document.querySelectorAll('.mt button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('mbtn').textContent=m==='login'?'Zaloguj się':'Załóż konto';$('mp').autocomplete=m==='login'?'current-password':'new-password';$('mnote').hidden=m==='login';$('merr').textContent='';}
+ function openM(m){setMode(m);$('modal').hidden=false;setTimeout(()=>$('mu').focus(),30)}
+ function closeM(){$('modal').hidden=true}
+ document.querySelectorAll('.mt button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ $('mclose').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeM()});
+ $('mform').addEventListener('submit',async e=>{e.preventDefault();const b=$('mbtn');b.disabled=true;$('merr').textContent='';
+  try{const u=$('mu').value.trim().toLowerCase(),p=$('mp').value;
+   const r=await rpc(mode==='login'?'app_login':'app_register',{p_username:u,p_password:p});
+   token=r.token;user=r.username;LS.set('pato-token',token);LS.set('pato-user',user);LS.del('pato-guest');
+   if(mode==='register'){await rpc('app_save',{p_token:token,p_data:snapshot()}).catch(()=>{})}
+   else{const d=await rpc('app_load',{p_token:token});const remote=d&&d.data||{};
+    if(Object.keys(remote).length)apply(remote);else await rpc('app_save',{p_token:token,p_data:snapshot()}).catch(()=>{});}
+   $('mp').value='';closeM();show();}
+  catch(err){$('merr').textContent=err.message==='Failed to fetch'?'Brak połączenia z serwerem.':err.message}
+  finally{b.disabled=false}});
+ async function logout(){if(token){try{await rpc('app_save',{p_token:token,p_data:snapshot()})}catch(e){}rpc('app_logout',{p_token:token}).catch(()=>{})}
+  token=null;user=null;LS.del('pato-token');LS.del('pato-user');for(const k of LS.keys())if(SYNCED(k))LS.del(k);show();}
+ show();
+ if(token)rpc('app_load',{p_token:token}).then(d=>{const remote=d&&d.data||{};if(Object.keys(remote).length)apply(remote);progress()})
+  .catch(e=>{if(/Sesja/.test(e.message)){token=null;user=null;LS.del('pato-token');LS.del('pato-user');show();}});
+}
 </script>
 </body>
 </html>
