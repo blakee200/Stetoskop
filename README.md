@@ -64,6 +64,13 @@ Projekt Supabase `xwbkflfzknqruccfvozm` (nazwa do zmiany na „stetoskop” w pa
 - Hub (`/index.html`) ma własne okno logowania korzystające z tych samych RPC i kluczy, więc logowanie działa raz dla całego hubu (ta sama domena = ten sam localStorage).
 - Uwaga: localStorage jest per domena – po zmianie adresu trzeba się raz zalogować ponownie (dane są na koncie, nic nie ginie).
 
+### Admin i poprawki treści
+- `app_users.is_admin` – admin (na razie tylko `kluska`). Nadanie: `update app_users set is_admin = true where username = '…';`
+- Poprawki leżą w tabeli `app_content` (dziennik: `app_content_log`) i są nakładane na statyczne pliki przy wczytaniu strony przez `/shared/tresc.js` – widzi je każdy, także gość. SQL: `zrodla/supabase/2026-12-13_admin_content.sql`.
+- Notatki: admin widzi w prawym dolnym rogu „✎ Edytuj notatki” i „Poprawki”. Klucz bloku = id `main` + hash tagu i tekstu oryginału + nr powtórzenia, więc po przebudowie notatki poprawka bloku, którego tekst się zmienił, przestaje się nakładać (panel pokazuje ją jako nieaktywną).
+- Quiz: przycisk „✎ Edytuj pytanie” (quiz i Przeglądaj) – treść, odpowiedzi, poprawne, wyjaśnienie, „niepewne”. Poprawka działa tylko, dopóki treść pytania o tym id w `data.json` się nie zmieni (pole `src`).
+- Przy przebudowie notatek / zmianie `data.json` warto najpierw przenieść poprawki z bazy do źródeł i je usunąć z `app_content`.
+
 ---
 
 ## 3. Wnioski: jak pisać notatki (to, co się sprawdziło)
