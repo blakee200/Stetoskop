@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalendarz – Stetoskop</title>
+<meta name="description" content="Plan zajęć według Twoich grup i terminy zaliczeń z odliczaniem.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/przedmioty.js"></script>
+<script src="/shared/naglowek.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/baza.css">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.wk .lbl{font-weight:700;min-width:12ch}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.day.today{border-color:var(--he);box-shadow:0 0 0 2px var(--he-bg)}
+.day.empty{background:transparent;border-style:dashed}
+.day h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.day h3 small{font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
+.ev{border-left:3px solid var(--he);padding:4px 0 4px 10px;margin:8px 0;font-size:15px;line-height:1.4}
+.ev.t-S{border-color:var(--ok)}.ev.t-W{border-color:var(--mute)}.ev.t-F{border-color:#8a6fb0}
+.ev.mine{border-color:var(--eo);background:var(--eo-bg);border-radius:0 10px 10px 0;padding-right:8px}
+.ev .h{font-weight:700;font-variant-numeric:tabular-nums}
+.ev .p{font-weight:700}
+.ev .m{color:var(--mute);font-size:14px}
+.ev .x{color:var(--eo);font-size:13.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+/* ustawienia grup */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(20,22,26,.45)}
+.dlg{padding:22px}
+.dlg h2{margin:0 0 4px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fk{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* terminy */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:1/-1}
+.tl{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.term{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.cd{text-align:center;border-radius:12px;background:var(--he-bg);color:var(--he);padding:6px 4px;line-height:1.1}
+.cd b{display:block;font:600 26px "Source Serif 4",Georgia,serif}
+.cd span{font-size:12.5px;font-weight:700}
+.cd.soon{background:var(--eo-bg);color:var(--eo)}
+.term .t{font-weight:700}
+.term .s{font-size:14.5px;color:var(--mute)}
+.term .plan{font-size:14px;color:var(--ok);font-weight:700}
+.past{opacity:.6}
+@media(max-width:560px){.gg{grid-template-columns:1fr}.term{grid-template-columns:70px minmax(0,1fr)}.term .acts{grid-column:1/-1;display:flex;gap:6px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/><path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="40" cy="26" r="1.8" fill="currentColor"/></symbol></svg>
+<header class="nav"><div class="in">
+ <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <nav class="navl" aria-label="Sekcje"><a href="/#przedmioty">Przedmioty</a><a href="/kalendarz/" aria-current="page">Kalendarz</a><a href="/oceny/">Oceny</a></nav>
+ <span class="sp"></span>
+ <button class="thm" type="button" data-motyw-btn></button>
+ <span class="acct" id="acct"></span>
+</div></header>
+
+<main class="in">
+ <div class="top">
+  <div><h1>Kalendarz</h1><p class="lead" id="planOpis">Plan zajęć według Twoich grup i Twoje terminy zaliczeń.</p></div>
+  <div class="row" style="margin:0 0 18px"><button class="btn ghost" type="button" id="openGr">Moje grupy</button><button class="btn ghost" type="button" id="ics" title="Plik .ics do Kalendarza Google, Apple albo Outlook">Eksport do kalendarza</button></div>
+ </div>
+
+ <section aria-labelledby="hPlan">
+  <h2 id="hPlan">Plan tygodnia</h2>
+  <div id="noGroups" class="note" hidden>Nie masz jeszcze wybranych grup, więc widzisz tylko wykłady dla całego roku i swoje terminy. <button class="btn sm" type="button" id="openGr2">Wybierz grupy</button></div>
+  <div class="wk"><button class="btn sm ghost" type="button" id="prev" aria-label="Poprzedni tydzień">←</button><span class="lbl" id="wkLbl"></span><button class="btn sm ghost" type="button" id="next" aria-label="Następny tydzień">→</button><button class="btn sm ghost" type="button" id="today">Dziś</button></div>
+  <div class="days" id="days"></div>
+  <div class="legend"><span><i style="background:var(--he)"></i>ćwiczenia</span><span><i style="background:var(--ok)"></i>seminarium</span><span><i style="background:var(--mute)"></i>wykład</span><span><i style="background:#8a6fb0"></i>fakultet</span><span><i style="background:var(--eo)"></i>Twój termin</span></div>
+  <p class="muted" style="font-size:14px" id="src"></p>
+ </section>
+
+ <section aria-labelledby="hTerm">
+  <h2 id="hTerm">Terminy zaliczeń</h2>
+  <p class="lead">Kolokwia, egzaminy, wejściówki i inne ważne daty. Odliczanie pokazuje, ile dni zostało. Gdy termin dotyczy przedmiotu z quizem, widać też, ile pytań dziennie trzeba robić, żeby zdążyć.</p>
+  <form class="form card" id="tf">
+   <label class="f">Data<input type="date" id="tD" required></label>
+   <label class="f">Godzina<input type="time" id="tH"></label>
+   <label class="f">Rodzaj<select id="tT"><option>Kolokwium</option><option>Egzamin</option><option>Zaliczenie</option><option>Wejściówka</option><option>Poprawka</option><option>Inne</option></select></label>
+   <label class="f">Przedmiot<input type="text" id="tP" list="subjList" autocomplete="off"></label>
+   <label class="f wide">Opis (opcjonalnie)<input type="text" id="tO" placeholder="np. Kolokwium 2 – pierś, skóra, tarczyca"></label>
+   <div class="wide row" style="margin:0"><button class="btn" type="submit" id="tSave">Dodaj termin</button><button class="btn ghost" type="button" id="tCancel" hidden>Anuluj edycję</button></div>
+  </form>
+  <datalist id="subjList"></datalist>
+  <div class="tl" id="terms"></div>
+  <details style="margin-top:12px" id="pastWrap" hidden><summary class="muted">Minione terminy</summary><div class="tl" id="past"></div></details>
+ </section>
+</main>
+
+<dialog id="gr" aria-labelledby="grT"><form class="dlg" method="dialog" id="grF">
+ <h2 id="grT">Moje grupy</h2>
+ <p class="muted" style="margin:0;font-size:15px">Tak jak w Ustawieniach na plan.pum.edu.pl. Wybór zapisuje się na Twoim koncie.</p>
+ <div class="gg" id="grSel"></div>
+ <label class="f">Albo wpisz grupy po przecinku<input type="text" id="grTxt" placeholder="np. S3, 5, M7, VI., a10, kl14" autocomplete="off"></label>
+ <div class="chips" id="grChips"></div>
+ <h3 style="margin-top:14px">Moje fakultety</h3>
+ <p class="muted" style="margin:2px 0 6px;font-size:14.5px">Zajęcia z grupą fk pojawią się tylko dla wybranych tu przedmiotów.</p>
+ <div id="fkSel"></div>
+ <div class="row"><button class="btn" value="save" id="grSave">Zapisz</button><button class="btn ghost" value="cancel" formnovalidate>Anuluj</button><button class="btn danger" type="button" id="grClear">Usuń wszystkie</button></div>
+</form></dialog>
+
+<footer><div class="in">Plan z harmonogramu uczelni – w razie wątpliwości sprawdź plan.pum.edu.pl, uwagi („wyjątki”) są pokazane przy zajęciach.</div></footer>
+
+<script>
+{
+const S = window.Stetoskop, $ = id => document.getElementById(id);
+const K_GR = ['plan', 'grupy'], K_TERM = ['hub', 'terminy'];
+const DNI = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const ROM = { i: 1, v: 5, x: 10, l: 50 };
+let PLAN = null, week0 = monday(new Date()), editId = null;
+
+/* ---------- daty (lokalnie, bez UTC) ---------- */
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); }
+function daysUntil(s) { const t = new Date(); const a = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((parse(s) - a) / 864e5); }
+const fmt = d => d.getDate() + ' ' + MIES[d.getMonth()];
+
+/* ---------- grupy: „kl7-kl12”, „fk1,2,3”, „III.,V.”, „XVIII.-XIX.” -> zbiór tokenów ---------- */
+function roman(s) { let n = 0; for (let i = 0; i < s.length; i++) { const v = ROM[s[i]], w = ROM[s[i + 1]] || 0; n += v < w ? -v : v; } return n; }
+function tok(s, pfx) {
+  s = s.trim().toLowerCase(); if (!s) return null;
+  let m = s.match(/^([ivxl]+)(\.?)$/);
+  if (m && (m[2] || pfx === 'r')) return { p: 'r', n: roman(m[1]) };
+  m = s.match(/^([a-z]*)(\d+)$/); if (!m) return null;
+  return { p: m[1] || pfx || '', n: +m[2] };
+}
+function tokens(spec) {
+  const out = new Set(); let pfx = null;
+  for (const part of String(spec).split(',')) {
+    const [a, b] = part.split('-');
+    const ta = tok(a, pfx); if (!ta) continue; pfx = ta.p;
+    const tb = b !== undefined ? tok(b, ta.p) : ta; if (!tb) continue;
+    for (let n = ta.n; n <= tb.n; n++) out.add(ta.p + n);
+  }
+  return out;
+}
+const label = t => t[0] === 'r' && /^r\d+$/.test(t) ? toRoman(+t.slice(1)) + '.' : t.replace(/^([a-z]+)/, m => m === 's' || m === 'm' ? m.toUpperCase() : m);
+function toRoman(n) { const v = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for (const [a, r] of v) while (n >= a) { s += r; n -= a; } return s; }
+const isFk = g => /^fk/i.test(g.trim());
+
+function getGr() { return S.getJSON(...K_GR, { grupy: [], fak: {} }); }
+function setGr(v) { S.set(...K_GR, JSON.stringify(v)); }
+function myTokens() { const s = new Set(); for (const g of getGr().grupy) for (const t of tokens(g)) s.add(t); return s; }
+
+function mine(z, my, fak) {
+  if (z.t === 'W') return true;
+  if (isFk(z.g)) { const f = fak[z.p]; if (!f) return false; const ft = tokens(f); for (const t of tokens(z.g)) if (ft.has(t)) return true; return false; }
+  for (const t of tokens(z.g)) if (my.has(t)) return true;
+  return false;
+}
+
+/* ---------- plan tygodnia ---------- */
+function occurrences(z, from, to) { // daty zajęć z wiersza w zakresie [from, to]
+  const out = []; let d = parse(z.dOd); const end = parse(z.dDo);
+  while (d <= end) { if (d >= from && d <= to) out.push(ymd(d)); d = addDays(d, 7); }
+  return out;
+}
+function terms() { return S.getJSON(...K_TERM, []); }
+function setTerms(v) { S.set(...K_TERM, JSON.stringify(v)); }
+
+function renderWeek() {
+  const from = week0, to = addDays(week0, 6), byDay = {};
+  for (let i = 0; i < 7; i++) byDay[ymd(addDays(from, i))] = [];
+  if (PLAN) {
+    const my = myTokens(), fak = getGr().fak || {};
+    for (const z of PLAN.zajecia) if (mine(z, my, fak)) for (const d of occurrences(z, from, to)) byDay[d].push({ ...z, kind: isFk(z.g) ? 'F' : z.t });
+  }
+  for (const t of terms()) if (byDay[t.data]) byDay[t.data].push({ od: t.godz || '', p: t.typ + (t.przedmiot ? ' – ' + t.przedmiot : ''), m: t.opis || '', kind: 'mine' });
+  $('wkLbl').textContent = fmt(from) + ' – ' + fmt(to);
+  const box = $('days'); box.textContent = ''; const today = ymd(new Date());
+  for (let i = 0; i < 7; i++) {
+    const ds = ymd(addDays(from, i)), list = byDay[ds].sort((a, b) => (a.od || '').localeCompare(b.od || ''));
+    if (i >= 5 && !list.length) continue; // pusty weekend pomijamy
+    const el = document.createElement('article'); el.className = 'day' + (ds === today ? ' today' : '') + (list.length ? '' : ' empty');
+    const h = document.createElement('h3'); h.textContent = DNI[i][0].toUpperCase() + DNI[i].slice(1);
+    const sm = document.createElement('small'); sm.textContent = fmt(addDays(from, i)) + (ds === today ? ' · dziś' : ''); h.append(sm); el.append(h);
+    if (!list.length) { const p = document.createElement('div'); p.className = 'muted'; p.style.fontSize = '15px'; p.textContent = 'Brak zajęć'; el.append(p); }
+    for (const z of list) {
+      const e = document.createElement('div'); e.className = 'ev ' + (z.kind === 'mine' ? 'mine' : 't-' + z.kind);
+      const hh = document.createElement('div'); hh.className = 'h'; hh.textContent = z.kind === 'mine' ? (z.od || 'cały dzień') : z.od + '–' + z.do; e.append(hh);
+      const p = document.createElement('div'); p.className = 'p'; p.textContent = z.p; e.append(p);
+      const m = document.createElement('div'); m.className = 'm';
+      m.textContent = z.kind === 'mine' ? z.m : [{ W: 'wykład', S: 'seminarium', 'Ćw': 'ćwiczenia' }[z.t] + ' ' + (z.t === 'W' ? '' : z.g), z.m + (z.s ? ' s. ' + z.s : '')].filter(Boolean).join(' · ');
+      if (m.textContent) e.append(m);
+      if (z.x) { const x = document.createElement('div'); x.className = 'x'; x.textContent = 'Uwaga: ' + z.x; e.append(x); }
+      el.append(e);
+    }
+    box.append(el);
+  }
+  $('noGroups').hidden = !PLAN || getGr().grupy.length > 0;
+}
+
+/* ---------- okno grup ---------- */
+const CATS = [['s', 'Seminaria (S)'], ['', 'Ćwiczenia (1–16)'], ['r', 'Ćwiczenia (I.–XIX.)'], ['m', 'Grupa M'], ['a', 'Grupa a'], ['kl', 'Grupa kl']];
+let draft = null;
+function catOf(t) { const m = t.match(/^([a-z]*)\d+$/); return m ? m[1] : null; }
+function buildDialog() {
+  if (!PLAN) return;
+  const all = {}; for (const c of CATS) all[c[0]] = new Set();
+  const fkSubj = {};
+  for (const z of PLAN.zajecia) {
+    if (z.t === 'W') continue;
+    if (isFk(z.g)) { (fkSubj[z.p] = fkSubj[z.p] || new Set()); for (const t of tokens(z.g)) fkSubj[z.p].add(t); continue; }
+    for (const t of tokens(z.g)) { const c = catOf(t); if (c in all) all[c].add(t); }
+  }
+  const sel = $('grSel'); sel.textContent = '';
+  for (const [c, name] of CATS) {
+    const l = document.createElement('label'); l.className = 'f'; l.textContent = name;
+    const s = document.createElement('select'); s.dataset.cat = c;
+    s.append(new Option('—', ''));
+    for (const t of [...all[c]].sort((a, b) => +a.replace(/\D/g, '') - +b.replace(/\D/g, ''))) s.append(new Option(label(t), label(t)));
+    s.onchange = () => { draft.grupy = draft.grupy.filter(g => { const ts = [...tokens(g)]; return !ts.length || catOf(ts[0]) !== c; }); if (s.value) draft.grupy.push(s.value); syncDialog(); };
+    l.append(s); sel.append(l);
+  }
+  const fk = $('fkSel'); fk.textContent = '';
+  for (const p of Object.keys(fkSubj).sort()) {
+    const r = document.createElement('div'); r.className = 'fk';
+    const n = document.createElement('span'); n.textContent = p; r.append(n);
+    const s = document.createElement('select'); s.dataset.subj = p; s.setAttribute('aria-label', 'Grupa fk: ' + p);
+    s.append(new Option('nie chodzę', ''));
+    for (const t of [...fkSubj[p]].sort((a, b) => +a.slice(2) - +b.slice(2))) s.append(new Option(t, t));
+    s.onchange = () => { if (s.value) draft.fak[p] = s.value; else delete draft.fak[p]; };
+    r.append(s); fk.append(r);
+  }
+}
+function syncDialog() {
+  const byCat = {}; for (const g of draft.grupy) { const ts = [...tokens(g)]; if (ts.length) byCat[catOf(ts[0])] = g; }
+  document.querySelectorAll('#grSel select').forEach(s => { const g = byCat[s.dataset.cat]; s.value = g ? label([...tokens(g)][0]) : ''; if (g && !s.value) s.value = ''; });
+  document.querySelectorAll('#fkSel select').forEach(s => { s.value = draft.fak[s.dataset.subj] || ''; });
+  $('grTxt').value = draft.grupy.join(', ');
+  const ch = $('grChips'); ch.textContent = '';
+  for (const g of draft.grupy) { const p = document.createElement('span'); p.className = 'pill'; p.textContent = g; ch.append(p); }
+}
+$('grTxt').addEventListener('change', () => { draft.grupy = $('grTxt').value.split(/[,;\s]+/).map(s => s.trim()).filter(s => s && tokens(s).size); syncDialog(); });
+function openDialog() { const g = getGr(); draft = { grupy: [...(g.grupy || [])], fak: { ...(g.fak || {}) } }; buildDialog(); syncDialog(); $('gr').showModal(); }
+$('openGr').onclick = openDialog; $('openGr2').onclick = openDialog;
+$('grClear').onclick = () => { draft = { grupy: [], fak: {} }; syncDialog(); };
+$('gr').addEventListener('close', () => { if ($('gr').returnValue === 'save') { $('grTxt').dispatchEvent(new Event('change')); setGr(draft); renderWeek(); } });
+
+/* ---------- terminy ---------- */
+function quizFor(name) { const n = (name || '').toLowerCase(); return (window.STK_PRZEDMIOTY || []).find(p => n && (p.nazwa.toLowerCase() === n || n.includes(p.nazwa.toLowerCase()))); }
+function dniTxt(n) { return n === 0 ? 'dziś' : n === 1 ? 'jutro' : n === -1 ? 'wczoraj' : n > 0 ? 'za ' + n + ' dni' : n + ' dni temu'; }
+function renderTerms() {
+  const all = terms().sort((a, b) => (a.data + (a.godz || '')).localeCompare(b.data + (b.godz || '')));
+  const up = $('terms'), past = $('past'); up.textContent = ''; past.textContent = '';
+  let np = 0;
+  for (const t of all) {
+    const n = daysUntil(t.data), el = document.createElement('article'); el.className = 'term' + (n < 0 ? ' past' : '');
+    const cd = document.createElement('div'); cd.className = 'cd' + (n >= 0 && n <= 7 ? ' soon' : '');
+    const b = document.createElement('b'); b.textContent = n > 1 ? n : n === 1 ? '1' : n === 0 ? '!' : '✓';
+    const s = document.createElement('span'); s.textContent = n > 1 ? 'dni' : n === 1 ? 'dzień' : n === 0 ? 'dziś' : 'minął'; cd.append(b, s);
+    const mid = document.createElement('div');
+    const tt = document.createElement('div'); tt.className = 't'; tt.textContent = t.typ + (t.przedmiot ? ' – ' + t.przedmiot : ''); mid.append(tt);
+    const ss = document.createElement('div'); ss.className = 's'; const d = parse(t.data);
+    ss.textContent = DNI[(d.getDay() + 6) % 7] + ', ' + fmt(d) + ' ' + d.getFullYear() + (t.godz ? ', ' + t.godz : '') + ' · ' + dniTxt(n) + (t.opis ? ' · ' + t.opis : ''); mid.append(ss);
+    const q = quizFor(t.przedmiot);
+    if (q && n > 0) {
+      const done = window.STK_PRZEDMIOTY.przerobione(q), left = Math.max(0, q.pytania - done);
+      const pl = document.createElement('div'); pl.className = 'plan';
+      pl.textContent = left ? `Quiz: zostało ${left} z ${q.pytania} pytań → ok. ${Math.ceil(left / n)} dziennie` : `Quiz: wszystkie ${q.pytania} pytań przerobione – czas na powtórki błędnych`;
+      mid.append(pl);
+    }
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const e = document.createElement('button'); e.className = 'btn sm ghost'; e.type = 'button'; e.textContent = 'Edytuj'; e.onclick = () => edit(t.id);
+    const x = document.createElement('button'); x.className = 'btn sm danger'; x.type = 'button'; x.textContent = 'Usuń'; x.onclick = () => { if (confirm('Usunąć termin „' + tt.textContent + '”?')) { setTerms(terms().filter(y => y.id !== t.id)); renderAll(); } };
+    acts.append(e, x); el.append(cd, mid, acts);
+    if (n < 0) { past.prepend(el); np++; } else up.append(el);
+  }
+  if (!up.children.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Brak nadchodzących terminów. Dodaj pierwszy formularzem powyżej.'; up.append(p); }
+  $('pastWrap').hidden = !np;
+}
+function edit(id) {
+  const t = terms().find(x => x.id === id); if (!t) return; editId = id;
+  $('tD').value = t.data; $('tH').value = t.godz || ''; $('tT').value = t.typ; $('tP').value = t.przedmiot || ''; $('tO').value = t.opis || '';
+  $('tSave').textContent = 'Zapisz zmiany'; $('tCancel').hidden = false; $('tf').scrollIntoView({ block: 'center' });
+}
+function resetForm() { editId = null; $('tf').reset(); $('tSave').textContent = 'Dodaj termin'; $('tCancel').hidden = true; }
+$('tCancel').onclick = resetForm;
+$('tf').addEventListener('submit', e => {
+  e.preventDefault(); if (!$('tD').value) return;
+  const t = { id: editId || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), data: $('tD').value, godz: $('tH').value, typ: $('tT').value, przedmiot: $('tP').value.trim(), opis: $('tO').value.trim() };
+  setTerms([...terms().filter(x => x.id !== t.id), t]); resetForm(); renderAll();
+});
+
+/* ---------- eksport .ics ---------- */
+function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+function icsDT(d, hm) { return d.replace(/-/g, '') + 'T' + hm.replace(':', '') + '00'; }
+$('ics').onclick = () => {
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Stetoskop//Kalendarz//PL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Stetoskop'];
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  let i = 0;
+  if (PLAN) {
+    const my = myTokens(), fak = getGr().fak || {};
+    for (const z of PLAN.zajecia) if (mine(z, my, fak)) for (const d of occurrences(z, parse(z.dOd), parse(z.dDo)))
+      L.push('BEGIN:VEVENT', 'UID:stk-' + (i++) + '-' + d + '@stetoskop', 'DTSTAMP:' + stamp, 'DTSTART;TZID=Europe/Warsaw:' + icsDT(d, z.od), 'DTEND;TZID=Europe/Warsaw:' + icsDT(d, z.do),
+        'SUMMARY:' + icsEsc(z.p + ' (' + ({ W: 'wykład', S: 'sem.', 'Ćw': 'ćw.' }[z.t]) + ')'), 'LOCATION:' + icsEsc(z.m + (z.s ? ' s. ' + z.s : '')), ...(z.x ? ['DESCRIPTION:' + icsEsc('Uwaga: ' + z.x)] : []), 'END:VEVENT');
+  }
+  for (const t of terms()) {
+    const st = t.godz ? 'DTSTART;TZID=Europe/Warsaw:' + icsDT(t.data, t.godz) : 'DTSTART;VALUE=DATE:' + t.data.replace(/-/g, '');
+    L.push('BEGIN:VEVENT', 'UID:stk-t-' + t.id + '@stetoskop', 'DTSTAMP:' + stamp, st, 'SUMMARY:' + icsEsc(t.typ + (t.przedmiot ? ' – ' + t.przedmiot : '')), ...(t.opis ? ['DESCRIPTION:' + icsEsc(t.opis)] : []), 'END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar' })); a.download = 'stetoskop-plan.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+/* ---------- start ---------- */
+$('prev').onclick = () => { week0 = addDays(week0, -7); renderWeek(); };
+$('next').onclick = () => { week0 = addDays(week0, 7); renderWeek(); };
+$('today').onclick = () => { week0 = monday(new Date()); renderWeek(); };
+function renderAll() { renderWeek(); renderTerms(); }
+function fillSubjects() {
+  const names = new Set((window.STK_PRZEDMIOTY || []).map(p => p.nazwa));
+  if (PLAN) for (const z of PLAN.zajecia) names.add(z.p);
+  const dl = $('subjList'); dl.textContent = ''; for (const n of [...names].sort()) dl.append(new Option(n));
+}
+S.on(ev => { if (ev.type === 'auth' || (ev.type === 'sync' && ev.synced)) renderAll(); });
+fetch('plan.json').then(r => r.json()).then(p => {
+  PLAN = p; $('src').textContent = 'Źródło planu: harmonogram ' + p.opis + ', kierunek ' + p.kierunek.toLowerCase() + ', rok ' + p.rok + ' (' + p.zrodlo + ').';
+  fillSubjects(); renderAll();
+}).catch(() => { $('src').textContent = 'Nie udało się wczytać planu zajęć.'; renderAll(); });
+renderAll();
+if (S.token) S.pull().then(renderAll).catch(() => {});
+}
+</script>
+</body>
+</html>
