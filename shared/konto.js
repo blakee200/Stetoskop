@@ -44,11 +44,25 @@
 
   let token = LS.get(ACC.token), user = LS.get(ACC.user), timer = null, dirty = false;
 
+  /* Przed zapisem dociąga z konta klucze, których ta karta nie ma (np. zapisane w innej karcie albo
+     przez admina), żeby zapis całego jsonb ich nie skasował. */
+  async function merged() {
+    const local = snapshot(); let added = false;
+    try {
+      const d = await rpc('app_load', { p_token: token }); const r = d && d.data || {};
+      for (const k in r) if (synced(k) && !(k in local)) { local[k] = r[k]; LS.set(k, r[k]); added = true; }
+    } catch (e) { if (isSessionError(e)) throw e; }
+    return { data: local, added };
+  }
   async function save() {
     if (!token) return;
     clearTimeout(timer); dirty = false;
     emit({ type: 'sync', state: 'saving' });
-    try { await rpc('app_save', { p_token: token, p_data: snapshot() }); emit({ type: 'sync', state: 'ok' }); }
+    try {
+      const r = await merged();
+      await rpc('app_save', { p_token: token, p_data: r.data });
+      emit({ type: 'sync', state: 'ok', synced: r.added });
+    }
     catch (e) { emit({ type: 'sync', state: 'err' }); if (isSessionError(e)) logout(true); }
   }
   function scheduleSave() {

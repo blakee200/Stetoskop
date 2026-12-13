@@ -41,7 +41,7 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
 .dlg{padding:22px}
 .dlg h2{margin:0 0 4px}
 .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.fk{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.fk{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 /* terminy */
@@ -57,7 +57,7 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
 .term .s{font-size:14.5px;color:var(--mute)}
 .term .plan{font-size:14px;color:var(--ok);font-weight:700}
 .past{opacity:.6}
-@media(max-width:560px){.gg{grid-template-columns:1fr}.term{grid-template-columns:70px minmax(0,1fr)}.term .acts{grid-column:1/-1;display:flex;gap:6px}}
+@media(max-width:560px){.gg{grid-template-columns:1fr}.fk{grid-template-columns:minmax(0,1fr) 110px}.term{grid-template-columns:70px minmax(0,1fr)}.term .acts{grid-column:1/-1;display:flex;gap:6px}}
 </style>
 </head>
 <body>
@@ -201,7 +201,7 @@ function buildDialog() {
     const r = document.createElement('div'); r.className = 'fk';
     const n = document.createElement('span'); n.textContent = p; r.append(n);
     const s = document.createElement('select'); s.dataset.subj = p; s.setAttribute('aria-label', 'Grupa fk: ' + p);
-    s.append(new Option('nie chodzę', ''));
+    s.append(new Option('brak', ''));
     for (const t of [...fkSubj[p]].sort((a, b) => +a.slice(2) - +b.slice(2))) s.append(new Option(t, t));
     s.onchange = () => { if (s.value) draft.fak[p] = s.value; else delete draft.fak[p]; };
     r.append(s); fk.append(r);

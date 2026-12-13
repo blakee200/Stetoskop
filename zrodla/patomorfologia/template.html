@@ -350,12 +350,15 @@ body.qm .srch,body.qm .hero{display:none}
   const sync=$('sync');
   function snapshot(){const d={};for(const k of LS.keys())if(SYNCED(k))d[k]=LS.get(k);return d}
   function apply(d){for(const k of LS.keys())if(SYNCED(k))LS.del(k);for(const k in (d||{}))if(SYNCED(k))LS.set(k,d[k]);}
-  async function save(){if(!token)return;sync.className='';sync.textContent='zapisywanie…';
-    try{await rpc('app_save',{p_token:token,p_data:snapshot()});sync.className='ok';sync.textContent='✓ zapisano';}
+  /* przed zapisem dociągnij z konta klucze, których ta karta nie zna (np. zapisane w innej karcie), żeby ich nie skasować */
+  async function merged(){const local=snapshot();try{const d=await rpc('app_load',{p_token:token});const r=d&&d.data||{};for(const k in r)if(SYNCED(k)&&!(k in local)){local[k]=r[k];LS.set(k,r[k]);}}catch(e){if(/Sesja/.test(e.message))throw e;}return local;}
+  let pending=false;
+  async function save(){if(!token)return;pending=false;sync.className='';sync.textContent='zapisywanie…';
+    try{await rpc('app_save',{p_token:token,p_data:await merged()});sync.className='ok';sync.textContent='✓ zapisano';}
     catch(e){sync.className='err';sync.textContent='nie zapisano';if(/Sesja/.test(e.message))logout(true);}}
-  window.patoSave=()=>{if(!token)return;clearTimeout(timer);sync.textContent='…';timer=setTimeout(save,1500)};
+  window.patoSave=()=>{if(!token)return;pending=true;clearTimeout(timer);sync.textContent='…';timer=setTimeout(save,1500)};
   window.addEventListener('message',e=>{if(e.data&&e.data.t==='pato-save')window.patoSave()});
-  window.addEventListener('pagehide',()=>{if(token){clearTimeout(timer);try{fetch(SB+'app_save',{method:'POST',keepalive:true,headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_data:snapshot()})})}catch(e){}}});
+  window.addEventListener('pagehide',()=>{if(token&&pending){pending=false;clearTimeout(timer);try{fetch(SB+'app_save',{method:'POST',keepalive:true,headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_data:snapshot()})})}catch(e){}}});
   function showAcct(){$('acct').hidden=!token;$('acctg').hidden=!!token;$('who').innerHTML=token?'Konto: <b></b>':'';if(token)$('who').querySelector('b').textContent=user;}
   function reloadQuiz(){const f=document.getElementById('qframe');if(f&&f.src){f.src='about:blank';setTimeout(()=>{f.src=f.dataset.src},50)}}
   async function afterLogin(r,isNew){
