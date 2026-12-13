@@ -6,6 +6,10 @@
 <title>Stetoskop – hub do nauki</title>
 <meta name="description" content="Stetoskop – notatki, mapy pojęć i quizy do nauki medycyny w jednym miejscu.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/przedmioty.js"></script>
+<script src="/shared/plan.js"></script>
 <script>
 /* stare linki typu /#quiz albo /#nw07 prowadzą dalej do patomorfologii */
 if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/'+location.hash);
@@ -81,13 +85,35 @@ h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 
 .card.soon{background:transparent;border-style:dashed;justify-content:center;align-items:flex-start}
 .card.soon h3{color:var(--mute)}
 .card.soon .ic{background:var(--side);color:var(--mute)}
+.sub{font:600 20px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:26px 0 10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mini a{display:block;text-decoration:none;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
+.mini a:hover{border-color:var(--he)}
+.mini b{display:block;color:var(--ink);font-size:15.5px;line-height:1.3}
+.mini span{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);margin-top:2px}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
 .how div{border-left:3px solid var(--he);background:var(--side);border-radius:0 14px 14px 0;padding:12px 16px}
 .how b{display:block;color:var(--he);margin-bottom:2px}
 .how span{color:var(--mute);font-size:15.5px}
+/* nawigacja i motyw */
+.navl{display:flex;gap:4px;flex-wrap:wrap}
+.navl a{text-decoration:none;font-weight:700;font-size:15px;color:var(--mute);padding:6px 11px;border-radius:9px}
+.navl a:hover{color:var(--he);background:var(--he-bg)}
+.thm{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--side);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;flex:none}
+/* twój dzień */
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.today .card{gap:6px}
+.today h3{font-size:22px}
+.li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.li:first-of-type{border-top:0}
+.li .w{font-weight:700;font-variant-numeric:tabular-nums;color:var(--he)}
+.li .d{color:var(--mute);font-size:14px}
+.li.soon .w{color:var(--eo)}
+.more{font-size:14.5px;font-weight:700;margin-top:auto;padding-top:6px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 30px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{width:min(220px,70%);order:-1;justify-self:start}.acct .lbl{display:none}.acct{font-size:14px}}
+.nav .in{flex-wrap:wrap}
+@media(max-width:760px){.navl a{padding:5px 8px}.nav .in{gap:8px;padding-block:6px}.hero .in{grid-template-columns:minmax(0,1fr)}.art{width:min(220px,70%);order:-1;justify-self:start}.acct .lbl{display:none}.acct{font-size:14px}}
 </style>
 </head>
 <body>
@@ -103,7 +129,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
 
 <header class="nav"><div class="in">
  <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <nav class="navl" aria-label="Sekcje"><a href="#przedmioty">Przedmioty</a><a href="/kalendarz/">Kalendarz</a><a href="/oceny/">Oceny</a></nav>
  <span class="sp"></span>
+ <button class="thm" type="button" data-motyw-btn></button>
  <span class="acct" id="acct"><button class="sbtn" id="loginBtn" type="button">Zaloguj się</button></span>
 </div></header>
 
@@ -132,30 +160,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
 <div class="in"><svg class="ekg" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26h420l14-14 12 30 14-40 12 36 10-12h518" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 
 <main class="in">
+ <section id="dzien" aria-labelledby="hDzien">
+  <h2 id="hDzien">Twój plan</h2>
+  <div class="today">
+   <article class="card"><h3 id="zajT">Najbliższe zajęcia</h3><div id="zaj"></div><a class="more" href="/kalendarz/">Cały tydzień →</a></article>
+   <article class="card"><h3>Najbliższe terminy</h3><div id="ter"></div><a class="more" href="/kalendarz/#hTerm">Dodaj lub zmień terminy →</a></article>
+  </div>
+ </section>
+
  <h2 id="przedmioty">Przedmioty</h2>
  <p class="lead">Wybierz przedmiot. Każdy ma notatki w kilku trybach i quiz z puli pytań.</p>
- <div class="grid">
-  <article class="card">
-   <span class="tag">Kolokwium 2</span>
-   <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/><circle cx="11" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
-   <h3><a href="/patomorfologia/">Patomorfologia</a></h3>
-   <p>Układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.</p>
-   <div class="prog" id="progPato" hidden></div>
-   <div class="links">
-    <a href="/patomorfologia/#nw-start">Nowa wersja notatek</a>
-    <a href="/patomorfologia/#spis">Pełne</a>
-    <a href="/patomorfologia/#lite-start">80/20</a>
-    <a href="/patomorfologia/#mapa-start">Mapa</a>
-    <a href="/patomorfologia/#quiz">Quiz – 603 pytania</a>
-   </div>
-   <a class="btn pri go" href="/patomorfologia/">Otwórz</a>
-  </article>
-  <article class="card soon">
-   <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 8v16M8 16h16"/></svg></div>
-   <h3>Kolejny przedmiot</h3>
-   <p>Tu pojawią się następne przedmioty.</p>
-  </article>
- </div>
+ <div class="grid" id="subj"></div>
+ <h3 class="sub" id="innyT" hidden>Pozostałe przedmioty w tym semestrze</h3>
+ <div class="mini" id="inny"></div>
+ <noscript><p><a href="/patomorfologia/">Patomorfologia</a></p></noscript>
 
  <h2>Jak się tu uczyć</h2>
  <div class="how">
@@ -184,22 +202,60 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
 
 <script>
 {
- const SB='https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/',KEY='sb_publishable_qWmWbt5qHpUQDul3pSaUhQ_EvM8_RKf';
- const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
- const SYNCED=k=>k.startsWith('patq_')||k==='pato-mode';
- const $=id=>document.getElementById(id);
- async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||'Błąd serwera ('+r.status+')');return j}
- const snapshot=()=>{const d={};for(const k of LS.keys())if(SYNCED(k))d[k]=LS.get(k);return d};
- const apply=d=>{for(const k of LS.keys())if(SYNCED(k))LS.del(k);for(const k in (d||{}))if(SYNCED(k))LS.set(k,d[k])};
- let token=LS.get('pato-token'),user=LS.get('pato-user'),mode='login';
- function progress(){const el=$('progPato');let h={};try{h=JSON.parse(LS.get('patq_hist')||'{}')||{}}catch(e){}
-  const n=Object.keys(h).length;el.hidden=!token||!n;el.textContent=n?`Przerobione pytania: ${n} z 603`:'';}
+ const S=window.Stetoskop,P=window.StkPlan,$=id=>document.getElementById(id);
+ let mode='login',PLAN=null;
+ function progress(){for(const p of window.STK_PRZEDMIOTY||[]){const e=$('prog-'+p.id);if(!e||!p.pytania)continue;const n=window.STK_PRZEDMIOTY.przerobione(p);
+  e.hidden=!S.token||!n;e.textContent=n?`Przerobione pytania: ${n} z ${p.pytania}`:'';}}
  function show(){const a=$('acct');a.textContent='';
-  if(token){const t=document.createElement('span');t.className='lbl';t.textContent='Zalogowano jako ';a.append(t);const b=document.createElement('b');b.textContent=user;a.append(b);
-   const o=document.createElement('button');o.className='sbtn ghost';o.type='button';o.textContent='Wyloguj';o.onclick=logout;a.append(o);}
+  if(S.token){const t=document.createElement('span');t.className='lbl';t.textContent='Zalogowano jako ';a.append(t);const b=document.createElement('b');b.textContent=S.user;a.append(b);
+   const o=document.createElement('button');o.className='sbtn ghost';o.type='button';o.textContent='Wyloguj';o.onclick=()=>S.logout(false);a.append(o);}
   else{const l=document.createElement('button');l.className='sbtn';l.type='button';l.textContent='Zaloguj się';l.onclick=()=>openM('login');a.append(l);}
+  progress();renderDay();renderOthers();}
+ /* ---- twój plan: najbliższe zajęcia i terminy ---- */
+ function line(box,w,t,d,soon){const r=document.createElement('div');r.className='li'+(soon?' soon':'');const a=document.createElement('span');a.className='w';a.textContent=w;
+  const b=document.createElement('div');b.textContent=t;if(d){const c=document.createElement('div');c.className='d';c.textContent=d;b.append(c);}r.append(a,b);box.append(r);}
+ function renderDay(){
+  const zaj=$('zaj'),ter=$('ter');zaj.textContent='';ter.textContent='';
+  const now=new Date(),today=P.ymd(now),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const g=P.grupy();
+  if(!PLAN){line(zaj,'…','Wczytywanie planu…');}
+  else{
+   const list=P.myClasses(PLAN,P.parse(today),P.addDays(P.parse(today),14)).filter(z=>z.data>today||z.do>hm);
+   if(!g.grupy.length){const p=document.createElement('p');p.style.margin='0';p.innerHTML='Wybierz swoje grupy w <a href="/kalendarz/">Kalendarzu</a>, a tu zobaczysz swoje najbliższe zajęcia.';zaj.append(p);}
+   else if(!list.length)line(zaj,'—','Brak zajęć w najbliższych 2 tygodniach.');
+   else{const day=list[0].data,dd=P.parse(day),n=P.daysUntil(day);
+    $('zajT').textContent=n===0?'Dziś na zajęciach':n===1?'Jutro na zajęciach':'Zajęcia: '+P.DNI[(dd.getDay()+6)%7]+', '+P.fmt(dd);
+    for(const z of list.filter(z=>z.data===day)){const pl=P.place(PLAN,z.m);
+     line(zaj,z.od+'–'+z.do,z.p,[{W:'wykład',S:'seminarium','Ćw':'ćwiczenia'}[z.t]+(z.t==='W'?'':' '+z.g),(pl?pl.nazwa:z.m)+(z.s?', s. '+z.s:''),pl&&pl.adres].filter(Boolean).join(' · ')+(z.x?' · Uwaga: '+z.x:''),z.data===today&&z.od<=hm);}}
+  }
+  const terms=S.getJSON('hub','terminy',[]).filter(t=>P.daysUntil(t.data)>=0).sort((a,b)=>(a.data+(a.godz||'')).localeCompare(b.data+(b.godz||''))).slice(0,4);
+  if(!terms.length){const p=document.createElement('p');p.style.margin='0';p.innerHTML='Brak zapisanych terminów. Dodaj kolokwia i egzaminy w <a href="/kalendarz/#hTerm">Kalendarzu</a>, żeby widzieć odliczanie.';ter.append(p);}
+  for(const t of terms){const n=P.daysUntil(t.data),d=P.parse(t.data);
+   line(ter,n===0?'dziś':n===1?'jutro':'za '+n+' dni',t.typ+(t.przedmiot?' – '+t.przedmiot:''),P.DNI[(d.getDay()+6)%7]+', '+P.fmt(d)+(t.godz?', '+t.godz:'')+(t.opis?' · '+t.opis:''),n<=7);}
+ }
+ /* ---- przedmioty z listy ---- */
+ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+ function renderSubjects(){const box=$('subj');box.textContent='';
+  for(const p of window.STK_PRZEDMIOTY||[]){const a=el('article','card');
+   if(p.tag)a.append(el('span','tag',p.tag));
+   const ic=el('div','ic');ic.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'+(p.ikona||'')+'</svg>';a.append(ic);
+   const h=el('h3');const l=el('a',null,p.nazwa);l.href=p.sciezka;h.append(l);a.append(h);
+   if(p.opis)a.append(el('p',null,p.opis));
+   const pr=el('div','prog');pr.id='prog-'+p.id;pr.hidden=true;a.append(pr);
+   if(p.linki&&p.linki.length){const ls=el('div','links');for(const[t,hh]of p.linki){const x=el('a',null,t);x.href=p.sciezka+hh;ls.append(x)}a.append(ls)}
+   const go=el('a','btn pri go','Otwórz');go.href=p.sciezka;a.append(go);box.append(a);}
+  const soon=el('article','card soon');soon.innerHTML='<div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 8v16M8 16h16"/></svg></div><h3>Kolejny przedmiot</h3><p>Tu pojawią się następne przedmioty z notatkami i quizem.</p>';box.append(soon);
   progress();}
+ function renderOthers(){const box=$('inny');box.textContent='';if(!PLAN||!PLAN.zajecia.length){$('innyT').hidden=true;return}
+  const have=new Set();const next={};const today=P.ymd(new Date());const mineOnly=P.grupy().grupy.length>0;
+  const list=mineOnly?P.myClasses(PLAN,P.parse(today),P.addDays(P.parse(today),120)):[];
+  for(const z of list)if(!next[z.p])next[z.p]=z;
+  for(const z of PLAN.zajecia)have.add(z.p);
+  const names=[...have].filter(n=>!window.STK_PRZEDMIOTY.znajdz(n)).sort((a,b)=>a.localeCompare(b,'pl'));
+  for(const n of names){const a=el('a');a.href='/kalendarz/?p='+encodeURIComponent(n);a.append(el('b',null,n));
+   const z=next[n];a.append(el('span',null,z?'Najbliższe: '+P.DNI[(P.parse(z.data).getDay()+6)%7].slice(0,3)+'. '+P.fmt(P.parse(z.data))+', '+z.od:'Materiały wkrótce'));box.append(a)}
+  $('innyT').hidden=!names.length;}
+ /* ---- okno logowania ---- */
  function setMode(m){mode=m;document.querySelectorAll('.mt button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('mbtn').textContent=m==='login'?'Zaloguj się':'Załóż konto';$('mp').autocomplete=m==='login'?'current-password':'new-password';$('mnote').hidden=m==='login';$('merr').textContent='';}
  function openM(m){setMode(m);$('modal').hidden=false;setTimeout(()=>$('mu').focus(),30)}
@@ -208,20 +264,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  $('mclose').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeM()});
  $('mform').addEventListener('submit',async e=>{e.preventDefault();const b=$('mbtn');b.disabled=true;$('merr').textContent='';
-  try{const u=$('mu').value.trim().toLowerCase(),p=$('mp').value;
-   const r=await rpc(mode==='login'?'app_login':'app_register',{p_username:u,p_password:p});
-   token=r.token;user=r.username;LS.set('pato-token',token);LS.set('pato-user',user);LS.del('pato-guest');
-   if(mode==='register'){await rpc('app_save',{p_token:token,p_data:snapshot()}).catch(()=>{})}
-   else{const d=await rpc('app_load',{p_token:token});const remote=d&&d.data||{};
-    if(Object.keys(remote).length)apply(remote);else await rpc('app_save',{p_token:token,p_data:snapshot()}).catch(()=>{});}
-   $('mp').value='';closeM();show();}
-  catch(err){$('merr').textContent=err.message==='Failed to fetch'?'Brak połączenia z serwerem.':err.message}
+  try{await S.login($('mu').value,$('mp').value,mode==='register');$('mp').value='';closeM();
+   if(new URLSearchParams(location.search).has('wroc'))location.href=new URLSearchParams(location.search).get('wroc');}
+  catch(err){$('merr').textContent=S.niceError(err)}
   finally{b.disabled=false}});
- async function logout(){if(token){try{await rpc('app_save',{p_token:token,p_data:snapshot()})}catch(e){}rpc('app_logout',{p_token:token}).catch(()=>{})}
-  token=null;user=null;LS.del('pato-token');LS.del('pato-user');for(const k of LS.keys())if(SYNCED(k))LS.del(k);show();}
+ renderSubjects();
+ S.on(ev=>{if(ev.type==='auth'||(ev.type==='sync'&&ev.synced))show();});
  show();
- if(token)rpc('app_load',{p_token:token}).then(d=>{const remote=d&&d.data||{};if(Object.keys(remote).length)apply(remote);progress()})
-  .catch(e=>{if(/Sesja/.test(e.message)){token=null;user=null;LS.del('pato-token');LS.del('pato-user');show();}});
+ P.load().then(p=>{PLAN=p;renderDay();renderOthers();}).catch(()=>{PLAN={zajecia:[]};renderDay();});
+ if(S.token)S.pull().catch(()=>{});
+ if(new URLSearchParams(location.search).has('zaloguj')&&!S.token)openM('login');
 }
 </script>
 </body>

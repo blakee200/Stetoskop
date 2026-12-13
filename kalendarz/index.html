@@ -10,6 +10,7 @@
 <script src="/shared/konto.js"></script>
 <script src="/shared/przedmioty.js"></script>
 <script src="/shared/naglowek.js"></script>
+<script src="/shared/plan.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -30,6 +31,7 @@
 .ev .h{font-weight:700;font-variant-numeric:tabular-nums}
 .ev .p{font-weight:700}
 .ev .m{color:var(--mute);font-size:14px}
+.ev .m a{color:var(--mute)}.ev abbr{text-decoration:none}
 .ev .x{color:var(--eo);font-size:13.5px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
@@ -77,7 +79,7 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
  <section aria-labelledby="hPlan">
   <h2 id="hPlan">Plan tygodnia</h2>
   <div id="noGroups" class="note" hidden>Nie masz jeszcze wybranych grup, więc widzisz tylko wykłady dla całego roku i swoje terminy. <button class="btn sm" type="button" id="openGr2">Wybierz grupy</button></div>
-  <div class="wk"><button class="btn sm ghost" type="button" id="prev" aria-label="Poprzedni tydzień">←</button><span class="lbl" id="wkLbl"></span><button class="btn sm ghost" type="button" id="next" aria-label="Następny tydzień">→</button><button class="btn sm ghost" type="button" id="today">Dziś</button></div>
+  <div class="wk"><button class="btn sm ghost" type="button" id="prev" aria-label="Poprzedni tydzień">←</button><span class="lbl" id="wkLbl"></span><button class="btn sm ghost" type="button" id="next" aria-label="Następny tydzień">→</button><button class="btn sm ghost" type="button" id="today">Dziś</button><select id="flt" aria-label="Przedmiot" style="width:auto;max-width:100%;margin-left:auto"><option value="">Wszystkie przedmioty</option></select></div>
   <div class="days" id="days"></div>
   <div class="legend"><span><i style="background:var(--he)"></i>ćwiczenia</span><span><i style="background:var(--ok)"></i>seminarium</span><span><i style="background:var(--mute)"></i>wykład</span><span><i style="background:#8a6fb0"></i>fakultet</span><span><i style="background:var(--eo)"></i>Twój termin</span></div>
   <p class="muted" style="font-size:14px" id="src"></p>
@@ -118,59 +120,12 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
 {
 const S = window.Stetoskop, $ = id => document.getElementById(id);
 const K_GR = ['plan', 'grupy'], K_TERM = ['hub', 'terminy'];
-const DNI = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
-const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
-const ROM = { i: 1, v: 5, x: 10, l: 50 };
+const { DNI, ymd, parse, addDays, monday, daysUntil, fmt, tokens, label, isFk, mine, occurrences } = window.StkPlan;
 let PLAN = null, week0 = monday(new Date()), editId = null;
-
-/* ---------- daty (lokalnie, bez UTC) ---------- */
-function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
-function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
-function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); }
-function daysUntil(s) { const t = new Date(); const a = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((parse(s) - a) / 864e5); }
-const fmt = d => d.getDate() + ' ' + MIES[d.getMonth()];
-
-/* ---------- grupy: „kl7-kl12”, „fk1,2,3”, „III.,V.”, „XVIII.-XIX.” -> zbiór tokenów ---------- */
-function roman(s) { let n = 0; for (let i = 0; i < s.length; i++) { const v = ROM[s[i]], w = ROM[s[i + 1]] || 0; n += v < w ? -v : v; } return n; }
-function tok(s, pfx) {
-  s = s.trim().toLowerCase(); if (!s) return null;
-  let m = s.match(/^([ivxl]+)(\.?)$/);
-  if (m && (m[2] || pfx === 'r')) return { p: 'r', n: roman(m[1]) };
-  m = s.match(/^([a-z]*)(\d+)$/); if (!m) return null;
-  return { p: m[1] || pfx || '', n: +m[2] };
-}
-function tokens(spec) {
-  const out = new Set(); let pfx = null;
-  for (const part of String(spec).split(',')) {
-    const [a, b] = part.split('-');
-    const ta = tok(a, pfx); if (!ta) continue; pfx = ta.p;
-    const tb = b !== undefined ? tok(b, ta.p) : ta; if (!tb) continue;
-    for (let n = ta.n; n <= tb.n; n++) out.add(ta.p + n);
-  }
-  return out;
-}
-const label = t => t[0] === 'r' && /^r\d+$/.test(t) ? toRoman(+t.slice(1)) + '.' : t.replace(/^([a-z]+)/, m => m === 's' || m === 'm' ? m.toUpperCase() : m);
-function toRoman(n) { const v = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for (const [a, r] of v) while (n >= a) { s += r; n -= a; } return s; }
-const isFk = g => /^fk/i.test(g.trim());
-
-function getGr() { return S.getJSON(...K_GR, { grupy: [], fak: {} }); }
+const place = k => window.StkPlan.place(PLAN, k);
+function getGr() { return window.StkPlan.grupy(); }
 function setGr(v) { S.set(...K_GR, JSON.stringify(v)); }
-function myTokens() { const s = new Set(); for (const g of getGr().grupy) for (const t of tokens(g)) s.add(t); return s; }
-
-function mine(z, my, fak) {
-  if (z.t === 'W') return true;
-  if (isFk(z.g)) { const f = fak[z.p]; if (!f) return false; const ft = tokens(f); for (const t of tokens(z.g)) if (ft.has(t)) return true; return false; }
-  for (const t of tokens(z.g)) if (my.has(t)) return true;
-  return false;
-}
-
-/* ---------- plan tygodnia ---------- */
-function occurrences(z, from, to) { // daty zajęć z wiersza w zakresie [from, to]
-  const out = []; let d = parse(z.dOd); const end = parse(z.dDo);
-  while (d <= end) { if (d >= from && d <= to) out.push(ymd(d)); d = addDays(d, 7); }
-  return out;
-}
+function myTokens() { return window.StkPlan.myTokens(); }
 function terms() { return S.getJSON(...K_TERM, []); }
 function setTerms(v) { S.set(...K_TERM, JSON.stringify(v)); }
 
@@ -179,9 +134,10 @@ function renderWeek() {
   for (let i = 0; i < 7; i++) byDay[ymd(addDays(from, i))] = [];
   if (PLAN) {
     const my = myTokens(), fak = getGr().fak || {};
-    for (const z of PLAN.zajecia) if (mine(z, my, fak)) for (const d of occurrences(z, from, to)) byDay[d].push({ ...z, kind: isFk(z.g) ? 'F' : z.t });
+    const f = $('flt').value;
+    for (const z of PLAN.zajecia) if ((!f || z.p === f) && mine(z, my, fak)) for (const d of occurrences(z, from, to)) byDay[d].push({ ...z, kind: isFk(z.g) ? 'F' : z.t });
   }
-  for (const t of terms()) if (byDay[t.data]) byDay[t.data].push({ od: t.godz || '', p: t.typ + (t.przedmiot ? ' – ' + t.przedmiot : ''), m: t.opis || '', kind: 'mine' });
+  for (const t of terms()) if (byDay[t.data] && (!$('flt').value || (t.przedmiot || '').toLowerCase() === $('flt').value.toLowerCase())) byDay[t.data].push({ od: t.godz || '', p: t.typ + (t.przedmiot ? ' – ' + t.przedmiot : ''), m: t.opis || '', kind: 'mine' });
   $('wkLbl').textContent = fmt(from) + ' – ' + fmt(to);
   const box = $('days'); box.textContent = ''; const today = ymd(new Date());
   for (let i = 0; i < 7; i++) {
@@ -196,7 +152,19 @@ function renderWeek() {
       const hh = document.createElement('div'); hh.className = 'h'; hh.textContent = z.kind === 'mine' ? (z.od || 'cały dzień') : z.od + '–' + z.do; e.append(hh);
       const p = document.createElement('div'); p.className = 'p'; p.textContent = z.p; e.append(p);
       const m = document.createElement('div'); m.className = 'm';
-      m.textContent = z.kind === 'mine' ? z.m : [{ W: 'wykład', S: 'seminarium', 'Ćw': 'ćwiczenia' }[z.t] + ' ' + (z.t === 'W' ? '' : z.g), z.m + (z.s ? ' s. ' + z.s : '')].filter(Boolean).join(' · ');
+      if (z.kind === 'mine') m.textContent = z.m;
+      else {
+        const pl = place(z.m);
+        m.append(({ W: 'wykład', S: 'seminarium', 'Ćw': 'ćwiczenia' }[z.t]) + (z.t === 'W' ? '' : ' ' + z.g) + ' · ');
+        const ab = document.createElement('abbr'); ab.textContent = z.m + (z.s ? ', s. ' + z.s : '');
+        if (pl) ab.title = pl.nazwa + (pl.adres ? ', ' + pl.adres : '');
+        m.append(ab);
+        if (pl && pl.adres) {
+          const a = document.createElement('a'); a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pl.nazwa + ', ' + pl.adres + ', Szczecin');
+          a.target = '_blank'; a.rel = 'noopener'; a.textContent = pl.adres; a.title = pl.nazwa + ' – pokaż na mapie';
+          const w = document.createElement('div'); w.append(a); m.append(w);
+        }
+      }
       if (m.textContent) e.append(m);
       if (z.x) { const x = document.createElement('div'); x.className = 'x'; x.textContent = 'Uwaga: ' + z.x; e.append(x); }
       el.append(e);
@@ -254,7 +222,7 @@ $('grClear').onclick = () => { draft = { grupy: [], fak: {} }; syncDialog(); };
 $('gr').addEventListener('close', () => { if ($('gr').returnValue === 'save') { $('grTxt').dispatchEvent(new Event('change')); setGr(draft); renderWeek(); } });
 
 /* ---------- terminy ---------- */
-function quizFor(name) { const n = (name || '').toLowerCase(); return (window.STK_PRZEDMIOTY || []).find(p => n && (p.nazwa.toLowerCase() === n || n.includes(p.nazwa.toLowerCase()))); }
+function quizFor(name) { const p = window.STK_PRZEDMIOTY.znajdz(name); return p && p.pytania ? p : null; }
 function dniTxt(n) { return n === 0 ? 'dziś' : n === 1 ? 'jutro' : n === -1 ? 'wczoraj' : n > 0 ? 'za ' + n + ' dni' : n + ' dni temu'; }
 function renderTerms() {
   const all = terms().sort((a, b) => (a.data + (a.godz || '')).localeCompare(b.data + (b.godz || '')));
@@ -309,7 +277,7 @@ $('ics').onclick = () => {
     const my = myTokens(), fak = getGr().fak || {};
     for (const z of PLAN.zajecia) if (mine(z, my, fak)) for (const d of occurrences(z, parse(z.dOd), parse(z.dDo)))
       L.push('BEGIN:VEVENT', 'UID:stk-' + (i++) + '-' + d + '@stetoskop', 'DTSTAMP:' + stamp, 'DTSTART;TZID=Europe/Warsaw:' + icsDT(d, z.od), 'DTEND;TZID=Europe/Warsaw:' + icsDT(d, z.do),
-        'SUMMARY:' + icsEsc(z.p + ' (' + ({ W: 'wykład', S: 'sem.', 'Ćw': 'ćw.' }[z.t]) + ')'), 'LOCATION:' + icsEsc(z.m + (z.s ? ' s. ' + z.s : '')), ...(z.x ? ['DESCRIPTION:' + icsEsc('Uwaga: ' + z.x)] : []), 'END:VEVENT');
+        'SUMMARY:' + icsEsc(z.p + ' (' + ({ W: 'wykład', S: 'sem.', 'Ćw': 'ćw.' }[z.t]) + ')'), 'LOCATION:' + icsEsc((place(z.m) ? place(z.m).nazwa + (place(z.m).adres ? ', ' + place(z.m).adres : '') : z.m) + (z.s ? ', s. ' + z.s : '')), ...(z.x ? ['DESCRIPTION:' + icsEsc('Uwaga: ' + z.x)] : []), 'END:VEVENT');
   }
   for (const t of terms()) {
     const st = t.godz ? 'DTSTART;TZID=Europe/Warsaw:' + icsDT(t.data, t.godz) : 'DTSTART;VALUE=DATE:' + t.data.replace(/-/g, '');
@@ -323,15 +291,20 @@ $('ics').onclick = () => {
 $('prev').onclick = () => { week0 = addDays(week0, -7); renderWeek(); };
 $('next').onclick = () => { week0 = addDays(week0, 7); renderWeek(); };
 $('today').onclick = () => { week0 = monday(new Date()); renderWeek(); };
+$('flt').onchange = () => { const u = new URL(location.href); if ($('flt').value) u.searchParams.set('p', $('flt').value); else u.searchParams.delete('p'); history.replaceState(null, '', u); renderWeek(); };
 function renderAll() { renderWeek(); renderTerms(); }
 function fillSubjects() {
   const names = new Set((window.STK_PRZEDMIOTY || []).map(p => p.nazwa));
   if (PLAN) for (const z of PLAN.zajecia) names.add(z.p);
-  const dl = $('subjList'); dl.textContent = ''; for (const n of [...names].sort()) dl.append(new Option(n));
+  const dl = $('subjList'); dl.textContent = ''; for (const n of [...names].sort((a, b) => a.localeCompare(b, 'pl'))) dl.append(new Option(n));
+  const fl = $('flt'), want = new URLSearchParams(location.search).get('p') || fl.value;
+  fl.length = 1; for (const n of [...names].sort((a, b) => a.localeCompare(b, 'pl'))) fl.append(new Option(n, n));
+  if (want && names.has(want)) fl.value = want;
 }
 S.on(ev => { if (ev.type === 'auth' || (ev.type === 'sync' && ev.synced)) renderAll(); });
-fetch('plan.json').then(r => r.json()).then(p => {
-  PLAN = p; $('src').textContent = 'Źródło planu: harmonogram ' + p.opis + ', kierunek ' + p.kierunek.toLowerCase() + ', rok ' + p.rok + ' (' + p.zrodlo + ').';
+window.StkPlan.load().then(p => {
+  PLAN = p; const u = (p.utworzono || '').match(/D:(\d{4})(\d\d)(\d\d)/);
+  $('src').textContent = 'Źródło planu: harmonogram PUM, ' + p.opis + ', kierunek ' + p.kierunek.toLowerCase() + ', rok ' + p.rok + ' (plik ' + p.zrodlo + (u ? ' z ' + u[3] + '.' + u[2] + '.' + u[1] : '') + ').';
   fillSubjects(); renderAll();
 }).catch(() => { $('src').textContent = 'Nie udało się wczytać planu zajęć.'; renderAll(); });
 renderAll();

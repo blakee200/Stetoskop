@@ -1,6 +1,7 @@
 /* Stetoskop – wspólny wygląd podstron huba (kalendarz, oceny). Paleta jak na stronie głównej. */
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--card:light-dark(#ffffff,#222428);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e8f0eb,#1f2a24)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--he)}
