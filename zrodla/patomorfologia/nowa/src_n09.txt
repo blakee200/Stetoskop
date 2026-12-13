@@ -1,0 +1,287 @@
+id="n09" data-title="09 Skóra">
+# Patologia skóry – notatka
+Notatka obejmuje 4 zagadnienia i seminarium Nowotwory złośliwe skóry pochodzenia nabłonkowego; zmiany przednowotworowe, z których może rozwinąć się rak płaskonabłonkowy. Prezentacja obejmuje seminarium i rak skóry: te treści są przepisane w całości, z wartościami ze slajdów. Znamiona barwnikowe, czerniak, guzy fibrohistiocytarne oraz dodatki oznaczone [uzupełnienie] opracowano zwięźle.
+## Seminarium: zmiany przednowotworowe → rak płaskonabłonkowy
+### Rogowacenie słoneczne (keratosis solaris, keratosis praecancerosa)
+Występowanie (slajd):
+- ludzie starsi, M > K,
+- jasna karnacja skóry,
+- narażenie na promieniowanie słoneczne (twarz, szyja, grzbiet rąk, przedramiona),
+- xeroderma pigmentosum, albinizm,
+- immunosupresja,
+- narażenie na promieniowanie jonizujące, związki arsenu i policykliczne węglowodory aromatyczne.
+Morfologia kliniczna (slajd):
+- szorstkie, przebarwione plamy średnicy do 1 cm,
+- nawarstwienia hiperkeratotyczne, czasami róg skórny (cornu cutaneum),
+- w okolicy zmiany: przebarwienia, zaniki, teleangiektazje.
+Morfologia mikroskopowa (slajd) – 2 postaci:
+Cecha | Postać zanikowa | Postać przerostowa | 
+Naskórek | ścieńczały | pogrubiały | 
+Neoplazja śródnabłonkowa | w dolnych warstwach | we wszystkich warstwach | 
+Inne | – | zmieniony nabłonek wpukla się w głąb skóry, otaczając mieszki włosowe; może tworzyć się róg skórny | 
+Wspólne | zwyrodnienie włókien elastycznych w skórze właściwej (elastoza słoneczna) + odczyn zapalny z komórek jednojądrowych | to samo | 
+### Choroba Bowena (morbus Boweni)
+Definicja (slajd): neoplazja śródnabłonkowa dużego stopnia (rak przedinwazyjny = carcinoma in situ) występująca w skórze nieeksponowanej na promieniowanie słoneczne.
+Morfologia (slajd):
+- zmiana pojedyncza, płaska, rumieniowa,
+- nieregularny „geograficzny” obrys,
+- pokryta strupem lub łuskami rogowymi,
+- atypia we wszystkich warstwach naskórka,
+- zaburzenie architektury naskórka,
+- komórki „bukietowate”,
+- liczne figury podziałów, w tym atypowe,
+- hyper-, para-, dyskeratosis.
+Rogowacenie słoneczne vs choroba Bowena:
+Cecha | Rogowacenie słoneczne | Choroba Bowena | 
+Skóra | eksponowana na słońce | nieeksponowana | 
+Wielkość / liczba | plamy do 1 cm, często liczne | zmiana pojedyncza, „geograficzna” | 
+Atypia | zwykle dolne warstwy (zanikowa) | wszystkie warstwy = carcinoma in situ | 
+Skóra właściwa | elastoza słoneczna | – | 
+[uzupełnienie] Ryzyko przejścia pojedynczego rogowacenia słonecznego w raka jest małe, ale zmian jest zwykle wiele, więc ryzyko u chorego się sumuje. Na slajdzie o przerzutach raka płaskonabłonkowego rak na podłożu keratosis solaris daje przerzuty tylko w 3%.
+Patogeneza: UVB → uszkodzenie DNA keratynocytów (mutacje TP53, dimery pirymidynowe) + miejscowa immunosupresja → klon atypowych keratynocytów w warstwie podstawnej = rogowacenie słoneczne → atypia obejmuje całą grubość naskórka = rak in situ (choroba Bowena) → przerwanie błony podstawnej → rak płaskonabłonkowy inwazyjny.
+Mnemotechniki:
+- „Słoneczne = na słońcu, Bowen = Bez słońca”.
+- Bowen = „Bukiet w całym naskórku” – komórki bukietowate, atypia we wszystkich warstwach.
+- Czynniki rogowacenia: „SAX” – Słońce, Arsen, Xeroderma (+ immunosupresja, węglowodory).
+## 3. Rak skóry – nowotwory złośliwe skóry pochodzenia nabłonkowego (seminarium)
+4 grupy (slajd):
+- Rak płaskonabłonkowy (carcinoma planoepitheliale).
+- Rak podstawnokomórkowy (carcinoma basocellulare).
+- Rak neuroendokrynny – rak z komórek Merkla (carcinoma neuroendocrinale cutis, Merkel cell carcinoma).
+- Raki przydatków skórnych.
+### Rak płaskonabłonkowy (carcinoma planoepitheliale)
+Epidemiologia (slajd): ludzie starsi; 90%: twarz, szyja, małżowiny uszne, grzbiety rąk; M > K.
+Patogeneza (slajd):
+- ekspozycja na promieniowanie słoneczne (UVB) – uszkodzenie DNA → indukcja mutacji + efekt immunosupresyjny,
+- PUVA, REPUVA + retinoidy,
+- promieniowanie jonizujące,
+- policykliczne węglowodory aromatyczne,
+- związki arsenu,
+- immunosupresja, HPV?
+↑ ryzyka (slajd): immunosupresja, xeroderma pigmentosum, epidermodysplasia verruciformis, przetoki w osteomyelitis, blizny po oparzeniach, przewlekłe owrzodzenia.
+Morfologia (slajd):
+- postaci: egzofityczna i endofityczna,
+- stopnie: G1 – 80%, G2, G3.
+Cecha (slajd) | G1 | G3 | 
+Komórki | duże, wielokątne | anaplazja komórek | 
+Rogowacenie | perły rakowe | keratynizacja pojedynczych komórek | 
+Inne | mostki międzykomórkowe | – | 
+Mitozy | niewielka ilość | liczne | 
+Klinika – rokowanie zależy od (slajd) – 6 czynników: wielkości guza, głębokości naciekania, lokalizacji, stopnia zróżnicowania histologicznego, podłoża, na którym rak się rozwinął, wystąpienia wznowy.
+Przerzuty zależnie od podłoża (slajd):
+Podłoże raka | Odsetek przerzutów | 
+osteomyelitis | 31% | 
+blizny popromienne | 20% | 
+keratosis solaris | 3% | 
+Patogeneza: UVB → mutacje TP53 w keratynocytach + immunosupresja → rogowacenie słoneczne → rak in situ → rak płaskonabłonkowy; przewlekła rana (przetoka, blizna, owrzodzenie) → ciągłe podziały naprawcze → rak bardziej agresywny (więcej przerzutów).
+### Rak podstawnokomórkowy (carcinoma basocellulare, BCC)
+Klinika (slajd): ludzie starsi; powolny wzrost, miejscowa złośliwość; prawie nigdy nie daje przerzutów; 80% głowa i szyja, zwłaszcza ponad linią łączącą kąciki ust z przewodami słuchowymi zewnętrznymi.
+Pochodzenie (slajd): z niezróżnicowanych, wielopotencjalnych rozrodczych komórek warstwy podstawnej naskórka i przydatków skórnych.
+↑ ryzyka (slajd):
+- jasna karnacja, niebieskie oczy, rude włosy; duża liczba piegów,
+- nadmierne opalanie w pierwszych 2 dekadach życia z oparzeniem,
+- związki arsenu, promieniowanie jonizujące, immunosupresja,
+- xeroderma pigmentosum, zespół Gorlina.
+Postaci kliniczne (slajd):
+Postać | Odsetek / cechy | 
+Guzkowa / wrzodziejąca | 45–60%; powoli rosnący guzek, naciekanie podścieliska, owrzodzenie | 
+Pierwotnie wrzodziejąca | szybki wzrost, naciekanie podścieliska, znaczne niszczenie tkanek – ulcus rodens | 
+Powierzchowna | powolny horyzontalny wzrost; płaskie, różowe, łuszczące się, nieowrzodziałe ogniska; najczęściej na tułowiu; częste nawroty; wieloogniskowo (carcinoma Arningi) | 
+Mikro (slajd):
+- gniazda komórek rakowych łączą się z warstwą podstawną naskórka i pochewki włosa,
+- komórki przypominają komórki warstwy podstawnej naskórka i pochewki zewnętrznej mieszka włosa,
+- układy: lite, beleczkowe, rylcowe, gruczołowate, torbielowate, sitowate,
+- palisadowaty układ komórek na obwodzie gniazd,
+- figury podziałów mitotycznych, cechy apoptozy, luźne podścielisko,
+- rzadko obecność melaniny,
+- guz Pinkusa (szczególna postać).
+[uzupełnienie] Mechanizm: mutacje szlaku Hedgehog (PTCH1, rzadziej SMO); dziedziczna mutacja PTCH1 = zespół Gorlina (liczne BCC od młodości). Typowo szczelina między gniazdami a podścieliskiem (artefakt retrakcji).
+Patogeneza BCC: oparzenia słoneczne w dzieciństwie / predyspozycja (Gorlin) → mutacja PTCH1 → stała aktywacja szlaku Hedgehog → proliferacja komórek podstawnych → gniazda z palisadą → powolne, miejscowe niszczenie tkanek (ulcus rodens), praktycznie bez przerzutów.
+### Rak z komórek Merkla (carcinoma neuroendocrinale cutis)
+Epidemiologia (slajd): ludzie starsi > 70 r.ż.; 50% skóra głowy i szyi (powieki, okolica okołooczodołowa); 40% kończyny.
+Klinika i pochodzenie (slajd): twardy, bezbolesny guzek o gładkiej powierzchni; rzadko postać wieloogniskowa; pochodzi z naskórkowych komórek Merkla (mechanoreceptory), z komórek neuroendokrynnych lub z wielopotencjalnych rozrodczych komórek naskórka.
+Mikro (slajd) – 6 cech: małe okrągłe komórki o skąpej cytoplazmie; drobnoziarnista chromatyna; modelowanie jąder; liczne mitozy; ciałka apoptotyczne; ogniska martwicy.
+Typy (slajd): trabekularny, pośredni, drobnokomórkowy.
+IHC (slajd): keratyna (+), neurofilamenty (+) – koekspresja; synaptofyzyna (+), chromogranina (+); wimentyna (–).
+[IMG img/469e8d3e-21dc.jpg | Rak z komórek Merkla – HE]Rak z komórek Merkla, HE: małe okrągłe komórki o skąpej cytoplazmie (slajd).
+[IMG img/a8bd0e9d-e41c.jpg | Rak z komórek Merkla – chromogranina]Barwienie na obecność chromograniny – dodatnie (slajd).
+[IMG img/b5ef92e5-44e4.jpg | Rak z komórek Merkla – neurofilamenty]Barwienie na obecność neurofilamentów – dodatnie (slajd).
+[uzupełnienie] Najbardziej charakterystyczny marker: CK20 z kropkowym, okołojądrowym wzorem („dot-like”); TTF-1 ujemny (odróżnienie od przerzutu raka drobnokomórkowego płuca: CK7+, TTF-1+, CK20–). Większość przypadków związana z poliomawirusem komórek Merkla (MCPyV), reszta z UV.
+Klinika (slajd):
+- agresywny przebieg,
+- 50% w chwili rozpoznania ma przerzuty w węzłach chłonnych,
+- przerzuty drogą naczyń krwionośnych (35%) – płuca, wątroba, mózg, kości,
+- nawroty: 40%,
+- przeżycie: 88% – 1 rok, 72% – 2 lata, 55% – 3 lata,
+- rzadko objawy endokrynologiczne.
+### Raki przydatków skórnych (slajd)
+- Carcinoma eccrinale (gruczoły potowe ekrynowe),
+- Carcinoma apocrinale (gruczoły apokrynowe),
+- Carcinoma sebaceum (gruczoły łojowe),
+- Tricholemmocarcinoma (pochewka włosa).
+### Porównanie raków skóry (wartości ze slajdów)
+Cecha | Rak płaskonabłonkowy | Rak podstawnokomórkowy | Rak z komórek Merkla | 
+Wiek | starsi | starsi | > 70 lat | 
+Lokalizacja | 90% twarz, szyja, uszy, grzbiety rąk | 80% głowa i szyja (nad linią kącik ust–ucho) | 50% głowa i szyja, 40% kończyny | 
+Pochodzenie | keratynocyty | komórki podstawne naskórka i przydatków | komórki Merkla / neuroendokrynne | 
+Typowy obraz | perły rakowe, mostki | palisada na obwodzie gniazd | małe okrągłe komórki, modelowanie jąder | 
+Przerzuty | zależne od podłoża (3–31%) | prawie nigdy | 50% węzły przy rozpoznaniu | 
+Przebieg | zależny od stopnia | miejscowo złośliwy | agresywny | 
+### Immunohistochemia raków skóry [uzupełnienie, IHC Merkla ze slajdu]
+Marker | Rak płaskonabłonkowy | BCC | Rak z komórek Merkla | 
+BerEP4 | – | + | + | 
+EMA | + | – | +/– | 
+p63, CK5/6 | + | + | – | 
+CK20 | – | – | + (kropkowo) | 
+Synaptofyzyna, chromogranina | – | – | + | 
+Neurofilamenty | – | – | + | 
+TTF-1 | – | – | – | 
+Wimentyna | – | – | – | 
+Mnemotechniki:
+- SCC: „G1 = 80%, perły i mostki; G3 = pojedyncze rogowacenie i chaos”.
+- Przerzuty SCC „31 – 20 – 3”: osteomyelitis > blizny popromienne > keratosis solaris (im gorsze podłoże, tym więcej przerzutów).
+- BCC = „Bardzo Cierpliwy Chłopak” – rośnie wolno, niszczy miejscowo, nie przerzutuje; palisada na obwodzie.
+- BCC „nad linią usta–ucho”; postać powierzchowna = tułów (Arning).
+- Merkel = „Małe, Mocno złośliwe, Modelowanie jąder”; CK20 kropka; przeżycie 88 – 72 – 55 (1, 2, 3 lata).
+- Przydatki: „Pot, Pot, Łój, Włos” – ekrynowy, apokrynowy, łojowy, tricholemmalny.
+## 1. Znamiona barwnikowe (naevi pigmentosi) [uzupełnienie]
+- Definicja: łagodne rozrosty melanocytów (komórek znamionowych) układających się w gniazda.
+- Mechanizm: najczęściej mutacja BRAF V600E (lub NRAS) → krótka proliferacja → zatrzymanie podziałów (starzenie onkogenne) → znamię stabilne.
+Znamiona nabyte – „woędrówka” melanocytów z wiekiem:
+Typ | Gdzie są gniazda | Wygląd | Wiek | 
+Graniczne (junctional) | na granicy naskórka i skóry właściwej | płaskie, brązowe | dzieci, młodzi | 
+Złożone (compound) | na granicy + w skórze właściwej | lekko wyniesione | młodzi dorośli | 
+Śródskórne (intradermal) | tylko w skórze właściwej | wyniesione, jasne, często z włosem | dorośli, starsi | 
+Dojrzewanie (maturacja) – im głębiej, tym komórki znamienia są mniejsze, mniej barwnikowe, podobne do limfocytów lub włókien nerwowych. Brak dojrzewania w głąb to cecha czerniaka.
+Inne ważne znamiona:
+Znamię | Cechy | Znaczenie | 
+Wrodzone | obecne od urodzenia; olbrzymie (> 20 cm) | olbrzymie – ↑ ryzyko czerniaka | 
+Błękitne (naevus caeruleus) | melanocyty wrzecionowate głęboko w skórze właściwej, sinoniebieski kolor | łagodne | 
+Spitz | dzieci i młodzi; duże komórki epitelioidne i wrzecionowate | łagodne, ale może imitować czerniaka | 
+Dysplastyczne (atypowe) | > 5 mm, nieregularne brzegi, nierówny kolor; atypia architektoniczna i komórkowa | marker ryzyka czerniaka; zespół znamion dysplastycznych (rodzinny, CDKN2A) | 
+Patogeneza: UV / predyspozycja → mutacja BRAF w melanocycie → znamię (stabilne) → przy dodatkowych mutacjach (CDKN2A, TERT) → znamię dysplastyczne → czerniak. Większość czerniaków powstaje jednak de novo, nie ze znamienia.
+IHC: znamiona i czerniak są S100+, SOX10+, Melan-A+; w znamieniu HMB-45 barwi tylko górne warstwy (zanika w głąb), Ki-67 niski, PRAME ujemny.
+Mnemotechniki: „Znamię schodzi w dół jak wiek: granica → złożone → śródskórne”; „znamię dojrzewa w głąb, czerniak nie”.
+## 2. Czerniak złośliwy (melanoma malignum) [uzupełnienie]
+- Nowotwór złośliwy z melanocytów; najgroźniejszy nowotwór skóry (wcześnie daje przerzuty drogą chłonną i krwią).
+- Czynniki ryzyka: przerywana intensywna ekspozycja na UV i oparzenia (zwłaszcza w dzieciństwie), jasna karnacja, liczne znamiona / znamiona dysplastyczne, wywiad rodzinny (CDKN2A), olbrzymie znamię wrodzone, immunosupresja, xeroderma pigmentosum.
+- Geny: BRAF V600E (ok. połowa; cel leczenia – inhibitory BRAF), NRAS, KIT (czerniaki akralne i śluzówkowe), CDKN2A.
+Kliniczne kryteria ABCDE: Asymetria, Brzegi nieregularne, Color – kolor niejednolity, Diameter – średnica > 6 mm, Evolution – ewolucja (zmiana w czasie).
+Fazy wzrostu:
+- Faza horyzontalna (radialna) – wzrost w naskórku i powierzchownie; praktycznie bez przerzutów.
+- Faza wertykalna (pionowa) – guzek w głąb skóry właściwej; pojawia się zdolność do przerzutów.
+Typy kliniczno-patologiczne:
+Typ | Cechy | 
+Szerzący się powierzchownie | najczęstszy; długa faza horyzontalna; tułów, kończyny; komórki „pagetoidalnie” w całym naskórku | 
+Guzkowy | od razu faza wertykalna; szybki wzrost; złe rokowanie | 
+Lentigo maligna melanoma | starsi ludzie, twarz, skóra przewlekle nasłoneczniona; długa faza in situ (lentigo maligna) | 
+Akralny | dłonie, podeszwy, pod paznokciem; najczęstszy u osób o ciemnej karnacji; niezwiązany z UV | 
+Mikro: atypowe melanocyty pojedynczo i w gniazdach, wspinające się do górnych warstw naskórka (pagetoidalnie), brak dojrzewania w głąb, mitozy także w głębokich partiach, duże jąderka, asymetria, odczyn zapalny i regresja.
+### Czynniki rokownicze
+- Grubość wg Breslowa – najważniejsza: w mm, od warstwy ziarnistej naskórka do najgłębszego punktu nacieku.
+- Owrzodzenie (gorsze rokowanie), liczba mitoz, inwazja naczyń i nerwów, satelity, stan węzła wartowniczego.
+- Poziom Clarka (anatomiczna głębokość; dziś już nie służy do oceny stopnia zaawansowania):
+Poziom Clarka | Głębokość nacieku | 
+I | naskórek (in situ) | 
+II | warstwa brodawkowata skóry właściwej | 
+III | granica warstwy brodawkowatej i siateczkowatej | 
+IV | warstwa siateczkowata | 
+V | tkanka podskórna | 
+Patogeneza: intensywne UV (oparzenia) / predyspozycja (CDKN2A, liczne znamiona) → mutacja BRAF/NRAS w melanocycie → dodatkowe mutacje (CDKN2A, TERT, PTEN) → faza horyzontalna (in situ, pagetoidalnie) → faza wertykalna (guzek w skórze właściwej, wzrost grubości Breslowa) → naczynia chłonne → węzeł wartowniczy → krew → płuca, wątroba, mózg, skóra.
+### Immunohistochemia
+Marker | Znaczenie | 
+S100 | bardzo czuły, mało swoisty (barwi też nerwy, chrząstkę) | 
+SOX10 | jądrowy, czuły; dobry także w czerniaku desmoplastycznym | 
+Melan-A (MART-1), HMB-45 | bardziej swoiste dla melanocytów; HMB-45 w czerniaku barwi także głębokie komórki | 
+PRAME | rozlanie dodatni w czerniaku, ujemny w większości znamion | 
+Ki-67 | wysoki, także w głębokich partiach | 
+BRAF V600E | kwalifikacja do leczenia celowanego | 
+Znamię vs czerniak:
+Cecha | Znamię | Czerniak | 
+Symetria, granice | symetryczne, ostre | asymetryczny, nieostre | 
+Komórki w górnym naskórku | brak | pagetoidalnie | 
+Dojrzewanie w głąb | tak | brak | 
+Mitozy w głębi | brak | obecne | 
+HMB-45 | tylko góra | cała grubość | 
+Ki-67 / PRAME | niski / – | wysoki / + | 
+Mnemotechniki:
+- ABCDE – Asymetria, Brzegi, Color, Diameter > 6 mm, Evolution.
+- „Breslow = Bardzo ważne milimetry” (najważniejszy czynnik rokowniczy); Clark = 5 pięter skóry.
+- „Guzkowy idzie od razu w dół” (brak fazy horyzontalnej).
+- Markery: „SOX-S100-Melan-HMB” = melanocyt; PRAME = Podejrzenie Raka (czerniaka).
+### Pod zagadnienie egzaminacyjne: czerniak [uzupełnienie]
+Epidemiologia:
+- stanowi niewielki odsetek nowotworów skóry, ale odpowiada za większość zgonów z ich powodu,
+- zapadalność szybko rośnie; najwyższa w Australii i Nowej Zelandii (jasna skóra + silne słońce),
+- najczęściej 40–60 lat, ale jest jednym z częstszych nowotworów u młodych dorosłych (25–40 lat),
+- lokalizacja: u mężczyzn najczęściej tułów (plecy), u kobiet kończyny dolne,
+- czerniaki poza skórą: błony śluzowe, oko (błona naczyniowa), opony.
+Obraz makroskopowy (kliniczny):
+- plama lub guzek o nieregularnym obrysie i niejednolitym kolorze: czarny, brązowy, niebieski, czerwony; białe lub szare pola = regresja,
+- powiększanie się, uniesienie, owrzodzenie, krwawienie, świąd; drobne ogniska wokół (satelity),
+- szerzący się powierzchownie: płaska, nieregularna plama z wyniosłymi ogniskami,
+- guzkowy: wyniosły, kopulasty guzek, często czarny lub bezbarwnikowy (amelanotyczny),
+- lentigo maligna: duża, płaska, brązowa plama na twarzy starszej osoby,
+- akralny: plama na podeszwie lub dłoni, pod paznokciem (podłużny pas; przebarwienie wału paznokciowego = objaw Hutchinsona).
+Klasyfikacja zaawansowania pT (AJCC 8) wg grubości Breslowa:
+pT | Grubość Breslowa | 
+pTis | czerniak in situ | 
+pT1 | ≤ 1,0 mm (pT1a < 0,8 mm bez owrzodzenia) | 
+pT2 | > 1,0–2,0 mm | 
+pT3 | > 2,0–4,0 mm | 
+pT4 | > 4,0 mm | 
+Podtyp a = bez owrzodzenia, b = z owrzodzeniem. Stan węzła wartowniczego (N) i przerzuty (M) uzupełniają stopień zaawansowania.
+## 4. Guzy fibrohistiocytarne [uzupełnienie]
+Guzy skóry i tkanek miękkich z komórek przypominających fibroblasty i histiocyty. Najważniejsze porównanie: włókniak skóry vs DFSP.
+Cecha | Włókniak skóry (dermatofibroma, benign fibrous histiocytoma) | DFSP (dermatofibrosarcoma protuberans) | Atypowy włókniak żółty (AFX) | 
+Charakter | łagodny | miejscowo złośliwy, częste wznowy, rzadko przerzuty | niskiego stopnia złośliwości | 
+Kto / gdzie | dorośli, kończyny dolne (często po ukąszeniu, urazie) | młodzi i w średnim wieku, tułów | starsi, skóra nasłoneczniona głowy i szyi | 
+Klinika | mały, twardy guzek; objaw dołeczka przy ściskaniu | powoli rosnąca, guzowata tarczka („protuberans”) | szybko rosnący guzek, często owrzodziały | 
+Mikro | komórki wrzecionowate i histiocyty, „otulanie” włókien kolagenu na obwodzie; nad guzem pogrubiały naskórek | jednorodne komórki wrzecionowate w układzie wiatraczkowatym (storiform); naciekanie tkanki tłuszczowej „plastrami miodu” | duże, dziwaczne, pleomorficzne komórki, liczne mitozy; tylko skóra właściwa | 
+CD34 | – (najwyżej na obwodzie) | + (rozlanie, silnie) | – | 
+Czynnik XIIIa | + | – | – | 
+Inne IHC | CD163, CD68 w histiocytach | – | CD10+, CD68+; S100, SOX10, cytokeratyny, desmina ujemne (diagnoza z wykluczenia) | 
+Genetyka | – | translokacja t(17;22) – fuzja COL1A1-PDGFB | mutacje UV (TP53) | 
+Leczenie | wycięcie (opcjonalne) | szerokie wycięcie / Mohs; imatinib (blokuje PDGFR) | wycięcie | 
+Patogeneza DFSP: translokacja t(17;22) → fuzja COL1A1-PDGFB → gen PDGFB pod silnym promotorem kolagenu → nadprodukcja PDGF-B → stała autokrynna stymulacja receptora PDGFR → proliferacja fibroblastów → guz naciekający tkankę podskórną → wznowy po niedoszczętnym wycięciu → leczenie celowane imatinibem.
+Mnemotechniki:
+- „DFSP = Dodatni CD34; Dermatofibroma = Dodatni XIIIa” – „34 dla sarkomy, 13 dla łagodnego”.
+- „Dołeczek = Dermatofibroma”.
+- DFSP = „wiatraczek + plaster miodu + 17;22”.
+- AFX = „stary, słońce, głowa; same minusy w IHC” (rozpoznanie z wykluczenia raka i czerniaka).
+## Ściąga: IHC w patologii skóry [uzupełnienie; IHC raka z komórek Merkla ze slajdu]
+Pytanie diagnostyczne | Marker | Odpowiedź | 
+Czy to melanocyty (znamię/czerniak)? | S100, SOX10, Melan-A, HMB-45 | dodatnie | 
+Znamię czy czerniak? | PRAME, Ki-67, HMB-45 (rozkład) | czerniak: PRAME+, Ki-67 wysoki, HMB-45 na całej grubości | 
+BCC czy SCC? | BerEP4 vs EMA | BerEP4+ = BCC; EMA+ = SCC | 
+Rak z komórek Merkla? | CK20 (kropkowo), keratyna, neurofilamenty, synaptofyzyna, chromogranina; wimentyna – | dodatnie (wimentyna ujemna) | 
+Merkel czy przerzut raka drobnokomórkowego płuca? | CK20 / TTF-1 | Merkel: CK20+, TTF-1–; płuco: CK20–, TTF-1+ | 
+Włókniak skóry czy DFSP? | CD34 / czynnik XIIIa | DFSP: CD34+; włókniak: XIIIa+ | 
+AFX? | panel wykluczający | S100, SOX10, CK, desmina ujemne; CD10+ | 
+## Dopisane z puli pytań [uzupełnienie]
+Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
+### Znamię Spitz i ciałka Kamino
+- Znamię Spitz – łagodne znamię z dużych komórek epitelioidnych i wrzecionowatych; głównie dzieci i młodzież, najczęściej na twarzy (i kończynach dolnych); szybko rośnie, różowo-czerwony guzek.
+- Ciałka Kamino – eozynofilne (różowe), szkliste ciałka w naskórku, na granicy skórno-naskórkowej, PAS+ (złogi błony podstawnej). Są typowe dla znamienia Spitz i przemawiają za zmianą łagodną (rzadkie w czerniaku).
+Mnemotechnika: „Kamino → Kamień milowy dzieciństwa → Spitz” – ciałka Kamino = znamię Spitz u dziecka na twarzy.
+### Torbiel tricholemmalna (włosowa, kaszak)
+- Pochodzi z pochewki zewnętrznej mieszka włosa (cieśń).
+- Lokalizacja: owłosiona skóra głowy (ok. 90%), częściej kobiety w średnim wieku; często mnogie, dziedziczne.
+- Mikro: ściana z nabłonka wielowarstwowego płaskiego bez warstwy ziarnistej (rogowacenie tricholemmalne – nagłe), w świetle zbite, jednorodne masy rogowe, często zwapnienia.
+- Niezależna od UV (w odróżnieniu od czerniaka, BCC i SCC).
+- Różnicowanie: torbiel naskórkowa – ma warstwę ziarnistą, masy rogowe blaszkowate, twarz i tułów.
+### IHC czerniaka – czego nie barwi
+- Czerniak: S100+, SOX10+, Melan-A+, HMB-45+, wimentyna+.
+- Ujemne: cytokeratyny (raki), LCA / CD45 (chłoniaki – wszystkie leukocyty), CD19 (limfocyty B). CD19 i LCA nie są markerami czerniaka – służą do rozpoznawania chłoniaków.
+## Źródła
+Treści ze slajdów pochodzą z prezentacji „Patologia skóry”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (WHO, guzy skóry) i poniższych źródłach:
+- Melanoma pathology – DermNet (Clark, Breslow, typy)
+- IHC w czerniaku – przegląd (Cancers 2025)
+- Breslow i markery IHC (Diagnostics 2023)
+- Dermatofibroma vs DFSP – profile IHC (medRxiv 2024)
+- Dermatofibroma – PathologyOutlines
+- Guzy fibrohistiocytarne skóry – Springer
+- Diagnoza raka z komórek Merkla (Mod Pathol 2019)
+- MCPyV w raku z komórek Merkla (PMC2932664)
+- Merkel vs SCLC – CK20/TTF-1 (PMC3356914)
+<section class="note" 

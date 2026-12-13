@@ -1,0 +1,245 @@
+id="n08" data-title="08 Układ płciowy męski">
+# Patologia układu płciowego męskiego – notatka
+Notatka obejmuje 5 zagadnień i seminarium Nowotwory jądra. Prezentacja dotyczy tylko nowotworów jądra: te treści są przepisane w całości, z wartościami ze slajdów. Pozostałe zagadnienia (zapalenia najądrza, rozrost guzkowy i rak prostaty, nowotwory prącia) oraz dodatki oznaczone [uzupełnienie] opracowano zwięźle na podstawie źródeł podanych na końcu.
+## 4. Nowotwory jądra (seminarium)
+### Podział (slajd)
+Grupa | Pochodzenie | Odsetek | Charakter | 
+Germinalne | z nabłonka rozrodczego | 90–95% | większość złośliwe | 
+Niegerminalne | z podścieliska gonad i sznurów płciowych | 5% | większość łagodne | 
+Nowotwory germinalne – 2 grupy kliniczne (slajd):
+Cecha | Nasieniak | Nienasieniakowe | 
+Rokowanie | lepsze | gorsze | 
+Radioterapia | bardzo wrażliwy | oporne | 
+Szerzenie | długo ograniczony do jądra; przerzuty do węzłów zaotrzewnowych | przerzuty do węzłów i drogą krwionośną | 
+Guzy jednorodne (czyste) – 40% (slajd): nasieniak, nasieniak spermatocytowy, rak zarodkowy, yolk sac tumor, kosmówczak, potworniak (dojrzały, niedojrzały, z transformacją złośliwą).
+Guzy mieszane – 60% (slajd): najczęstsze składniki: rak zarodkowy, potworniak, kosmówczak, yolk sac tumor oraz wielozarodkowiak (polyembryoma – guz mieszany zbudowany z ciałek zarodkopodobnych).
+### Czynniki ryzyka guzów germinalnych (slajd)
+- Wnętrostwo – 3–5× ↑ ryzyka (zwłaszcza nasieniak),
+- dysgenezja gonad,
+- uprzednio rozpoznany guz jądra – 5% szansy na drugi guz,
+- zaburzenia genetyczne: 5,5× ↑ u krewnych I stopnia; zespół Klinefeltera,
+- 90% guzów germinalnych ma 12 [i(12p)] – izochromosom krótkiego ramienia chromosomu 12.
+[uzupełnienie] Zmiana prekursorowa większości guzów germinalnych dorosłych to GCNIS (germ cell neoplasia in situ – atypowe komórki germinalne w kanalikach nasiennych, dawniej IGCNU). Nie ma jej w nasieniaku spermatocytowym, potworniaku i yolk sac u dzieci.
+Patogeneza: zaburzenie rozwoju gonady w życiu płodowym (wnętrostwo, dysgenezja) → komórki germinalne nie dojrzewają → GCNIS → dodatkowe kopie 12p (i(12p)) → po dojrzewaniu (hormony) inwazja → nasieniak (komórka pozostaje germinalna) albo rak zarodkowy (komórka staje się totipotencjalna) → dalsze różnicowanie raka zarodkowego → potworniak (tkanki zarodka), yolk sac (pęcherzyk żółtkowy) lub kosmówczak (trofoblast).
+### Nasieniak (seminoma) (slajd)
+- 50% wszystkich guzów germinalnych; ok. 40 r.ż.
+- Makro: guz szaro-żółty z ogniskami martwicy.
+- Mikro:- duże, jednakowe komórki z jasną cytoplazmą – glikogen,
+- duże jądro z jąderkiem,
+- wyraźne granice międzykomórkowe,
+- utkanie podzielone pasmami tkanki łącznej z naczyniami i naciekami z limfocytów.
+- Anaplastic seminoma: > 3 mitozy / 1 dpw + duża atypia komórek (zaburzenie monotonii utkania).
+- Klinika: dobre rokowanie, duża wrażliwość na radioterapię.
+- Może być mieszany: z kosmówczakiem → gorsze rokowanie; z yolk sac tumor → gorsze rokowanie.
+### Nasieniak spermatocytowy (seminoma spermatocyticum) (slajd)
+- ok. 65 r.ż.
+- rośnie wolno, prawie nigdy nie daje przerzutów; doskonałe rokowanie,
+- nie ma związku z wnętrostwem,
+- występuje tylko w postaci czystej; guzy duże,
+- obraz różnorodny – 3 typy komórek: podobne do limfocytu, średniej wielkości, komórki olbrzymie (jedno- i wielojądrowe),
+- w cytoplazmie nie ma glikogenu.
+Nasieniak klasyczny vs spermatocytowy:
+Cecha (slajd) | Nasieniak | Nasieniak spermatocytowy | 
+Wiek | ok. 40 r.ż. | ok. 65 r.ż. | 
+Komórki | jednakowe, duże | 3 typy (limfocytopodobne, średnie, olbrzymie) | 
+Glikogen | jest (jasna cytoplazma) | brak | 
+Limfocyty w przegrodach | tak | nie [uzupełnienie] | 
+Wnętrostwo | związek (3–5×) | brak związku | 
+Postać | może być mieszany | tylko czysta | 
+Przerzuty / rokowanie | do węzłów zaotrzewnowych; dobre | prawie nigdy; doskonałe | 
+GCNIS [uzupełnienie] | obecny | brak | 
+OCT3/4 [uzupełnienie] | + | – | 
+### Rak zarodkowy (carcinoma embryonale) (slajd)
+- 20–35 r.ż.; bardziej złośliwy od seminoma,
+- zwykle jako składnik guzów mieszanych, czysty rzadko,
+- przerzuty w momencie rozpoznania w 40% przypadków,
+- makro: guz szaro-biały z ogniskami martwicy i krwotoków,
+- 20% – naciekanie osłonek jądra i najądrza,
+- w I stadium 95% przeżywa 5 lat,
+- mikro (slajd) – 4 cechy: liczne, często patologiczne mitozy; duży polimorfizm komórek i jąder; ogniska krwotoczne; ogniska martwicy skrzepowej.
+[IMG img/faf6b31b-0c45.jpg | Rak zarodkowy]Rak zarodkowy: duży polimorfizm komórek i jąder, liczne mitozy, ogniska krwotoczne i martwicy skrzepowej (slajd).
+### Guz zatoki endodermalnej (yolk sac tumor) (slajd)
+- najczęstszy nowotwór złośliwy jądra u noworodków i dzieci (0–8 r.ż.) – postać czysta,
+- u dorosłych – składnik mieszanych guzów germinalnych,
+- komórki różnicują się w kierunku struktur pęcherzyka żółtkowego,
+- 2 typy utkania: mikrotorbielkowaty i typ pęcherzyka żółtkowego,
+- komórki wydzielają AFP i α-1-antytrypsynę,
+- w I stadium 91% przeżywa 5 lat.
+[uzupełnienie] Typowa struktura: ciałka Schillera-Duvala (naczynie otoczone komórkami guza w torbielowatej przestrzeni – przypomina kłębuszek); krople szkliste (AFP).
+### Potworniak (teratoma) (slajd)
+- różnicuje się w kierunku więcej niż jednego listka zarodkowego,
+- noworodki i dzieci: czyste, dojrzałe,
+- dorośli: często składnik guzów mieszanych; potencjalnie złośliwe i złośliwe.
+Typ (slajd) | Skład | 
+Dojrzały | chrząstka, tk. glejowa, gruczoły śluzowe, przydatki skórne, tk. kostna, nabłonek oskrzela itp. | 
+Niedojrzały | neuroepithelium, blastema, niedojrzała chrząstka itp. | 
+Z transformacją złośliwą | złośliwy składnik może być mięsakiem lub rakiem | 
+[uzupełnienie] Uwaga: u dorosłego mężczyzny nawet dojrzały potworniak jądra może dawać przerzuty (powstaje z GCNIS) – inaczej niż u dzieci i niż dermoid jajnika u kobiet.
+### Nabłoniak kosmówkowy (chorionepithelioma, kosmówczak) (slajd)
+- 20–30 r.ż.; jako składnik guzów mieszanych,
+- małe guzy z ogniskami krwotocznymi i martwicą,
+- rokowanie gorsze niż w innych guzach germinalnych,
+- przerzuty naczyniami krwionośnymi (nie daje drogą układu chłonnego),
+- przerzuty piętrowe: wątroba, płuca, mózg,
+- mikro (slajd): nowotworowy syncytiotrofoblast i nowotworowy cytotrofoblast, martwica, ogniska krwotoczne; β-HCG!
+[IMG img/472a3c2f-20db.jpg | Kosmówczak]Nabłoniak kosmówkowy: nowotworowy syncytio- i cytotrofoblast, martwica, ogniska krwotoczne (slajd).
+[uzupełnienie] Wysokie β-hCG (podobne do TSH i LH) może dawać ginekomastię i nadczynność tarczycy.
+### Nowotwory z podścieliska i sznurów płciowych (slajd)
+Wymienione: Sertolioma, Leydigioma, mieszany Sertoli-Leydig, ziarniszczak (granulosa cell tumor), gonadoblastoma.
+Guz (slajd) | Wiek | Charakter | Hormony / objawy | Cecha szczególna | 
+Sertolioma (androblastoma) | średni wiek, rzadko u dzieci | łagodne, tylko 10% złośliwe | może produkować estrogeny → ginekomastia | – | 
+Leydigioma | 80% dorośli, 20% dzieci | 10% przebieg złośliwy (dorośli) | hormonalnie czynny: androgeny lub androgeny i estrogeny; dzieci → przedwczesne dojrzewanie; dorośli → ginekomastia | komórki Leydiga → krystaloidy Reinkego | 
+Gonadoblastoma | – | – | – | w dysgenetycznych gonadach; 2 typy komórek: podobne do nasieniaka i podobne do komórek Sertolego; z komórek nasieniakopodobnych może powstać seminoma lub inny guz germinalny | 
+### Markery i immunohistochemia guzów jądra [uzupełnienie]
+Guz | Marker w surowicy | IHC dodatnie | IHC ujemne | 
+Nasieniak | LDH, czasem niewielkie β-hCG | OCT3/4, SALL4, CD117 (c-KIT), D2-40, PLAP | CD30, cytokeratyny (zwykle) | 
+Nasieniak spermatocytowy | – | SALL4, CD117 (częściowo) | OCT3/4, PLAP | 
+Rak zarodkowy | (AFP/hCG z innych składników) | CD30, OCT3/4, SALL4, cytokeratyny (AE1/AE3), SOX2 | CD117, glipikan-3, hCG | 
+Yolk sac tumor | AFP | AFP, glipikan-3, SALL4, cytokeratyny | OCT3/4, CD30 | 
+Kosmówczak | β-hCG (bardzo wysokie) | β-hCG, GATA3, cytokeratyny | OCT3/4 | 
+Potworniak | – | zależnie od tkanki | – | 
+Guzy ze sznurów (Leydig, Sertoli) | – | inhibina, kalretynina, SF1 | SALL4, OCT3/4 | 
+GCNIS | – | OCT3/4, CD117, PLAP | – | 
+Porównanie guzów germinalnych (wartości ze slajdów):
+Guz | Wiek | Kluczowa cecha | Przerzuty | Przeżycie / rokowanie | 
+Nasieniak | 40 r.ż. | jasne komórki (glikogen), limfocyty | węzły zaotrzewnowe | dobre, radiowrażliwy | 
+Nasieniak spermatocytowy | 65 r.ż. | 3 typy komórek, bez glikogenu | prawie nigdy | doskonałe | 
+Rak zarodkowy | 20–35 r.ż. | polimorfizm, mitozy, martwica | 40% przy rozpoznaniu | I st.: 95% / 5 lat | 
+Yolk sac tumor | 0–8 r.ż. | AFP, α-1-antytrypsyna | – | I st.: 91% / 5 lat | 
+Kosmówczak | 20–30 r.ż. | β-HCG, krwotoki | krwią: wątroba, płuca, mózg | najgorsze | 
+Mnemotechniki:
+- „Germinalne = Głównie Groźne (90–95%), sznury = Spokojne (5%)”.
+- „Seminoma = Spokojny Starszy brat” (40 lat, radiowrażliwy); spermatocytowy = dziadek (65 lat, 3 typy komórek, bez glikogenu).
+- Markery w surowicy: „AFP = A jak dziecko (yolk sac), hCG = Chorio, LDH = seminoma”.
+- „CD30 = Carcinoma embryonale, CD117 = seminoma”.
+- „Chorio = Krew” – krwotoki i przerzuty tylko drogą krwi (wątroba, płuca, mózg).
+- „Leydig = Lata dojrzewania + Reinke” – androgeny, przedwczesne dojrzewanie, krystaloidy Reinkego.
+- Liczby „40 / 60” – guzy czyste 40%, mieszane 60%; „95 / 91” – przeżycie I st. rak zarodkowy / yolk sac.
+## 1. Zapalenia najądrza (epididymitis) [uzupełnienie]
+- Etiologia zależy od wieku:- młodzi mężczyźni (< 35 lat): zakażenia przenoszone drogą płciową – Chlamydia trachomatis, Neisseria gonorrhoeae,
+- starsi mężczyźni (> 35 lat), dzieci: bakterie z dróg moczowych – E. coli, Pseudomonas (rozrost prostaty, cewnikowanie, wady układu moczowego).
+- Droga: zakażenie wstępujące z cewki lub pęcherza przez nasieniowód; często szerzy się na jądro (epididymo-orchitis).
+- Postaci:- ostre ropne – obrzęk, przekrwienie, naciek z neutrofilów, ropnie,
+- przewlekłe – limfocyty, plazmocyty, włóknienie,
+- gruźlicze – ziarniniaki z martwicą serowatą; gruźlica zaczyna się typowo w najądrzu,
+- ziarniniak nasienny (sperm granuloma) – plemniki wydostają się do podścieliska (np. po wazektomii) → odczyn ziarniniakowy.
+- Zapalenie jądra w śwince (mumps orchitis) – wirusowe, zwykle bez zajęcia najądrza; po okresie dojrzewania może prowadzić do zaniku jądra.
+- Objawy: ból i obrzęk moszny, gorączka; uniesienie jądra zmniejsza ból (objaw Prehna). Trzeba wykluczyć skręt jądra (stan nagły).
+Patogeneza: zakażenie cewki (STI) lub moczu (E. coli) → przejście przez nasieniowód → najądrze → ostre zapalenie ropne → bliznowacenie i zamknięcie przewodu najądrza → niepłodność (przy obustronnym zajęciu).
+Mnemotechniki: „Młody – seks (Chlamydia, rzezacz); stary – mocz (E. coli)”; „Gruźlica zaczyna od najądrza, świnka od jądra”.
+## 2. Rozrost guzkowy prostaty (BPH, hyperplasia nodularis prostatae) [uzupełnienie]
+- Bardzo częsty u starszych mężczyzn; częstość rośnie z wiekiem (większość mężczyzn po 70. r.ż.).
+- Strefa: przejściowa (i okołocewkowa) – dlatego uciska cewkę.
+- Przyczyna: dihydrotestosteron (DHT) – powstaje z testosteronu dzięki 5α-reduktazie w komórkach podścieliska → czynniki wzrostu → rozrost gruczołów i podścieliska.
+- Makro: powiększony gruczoł, liczne guzki, na przekroju gąbczaste (gruczołowe) lub lite (włóknisto-mięśniowe).
+- Mikro: guzki z rozrostu gruczołów (światło z brodawkowatymi wpukleniami, czasem ciałka skrobiowate) i podścieliska włóknisto-mięśniowego; zachowana warstwa komórek podstawnych (2 warstwy komórek).
+- Objawy (LUTS): częstomocz, nykturia, słaby strumień, uczucie niepełnego opróżnienia, zaleganie moczu.
+- BPH nie jest stanem przedrakowym – rak powstaje w innej strefie.
+- IHC: komórki podstawne p63+, HMWCK (34βE12, CK5/6)+; AMACR ujemny.
+Patogeneza i powikłania: wiek + androgeny → DHT (5α-reduktaza) → rozrost guzków w strefie przejściowej → ucisk cewki → utrudniony odpływ moczu → przerost i beleczkowanie ściany pęcherza, uchyłki → zaleganie moczu → zakażenia, kamica → wsteczny odpływ → wodonercze → niewydolność nerek.
+Leczenie: inhibitory 5α-reduktazy (finasteryd – zmniejszają DHT), α-blokery, zabieg (TURP).
+Mnemotechniki: „BPH = Bez raka, Przejściowa strefa, Hormon DHT”; „rozrost w środku uciska cewkę, rak z obwodu jej nie uciska”.
+## 3. Rak prostaty (adenocarcinoma prostatae) [uzupełnienie]
+- Najczęstszy nowotwór złośliwy u mężczyzn (starszy wiek); często wolno rosnący, wykrywany w badaniach.
+- Czynniki ryzyka: wiek, rasa czarna, wywiad rodzinny, mutacje BRCA2; wzrost zależy od androgenów.
+- Strefa: obwodowa (ok. 70%), często tylno-boczna → wyczuwalny w badaniu per rectum jako twardy guzek; późno daje objawy z cewki.
+- Zmiana przedrakowa: HGPIN (śródnabłonkowa neoplazja prostaty wysokiego stopnia) – atypowe komórki w gruczołach, ale komórki podstawne zachowane.
+- Mikro (gruczolakorak zrazikowy):- małe, stłoczone gruczoły naciekające podścielisko,
+- jedna warstwa komórek – brak komórek podstawnych (kluczowa cecha!),
+- powiększone jądra z wyraźnymi jąderkami,
+- naciekanie nerwów (perineural invasion) – droga szerzenia poza prostatę.
+- Genetyka: fuzja TMPRSS2-ERG (ok. połowa przypadków), utrata PTEN.
+### Skala Gleasona i grupy ISUP
+Patolog ocenia architekturę gruczołów (nie wygląd komórek). Suma Gleasona = wzór najczęstszy + drugi (lub najwyższy w biopsji).
+Grupa ISUP | Suma Gleasona | Obraz | Rokowanie | 
+1 | ≤ 6 (3+3) | tylko pojedyncze, dobrze wykształcone gruczoły | najlepsze | 
+2 | 3+4 = 7 | przeważają dobrze wykształcone, mniej źle wykształconych / sitowatych |  | 
+3 | 4+3 = 7 | przeważają źle wykształcone, zlane, sitowate |  | 
+4 | 8 | np. 4+4 |  | 
+5 | 9–10 | wzór 5 – lite pola, pojedyncze komórki, martwica | najgorsze | 
+Uwaga: 3+4 i 4+3 to ta sama suma 7, ale 4+3 rokuje gorzej, bo dominuje wzór 4.
+### PSA, szerzenie, leczenie
+- PSA w surowicy – marker wykrywania i monitorowania. Nieswoisty dla raka: rośnie też w BPH, zapaleniu prostaty, po zabiegach.
+- Szerzenie: miejscowo (torebka, pęcherzyki nasienne), węzły miedniczne, kości – przerzuty osteoblastyczne (sklerotyczne), często kręgosłup lędźwiowy i miednica (spląt żylny Batsona).
+- Leczenie: obserwacja (małe ryzyko), prostatektomia radykalna, radioterapia, hormonoterapia – blokada androgenów (rak hormonozależny); z czasem rak oporny na kastrację.
+### Immunohistochemia
+Marker | Co barwi | Wynik w raku | 
+p63 (jądrowy) | komórki podstawne | ujemny – brak komórek podstawnych | 
+HMWCK (34βE12, CK5/6) | komórki podstawne | ujemny | 
+AMACR (racemaza, P504S) | komórki raka (cytoplazma) | dodatni | 
+PSA, PSAP, NKX3.1, prosteina | pochodzenie z prostaty | dodatnie – także w przerzutach | 
+ERG | fuzja TMPRSS2-ERG | dodatni w części raków | 
+Typowy panel: koktajl p63 + HMWCK + AMACR – rak = brak komórek podstawnych + AMACR dodatni.
+BPH vs rak prostaty:
+Cecha | Rozrost guzkowy (BPH) | Rak prostaty | 
+Strefa | przejściowa | obwodowa | 
+Ucisk cewki | wcześnie | późno | 
+Badanie per rectum | gładki, elastyczny | twardy, nierówny guzek | 
+Komórki podstawne (p63) | obecne | brak | 
+AMACR | – | + | 
+PSA | może być podwyższony | podwyższony | 
+Charakter | nienowotworowy, nie przechodzi w raka | nowotwór złośliwy | 
+Patogeneza: wiek + androgeny + geny (BRCA2, fuzja TMPRSS2-ERG, utrata PTEN) → HGPIN w strefie obwodowej → utrata komórek podstawnych → inwazja (małe gruczoły w podścielisku) → wzdłuż nerwów poza torebkę → węzły miedniczne → kości (przerzuty osteoblastyczne) → bóle kostne, złamania.
+Mnemotechniki:
+- „Rak = Rubież (obwód), BPH = Środek (strefa przejściowa)”.
+- „W raku brak podstawy” – brak komórek podstawnych (p63–, HMWCK–), ale AMACR+.
+- „Gleason = Gruczoły (architektura), nie komórki”; 4+3 > 3+4.
+- „Prostata buduje kość” – przerzuty osteoblastyczne.
+### Pod zagadnienie egzaminacyjne: rak prostaty [uzupełnienie]
+Epidemiologia:
+- najczęstszy nowotwór złośliwy u mężczyzn w Polsce (ok. 1/5 zachorowań na nowotwory u mężczyzn); wśród przyczyn zgonów nowotworowych u mężczyzn zajmuje drugie lub trzecie miejsce,
+- rzadko przed 50. r.ż.; zapadalność rośnie z wiekiem,
+- rak utajony (wykrywany przypadkowo w autopsji lub po TURP) jest bardzo częsty u starszych mężczyzn,
+- najczęściej u mężczyzn rasy czarnej, najrzadziej w Azji.
+Klasyfikacja histologiczna (WHO):
+- Gruczolakorak zrazikowy (acinar) – zdecydowana większość (> 90%).
+- Gruczolakorak przewodowy (ductal) – wysokie walcowate komórki, brodawki; agresywniejszy (odpowiada Gleason 8).
+- Rak wewnątrzprzewodowy (IDC-P) – komórki raka wypełniają przewody z zachowanymi komórkami podstawnymi; marker agresywnego raka.
+- Rak neuroendokrynny (drobnokomórkowy) – często po hormonoterapii; PSA ujemny, chromogranina/synaptofyzyna +; bardzo złe rokowanie.
+- Rzadkie: rak płaskonabłonkowy, gruczołowo-płaskonabłonkowy, urotelialny (z cewki).
+Zaawansowanie: TNM (pT2 – ograniczony do prostaty, pT3 – naciek poza torebkę / pęcherzyki nasienne, pT4 – narządy sąsiednie); złośliwość: Gleason / ISUP.
+Obraz makroskopowy:
+- często niewidoczny gołym okiem (małe ogniska rozpoznaje się dopiero mikroskopowo),
+- większe ogniska: twarde, szarożółte lub białawe, źle odgraniczone, „ziarniste”,
+- najczęściej w tylnej części strefy obwodowej, często wieloogniskowo,
+- w zaawansowanym raku: naciek torebki, pęcherzyków nasiennych, szyi pęcherza.
+## 5. Nowotwory prącia [uzupełnienie]
+- Rzadkie w krajach rozwiniętych; ponad 90% to rak płaskonabłonkowy, zwykle u mężczyzn > 50–55 lat.
+- Czynniki ryzyka: stulejka i brak obrzezania w dzieciństwie, przewlekły stan zapalny, słaba higiena (smegma), liszaj twardzinowy, HPV, palenie, immunosupresja.
+- Lokalizacja: najczęściej żołądź i napletek.
+- Zmiana przedrakowa: PeIN (prąciowa neoplazja śródnabłonkowa); dawne nazwy: choroba Bowena, erytroplazja Queyrata, grudkowatość bowenoidalna.
+- Dwie drogi – jak w sromie:
+Cecha | Rak HPV-zależny | Rak HPV-niezależny | 
+Czynnik | HPV HR (16) | stulejka, przewlekłe zapalenie, liszaj twardzinowy | 
+Zmiana przedrakowa | uPeIN (zwykła, bazaloidna/brodawkowata) | dPeIN (zróżnicowana – atypia tylko w warstwie podstawnej) | 
+Typ raka | bazaloidny, brodawkowaty (warty) | zwykły rogowaciejący, brodawkowaty, verrucous | 
+p16 | blokowo + | – | 
+p53 | typ dziki | często nieprawidłowy | 
+- Szerzenie: naciek ciał jamistych, przerzuty do węzłów pachwinowych (najważniejszy czynnik rokowniczy).
+- Kłykciny kończyste – HPV 6 i 11, zmiana łagodna; kłykcin olbrzymi (Buschkego-Löwensteina) = rak brodawkowaty (verrucous) – miejscowo niszczący, rzadko daje przerzuty.
+Patogeneza: stulejka → zaleganie smegmy i przewlekłe zapalenie (± liszaj twardzinowy) → mutacje TP53 → dPeIN → rak rogowaciejący; albo HPV HR → E6/E7 → uPeIN → rak bazaloidny/brodawkowaty → węzły pachwinowe.
+Mnemotechniki: „Prącie = srom męski” (te same dwie drogi i markery p16/p53); „Stulejka → Smegma → SCC”.
+## Ściąga: IHC w patologii męskiego układu płciowego [uzupełnienie]
+Pytanie diagnostyczne | Marker | Odpowiedź | 
+Czy to guz germinalny? | SALL4, OCT3/4, PLAP | SALL4+ = germinalny | 
+Nasieniak czy rak zarodkowy? | CD117, D2-40 vs CD30, cytokeratyny | CD117+ = nasieniak; CD30+ = rak zarodkowy | 
+Nasieniak czy spermatocytowy? | OCT3/4 | + = klasyczny; – = spermatocytowy | 
+Yolk sac? | AFP, glipikan-3 | dodatnie | 
+Kosmówczak? | β-hCG | dodatni | 
+Guz ze sznurów płciowych? | inhibina, kalretynina | dodatnie | 
+Rak prostaty czy zmiana łagodna? | p63, HMWCK + AMACR | brak komórek podstawnych + AMACR+ = rak | 
+Przerzut z prostaty? | PSA, NKX3.1, PSAP | dodatnie | 
+Rak prącia HPV-zależny? | p16, p53 | p16 blokowo+ = HPV | 
+## Źródła
+Treści ze slajdów pochodzą z prezentacji „Patologia układu płciowego męskiego”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (WHO 2022) i poniższych źródłach:
+- Prostate tumors – Schaberg (Gleason/ISUP, IHC)
+- IHC w raku prostaty (PMC5629988)
+- WHO 5. edycja – HGPIN i rak prostaty (PMC11007763)
+- AMACR i ERG w raku prostaty (PMC11864098)
+- Testicular tumors – Schaberg (GCNIS, IHC)
+- ISUP – zalecenia IHC guzów germinalnych (PMC7289140)
+- CAP – przypadek guza germinalnego (IHC)
+- Rak prącia HPV-zależny i niezależny (PMC11472902)
+- dPeIN i rak prącia (PMC9281510)
+- EAU – rak prącia, czynniki ryzyka
+<section class="note" 

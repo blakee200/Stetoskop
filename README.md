@@ -1,8 +1,164 @@
-# Stetoskop – hub do nauki
+# Stetoskop – hub do nauki medycyny
 
-- `/` – hub z listą przedmiotów (index.html)
-- `/patomorfologia/` – Patomorfologia, Kolokwium 2: notatki (Pełne, Nowa wersja – pełne, 80/20, Mapa) i quiz (quiz.html + data.json)
-- `backup/` – kopie zapasowe starszych wersji notatek i źródła nowej wersji
+Strona: **https://stetoskop.vercel.app** (stary adres patomorfa.vercel.app też działa).
+Repo: `blakee200/Stetoskop`. Vercel: projekt `stetoskop` w zespole `kluski`, auto-deploy przy każdym pushu na `main`.
 
-Konta i postęp: Supabase (funkcje RPC app_*), wspólne dla całego hubu.
-Nowy przedmiot: dodaj folder `/<przedmiot>/` i kartę w `index.html`.
+Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbudowany, jakie zasady pisania notatek się sprawdziły i co warto dodać dalej.
+
+---
+
+## 1. Struktura repo
+
+```
+/index.html                  hub „Stetoskop” (strona główna, logowanie, lista przedmiotów)
+/favicon.svg                 logo (stetoskop)
+/patomorfologia/             przedmiot: Patomorfologia – Kolokwium 2 (WYGENEROWANE, nie edytuj ręcznie index.html)
+   index.html                notatki: tryby Pełne / Nowa wersja – pełne / 80/20 / Mapa / Quiz
+   quiz.html, data.json      quiz (603 pytania) – edytowane bezpośrednio, nie przez build
+   img/                      zdjęcia ze slajdów (<id>.jpg)
+   przyklad.html             pierwszy szkic nowego stylu (rozdział szyjka) – archiwum
+/zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
+   build.py                  python3 build.py  ->  nadpisuje /patomorfologia/index.html
+   template.html             szkielet strony: CSS wszystkich trybów, przełącznik trybów, wyszukiwarka, logowanie
+   docs-xml/*.xml            eksport notatek z Claude Docs (tryb „Pełne” + pula pytań)
+   lite.html                 treść trybu 80/20
+   mapa.py, mapa_data.py     tryb Mapa (piramida narząd → komórka → podgrupa → guzy)
+   blocks.py                 bloki „Szerzej” do quizu (pełne skale i tabele) – już wpięte w data.json
+   nowa/                     tryb „Nowa wersja – pełne”
+      n06_c1..c5.html, n07..n10.html   treść (fragmenty HTML)
+      assemble.py, notes_more.py       składanie notatek + metadane (tytuł, wstęp, źródła)
+      nowa.css                          styl trybu
+      src_n06..10.txt                   tekst starych notatek – wzorzec do kontroli kompletności
+      check.py, linecheck.py            skrypty kontroli kompletności (patrz sekcja 4)
+/backup/                     kopie starej notatki i szablonu z 2026-12-13
+/vercel.json                 nagłówki + przekierowanie /patomorfologia -> /patomorfologia/
+```
+
+Strona jest w 100% statyczna (HTML/CSS/JS, bez frameworka, bez kroku budowania na Vercelu). Build robi się lokalnie i commituje wynik.
+
+Wszystkie ścieżki w podstronie są **względne** (`img/…`, `quiz.html`, `data.json`), dlatego przedmiot musi być pod adresem z ukośnikiem na końcu (`/patomorfologia/`) – stąd przekierowanie w `vercel.json`.
+
+### Jak przebudować patomorfologię
+```
+cd zrodla/patomorfologia && python3 build.py
+```
+Wynik idzie wprost do `/patomorfologia/index.html` (z tytułem „Patomorfologia – Stetoskop”, faviconą i przyciskiem „← Stetoskop”). Sprawdzone: build daje plik identyczny bajt w bajt z wersją na produkcji.
+
+Pułapka: `build.py` zamienia każde `[uzupełnienie]` w treści na `<span class="uz">…`. Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
+
+### Artefakt w claude.ai
+Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
+
+---
+
+## 2. Konta i zapis postępu (Supabase)
+
+Projekt Supabase `xwbkflfzknqruccfvozm` (nazwa do zmiany na „stetoskop” w panelu). Logowanie: **nazwa + hasło, bez e-maila**.
+
+- Tabele: `app_users` (hasło bcrypt przez pgcrypto), `app_sessions` (token 180 dni), `app_progress` (jeden jsonb na użytkownika), `app_login_attempts` (limit 10 prób / 15 min).
+- RLS włączone, brak polityk, uprawnienia odebrane `anon`/`authenticated` – dostęp TYLKO przez funkcje RPC `SECURITY DEFINER`: `app_register`, `app_login`, `app_load`, `app_save`, `app_logout`.
+- Reguły: nazwa `^[a-z0-9_.-]{3,30}$` (zamieniana na małe litery), hasło min. 6 znaków. Hasła nie da się odzyskać.
+- Frontend woła `https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/<fn>` z kluczem publishable (jest w kodzie – to klucz publiczny, OK).
+- Synchronizowane klucze localStorage: wszystko `patq_*` (quiz: `patq_wrong`, `patq_hist`, `patq_opt`) i `pato-mode`. Token: `pato-token`, `pato-user`; tryb gościa: `pato-guest`.
+- Quiz działa w iframe; po każdej odpowiedzi wysyła `postMessage({t:'pato-save'})` do strony, a ta zapisuje na koncie z opóźnieniem 1,5 s (+ zapis `keepalive` przy zamknięciu karty).
+- Hub (`/index.html`) ma własne okno logowania korzystające z tych samych RPC i kluczy, więc logowanie działa raz dla całego hubu (ta sama domena = ten sam localStorage).
+- Uwaga: localStorage jest per domena – po zmianie adresu trzeba się raz zalogować ponownie (dane są na koncie, nic nie ginie).
+
+---
+
+## 3. Wnioski: jak pisać notatki (to, co się sprawdziło)
+
+### Zasady nienaruszalne
+1. **Wartości ze slajdów są ostateczne.** Liczby, odsetki, wieki, skale – przepisywać dokładnie, nawet jeśli wyglądają dziwnie. Nie „poprawiać”.
+2. **Wszystko spoza slajdów oznaczać** znacznikiem `[uzupełnienie]` (w HTML: `<span class="uz">[uzupełnienie]</span>`). Krótko – nie wpychać długich zdań do znacznika (psuje układ na telefonie).
+3. **Przy przerabianiu stylu nic nie usuwać merytorycznie.** Użytkownik wyraźnie zwrócił uwagę, gdy zniknęły rzeczy typu „killer error” czy porównania markerów. Porównania, tabele IHC, skale i pułapki są najcenniejsze.
+4. **Nie dopisywać faktów „od siebie” przy zmianie stylu** – zmiana stylu ≠ nowa treść. Jeśli coś nowego jest potrzebne, to jako `[uzupełnienie]` i świadomie.
+5. Źródła `[uzupełnienie]` podawać na końcu notatki (artykuły PMC/PubMed, PathologyOutlines, WHO).
+
+### Struktura, która działa („Nowa wersja – pełne”)
+- **Notatka → rozdziały → kroki.** Kolejność według logiki, nie według kolejności slajdów:
+  - narząd po narządzie wzdłuż drogi (np. jądro → najądrze → prostata → prącie),
+  - zmiany według rosnącego ryzyka (pierś: włóknisto-torbielowate 0 → bez atypii 1,5–2× → z atypią 4–5× → rak in situ → rak),
+  - od przyczyny do skutku (UV → zmiany przedrakowe → raki → melanocyty).
+- Na początku notatki: nagłówek, 1 zdanie „historia całości”, **mapa rozdziałów** (klikalne karty). Na początku rozdziału: mapa kroków.
+- **Przejścia między krokami i rozdziałami** – osobna, wyraźnie oznaczona ramka „PRZEJŚCIE DO KROKU X” z 1–2 zdaniami *dlaczego* teraz to. To była główna prośba użytkownika.
+- W kroku:
+  - etykiety pytań `CO / KTO / DLACZEGO / JAK / MIKRO / IHC / ILE…` – każdy akapit odpowiada na jedno pytanie,
+  - ramka **Logika** (dlaczego tak jest – mechanizm, nie lista),
+  - **łańcuch** przyczyna → skutek jako „pigułki ze strzałkami”,
+  - zielona ramka **Zapamiętaj** z mnemotechniką (np. „0 – 2 – 5”, „Breslow = Bardzo ważne milimetry”),
+  - różowa ramka **Pułapka** – fałszywe stwierdzenia z puli pytań („liczne porody zwiększają ryzyko” – fałsz),
+  - tabele porównawcze zamiast list, gdy porównujemy ≥2 jednostki,
+  - zdjęcia ze slajdów z podpisem, co na nich widać.
+- Koniec rozdziału: **cały rozdział w jednym łańcuchu** (recap).
+- Koniec notatki: **ściąga IHC w formie „pytanie diagnostyczne → marker → odpowiedź”** (np. „Przewodowy czy zrazikowy? → E-kadheryna → – = zrazikowy”). Dużo lepiej się tego uczy niż z listy markerów.
+- Treści „dopisane z puli pytań” **wplatać w miejsce, do którego należą**, a nie zostawiać jako osobną listę na końcu.
+
+### Tryb 80/20
+Tylko to, o co pytano w puli, + krótkie ramki „Podstawy” z teorią potrzebną, żeby odpowiedzieć na pytanie zadane inaczej, ale o tej samej szczegółowości. Rozszerzona tabela IHC. Więcej schematów (np. podział raków endometrium).
+
+### Mapa pojęć
+Piramida z góry na dół: narząd → komórka/tkanka → podgrupa → konkretne guzy (+ krótki opis i czynniki wywołujące). Małe kroki, drobne grupy. Uwaga na łączenie linii w CSS (`.pitems` z segmentami kręgosłupa) i na nadpisywanie przez `.note ul` (użyć `.note .pitems`).
+
+### Quiz
+- Każde pytanie oznaczone **jednokrotny / wielokrotny wybór** (+ podana liczba poprawnych).
+- Pytania muszą być w **dobrym dziale** (było np. LCIS/DCIS w „macicy” zamiast „pierś”) – przy dodawaniu pytań sprawdzać przypisanie.
+- Wyjaśnienia rozbudowane: jeśli pytanie dotyczy skali/klasyfikacji, blok „Szerzej” pokazuje **całą skalę/tabelę**, nie tylko stopień, o który pytano.
+- Pola w `data.json`: `q` treść, `o` opcje, `c` indeksy poprawnych, `e` wyjaśnienie, `n` notatka/źródło, `s` dział, `p` strona w źródle, `u` niepewne w źródle, `f` klucz uzupełniony, `x` klucze bloków „Szerzej”, `on` wyjaśnienia per opcja; na górze `sections` i `blocks`.
+
+### Fiszki Anki (preferencje użytkownika)
+- Wystarczy zwykły plik `.txt` do importu (nie trzeba `.apkg`).
+- Jedna informacja na kartę, pytania w stylu aktywnego przypominania; gdy karta każe coś wymienić – podać **ile** jest elementów.
+- Nazwy talii: `III Rok::Claude::<przedmiot>::<temat>`, np. `III Rok::Claude::Patomorfologia::Kolokwium 2::80-20`.
+
+### Jak sprawdzać kompletność po przeróbce
+`nowa/linecheck.py 06 07 …` porównuje każdą linię starej notatki (`src_n0X.txt`) z nową wersją i wypisuje linie, których słowa w >20% nie występują w nowej. Zostają zwykle tylko nagłówki i parafrazy – resztę trzeba przejrzeć ręcznie. Tak znaleziono np. brakujące „E7 → uwolnienie E2F → faza S”.
+
+### Wygląd (aktualny styl)
+- Stonowana paleta (zmienne CSS z `light-dark()`): tło `#f7f6f3`, tekst `#2b2d31`, akcent główny szaroniebieski `#3f5566`, akcent ciepły „cegła” `#9a6450`, zieleń `#4f7a63`. Tryb ciemny dopasowany.
+- Fonty: **Atkinson Hyperlegible** (tekst – zaprojektowany pod czytelność), **Source Serif 4** (nagłówki). Tekst 17 px, interlinia ~1,65.
+- Zawsze testować na telefonie (390 px): długie słowa w kartach (`hyphens:auto`), tabele w przewijanym `.tw`, żadnych elementów `white-space:nowrap` z długim tekstem.
+
+---
+
+## 4. Testowanie
+
+- Playwright (Python) z podmienionymi odpowiedziami Supabase (`page.route('**/rpc/*', …)`) – testy logowania/zapisu bez prawdziwego serwera. Środowisko Claude'a często nie ma dostępu do supabase.co, za to GitHub działa.
+- Strona z `file://` nie wczyta `data.json` (fetch) – testować przez `python3 -m http.server` z katalogu repo.
+- Przy screenshotach po przewinięciu: `scrollIntoView({behavior:'instant'})` (strona ma płynne przewijanie).
+- Po pushu odczekać ~40 s i sprawdzić produkcję (`web_fetch_vercel_url`).
+- Push przez proxy: `git -c push.negotiate=true push origin main`; tagi przez proxy nie przechodzą.
+
+---
+
+## 5. Pomysły na rozwój huba (żeby całość była spójna i fajna)
+
+### Najpierw porządki (przed dodaniem 2. przedmiotu)
+1. **Lista przedmiotów z danych** – `subjects.json` (nazwa, ścieżka, opis, liczba pytań, tag np. „Kolokwium 2”, data zaliczenia), a hub renderuje karty z tego pliku. Dodanie przedmiotu = folder + wpis.
+2. **Wspólny szablon przedmiotu** – wydzielić z `template.html` część ogólną (pasek, tryby, logowanie, motyw) do `/shared/` (CSS + JS), żeby każdy przedmiot wyglądał i działał tak samo.
+3. **Klucze localStorage z przestrzenią nazw per przedmiot** – teraz quiz zapisuje `patq_*`. Dla kolejnych: `stk:<przedmiot>:…` + migracja starych kluczy; ogólne `stk-token/stk-user` (z odczytem starych `pato-*`).
+4. **Jeden generator** – build wszystkich przedmiotów jednym poleceniem, ewentualnie GitHub Action, która buduje przy pushu.
+
+### Nauka
+5. **Powtórki rozłożone w czasie (SRS) w quizie** – błędne pytania wracają po 1, 3, 7 dniach; licznik „na dziś do powtórki” na stronie głównej.
+6. **Tryb „próbne kolokwium”** – losowe N pytań z wybranych działów, limit czasu, wynik na koniec jak na prawdziwym zaliczeniu.
+7. **Fiszki na stronie** – karty z notatek/80-20 z odwracaniem, oraz przycisk „eksportuj do Anki (.txt)” z poprawną nazwą talii.
+8. **Słabe tematy** – statystyka per dział/temat („najwięcej błędów: nowotwory jajnika”) z linkiem prosto do odpowiedniego rozdziału notatki.
+9. **Link z pytania do notatki** – w wyjaśnieniu quizu przycisk „przeczytaj w notatce” (kotwica do kroku `#nw07-c4-k5`).
+10. **Zaznaczanie i własne notatki** – podkreślanie fragmentów i dopiski użytkownika, zapisywane na koncie.
+11. **Zgłoś błąd w pytaniu** – prosty przycisk zapisujący zgłoszenie (tabela w Supabase), żeby poprawiać klucz.
+
+### Hub / panel
+12. **Pulpit postępu** na stronie głównej: postęp każdego przedmiotu (pasek), seria dni nauki, ostatnio otwierana notatka („wróć tam, gdzie skończyłeś”).
+13. **Kalendarz zaliczeń** – daty kolokwiów/egzaminów z odliczaniem, plan „ile pytań dziennie, żeby zdążyć”. Z możliwością wpisania, w które dni jest czas na naukę.
+14. **Globalna wyszukiwarka** po wszystkich przedmiotach (notatki + pytania).
+15. **Przełącznik motywu** (jasny/ciemny/auto) i rozmiaru tekstu, zapamiętywany na koncie.
+
+### Konto i technika
+16. **Zmiana hasła** (RPC `app_change_password`) i ewentualnie usunięcie konta.
+17. **Rozdzielenie postępu per przedmiot w bazie** (`app_progress` jako wiersz na przedmiot zamiast jednego dużego jsonb) – mniejsze zapisy, brak nadpisywania.
+18. **PWA / offline** – manifest + service worker: hub jako „aplikacja” na telefonie, notatki dostępne bez internetu.
+19. **Druk / PDF** – czysty widok do druku dla każdej notatki.
+20. **Powiększanie zdjęć** (lightbox) i lepsze podpisy obrazów.
+21. **Dostępność** – kontrasty sprawdzone w obu motywach, nawigacja klawiaturą w quizie (już jest: 1–8, Enter, strzałki), etykiety ARIA.
+22. Opcjonalnie: **grupy/znajomi** – wspólne zestawy pytań albo tablica wyników dla grupy z roku.

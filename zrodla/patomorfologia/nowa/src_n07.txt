@@ -1,0 +1,270 @@
+id="n07" data-title="07 Pierś">
+# Patologia piersi – notatka
+Notatka obejmuje zagadnienia: 1. Rak piersi, 2. Guz liściasty piersi oraz seminarium Zmiany niezłośliwe piersi. Treści ze slajdów są przepisane w całości, z wartościami bez zmian. Prezentacja nie obejmuje raka piersi, dlatego ten temat i dodatki oznaczone [uzupełnienie] opracowano zwięźle na podstawie źródeł podanych na końcu.
+## Budowa prawidłowa gruczołu piersiowego
+- Jednostka czynnościowa: TDLU (terminal duct lobular unit) – przewód końcowy + zrazik z pęcherzykami (acini). [uzupełnienie]
+- Dwie warstwy komórek w przewodach i zrazikach [uzupełnienie]:- wewnętrzna – komórki nabłonkowe (luminalne) – ER+ (slajd: barwienie ER w jądrach komórek nabłonka),
+- zewnętrzna – komórki mioepitelialne – p63+ (slajd: barwienie p63 w jądrach warstwy zewnętrznej).
+- Wokół – błona podstawna i podścielisko (wewnątrzzrazikowe luźne, międzyzrazikowe gęste).
+[IMG img/299c8254-ea87.jpg | Zrazik gruczołu piersiowego]Zrazik gruczołu piersiowego (HE): pęcherzyki w luźnym podścielisku wewnątrzzrazikowym (slajd).
+[IMG img/ce737a1e-7551.jpg | p63 w gruczole piersiowym]p63: brązowe jądra w zewnętrznej warstwie – komórki mioepitelialne (slajd).
+[IMG img/891b3d9c-3486.jpg | ER w gruczole piersiowym]ER: brązowe jądra komórek nabłonka luminalnego (slajd).
+Dlaczego to ważne: obecność warstwy mioepitelialnej (p63+) = zmiana łagodna lub rak in situ; brak warstwy mioepitelialnej wokół gruczołów = rak inwazyjny. [uzupełnienie]
+Mnemotechnika: „p63 = obwódka, ER = środek”.
+## Seminarium: zmiany niezłośliwe piersi
+Podział (slajd) – 3 grupy:
+- Zmiany włóknisto-torbielowate (laesiones fibroso-cysticae).
+- Zmiany rozplemowe (laesiones proliferativae): bez atypii i z atypią.
+- Guzy stromalne.
+Ryzyko rozwoju raka piersi (slajd):
+Zmiana | Ryzyko raka piersi | 
+Zmiany torbielowato-włókniste | nie wzrasta | 
+Zmiany rozplemowe bez atypii | 1,5–2× | 
+Zmiany rozplemowe z atypią | 4–5× | 
+### 1. Zmiany włóknisto-torbielowate (laesiones fibroso-cysticae)
+Klinika (slajd):
+- 20–40 r.ż. i przed menopauzą,
+- wyczuwalny guzek lub kilka guzków,
+- często zmiany wieloogniskowe i/lub obustronne,
+- nie zwiększają ryzyka rozwoju raka.
+Składowe (slajd) – 3 elementy:
+- Torbiele, często z metaplazją apokrynową (cystes, metaplasia apocrinalis).
+- Włóknienie (fibrosis).
+- Gruczolistość prosta (adenosis simplex).
+Torbiele (slajd):
+- zawartość: płyn półprzejrzysty → mętny; w zawartości mikrozwapnienia,
+- wyścielone spłaszczonym, zanikowym nabłonkiem lub nabłonkiem z cechami metaplazji apokrynowej.
+Patogeneza włóknienia (slajd): pęknięcie torbieli → zawartość przedostaje się do podścieliska → odczynowy przewlekły proces zapalny → fibrosis.
+[IMG img/f6f10c4e-e76e.jpg | Zmiany włóknisto-torbielowate]Zmiany włóknisto-torbielowate: liczne torbiele wśród włóknistego podścieliska (slajd).
+Gruczolistość prosta (adenosis simplex) (slajd):
+- adenosis = zwiększenie liczby TDLU (pęcherzyków) w zraziku,
+- fizjologiczna w ciąży – zmiany rozlane,
+- w zmianach włóknisto-torbielowatych – zmiany ogniskowe,
+- w świetle czasem mikrozwapnienia.
+[uzupełnienie] Metaplazja apokrynowa = komórki z obfitą, różową, ziarnistą cytoplazmą i „nosami” na szczycie (jak gruczoły apokrynowe skóry). Zmiany włóknisto-torbielowate wynikają z cyklicznych wpływów hormonalnych (estrogeny) – stąd wiek rozrodczy i zmienność w cyklu. Mikrozwapnienia w mammografii mogą imitować raka, więc wymagają biopsji.
+### 2. Zmiany rozplemowe bez atypii (laesiones proliferativae sine atypia)
+Klinika (slajd):
+- 20–40 r.ż. i przed menopauzą,
+- wyczuwalny guzek lub kilka guzków,
+- zmiany często wieloogniskowe i/lub obustronne,
+- 1,5–2× ↑ ryzyka rozwoju raka piersi.
+Definicja (slajd): proliferacja nabłonka przewodów i/lub podścieliska, bez cech atypii.
+4 jednostki (slajd):
+- Rozrost nabłonka bez cech atypii (hyperplasia epithelii sine atypia).
+- Gruczolistość włókniejąca (adenosis sclerosans).
+- Gwiaździsta blizna (radial scar).
+- Brodawczaki (papillomata).
+Hyperplasia epithelii sine atypia (slajd):
+- 2 lokalizacje: przewodów (ductalis) i zrazików (lobularis),
+- definicja: obecność więcej niż dwóch warstw komórek w przewodzie i/lub zraziku,
+- przyczyna: ↑ proliferacja lub zaburzona apoptoza,
+- postać łagodna – kilka warstw komórek w przewodzie,
+- hyperplasia florida – komórki wypełniają niemal całe światło przewodu.
+[uzupełnienie] Adenosis sclerosans = gruczolistość + włóknienie, które ściska i zniekształca gruczoły. Może imitować raka (twardy guzek, zniekształcone cewki), ale zachowana jest warstwa mioepitelialna (p63+).
+Gwiaździsta blizna (radial scar) / włókniejąca gwiaździsta zmiana (laesio radiata sclerosans) (slajd):
+- 40–60 r.ż.
+- Gwiaździsty kształt.
+- Rozmiar (zwykle) mikro.
+- Zmiana złożona = rozrosty nabłonka + gruczolistość + włóknienie + torbiele.
+- Zmiany towarzyszące: adenosis sclerosans, brodawczaki.
+[uzupełnienie] Gwiaździsty kształt w mammografii imituje raka – różnicowanie z rakiem cewkowym (tubular carcinoma), w którym brak komórek mioepitelialnych.
+Brodawczaki (papillomata) – porównanie (slajd):
+Cecha | Z małych przewodów (small duct papillomas) | Z dużych przewodów (large duct papillomas) | 
+Wiek | – | 4.–5. dekada życia | 
+Liczba | częste, wieloogniskowe | pojedyncza zmiana | 
+Wielkość / położenie | obwodowo, w małych przewodach | zwykle < 1 cm, tuż pod brodawką → zniekształcenie brodawki | 
+Objawy | – | wydzielina z brodawki: surowicza, surowiczo-krwista, krwista; guzek wyczuwalny pod brodawką | 
+Histologia | brodawkowate struktury: podścielisko łącznotkankowe pokryte 2 warstwami komórek (mioepitelialne i nabłonkowe) | to samo: podścielisko pokryte 2 warstwami komórek | 
+Współistnienie | mikrozwapnienia, metaplazja apokrynowa, zmiany rozplemowe (hyperplasia epithelii) | – | 
+[IMG img/7b96bc53-e0da.jpg | Brodawczak z małego przewodu]Brodawczak z małego przewodu – niewielka brodawkowata zmiana w przewodzie (slajd).
+[IMG img/2809dbbb-8966.jpg | Brodawczak z dużego przewodu]Brodawczak z dużego przewodu – duży, rozgałęziony brodawkowaty twór w poszerzonym przewodzie (slajd).
+[IMG img/434ca687-1991.jpg | Brodawczak pod brodawką w obrazowaniu]Brodawczak z dużego przewodu tuż pod brodawką w badaniu obrazowym (strzałka; slajd).
+[uzupełnienie] Krwista wydzielina z brodawki u kobiety w średnim wieku: najczęstszą przyczyną jest brodawczak śródprzewodowy, ale zawsze trzeba wykluczyć raka brodawkowatego (w raku brak warstwy mioepitelialnej).
+### 3. Zmiany rozplemowe z atypią (laesiones proliferativae cum atypia)
+Hyperplasia epithelii cum atypia (slajd) – 2 postaci:
+- ADH – hyperplasia ductalis atypica (atypical ductal hyperplasia),
+- ALH – hyperplasia lobularis atypica (atypical lobular hyperplasia).
+Ryzyko raka: 4–5× (slajd).
+[uzupełnienie]
+- ADH – jednorodne, atypowe komórki wypełniają częściowo przewód; przypomina DCIS niskiego stopnia, ale jest mała (umownie ≤ 2 mm lub ≤ 2 przewody).
+- ALH – jednorodne, „pływające” (niespójne) komórki wypełniają częściowo zrazik; przy zajęciu > 50% zrazika = LCIS.
+### Immunohistochemia zmian niezłośliwych [uzupełnienie]
+Marker | Rozrost bez atypii (UDH) | ADH / DCIS niskiego stopnia | ALH / LCIS | 
+CK5/6 (cytokeratyny podstawne) | mozaikowo + (mieszanina komórek) | – (klon jednorodny) | – | 
+ER | niejednorodnie + | silnie, jednorodnie + | silnie + | 
+E-kadheryna | + (błonowo) | + (błonowo) | – (utrata) | 
+p63 / kalponina (mioepitelium) | obecne | obecne wokół przewodu | obecne | 
+Ważne różnicowanie: adenosis sclerosans, radial scar, brodawczak zachowują komórki mioepitelialne (p63+, kalponina+, SMMHC+), a rak inwazyjny ich nie ma.
+Patogeneza w skrócie: cykliczne estrogeny → proliferacja nabłonka TDLU → (a) torbiele, gruczolistość, włóknienie = zmiany włóknisto-torbielowate (bez ryzyka) → (b) wielowarstwowy rozrost bez atypii (1,5–2×) → (c) klon jednorodny z atypią = ADH/ALH (4–5×) → rak in situ (DCIS/LCIS) → rak inwazyjny.
+Mnemotechniki:
+- Ryzyko „0 – 2 – 5”: torbielowato-włókniste – nie rośnie; bez atypii – do 2×; z atypią – do 5×.
+- Składowe LFC = „TWG”: Torbiele, Włóknienie, Gruczolistość.
+- Brodawczak duży = „jeden, pod brodawką, krwawi”; brodawczaki małe = „wiele, obwodowo”.
+- Radial scar = „gwiazda 40–60”.
+- CK5/6 mozaika = rozrost zwykły; CK5/6 – = klon (ADH/DCIS).
+## Guzy stromalne (zagadnienie 2 + seminarium)
+Slajd: 2 guzy – włókniakogruczolak (fibroadenoma) i guz liściasty (tumor phyllodes); oba powstają z tkanki podścieliskowej wewnątrzzrazikowej. Oba są guzami włóknisto-nabłonkowymi: nowotworowe jest podścielisko, a nabłonek jest „wciągnięty” do guza. [uzupełnienie]
+### Włókniakogruczolak (fibroadenoma)
+Klinika (slajd):
+- najczęstszy łagodny guz u kobiet przed 30 r.ż.,
+- najczęściej górny zewnętrzny kwadrant,
+- przesuwalny guzek śr. 3–4 cm; zmiana wielkości w zależności od cyklu miesiączkowego,
+- ↑ ryzyka rozwoju raka, szczególnie gdy współistnieje ze zmianami torbielowato-włóknistymi i/lub rozplemowymi.
+Makro (slajd): szarobiały, dobrze odgraniczony.
+Mikro (slajd): 2 komponenty – włóknista i nabłonkowa. Dwa wzory utkania:
+- wewnątrzkanalikowy (intracanaliculare) – podścielisko uciska i spłaszcza przewody w szczeliny [uzupełnienie],
+- okołokanalikowy (pericanaliculare) – podścielisko otacza okrągłe, otwarte przewody [uzupełnienie].
+[IMG img/7696d46c-3d48.jpg | Włókniakogruczolak – 2 komponenty]Włókniakogruczolak: komponenta włóknista (podścielisko) i nabłonkowa (przewody) (slajd).
+[IMG img/b23eb711-cecc.jpg | Włókniakogruczolak wewnątrzkanalikowy]Wzór wewnątrzkanalikowy – przewody spłaszczone w szczeliny (slajd).
+[IMG img/4a7da5b4-d29c.jpg | Włókniakogruczolak okołokanalikowy]Wzór okołokanalikowy – okrągłe, otwarte przewody otoczone podścieliskiem (slajd).
+[uzupełnienie] Hormonozależny: rośnie w ciąży, zanika (szkliwieje, wapnieje) po menopauzie. Często mutacja MED12. Leczenie: obserwacja lub wyłuszczenie.
+### Guz liściasty (tumor phyllodes)
+Łagodny guz liściasty (slajd):
+- wiek 10–86 r.ż.,
+- duży guz (4–5 cm, a nawet > 20 cm),
+- 2 komponenty: nabłonkowa i stromalna,
+- rzadko wznowy,
+- ma swój odpowiednik złośliwy i miejscowo złośliwy.
+[uzupełnienie] Nazwa pochodzi od „liściastych” wypustek – bogatokomórkowe podścielisko wpukla się do szczelinowatych przestrzeni wyścielonych nabłonkiem. Szczyt zachorowań ok. 45 r.ż. (o ok. 15 lat później niż włókniakogruczolak). Szybki wzrost guza to sygnał alarmowy.
+Podział guzów liściastych wg WHO [uzupełnienie]:
+Cecha | Łagodny | Graniczny (miejscowo złośliwy) | Złośliwy | 
+Komórkowość i atypia podścieliska | minimalna | umiarkowana | znaczna | 
+Przerost podścieliska (stromal overgrowth) | minimalny / brak | umiarkowany | znaczny | 
+Mitozy / 10 HPF | 0–4 | 5–9 | ≥ 10 | 
+Brzegi guza | dobrze odgraniczone, „pchające” | strefa mikroskopowego naciekania | naciekające | 
+Przebieg | wznowy miejscowe | częstsze wznowy | wznowy i przerzuty drogą krwi (płuca, kości), nie do węzłów chłonnych | 
+[uzupełnienie] Leczenie: szerokie wycięcie z marginesem (wznowy wynikają z niedoszczętnego usunięcia); limfadenektomia zwykle niepotrzebna.
+Włókniakogruczolak vs guz liściasty [uzupełnienie, wartości wieku i wielkości ze slajdów]:
+Cecha | Włókniakogruczolak | Guz liściasty | 
+Wiek | przed 30 r.ż. | 10–86 r.ż. (najczęściej ok. 45 lat) | 
+Wielkość | 3–4 cm | 4–5 cm, nawet > 20 cm | 
+Wzrost | wolny, zależny od cyklu | często szybki | 
+Podścielisko | ubogokomórkowe, jednorodne | bogatokomórkowe, liściaste wypustki | 
+Wznowy | praktycznie nie | możliwe (często) | 
+Odpowiednik złośliwy | brak | graniczny i złośliwy guz liściasty | 
+IHC guza liściastego [uzupełnienie]:
+- podścielisko: CD34+ (często traci się w guzach złośliwych), Ki-67 rośnie wraz ze stopniem; cytokeratyny i p63 ujemne w podścielisku,
+- różnicowanie złośliwego guza liściastego z rakiem metaplastycznym: rak ma CK+ i p63+ w komórkach wrzecionowatych, guz liściasty – nie,
+- nabłonek: prawidłowe 2 warstwy (CK+, p63+ w mioepitelium).
+Patogeneza: mutacja w komórkach podścieliska wewnątrzzrazikowego (MED12) → rozrost podścieliska otacza przewody → włókniakogruczolak (podścielisko „spokojne”) albo guz liściasty (podścielisko bogatokomórkowe, wpuklające się liściasto) → kolejne mutacje (TERT, TP53) → atypia, mitozy, przerost podścieliska → guz graniczny / złośliwy → szerzenie drogą krwi jak mięsak.
+Mnemotechniki:
+- „Fibroadenoma = Fajny, Fruwający (przesuwalny) guzek przed 30”.
+- „Phyllodes = Potwór: duży, szybki, liściasty, wraca”.
+- Mitozy w guzie liściastym: „< 5 – łagodny, 5–9 – graniczny, ≥ 10 – złośliwy” (jak w mięśniakomięsaku: 10 = granica złośliwości).
+- Złośliwy guz liściasty = mięsak → krew, nie węzły.
+## 1. Rak piersi [uzupełnienie]
+W skrócie: najczęstszy nowotwór złośliwy u kobiet. Prawie wszystkie raki piersi to raki gruczołowe z nabłonka TDLU. O leczeniu decyduje nie tylko typ histologiczny, ale przede wszystkim profil receptorów (ER, PR, HER2) i Ki-67.
+Czynniki ryzyka:
+- Estrogeny – wczesna pierwsza miesiączka, późna menopauza, brak poródów / późna pierwsza ciąża, brak karmienia piersią, hormonalna terapia zastępcza, otyłość po menopauzie (aromataza w tkance tłuszczowej), alkohol.
+- Genetyka – mutacje BRCA1 (często rak potrójnie ujemny) i BRCA2 (często luminalny), TP53 (zespół Li-Fraumeni), wywiad rodzinny.
+- Zmiany w piersi – rozrost z atypią (4–5×), rak in situ, wcześniejszy rak drugiej piersi.
+- Wiek, napromienianie klatki piersiowej w młodości.
+Patogeneza (typowy rak luminalny): długotrwała ekspozycja na estrogeny → wiele cykli proliferacji nabłonka TDLU → rozrost → rozrost atypowy → rak in situ (komórki rakowe w przewodzie, błona podstawna i mioepitelium zachowane) → przerwanie błony podstawnej → rak inwazyjny → naczynia chłonne → węzły pachowe → krew → kości, płuca, wątroba, mózg.
+Lokalizacja: najczęściej górny zewnętrzny kwadrant (najwięcej tkanki gruczołowej).
+Objawy: twardy, nieprzesuwalny, niebolesny guz o nierównych granicach; wciągnięcie brodawki lub skóry; „skórka pomarańczy” (zablokowanie naczyń chłonnych skóry → obrzęk); powiększone węzły pachowe; w mammografii mikrozwapnienia (często DCIS).
+### Raki in situ
+Cecha | DCIS (rak przewodowy in situ) | LCIS (rak zrazikowy in situ) | 
+Komórki | spójne, tworzą cewki, sita (cribriform), lite pola, często martwica centralna (comedo) | jednorodne, drobne, niespójne, wypełniają i rozpychają zrazik | 
+Mikrozwapnienia | częste (wykrywany w mammografii) | rzadkie (zwykle przypadkowe znalezisko) | 
+Lokalizacja | zwykle jedna pierś, jeden odcinek | często wieloogniskowo i obustronnie | 
+E-kadheryna | + (błonowo) | – (utrata, mutacja CDH1); p120 przechodzi do cytoplazmy | 
+Znaczenie | prekursor raka tego samego miejsca | marker ryzyka obu piersi i prekursor raka zrazikowego | 
+Wokół | mioepitelium zachowane (p63+) | mioepitelium zachowane (p63+) | 
+Choroba Pageta brodawki: komórki DCIS szerzą się przewodami do naskórka brodawki → wypryskowata, sącząca zmiana brodawki; komórki Pageta są CK7+, HER2+, S100– (różnicowanie z czerniakiem). Prawie zawsze towarzyszy jej rak pod spodem.
+### Raki inwazyjne – typy histologiczne
+Typ | Odsetek | Cechy | Rokowanie | 
+Rak inwazyjny bez typu specjalnego (NST, dawniej przewodowy) | ok. 70–80% | gruczoły, pasma, lite pola; odczyn włóknisty (twardy guz, „skirr”) | zależy od stopnia i podtypu | 
+Rak zrazikowy inwazyjny | ok. 10–15% | komórki pojedynczo i w „sznureczkach” (single file), układ wokół przewodów („tarcza strzelnicza”); E-kadheryna –; często obustronny | podobne; nietypowe przerzuty (otrzewna, przewód pokarmowy, jajniki, opony) | 
+Rak cewkowy (tubular) | rzadki | dobrze uformowane cewki, brak mioepitelium | bardzo dobre | 
+Rak śluzowy (mucinous) | rzadki | komórki „pływają” w jeziorach śluzu; starsze kobiety | dobre | 
+Rak metaplastyczny | rzadki | komórki wrzecionowate, płaskie, chrzęstne; zwykle potrójnie ujemny | złe | 
+Rak z cechami rdzeniastego | rzadki | lite pola, duże komórki, naciek limfocytów; BRCA1, potrójnie ujemny | lepsze niż oczekiwane | 
+Stopień złośliwości (Nottingham, G1–G3) – 3 cechy: tworzenie cewek, polimorfizm jąder, liczba mitoz.
+Rak zapalny – postać kliniczna: zaczerwienienie i obrzęk ponad 1/3 skóry piersi; zatory z komórek raka w naczyniach chłonnych skóry; złe rokowanie.
+### Podtypy molekularne (surogaty IHC) i leczenie
+Podtyp | ER / PR | HER2 | Ki-67 | Leczenie celowane | Rokowanie | 
+Luminalny A | + / + (PR wysoki) | – | niski (< 20%) | hormonoterapia (tamoksyfen, inhibitory aromatazy) | najlepsze | 
+Luminalny B HER2– | + / niski lub – | – | wysoki (≥ 20%) | hormonoterapia + chemioterapia | pośrednie | 
+Luminalny B HER2+ | + | + | dowolny | hormonoterapia + anty-HER2 (trastuzumab) + chemioterapia | pośrednie | 
+HER2-dodatni (nieluminalny) | – / – | + (nadekspresja / amplifikacja) | wysoki | trastuzumab + chemioterapia | dawniej złe, obecnie znacznie lepsze | 
+Potrójnie ujemny (TNBC, „bazalny”) | – / – | – | wysoki | chemioterapia, immunoterapia; PARP-inhibitory przy BRCA | najgorsze; młode kobiety, BRCA1 | 
+Ocena HER2: IHC 0 i 1+ = ujemny; 2+ = niejednoznaczny → ISH (FISH) ocenia amplifikację genu; 3+ = dodatni.
+### Szerzenie i rokowanie
+- Drogą chłonną: węzły pachowe (najważniejsze; badany węzeł wartowniczy), przymostkowe, nadobojczykowe.
+- Drogą krwi: kości (najczęściej), płuca, wątroba, mózg; przerzuty mogą pojawić się nawet po wielu latach.
+- Czynniki rokownicze: stan węzłów chłonnych (najważniejszy), wielkość guza, stopień złośliwości G, podtyp (ER, PR, HER2, Ki-67), inwazja naczyń, typ histologiczny.
+### Immunohistochemia raka piersi
+Marker | Zastosowanie | 
+ER, PR | kwalifikacja do hormonoterapii, podtyp luminalny | 
+HER2 | kwalifikacja do leczenia anty-HER2 (trastuzumab) | 
+Ki-67 | proliferacja; luminalny A vs B | 
+E-kadheryna (+ p120) | rak przewodowy/NST (+) vs zrazikowy (–) | 
+p63, kalponina, SMMHC | mioepitelium: obecne = in situ / zmiana łagodna; brak = rak inwazyjny | 
+CK5/6 | rozrost zwykły (mozaika) vs ADH/DCIS (–); dodatni w raku bazalnym | 
+GATA3, mammaglobina | potwierdzenie pochodzenia z piersi w przerzucie | 
+CK7+ / CK20– | typowy profil raka piersi | 
+Mnemotechniki:
+- „GZK = górny zewnętrzny kwadrant” – i rak, i włókniakogruczolak.
+- „Lobular = Luźne komórki = brak kLeju (E-kadheryny)” – komórki w sznureczkach.
+- „BRCA1 = 1 = jedynka bez niczego (potrójnie ujemny)”, BRCA2 = luminalny.
+- „A = Anielski: ER+, Ki-67 niski; B = Bardziej dzieli się (Ki-67 ≥ 20%)”.
+- HER2 2+ → „2 = FISH-u trzeba”.
+- Rokowanie: „węzły przede wszystkim”; przerzuty krwiopochodne: „Kości, Płuca, Wątroba, Mózg = KPWM”.
+### Pod zagadnienie egzaminacyjne: rak piersi [uzupełnienie]
+Epidemiologia:
+- najczęstszy nowotwór złośliwy u kobiet w Polsce i na świecie (ok. 1/4 zachorowań na nowotwory u kobiet); zachoruje ok. 1 na 8 kobiet w ciągu życia,
+- szczyt zachorowań 50–70 lat; w Polsce druga przyczyna zgonów nowotworowych u kobiet (po raku płuca),
+- u mężczyzn ok. 1% raków piersi,
+- dziedziczne (BRCA1/2 i inne) ok. 5–10%.
+Obraz makroskopowy:
+Typ | Makro | 
+Rak NST (przewodowy) | twardy, gwiaździsty, źle odgraniczony, szarobiały guz; na przekroju „skrzypi” pod nożem, żółtawe pasma (elastoza); wciąga skórę i brodawkę | 
+Rak zrazikowy | często bez wyraźnego guza – rozlane stwardnienie, trudny do wyczucia i do uchwycenia w mammografii | 
+Rak z cechami rdzeniastego / potrójnie ujemny | dobrze odgraniczony, miękki, mięsisty, często z martwicą | 
+Rak śluzowy | galaretowaty, błyszczący, dobrze odgraniczony, miękki | 
+DCIS typu comedo | przy ucisku z przewodów wydobywają się czopy martwiczych mas („wyciskanie zaskórników”); mikrozwapnienia | 
+Czynniki prognostyczne vs predykcyjne:
+Czynniki prognostyczne (jak będzie przebiegał rak) | Czynniki predykcyjne (czy zadziała konkretne leczenie) | 
+stan węzłów chłonnych – najważniejszy | ER / PR (≥ 1% komórek = dodatni) → hormonoterapia (tamoksyfen, inhibitory aromatazy) | 
+wielkość guza (pT) | HER2 (IHC 3+ lub ISH+) → trastuzumab, pertuzumab, T-DM1 | 
+przerzuty odległe (M) | HER2-low (IHC 1+ / 2+ bez amplifikacji) → trastuzumab derukstekan | 
+stopień złośliwości G (Nottingham) | germinalne mutacje BRCA1/2 → inhibitory PARP (olaparyb) | 
+typ histologiczny (np. cewkowy, śluzowy – dobre) | PD-L1 w raku potrójnie ujemnym → immunoterapia (pembrolizumab) | 
+inwazja naczyń chłonnych i krwionośnych | mutacja PIK3CA → alpelisyb | 
+Ki-67, podtyp molekularny | testy wielogenowe (Oncotype DX, MammaPrint) → czy potrzebna chemioterapia | 
+wiek (bardzo młode – gorzej) | – | 
+Niektóre czynniki są jednocześnie prognostyczne i predykcyjne (np. ER i HER2).
+## Ściąga: IHC w patologii piersi [uzupełnienie]
+Pytanie diagnostyczne | Marker | Odpowiedź | 
+Zmiana łagodna / in situ czy rak inwazyjny? | p63, kalponina, SMMHC (mioepitelium) | obecne = łagodna / in situ; brak = inwazja | 
+Rozrost zwykły czy ADH/DCIS? | CK5/6 | mozaika = zwykły; ujemny = ADH/DCIS | 
+Przewodowy czy zrazikowy? | E-kadheryna (+ p120) | + = przewodowy/NST; – = zrazikowy | 
+Kwalifikacja do leczenia | ER, PR, HER2, Ki-67 | podtyp molekularny | 
+HER2 2+ | ISH (FISH) | amplifikacja = HER2 dodatni | 
+Przerzut z piersi? | GATA3, mammaglobina, CK7+/CK20– | potwierdza pochodzenie z piersi | 
+Złośliwy guz liściasty czy rak metaplastyczny? | CK, p63 w komórkach wrzecionowatych | ujemne = guz liściasty; dodatnie = rak metaplastyczny | 
+Choroba Pageta czy czerniak? | CK7, HER2 vs S100, SOX10 | CK7+ HER2+ = Paget | 
+## Dopisane z puli pytań [uzupełnienie]
+Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
+### Diagnostyka – samobadanie i mammografia
+- Samobadanie piersi – raz w miesiącu, po miesiączce (ok. 7–10 dzień cyklu), gdy piersi są najmniej obrzęknięte i tkliwe; po menopauzie – stały dzień miesiąca. Fałsz z puli: „samobadanie przed miesiączką”.
+- Mammografia – wykrywa zmiany niewyczuwalne palpacyjnie (niepalpacyjne), np. mikrozwapnienia w DCIS; dlatego jest badaniem skriningowym (w Polsce program dla kobiet ok. 45–74 lat, co 2 lata). Fałsz z puli: „mammografia nie wykrywa zmian niepalpacyjnych”.
+- USG – młode kobiety (gęsty gruczoł), różnicowanie torbiel / guz lity.
+### Czynniki ochronne i ryzyko – doprecyzowanie
+- Liczne porody (zwłaszcza pierwszy przed 30 r.ż.) i długie karmienie piersią działają ochronnie – krótsza ekspozycja na cykliczne estrogeny, dojrzewanie TDLU. Fałsz z puli: „liczne porody zwiększają ryzyko”.
+- Rak trzonu macicy (lub jajnika) w wywiadzie zwiększa ryzyko raka piersi – wspólne tło: hiperestrogenizm (otyłość, terapia estrogenowa), u części wspólne mutacje (BRCA, zespół Lyncha, Cowden – PTEN).
+### Choroba Pageta brodawki – częstość
+- Rzadka – ok. 1–4% raków piersi. Fałsz z puli: „występuje u 50% chorych na raka piersi”.
+- Prawie zawsze towarzyszy jej rak przewodowy pod spodem (DCIS lub inwazyjny); komórki Pageta: CK7+, HER2+, S100– (różnicowanie z czerniakiem).
+## Źródła
+Treści ze slajdów pochodzą z prezentacji „Patologia sutka”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (klasyfikacja WHO guzów piersi, 5. edycja) oraz na poniższych artykułach:
+- St. Gallen 2013 – surogaty podtypów molekularnych (PMC4127612)
+- Luminal A vs B – progi Ki-67 i PR (PMC4095689)
+- Surogaty podtypów wg St. Gallen i WHO 2019 (PMC7490665)
+- Kryteria WHO guza liściastego (PMC11887631)
+- Ocena stopnia guza liściastego (PMC5027876)
+- Guz liściasty – wiek i rozkład stopni (PMC 35414723)
+- LCIS i E-kadheryna (PMC7401835)
+- Rak zrazikowy inwazyjny – przegląd (PMC4310190)
+- DCIS vs LCIS – E-kadheryna i p120 (PMC4069889)
+<section class="note" 

@@ -1,0 +1,516 @@
+id="n06" data-title="06 Układ płciowy żeński">
+# Patologia układu płciowego żeńskiego – notatka
+Notatka obejmuje wszystkie 8 zagadnień i oba tematy seminarium. Treści ze slajdów (cz. I – trzon macicy, cz. II – szyjka macicy) są przepisane z zachowaniem wartości ze slajdów. Sekcje oznaczone [uzupełnienie] to tematy, których w prezentacjach nie ma, przygotowane na podstawie źródeł podanych na końcu.
+## 1. Szyjka macicy
+### Budowa prawidłowa i strefa transformacji
+- Część pochwowa – nabłonek wielowarstwowy płaski; kanał szyjki – nabłonek gruczołowy (walcowaty).
+- Strefa transformacji (T zone) / ectropion – miejsce styku obu nabłonków; tu zachodzi metaplazja płaskonabłonkowa (epidermizacja) i tu powstaje większość zmian przedrakowych.
+- Ovula Nabothi (jajeczka Nabotha) – torbielki zastoinowe gruczołów zamkniętych przez nabłonek płaski w strefie transformacji.
+[IMG img/c4c22ad9-67c7.jpg | Strefa transformacji]Strefa transformacji: epidermizacja i jajeczka Nabotha (slajd, cz. II).
+[IMG img/ccd75ef8-9cc3.jpg | Metaplazja płaskonabłonkowa]Metaplazja: nabłonek gruczołowy kanału stopniowo zastępowany wielowarstwowym płaskim (slajd, cz. II).
+### 1a. Zmiana wewnątrznabłonkowa – CIN / SIL
+Definicja: zmiany cytologiczne i architektoniczne nabłonka, z których w różnym odsetku przypadków może rozwinąć się rak. Zmiana małego stopnia – bardzo małe ryzyko przejścia w raka; dużego stopnia – ryzyko duże. Dawna terminologia: dysplazja i rak przedinwazyjny.
+Cechy cytologiczne (zaburzenia różnicowania i dojrzewania komórek):
+- powiększenie jąder,
+- polimorfizm (kształtu, wielkości i zabarwienia jąder),
+- hiperchromazja jąder,
+- wzrost liczby i zmiana umiejscowienia mitoz (także mitozy patologiczne),
+- zaburzenia architektury nabłonka.
+Terminologia – zestawienie:
+Histopatologia (CIN) | CIN I | CIN II | CIN III | 
+Dawna nazwa | dysplasia gradus minoris | dysplasia gradus mediocris | dysplasia gradus maioris / ca in situ | 
+Cytologia (SIL) | LSIL | HSIL | HSIL | 
+Skorygowana histopatologia (2012) | LSIL | LSIL (p16–) / HSIL (p16+) | HSIL | 
+HSIL obejmuje CIN III i CIN II p16+ (Waxman AG et al., Obstet Gynecol 2012).
+[IMG img/d3869950-07a4.jpg | Norma vs CIN I]Norma vs CIN I: w CIN I atypowe komórki zajmują tylko dolną 1/3 nabłonka, wyżej komórki dojrzewają (slajd, cz. II).
+[IMG img/2c9e3184-402c.jpg | CIN I, CIN II, CIN III]CIN I → CIN II → CIN III: atypowe komórki zajmują coraz większą część grubości nabłonka, aż do całej grubości (slajd, cz. II).
+p16INK4A:
+- transkrypt genu supresorowego CDKN2A; kontroluje przejście G1 → S; inhibitor kinazy CDK4,
+- inaktywacja CDKN2A (hipermetylacja) → aktywacja kompleksu cyklina D/CDK4, fosforylacja pRB → wzrost dynamiki cyklu i fenotyp podatny na nowotwór,
+- z tego samego genu powstaje p14ARF (wiąże MDM2 – stabilizuje TP53),
+- nadekspresja p16 na całej grubości nabłonka w CIN II = rozpoznanie HSIL.
+Losy zmian (slajd): LSIL – regresja 60%, progresja do HSIL 10%; HSIL – regresja 33%, progresja do raka >12%.
+Etapy rozwoju: zmiana przedrakowa (faza wewnątrznabłonkowa, kilka(naście) lat) → rak (faza inwazyjna).
+### HPV (human papillomavirus)
+- Prof. Harald zur Hausen (Heidelberg): związek raka szyjki z HPV (lata 70.), opisał typy 16 i 18, Nobel 2008.
+- 200 typów; w szyjce: HPV HR (wysokiego ryzyka: 16, 18, 31, 33, 45) i HPV LR (niskiego ryzyka).
+- 95% HSIL powstaje w związku z HPV HR; w HSIL dochodzi do integracji genomu wirusa z genomem gospodarza.
+- LSIL – zarówno HPV HR (częściej), jak i HPV LR; HPV LR → kłykciny.
+- Rak rozwinie się tylko u niektórych zakażonych HPV HR: decyduje zakażenie przetrwałe, stan immunologiczny, podatność genetyczna.
+Mechanizm onkogenezy HPV HR:
+- Integracja wirusowego DNA z DNA gospodarza (niestabilność genomu).
+- Nadekspresja onkoprotein E6 i E7.
+- Inaktywacja genów supresorowych TP53 (E6) i RB (E7).
+- Dysregulacja cyklu: proliferacja i zahamowanie apoptozy.
+Czynniki ryzyka główne: liczni partnerzy, partnerzy, którzy mieli liczne partnerki, wcześnie rozpoczęte współżycie, HPV. Potencjalne: palenie papierosów, liczne porody, pigułki antykoncepcyjne, HIV, inne choroby przenoszone drogą płciową (np. HSV-2).
+Patogeneza w skrócie:
+Aktywność seksualna → ekspozycja na HPV → zakażenie komórek strefy transformacji → (większość zakażeń ustępuje) → zakażenie przetrwałe HPV HR (słaba odporność, palenie, podatność genetyczna) → integracja DNA wirusa → E6 niszczy p53, E7 blokuje RB → niekontrolowane podziały + brak apoptozy → LSIL → HSIL (kilka–kilkanaście lat) → przerwanie błony podstawnej → rak inwazyjny → naciek przymacicz i moczowodów → wodonercze → mocznica (główna przyczyna zgonu).
+Utrata RB przez E7 → komórka próbuje się „hamować” → nadekspresja p16 → dlatego p16 jest markerem zakażenia HPV HR.
+### 1b. Rak szyjki macicy (carcinoma colli uteri)
+- Szczyt zachorowań: 45 lat; CIN występuje 10–15 lat wcześniej.
+Typy histologiczne:
+Typ | Odsetek | Podtypy | 
+Rak płaskonabłonkowy (squamous cell carcinoma) | ~85% | keratinizing, non-keratinizing; inne (6), np. basaloid, verrucous; G1–G3 | 
+Gruczolakorak (adenocarcinoma) | 10–25% | endocervical adenocarcinoma, usual type; inne (10), np. mucinous, serous, clear cell | 
+Inne | <1% | rak gruczołowo-płaskonabłonkowy, guzy neuroendokrynne | 
+Zmiana prekursorowa gruczolakoraka: adenocarcinoma in situ (HG-CGIN – high grade cervical glandular intraepithelial neoplasia).
+Patogeneza: dwufazowa (90%): HSIL → ca microinvasivum → ca invasivum; jednofazowa (10%): HSIL → ca invasivum.
+[IMG img/1107e154-e88b.jpg | CIN III vs rak naciekający]Granicą jest błona podstawna: w CIN III nienaruszona, w raku naciekającym przerwana, z naciekiem podścieliska i naczyń (slajd, cz. II).
+Makroskopowo: guz egzofityczny, owrzodzenie, twardy naciek; 25% bez zmian makroskopowych.
+Objawy:
+- małe guzy – bezobjawowe,
+- większe – krwawienia, krwawienia kontaktowe, upławy,
+- naciekające sąsiednie narządy – anuria i mocznica, częstomocz, hematuria, bóle okolicy krzyżowej, przetoka pęcherzowo-pochwowa i odbytniczo-pochwowa, obrzęk kończyn dolnych.
+Szerzenie się: naciekanie sąsiednich tkanek (szyjka, trzon, pochwa, przymacicza); drogą limfatyczną do węzłów chłonnych; drogą krwi rzadko i późno (płuca, wątroba, jama brzuszna, kości).
+[IMG img/37be9f3f-aaa9.jpg | Naciekanie szyjki, trzonu i pochwy]Kierunki szerzenia się raka szyjki: naciekanie szyjki, trzonu i pochwy (slajd, cz. II).
+Stadia FIGO (wg slajdu):
+Stadium | Opis | 
+0 | CIN III | 
+I | rak ograniczony do szyjki; IA – mikroinwazyjny, IB – inwazyjny, > IA2 | 
+IA1 | głębokość < 3,0 mm, rozległość do 7,0 mm | 
+IA2 | głębokość do 5,0 mm, rozległość do 7,0 mm | 
+IB1 / IB2 | zmiana < 4,0 cm / > 4,0 cm | 
+II | rak poza szyjką; IIA – nie nacieka 1/3 dolnej pochwy ani przymacicz (IIA1 < 4 cm, IIA2 > 4 cm); IIB – nacieka przymacicza, nie dochodzi do ściany miednicy | 
+III | IIIA – nacieka 1/3 dolną pochwy; IIIB – nacieka przymacicza i dochodzi do ściany miednicy | 
+IV | IVA – nacieka pęcherz/odbytnicę; IVB – przerzuty odległe | 
+Leczenie:
+Stadium | Leczenie | 
+0, IA1 | konizacja / amputacja szyjki | 
+IA2, IB1, IIA1 | radykalne leczenie chirurgiczne (histerektomia z limfadenektomią miedniczną i okołoaortalną) ± RCTH | 
+IB2, IIA2, IIB, IIIA, IIIB, IVA | radiochemioterapia (RCTH) | 
+IVB | paliatywna chemioterapia | 
+Radioterapia obejmuje brachyterapię i teleterapię.
+Czynniki rokownicze: stopień zaawansowania i stan węzłów chłonnych, wielkość guza, głębokość nacieku, naciek endometrium, inwazja naczyń krwionośnych, typ histologiczny i stopień zróżnicowania.
+Przyczyny zgonu: naciek okolicznych tkanek (moczowody → mocznica), przerzuty odległe.
+### Cytologia szyjki macicy (skrining)
+- G. Papanicolaou: 1928 – możliwość wykrycia raka w wymazie z pochwy; 1943 – monografia z H. Trautem; system Bethesda 1989 (mod. 2001, 2014).
+- Cel: wykrywanie zmian przedrakowych i raka w fazie przedklinicznej; badanie profilaktyczne, tanie, łatwo dostępne.
+- Pobierają: ginekolodzy, położne, pielęgniarki.
+- Program w Polsce: kobiety 25–64 lat, co 3 lata; co roku przy czynnikach ryzyka (HIV, HPV, leki immunosupresyjne).
+- Termin: nie w czasie miesiączki, najlepiej 10.–20. dzień cyklu.
+- Niekorzystne warunki: ciężkie zapalenie, atrofia z degeneracją, połóg, krwawienie, widoczny guz lub owrzodzenie (martwica i komórki zapalne, brak komórek rakowych!).
+- Rozmaz: 50 000–300 000 komórek (330–350 pól widzenia); rozmaz konwencjonalny lub cytologia fazy płynnej (LBC).
+System Bethesda 2014: A – jakość rozmazu; B – ogólna charakterystyka; C – interpretacja/wynik.
+- Nie stwierdza się śródnabłonkowej neoplazji ani raka.
+- Nieprawidłowe komórki nabłonka płaskiego: ASC-US (o nieokreślonym znaczeniu), ASC-H (nie można wykluczyć HSIL), LSIL, HSIL (także z cechami podejrzanymi o inwazję), rak płaskonabłonkowy.
+- Nieprawidłowe komórki gruczołowe: atypowe komórki gruczołowe (NOS), atypowe prawdopodobnie nowotworowe, gruczolakorak endocerwikalny in situ (AIS), gruczolakorak.
+[IMG img/e0b0c9cb-bee6.jpg | Rozmaz cytologiczny – zmiana śródpłaskonabłonkowa]Rozmaz cytologiczny ze slajdu o SIL: powiększone, hiperchromatyczne jądra komórek nabłonka płaskiego (slajd, cz. II).
+[IMG img/6ff73707-3d9b.jpg | Rak płaskonabłonkowy w cytologii]Rak płaskonabłonkowy w rozmazie: polimorficzne komórki, komórki rogowaciejące o pomarańczowej cytoplazmie, tło zapalne (slajd, cz. II).
+Organizacja i kontrola jakości: rozmazy ujemne ocenia diagnosta laboratoryjny (>7000 badań/rok); dodatnie i podejrzane – cytomorfolog medyczny ze specjalizacją, następnie specjalista patomorfolog (kierownik); reskryning.
+- Rozpoznanie błędnie ujemne (killer error): błąd pobrania (4× częściej) lub błąd oceny.
+- Rozpoznanie błędnie dodatnie: nietypowość rozmazu, niedostateczne doświadczenie.
+- Skuteczność skriningu zależy od 2 czynników: sposobu pobrania materiału i oceny rozmazu.
+- Jakość rozmazów a liczba wykrytych zmian (Chosia, Bedner, Domagała, Ginekologia Praktyczna 2002): rozmazy A I – 1,13% wykrytych zmian patologicznych, A II – 0,80%.
+- Badanie cytologiczne pozostaje najlepszym badaniem przesiewowym kiedykolwiek wdrożonym; jego skuteczność wynika ze znajomości zmian przedrakowych, łatwej dostępności i małego obszaru do badania oraz bardzo niskiego kosztu.
+### Immunohistochemia – szyjka macicy [uzupełnienie]
+Marker | Zastosowanie | Wynik / interpretacja | 
+p16 (blokowy) | HSIL vs LSIL/zmiany reaktywne; marker zakażenia HPV HR | silna, ciągła reakcja jądrowo-cytoplazmatyczna na całej grubości (lub ≥ 1/3 dolnej) nabłonka = HSIL; plamista = nieswoista | 
+Ki-67 | ocena proliferacji | w normie tylko warstwa podstawna; w CIN dodatnie komórki w wyższych warstwach | 
+p63, CK5/6 | rak płaskonabłonkowy | dodatnie | 
+p16, CEA, ER, wimentyna | gruczolakorak szyjki (HPV-zależny) vs gruczolakorak endometrioidny trzonu | szyjka: p16 blokowo+, CEA+, ER/PR–, wimentyna–; trzon: p16 plamisto, CEA–, ER/PR+, wimentyna+ | 
+HPV ISH / PCR | potwierdzenie HPV | dodatnie w zmianach HPV-zależnych | 
+Porównanie LSIL vs HSIL [uzupełnienie]:
+Cecha | LSIL (CIN I) | HSIL (CIN II/III) | 
+Zasięg atypii | dolna 1/3 nabłonka | 2/3 lub cała grubość | 
+Koilocyty | liczne (efekt cytopatyczny HPV) | mniej liczne | 
+Mitozy | w warstwie podstawnej | w wyższych warstwach, patologiczne | 
+Typy HPV | HR i LR | prawie wyłącznie HR (>95%) | 
+Stan genomu HPV | episomalny | zintegrowany z DNA gospodarza | 
+p16 | ujemne lub plamiste | blokowo dodatnie | 
+Losy | regresja 60% | regresja 33%, progresja do raka >12% | 
+Mnemotechniki – szyjka macicy:
+- „LSIL – Lekki, HSIL – Hard”; CIN II rozstrzyga p16: p16+ → HSIL, p16– → LSIL.
+- „E6 zjada p53, E7 bije RB” („6 – p53, 7 – RB”): onkoproteiny HPV.
+- „16 i 18 to szesnastki-osiemnastki, czyli najgroźniejsze” – HPV HR: 16, 18, 31, 33, 45.
+- „85 – płaski” – rak płaskonabłonkowy stanowi ~85% raków szyjki (tak samo jak endometrioidny ~85% raków endometrium).
+- „Killer error zaczyna się przy pobraniu” – błąd pobrania jest 4× częstszy niż błąd oceny.
+- Skrining: „25–64 co 3”.
+## 2a. Endometrioza i adenomioza [uzupełnienie]
+- Endometrioza – endometrium (gruczoły + podścielisko) poza macicą. Adenomioza – endometrium w mięśniówce macicy.
+- Patogeneza: główna teoria – wsteczna miesiączka (Sampson); też metaplazja otrzewnej i rozsiew naczyniami.
+- Lokalizacja: najczęściej jajnik (torbiel „czekoladowa” z gęstą brązową krwią), zatoka Douglasa, więzadła maciczno-krzyżowe, otrzewna miednicy.
+- Mikro – rozpoznanie przy 2 z 3: gruczoły endometrialne, podścielisko endometrialne, makrofagi z hemosyderyną.
+- Objawy: bolesne miesiączki, ból miednicy, bolesne współżycie, niepłodność.
+- Ryzyko: endometrioza jajnika może przejść w raka jasnokomórkowego lub endometrioidnego jajnika.
+- IHC: CD10 – podścielisko endometrialne; ER/PR dodatnie; PAX8 – nabłonek gruczołów.
+Patogeneza: wsteczna miesiączka → wszczepienie endometrium na otrzewnej/jajniku → ognisko reaguje na hormony i krwawi co miesiąc → stan zapalny + hemosyderyna → włóknienie i zrosty → ból i zniekształcenie przydatków → niepłodność.
+Cecha | Endometrioza | Adenomioza | 
+Gdzie | poza macicą (jajnik, otrzewna) | w myometrium | 
+Typowy obraz | torbiel czekoladowa, zrosty | powiększona, kulista macica | 
+Główny objaw | ból + niepłodność | obfite, bolesne miesiączki | 
+Mnemotechniki: „Sampson = Strumień wsteczny”; „2 z 3: G-P-H” (Gruczoły, Podścielisko, Hemosyderyna); „CD10 = podścielisko”.
+## 2b. Rozrost endometrium (hyperplasia endometrii)
+Ze slajdu:
+- Objawy kliniczne: nadmierne, nieregularne krwawienia.
+- Progresja do raka: rozrost bez atypii < 3%, rozrost z atypią ~ 23%.
+[uzupełnienie]
+Definicja: proliferacja gruczołów endometrium o nieregularnym kształcie i wielkości, ze zwiększeniem stosunku gruczołów do podścieliska (> 1) w porównaniu z endometrium proliferacyjnym.
+Przyczyna: przewlekła, niezrównoważona stymulacja estrogenowa (bez przeciwwagi progesteronu) – te same czynniki co w raku endometrium typu I: cykle bezowulacyjne (okres okołomenopauzalny, PCOS), otyłość (aromatyzacja androgenów w tkance tłuszczowej), egzogenne estrogeny, tamoksyfen, guzy jajnika produkujące estrogeny (ziarniszczak, otoczkowiak).
+Patogeneza: brak owulacji / otyłość / egzogenne estrogeny → estrogeny bez progesteronu → ciągła proliferacja gruczołów → rozrost bez atypii (odwracalny) → mutacje (PTEN) → klon atypowy = rozrost atypowy/EIN → rak endometrioidny (typ I). Objaw: nieregularne, obfite krwawienia (endometrium złuszcza się nierówno).
+Klasyfikacja:
+WHO 1994 (4 kategorie) | WHO 2014 / 2020 (2 kategorie) | 
+rozrost prosty bez atypii | rozrost bez atypii | 
+rozrost złożony bez atypii | rozrost bez atypii | 
+rozrost prosty z atypią | rozrost atypowy / EIN | 
+rozrost złożony z atypią | rozrost atypowy / EIN | 
+EIN = endometrioid intraepithelial neoplasia; w WHO 2020 jedyna uznana zmiana przedrakowa raka endometrioidnego. Kryteria EIN: zagęszczenie gruczołów (gruczoły > podścielisko), cytologia odmienna od tła, ognisko > 1 mm, wykluczenie zmian imitujących i raka.
+Mikroskopowo:
+- bez atypii – gruczoły torbielowato poszerzone lub stłoczone, ale jądra jak w endometrium proliferacyjnym (owalne, bez jąderek),
+- z atypią – stłoczone gruczoły z utratą polarności, jądra okrągłe, powiększone, pęcherzykowe z wyraźnymi jąderkami.
+Znaczenie kliniczne: w preparacie po histerektomii z powodu rozrostu atypowego współistniejący rak występuje w 25–50% przypadków. Leczenie: bez atypii – progestageny, obserwacja; z atypią – zwykle histerektomia (u kobiet planujących ciążę – progestageny, np. wkładka z lewonorgestrelem, pod ścisłą kontrolą).
+Immunohistochemia:
+Marker | Rozrost bez atypii | Rozrost atypowy / EIN | 
+PTEN | zachowany | utrata (ok. 60–80%) | 
+PAX2 | zachowany | utrata (częsta) | 
+MLH1/PMS2, MSH2/MSH6 | zachowane | możliwa utrata (zespół Lyncha – skrining) | 
+ER/PR | dodatnie | dodatnie | 
+p53 | typ dziki | typ dziki | 
+Porównanie:
+Cecha | Rozrost bez atypii | Rozrost atypowy / EIN | 
+Charakter | odczyn na estrogeny, poliklonalny | zmiana przedrakowa, monoklonalna | 
+Atypia jąder | brak | obecna | 
+Progresja do raka (slajd) | < 3% | ~ 23% | 
+Leczenie | progestageny | histerektomia / progestageny | 
+Mnemotechniki:
+- „3 vs 23” – bez atypii < 3%, z atypią ~ 23% progresji (różnica „dwudziestu”).
+- „Atypia = Alarm” – tylko rozrost atypowy (EIN) jest prawdziwą zmianą przedrakową.
+- „PTEN i PAX2 PAdają w EIN” – w EIN zanika ich ekspresja.
+## 2c. Nowotwory trzonu macicy
+### Nowotwory łagodne [uzupełnienie]
+Mięśniak gładkokomórkowy (leiomyoma, „mięśniak macicy”)
+- Najczęstszy nowotwór u kobiet (do 70–80% kobiet do 50. r.ż.); estrogenozależny – rośnie w ciąży, zanika po menopauzie.
+- Genetyka: mutacje MED12 (najczęstsze), rearanżacje HMGA2; rzadko utrata FH (fumaraza) – zespół HLRCC (mięśniaki + rak nerki).
+- Lokalizacja: podsurowiczówkowe, śródścienne (najczęstsze), podśluzówkowe (najbardziej objawowe – krwawienia).
+- Makro: dobrze odgraniczone, okrągłe, twarde guzy, na przekroju białawe o układzie wirowatym („beczkowatym”).
+- Mikro: przeplatające się pęczki jednakowych komórek wrzecionowatych, jądra cygarowate, brak atypii, nieliczne mitozy, brak martwicy.
+- Zmiany wtórne: szkliwienie, zwyrodnienie śluzowate, wapnienie, martwica czerwona (w ciąży, zawałowa – nie mylić z martwicą nowotworową w LMS).
+- Objawy: obfite krwawienia (niedokrwistość), uczucie ucisku, niepłodność, poronienia.
+- Mięśniak nie przechodzi w mięśniakomięsaka – LMS powstaje de novo.
+Polip endometrialny – uszypułowany lub siedzący rozrost błony śluzowej: gruczoły o nieregularnym kształcie, włóknista podścielisko i grube naczynia o grubych ścianach; przyczyna krwawień (szczególnie po menopauzie, po tamoksyfenie); rzadko ognisko raka w polipie.
+### Nowotwory złośliwe trzonu macicy (seminarium) – przegląd
+- Carcinoma endometrii – najczęstszy nowotwór złośliwy trzonu macicy.
+- Leiomyosarcoma.
+- Sarcoma stromale endometriale.
+- Carcinosarcoma (tumor mixtus mesodermalis).
+- Choriocarcinoma (patrz zagadnienie 4).
+### Rak endometrium (carcinoma endometrii)
+Czynniki ryzyka (slajd):
+- wiek 55–65 r.ż., otyłość, cukrzyca, nadciśnienie,
+- stymulacja estrogenowa: bezpłodność (nieródki), zaburzenia cyklu (cykle bezowulacyjne), egzogenne estrogeny, guzy jajnika produkujące estrogeny (thecoma, granulosa cell tumor).
+Makro: pogrubienie ściany trzonu (naciekanie ściany), egzofityczne masy rosnące do światła macicy. Objawy: długo bezobjawowy; krwawienie (zwłaszcza po menopauzie).
+Typy histologiczne (slajd) – uporządkowane od najlepiej do najgorzej rokujących:
+- Adenocarcinoma endometrioides – 85% raków endometrium.
+- Carcinoma clarocellulare.
+- Carcinoma papillare serosum.
+Adenocarcinoma endometrioides – mikro: cewki gruczołowe różnej wielkości, nieregularnie i ciasno ułożone; brak polaryzacji komórek w cewkach; atypia jąder; skąpe podścielisko.
+Diagnoza: badanie histopatologiczne wyskrobin z jamy macicy. Rokowanie zależy od: stopnia zróżnicowania (G1–G3), głębokości nacieku ściany trzonu, stadium zaawansowania. Leczenie: zabieg operacyjny (usunięcie macicy z przydatkami), radioterapia.
+Stadia zaawansowania i przeżycie 5-letnie (slajd):
+Stadium | Opis | Przeżycie 5-letnie | 
+I | rak ograniczony do trzonu macicy | 90% | 
+II | rak nacieka trzon i szyjkę macicy | 50–30% | 
+III | naciek poza macicą, nie przekracza miednicy mniejszej | III + IV: 20% | 
+IV | przekracza miednicę mniejszą lub nacieka pęcherz moczowy i odbytnicę | III + IV: 20% | 
+Przerzuty późno – do węzłów chłonnych miednicy mniejszej i okołoaortalnych.
+Typ I vs typ II [uzupełnienie]:
+Cecha | Typ I (endometrioidny G1/G2) | Typ II (surowiczy, jasnokomórkowy) | 
+Odsetek | ok. 80–85% | ok. 10–15% | 
+Wiek | okołomenopauzalny | starsze kobiety po menopauzie | 
+Związek z estrogenami | tak (otyłość, cukrzyca) | nie | 
+Tło | rozrost atypowy / EIN | zanik endometrium; prekursor: surowiczy rak śródnabłonkowy (SEIC) | 
+Genetyka | PTEN, PIK3CA, KRAS, CTNNB1, niestabilność mikrosatelitarna (MMR) | TP53 (> 90%), HER2 | 
+Rokowanie | dobre | złe, wczesne szerzenie przez otrzewną | 
+Typ I: otyłość, cukrzyca, nierództwo, cykle bezowulacyjne, guzy jajnika produkujące estrogeny → nadmiar estrogenów → rozrost → rozrost atypowy → rak endometrioidny (dobrze zróżnicowany, ER+).
+Typ II: starsza kobieta, zanik endometrium → mutacja TP53 → surowiczy rak śródnabłonkowy → rak surowiczy (wcześnie szerzy się po otrzewnej, złe rokowanie).
+Immunohistochemia raka endometrium [uzupełnienie]:
+Marker | Endometrioidny | Surowiczy | Jasnokomórkowy | 
+ER / PR | + (silnie) | – / słabo | – | 
+p53 | typ dziki (plamisto) | nieprawidłowy: rozlany + lub całkowicie – | zwykle dziki | 
+p16 | plamisto | blokowo + | zmiennie | 
+Ki-67 | niski–umiarkowany | bardzo wysoki | zmienny | 
+Napsin A, HNF-1β | – | – | + | 
+WT1 | – | – (różnicowanie z surowiczym rakiem jajnika, który jest WT1+) | – | 
+PAX8, CK7 | + | + | + | 
+PTEN | utrata | zachowany | zmiennie | 
+MMR (MLH1, PMS2, MSH2, MSH6) | możliwa utrata | zachowane | rzadko utrata | 
+Klasyfikacja molekularna (WHO 2020) dzieli raki endometrium na 4 grupy: POLE (najlepsze rokowanie), MMRd, NSMP i p53abn (najgorsze); rutynowo bada się p53 + MMR; HER2 oznacza się w raku surowiczym (cel terapii).
+### Leiomyosarcoma corporis uteri (mięśniakomięsak gładkokomórkowy trzonu macicy)
+Klinika (slajd): po menopauzie, 40–60 r.ż.; powstaje de novo w myometrium; tendencja do wznowy po usunięciu; w 50% odległe przerzuty (płuca, OUN); przeżycie 5-letnie 40% (G3: 10–15%).
+Makro: guz naciekający ścianę trzonu; polipowate masy rosnące do światła jamy macicy. [uzupełnienie: zwykle pojedynczy, duży, miękki, „mięsisty”, z ogniskami martwicy i wylewów, słabo odgraniczony]
+Mikro: przeplatające się pasma atypowych komórek różnicujących się w kierunku komórek mięśniowych gładkich. Różnicujemy z leiomyoma na podstawie: atypii komórkowej, liczby mitoz, obecności martwicy.
+Leiomyoma vs leiomyosarcoma – kryteria (slajd; mitozy / 10 HPF):
+Martwica (komórek nowotworowych) | Polimorfizm (atypia) | Mitozy / 10 HPF | Rozpoznanie | 
+brak | brak | < 5 | leiomyoma | 
+brak | brak | 5–19 | leiomyoma ze zwiększonym indeksem mitotycznym | 
+brak | jest | < 10 | leiomyoma atypicum | 
+brak | jest | ≥ 10 | leiomyosarcoma | 
+jest | jest | każdy | leiomyosarcoma | 
+jest | brak | < 10 | guz o niepewnym potencjale złośliwości (STUMP) | 
+Immunohistochemia [uzupełnienie]:
+Marker | Leiomyoma | Leiomyosarcoma | Endometrial stromal sarcoma | 
+SMA, desmina, h-kaldesmon | + | + (może być słabsza) | – lub ogniskowo (SMA) | 
+CD10 | – / ogniskowo | zmiennie | + (rozlanie, LG-ESS) | 
+ER / PR | + | często – / słabo | + (LG-ESS) | 
+p16 | – / plamisto | rozlanie + | zmiennie | 
+p53 | typ dziki | często nieprawidłowy | typ dziki | 
+Ki-67 | niski | wysoki | LG niski / HG wysoki | 
+Cyklina D1, BCOR | – | – | + w HG-ESS | 
+Fumaraza (FH) | utrata w mięśniaku z niedoborem FH (HLRCC) | – | – | 
+### Tumor mixtus mesodermalis (Malignant Mixed Müllerian Tumor, carcinosarcoma)
+Klinika (slajd): po menopauzie; często w wywiadzie radioterapia; objawy jak w carcinoma endometrii; daje przerzuty jako adenocarcinoma.
+Makro: miękkie, polipowate masy guza, często wydostające się z kanału szyjki do pochwy.
+Mikro: wymieszane elementy:
+- CARCINO – niskozróżnicowany rak endometrium G3,
+- SARCOMA – anaplastyczne, wrzecionowate komórki podścieliska z wielokształtnymi jądrami i licznymi mitozami; złośliwe komórki stromalne: mięśniowe (gładkie, prążkowane), chrzęstne, kostne, tkanki tłuszczowej (elementy heterologiczne).
+Rokowanie: jak w carcinoma endometrii zależy od głębokości nacieku ściany trzonu, stopnia zróżnicowania komponentu adenocarcinoma i stadium; guzy bardzo złośliwe, 5-letnie przeżycie 20–30%.
+[uzupełnienie] Obecnie uważany za metaplastyczny rak (oba komponenty monoklonalne, wspólna mutacja TP53) – zaliczany do raków endometrium typu II. IHC: komponent nabłonkowy CK+, EMA+, PAX8+; mięsaka – wimentyna+, CK zwykle –; elementy heterologiczne: myogenina/MyoD1 (mięśnie prążkowane), S100 (chrząstka); p53 nieprawidłowy w obu komponentach.
+### Stromalne guzy endometrialne
+Klinika (slajd): u kobiet po 45 r.ż.; objawy – krwawienia z dróg rodnych.
+Cecha (slajd) | Nodulus stromalis | Sarcoma stromale endometriale gradus minoris (LG-ESS) | Sarcoma stromale endometriale gradus maioris (HG-ESS) | 
+Makro | guzek dobrze odgraniczony w myometrium | guz wolno rosnący, nacieka myometrium, wrasta do naczyń limfatycznych, wieloogniskowy | guz o nierównych granicach, nacieka podścielisko i naczynia | 
+Mikro | skupisko komórek stromalnych w myometrium | < 10 mitoz / 10 HPF | komórki atypowe, liczne mitozy | 
+Przebieg | zmiana łagodna, prognoza doskonała | ok. 50% nawraca po 10–15 latach; daje odległe przerzuty | 50% pacjentek przeżywa 5 lat | 
+Genetyka [uzupełnienie] | JAZF1-SUZ12 | JAZF1-SUZ12 (najczęstsza fuzja) | YWHAE-NUTM2, ZC3H7B-BCOR, BCOR ITD | 
+IHC [uzupełnienie] | CD10+, ER/PR+ | CD10+, ER/PR+, desmina – / ogniskowo | CD10 – / słabo, ER/PR –, cyklina D1+, BCOR+, CD117+ | 
+[uzupełnienie] Komórki przypominają podścielisko endometrium proliferacyjnego, wokół drobnych naczyń (tętniczek spiralnych). Granica nodulus stromalis vs LG-ESS = charakter brzegu guza (gruczołowaty, pchający vs językowaty naciek myometrium i naczyń).
+### Porównanie złośliwych nowotworów trzonu (wartości ze slajdów)
+Nowotwór | Wiek | Kluczowa cecha | Przeżycie 5-letnie | 
+Carcinoma endometrii | 55–65 lat | estrogenozależność, 85% endometrioidny | I: 90%, II: 50–30%, III+IV: 20% | 
+Leiomyosarcoma | 40–60 lat | de novo, w 50% przerzuty (płuca, OUN) | 40% (G3: 10–15%) | 
+Carcinosarcoma | po menopauzie | rak + mięsak, często po radioterapii | 20–30% | 
+LG-ESS | po 45 r.ż. | < 10 mitoz/10 HPF, nawroty po 10–15 latach | brak wartości na slajdzie | 
+HG-ESS | po 45 r.ż. | atypia, liczne mitozy | 50% | 
+Mnemotechniki – trzon macicy:
+- Rak endometrium – „FAT-D”: otyłość (Fat), nadciśnienie (Arterial hypertension), Tamoksyfen/estrogeny, cukrzyca (Diabetes) + nieródki, późna menopauza.
+- „Typ I – Instrukcja estrogenowa, Typ II – Inny, bez estrogenów, z p53”.
+- Klasyfikacja molekularna „POLE → MMR → p53 → reszta” – od najlepszego rokowania (POLE) do najgorszego (p53abn); NSMP pośrodku.
+- LMS – „MAM”: Martwica, Atypia, Mitozy – 3 kryteria odróżniające od mięśniaka.
+- „Mięśniak nie dojrzewa w mięsaka” – LMS powstaje de novo.
+- Carcinosarcoma = „karcynoma + sarkoma”, rokowanie „20–30”.
+- ESS – „CD10 = niski stopień, Cyklina D1 = duży stopień”.
+- Mięśnie barwi „DeSMA-H”: Desmina, SMA, h-kaldesmon.
+## 3. Zaśniad groniasty (mola hydatidosa) [uzupełnienie]
+- Istota: nieprawidłowa ciąża z nadmiarem ojcowskiego DNA → kosmki puchną jak winogrona, trofoblast się rozrasta.
+- Objawy: krwawienie w I trymestrze, macica za duża do wieku ciąży, bardzo wysokie β-hCG, nasilone wymioty; USG – obraz „burzy śnieżnej”.
+- Leczenie: wyłyżeczkowanie + kontrola β-hCG do normy (utrzymujące się β-hCG = przetrwała choroba → chemioterapia).
+- Zaśniad inwazyjny: kosmki zaśniadowe wrastają w mięśniówkę macicy.
+Patogeneza: zapłodnienie z nadmiarem DNA ojca (jajo bez DNA matki lub 2 plemniki) → geny ojcowskie napędzają trofoblast → rozrost trofoblastu + obrzęk kosmków → dużo hCG → wymioty, duża macica → część przypadków: zaśniad inwazyjny lub kosmówczak.
+Cecha | Zaśniad całkowity | Zaśniad częściowy | 
+Kariotyp | 46,XX (DNA tylko ojca) | 69,XXY (triploidia: 2× ojciec + 1× matka) | 
+Płód | brak | części płodu | 
+Kosmki | wszystkie obrzęknięte | część obrzęknięta, część prawidłowa | 
+Rozrost trofoblastu | rozlany | ogniskowy | 
+p57 (IHC) | ujemny | dodatni | 
+Ryzyko przetrwałej choroby | 15–20% | < 5% | 
+Ryzyko kosmówczaka | 2–3% | bardzo rzadko | 
+IHC: p57 jest kodowany tylko przez gen matczyny, więc brak DNA matki (zaśniad całkowity) daje brak p57.
+Mnemotechniki: „Całkowity = Cały od ojca”; „Częściowy = trzy komplety (69)”; „p57 = p-Mama”.
+## 4. Kosmówczak złośliwy (choriocarcinoma) [uzupełnienie]
+Na slajdzie (cz. I) wymieniony wśród nowotworów złośliwych trzonu macicy.
+- Pochodzenie: po zaśniadzie całkowitym (ok. 50%), po poronieniu, rzadziej po prawidłowej ciąży.
+- Mikro: atypowy cytotrofoblast + syncytiotrofoblast, rozległe krwotoki i martwica, BRAK KOSMKÓW.
+- Szerzenie: wcześnie drogą krwi – płuca (najczęściej), pochwa, mózg, wątroba.
+- Marker: bardzo wysokie β-hCG w surowicy.
+- Leczenie: chemioterapia (metotreksat) – bardzo skuteczna, wyleczalność wysoka.
+- IHC: β-hCG (syncytiotrofoblast), GATA3, cytokeratyny, Ki-67 bardzo wysoki.
+Patogeneza: ciąża (najczęściej zaśniad całkowity) → złośliwa przemiana trofoblastu → trofoblast z natury wnika w naczynia → krwotoki, martwica i wczesne przerzuty drogą krwi (płuca → krwioplucie) → trofoblast produkuje hCG → bardzo wysokie β-hCG (marker leczenia).
+Cecha | Zaśniad inwazyjny | Kosmówczak | 
+Kosmki | są | brak | 
+Utkanie | kosmki w mięśniówce | cyto- + syncytiotrofoblast, krwotoki | 
+Przerzuty | rzadko, nieliczne | wcześnie, drogą krwi (płuca) | 
+β-hCG | wysokie | bardzo wysokie | 
+Mnemotechniki: „Kosmówczak – bez kosmków”; „Chorio = Krew i Płuca”.
+### Pod zagadnienie egzaminacyjne: ciążowa choroba trofoblastyczna (GTD) [uzupełnienie]
+Epidemiologia:
+- zaśniad groniasty: ok. 1 na 1000 ciąż w Europie i Ameryce Północnej, kilkakrotnie częściej w Azji Południowo-Wschodniej,
+- kosmówczak: rzadki, ok. 1 na 20 000–40 000 ciąż; ok. połowa po zaśniadzie całkowitym.
+Etiologia: nieprawidłowe zapłodnienie z nadmiarem materiału genetycznego ojca (zaśniady) i złośliwa przemiana trofoblastu (nowotwory trofoblastyczne).
+Czynniki ryzyka:
+- wiek matki < 20 lat i > 35–40 lat (największe ryzyko > 40 lat),
+- przebyty zaśniad (ryzyko kolejnego ok. 1–2%),
+- wcześniejsze poronienia,
+- pochodzenie azjatyckie,
+- rzadko rodzinne nawracające zaśniady całkowite (mutacje NLRP7, KHDC3L).
+Klasyfikacja WHO:
+- Zaśniady groniaste: całkowity, częściowy, inwazyjny.
+- Nowotwory trofoblastyczne (GTN):- kosmówczak (choriocarcinoma),
+- guz miejsca łożyskowego (PSTT) – z trofoblastu pośredniego; hPL+, niskie hCG; słabo reaguje na chemioterapię → histerektomia,
+- nabłonkowaty guz trofoblastyczny (ETT) – z trofoblastu typu kosmówkowego; tworzy gniazda imitujące raka płaskonabłonkowego (często w szyjce); p63+.
+- Zmiany nienowotworowe: nadmierna reakcja miejsca łożyskowego, guzek miejsca łożyskowego.
+Obraz makroskopowy:
+Jednostka | Makro | 
+Zaśniad całkowity | jama macicy wypełniona masą przejrzystych pęcherzyków jak winogrona (obrzęknięte kosmki do 1–3 cm); brak płodu | 
+Zaśniad częściowy | część kosmków pęcherzykowata, część prawidłowa; obecne części płodu | 
+Zaśniad inwazyjny | krwotoczne ogniska w mięśniówce z pęcherzykami; możliwe przebicie ściany macicy | 
+Kosmówczak | miękki, krwotoczny guz z martwicą („jak skrzep”), często mały przy dużych przerzutach | 
+PSTT | guz w ścianie macicy, żółtobrązowy, słabo odgraniczony | 
+ETT | guzek lity, żółtawy, często w szyjce lub dolnym odcinku macicy | 
+## 5. Nowotwory jajnika [uzupełnienie]
+Podział wg pochodzenia:
+Grupa | Odsetek | Kto | Najważniejsze przykłady | 
+Nabłonkowe | ok. 65% (większość złośliwych) | kobiety > 50 lat | rak surowiczy, śluzowy, endometrioidny, jasnokomórkowy | 
+Germinalne | ok. 30% | dziewczęta i młode kobiety | potworniak dojrzały (torbiel skórzasta – najczęstszy, łagodny), rozrodczak, guz pęcherzyka żółtkowego | 
+Sznurowo-podścieliskowe | ok. 5–8% | każdy wiek | ziarniszczak (produkuje estrogeny), otoczkowiak, włókniak | 
+Przerzutowe | ok. 5% | – | guz Krukenberga (obustronny, komórki sygnetowate, zwykle z żołądka) | 
+- Nowotwory nabłonkowe mają 3 stopnie: łagodny (gruczolak torbielowaty) → graniczny (atypia bez naciekania) → rak.
+- Najczęstszy rak: surowiczy wysokiego stopnia (HGSC) – powstaje z jajowodu (zmiana prekursorowa STIC), mutacja TP53, często BRCA1/2; wykrywany późno. Marker w surowicy: CA-125.
+- Raki jasnokomórkowy i endometrioidny wiążą się z endometriozą.
+- Ziarniszczak produkuje estrogeny, co prowadzi do rozrostu i raka endometrium (łącznik z czynnikami ryzyka ze slajdu: „guzy jajnika produkujące estrogeny”); mikro – ciałka Call-Exnera, jądra jak „ziarna kawy”.
+- Zespół Meigsa: włókniak jajnika + wodobrzusze + płyn w opłucnej.
+Patogeneza HGSC: mutacja TP53 (często na tle BRCA1/2) w nabłonku strzępków jajowodu → STIC → komórki złuszczają się na jajnik i otrzewną → rak surowiczy → brak objawów we wczesnym okresie → rozpoznanie w III stopniu (wodobrzusze, wszczepy na otrzewnej).
+Ziarniszczak: guz produkuje estrogeny → rozrost endometrium → krwawienia po menopauzie i rak endometrium.
+Immunohistochemia – najważniejsze:
+Nowotwór | Markery dodatnie | Marker w surowicy | 
+Rak surowiczy wysokiego stopnia | WT1, PAX8, p53 nieprawidłowy, p16 | CA-125 | 
+Rak jasnokomórkowy | Napsin A, PAX8; ER–, WT1– | – | 
+Rak endometrioidny | ER/PR, PAX8; WT1– | – | 
+Ziarniszczak | inhibina, kalretynina, FOXL2 | inhibina B | 
+Rozrodczak (dysgerminoma) | OCT3/4, SALL4, CD117 | LDH | 
+Guz pęcherzyka żółtkowego | SALL4, glipikan-3 | AFP | 
+Przerzut z jelita / Krukenberg | CK20, CDX2; CK7 często – | CEA | 
+Mnemotechniki: „WT1 = jajnik/jajowód surowiczy”; „Napsin = jasny”; „Granulosa → estrogeny → gruby endometrium”; „Meigs = Włókniak + 2 × płyn”; markery germinalne: „AFP – żółtko, hCG – chorio, LDH – dysgerminoma”.
+### Pod zagadnienie egzaminacyjne: nowotwory jajnika [uzupełnienie]
+Epidemiologia:
+- rak jajnika to najczęstsza przyczyna zgonu spośród nowotworów ginekologicznych; Polska należy do krajów o wysokiej zachorowalności,
+- szczyt zachorowań 50–70 lat,
+- ok. 70–75% rozpoznaje się w III–IV stadium (brak objawów, brak skutecznego skriningu),
+- ok. 15–20% raków ma podłoże dziedziczne (głównie BRCA1/2).
+Czynniki ryzyka:
+- wiek,
+- duża liczba owulacji (teoria nieustającej owulacji): wczesna pierwsza miesiączka, późna menopauza, brak ciąż (nieródki), niepłodność,
+- mutacje BRCA1 (ryzyko raka jajnika ok. 40–50% w ciągu życia) i BRCA2 (ok. 10–20%),
+- zespół Lyncha (raki endometrioidny i jasnokomórkowy),
+- endometrioza (raki jasnokomórkowy, endometrioidny),
+- hormonalna terapia zastępcza, otyłość.
+- Ochronnie: ciąże, karmienie piersią, antykoncepcja hormonalna (mniej owulacji), podwiązanie lub usunięcie jajowodów.
+Obraz makro i mikro:
+Nowotwór | Makro | Mikro | 
+Rak surowiczy wysokiego stopnia | często obustronny, lity lub lito-torbielowaty, z martwicą i wylewami; brodawki na powierzchni; wszczepy na otrzewnej, nacieczona sieć („omental cake”) | lite pola, brodawki, szczelinowate przestrzenie, duża atypia, liczne mitozy, ciałka piaszczakowate | 
+Rak surowiczy niskiego stopnia / guz graniczny | torbiel z brodawkami na wewnętrznej lub zewnętrznej powierzchni | drobne brodawki, mała atypia; guz graniczny – bez naciekania podścieliska | 
+Nowotwory śluzowe | bardzo duże, wielokomorowe, jednostronne torbiele z gęstym śluzem | komórki walcowate ze śluzem, często komórki kubkowe (typ jelitowy) | 
+Rak endometrioidny | lity lub lito-torbielowaty, często z ogniskami endometriozy | cewki jak w raku endometrium, metaplazja płaskonabłonkowa | 
+Rak jasnokomórkowy | torbiel (często czekoladowa) z guzkami ściennymi | komórki z jasną cytoplazmą (glikogen) i komórki „hobnail” | 
+Guz Brennera | mały, lity, biały, twardy | gniazda komórek typu urotelialnego (jądra „ziarna kawy”) w włóknistym podścielisku | 
+Potworniak dojrzały | torbiel z łojem, włosami, zębami; guzek Rokitansky’ego | tkanki z 3 listów zarodkowych (skóra z przydatkami, chrząstka, glej) | 
+Rozrodczak | lity, mięsisty, szarobiały | duże jasne komórki w gniazdach, limfocyty w przegrodach | 
+Guz pęcherzyka żółtkowego | lity, miękki, z martwicą i krwotokami | ciałka Schillera-Duvala, krople szkliste (AFP) | 
+Ziarniszczak | lity, żółty (lipidy), z wylewami i torbielkami | ciałka Call-Exnera, jądra „ziarna kawy” | 
+Włókniak / otoczkowiak | lity, biały (włókniak) lub żółty (otoczkowiak), twardy | komórki wrzecionowate; w otoczkowiaku z lipidami | 
+Guz Krukenberga | obustronny, lity, powiększone jajniki | komórki sygnetowate w pobudzonym podścielisku | 
+## 6. Zapalenia jajowodu (salpingitis) [uzupełnienie]
+- Zwykle część zapalenia narządów miednicy mniejszej (PID); zakażenie wstępuje z pochwy przez szyjkę i macicę.
+- Przyczyny: Chlamydia trachomatis, Neisseria gonorrhoeae; flora mieszana (po porodzie, poronieniu, wkładce); rzadko gruźlica.
+- Skutki: blizny i zamknięcie jajowodu → niepłodność i ciąża pozamaciczna.
+Patogeneza: Chlamydia / rzezacz w szyjce → zakażenie wstępujące → ostre zapalenie jajowodu (ropa) → gojenie z bliznowaceniem, sklejenie fałdów i zamknięcie strzępków → (a) całkowite zamknięcie = niepłodność, wodniak; (b) częściowe zwężenie i uszkodzenie rzęsek = zarodek utyka w jajowodzie = ciąża pozamaciczna.
+Postać | Obraz mikroskopowy | Wynik | 
+Ostre | naciek z neutrofilów, ropa w świetle | ropniak jajowodu (pyosalpinx), ropień jajowodowo-jajnikowy | 
+Przewlekłe | limfocyty i komórki plazmatyczne, zrosty fałdów, włóknienie | wodniak jajowodu (hydrosalpinx), niepłodność | 
+Gruźlicze | ziarniniaki z martwicą serowatą, komórki Langhansa | niepłodność | 
+Badania dodatkowe: PCR na Chlamydię i rzezacza; Ziehl-Neelsen przy gruźlicy; IHC CD138 uwidacznia komórki plazmatyczne w przewlekłym zapaleniu.
+Mnemotechniki: „Ostre = Obojętnochłonne, Przewlekłe = Plazmocyty”; „Pyo / Hydro / Haemato-salpinx = ropa / woda / krew”.
+## 7. Ciąża pozamaciczna (graviditas extrauterina) [uzupełnienie]
+- Definicja: zagnieżdżenie zarodka poza jamą macicy; ok. 1–2% ciąż.
+- Lokalizacja: jajowód ~95% (najczęściej bańka); rzadko jajnik, jama brzuszna, szyjka.
+- Czynniki ryzyka: przebyte zapalenie jajowodów (PID) – najważniejsze; operacje jajowodów, przebyta ciąża pozamaciczna, endometrioza, palenie. U ok. połowy kobiet nie znajduje się przyczyny.
+- Patomorfologia: w jajowodzie krwiak (haematosalpinx), kosmki kosmówkowe i trofoblast naciekający ścianę – ich obecność potwierdza rozpoznanie.
+- Endometrium: doczesna bez kosmków + objaw Ariasa-Stelli (duże, hiperchromatyczne jądra w gruczołach). Jest to odczyn hormonalny, nie nowotwór.
+- Przebieg: pęknięcie jajowodu (6.–8. tydzień) → krwotok do jamy brzusznej, wstrząs; albo poronienie trąbkowe.
+- Objawy: brak miesiączki + ból podbrzusza + krwawienie z pochwy.
+- IHC: gdy kosmków nie widać, trofoblast uwidacznia się barwieniami hCG, hPL, GATA3, cytokeratyn.
+Patogeneza: przebyte zapalenie / operacja → uszkodzone rzęski i zwężone światło jajowodu → zarodek nie dociera do macicy → implantacja w jajowodzie → trofoblast wnika w cienką ścianę (brak doczesnej) → ściana pęka → krwotok do jamy otrzewnej → wstrząs. W macicy hormony ciąży wywołują doczesną i objaw Ariasa-Stelli.
+Mnemotechniki: „Bańka Bywa najczęściej”; triada „3 × B: Brak miesiączki, Ból, Brudzenie”; „Arias-Stella = alarm, ale nie rak”.
+## 8. Nowotwory sromu [uzupełnienie]
+- Rak płaskonabłonkowy stanowi ok. 90% nowotworów złośliwych sromu; dotyczy głównie starszych kobiet.
+- Powstaje dwiema drogami:- HPV-zależna: HPV HR → HSIL sromu (VIN zwykły) → rak bazaloidny/brodawkowaty (młodsze kobiety).
+- HPV-niezależna: liszaj twardzinowy (przewlekły stan zapalny) → mutacja TP53 → dVIN (VIN zróżnicowany) → rak rogowaciejący (starsze kobiety, gorsze rokowanie).
+- Przerzuty: najpierw do węzłów pachwinowych (najważniejszy czynnik rokowniczy).
+- Kłykciny kończyste – HPV niskiego ryzyka (6, 11), zmiana łagodna.
+Cecha | Rak HPV-zależny | Rak HPV-niezależny | 
+Wiek | młodsze | starsze | 
+Tło | HPV 16/18 | liszaj twardzinowy | 
+Zmiana przedrakowa | HSIL (VIN zwykły) | dVIN | 
+Typ raka | bazaloidny, brodawkowaty | rogowaciejący | 
+p16 | blokowo + | – | 
+p53 | typ dziki | nieprawidłowy | 
+Inne nowotwory sromu:
+Nowotwór | Cecha | IHC | 
+Choroba Pageta sromu | czerwona, sącząca zmiana „jak egzema”; duże jasne komórki w nabłonku | CK7+, CEA+, GATA3+; S100– | 
+Czerniak | drugi co do częstości, złe rokowanie | S100, SOX10, HMB45, Melan-A | 
+Mnemotechniki: „Młoda – wirus, stara – liszaj”; „Wirus → p16, Wiek → p53”; „Paget = CK7, czerniak = S100”.
+## Ściąga: najważniejsze markery IHC w patologii ginekologicznej [uzupełnienie]
+Marker | Co oznacza wynik dodatni | Gdzie używany | 
+p16 (blokowo) | zakażenie HPV HR (E7 → nadekspresja p16) | HSIL szyjki i sromu, rak szyjki, rak sromu HPV-zależny; także rak surowiczy | 
+p53 nieprawidłowy | mutacja TP53 | rak surowiczy endometrium i jajnika (HGSC), STIC, carcinosarcoma, dVIN i rak sromu HPV-niezależny | 
+WT1 | pochodzenie surowicze jajnik/jajowód | HGSC jajnika (+) vs rak surowiczy endometrium (–) | 
+PAX8 | pochodzenie müllerowskie (narząd rodny), też nerka i tarczyca | raki jajnika, endometrium, szyjki; vs międzybłoniak, przerzuty | 
+ER / PR | nowotwór hormonozależny | rak endometrioidny (+), endometrioza, LG-ESS, mięśniak | 
+MLH1, PMS2, MSH2, MSH6 (utrata) | niedobór naprawy DNA (MMRd), zespół Lyncha? | rak endometrium, rak endometrioidny jajnika | 
+PTEN, PAX2 (utrata) | zmiana monoklonalna, przedrakowa | rozrost atypowy / EIN | 
+Napsin A, HNF-1β | rak jasnokomórkowy | jajnik, endometrium | 
+CD10 | podścielisko endometrialne | endometrioza, LG-ESS | 
+Cyklina D1, BCOR | mięsak stromalny wysokiego stopnia | HG-ESS | 
+Desmina, SMA, h-kaldesmon | różnicowanie mięśniowe gładkie | mięśniak, LMS | 
+p57 | obecność matczynego DNA | zaśniad częściowy (+) vs całkowity (–) | 
+β-hCG | syncytiotrofoblast | kosmówczak, zaśniad | 
+hPL | trofoblast pośredni | PSTT | 
+GATA3 | trofoblast; też rak piersi, urotelialny, choroba Pageta | guzy trofoblastyczne, Paget sromu | 
+Inhibina, kalretynina, FOXL2, SF1 | sznur płciowy-podścielisko | ziarniszczak, otoczkowiak, guz Sertolego-Leydiga | 
+OCT3/4, SALL4, CD117 | komórki germinalne | rozrodczak (dysgerminoma) | 
+AFP, glipikan-3 | guz pęcherzyka żółtkowego | jajnik | 
+CK7 / CK20 / CDX2 / SATB2 | pochodzenie nabłonka (CK7+ ginekologiczne; CK20+ CDX2+ jelitowe) | rak śluzowy pierwotny vs przerzut, guz Krukenberga | 
+S100, SOX10, Melan-A, HMB45 | melanocyty | czerniak sromu/pochwy | 
+## Dopisane z puli pytań [uzupełnienie]
+Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
+### Grading FIGO gruczolakoraka endometrium (endometrioidnego)
+Ocenia się odsetek utkania litego (nie liczy się utkania płaskonabłonkowego):
+Stopień | Utkanie lite | 
+G1 | ≤ 5% | 
+G2 | 6–50% | 
+G3 | > 50% | 
+- Znaczna atypia jąder podnosi stopień o 1 (np. G1 → G2).
+- Raki surowiczy i jasnokomórkowy są zawsze traktowane jako G3 (wysoki stopień).
+Mnemotechnika: „5 – 50” – do 5% litego G1, do 50% G2, powyżej G3.
+### Patologiczne krwawienia z macicy – podział PALM-COEIN (FIGO)
+Przyczyny strukturalne – PALM | Przyczyny niestrukturalne – COEIN | 
+Polip | Coagulopathy – koagulopatia | 
+Adenomioza | Ovulatory dysfunction – zaburzenia owulacji | 
+Leiomyoma – mięśniak | Endometrial – przyczyny endometrialne | 
+Malignancy & hyperplasia – rak i rozrost | Iatrogenic – jatrogenne (leki, wkładka) | 
+ | Not yet classified – inne, niesklasyfikowane | 
+Mnemotechnika: PALM = to, co widać w USG/histopatologii (struktura); COEIN = „moneta” – przyczyny czynnościowe, niewidoczne.
+### Potworniak niedojrzały i rozrodczak jajnika
+- Potworniak niedojrzały (teratoma immaturum) – guz germinalny złośliwy, zawiera niedojrzałe tkanki zarodkowe, przede wszystkim neuroepitelium (rozety, cewki nerwowe). Stopień złośliwości zależy od ilości neuroepitelium. Młode kobiety. (Potworniak dojrzały = torbiel skórzasta – łagodny.)
+- Rozrodczak (dysgerminoma) – guz złośliwy, bardzo promienioczuły (dobrze reaguje też na chemioterapię), dobre rokowanie; odpowiednik nasieniaka jądra. Fałsz z puli: „rozrodczak jest łagodny”.
+### Guz Sertolego-Leydiga – maskulinizacja
+- Guz ze sznurów płciowych i podścieliska, wydziela androgeny → maskulinizacja (wirylizacja): zanik miesiączki, hirsutyzm, przerost łechtaczki, obniżenie głosu.
+- Porównanie: ziarniszczak i otoczkowiak → estrogeny (feminizacja, rozrost endometrium); Sertoli-Leydig → androgeny (maskulinizacja).
+### CA-125
+- Marker surowiczy raka jajnika (głównie surowiczego).
+- Najczęstsze zastosowanie: monitorowanie leczenia i wykrywanie wznowy – nie skrining (fałszywie dodatni m.in. w endometriozie, ciąży, zapaleniach otrzewnej, miesiączce; często prawidłowy we wczesnym raku).
+### Guz Krukenberga – cechy
+- Przerzut (najczęściej z żołądka) do jajnika: obustronny, liczne guzki, komórki sygnetowate ze śluzem, wyraźny odczyn desmoplastyczny podścieliska, inwazja naczyń na powierzchni jajnika.
+- Fałsz z puli: „pojedynczy, jednostronny guz”.
+### Endometrioza w bliźnie po cięciu cesarskim
+- Endometrioza powłok brzusznych – ognisko endometrium (gruczoły + podścielisko, CD10+) w bliźnie po cięciu cesarskim; powstaje przez przeniesienie (implantację) endometrium w czasie zabiegu.
+- Zmiana łagodna, estrogenozależna; objaw: bolesny guzek w bliźnie, nasilający się cyklicznie w czasie miesiączki.
+### HPV – białko E6 (uzupełnienie)
+- E6 wiąże i rozkłada p53 oraz aktywuje telomerazę (TERT) → komórka się nie starzeje i dzieli bez końca.
+- E7 wiąże RB → uwolnienie E2F → niekontrolowane wejście w fazę S.
+## Źródła
+Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (klasyfikacja WHO 2020) oraz na poniższych artykułach:
+- Endometrial carcinoma – histologic types and IHC (PMC3913386)
+- Type I vs type II endometrial carcinoma – ER/p53 (PMC6109667)
+- Endometrial precancers, WHO 2020, PTEN/PAX2 (PMC9035046)
+- Atypical hyperplasia/EIN criteria (PMC10968747)
+- Hydatidiform moles – p57 and genotyping (Mod Pathol 2021)
+- Gestational trophoblastic disease review (PMC9978730)
+- Choriocarcinoma – PathologyOutlines
+- Ovarian carcinoma histotypes and IHC panel (PMC8774015)
+- WHO 2020 ovarian tumours update (PMC8476317)
+- ESMO Essentials – gynaecological tumours (2024)
+- Ectopic endometrium: the pathologist's perspective (PMC8540175)
+- Pathology and pathogenesis of adenomyosis (PMC7987203)
+- Ectopic pregnancy – PathologyOutlines
+- Histopathology of tubal ectopic pregnancy (PubMed 2767874)
+- Pathways of VIN and vulvar SCC (PubMed 23190170)
+- Vulvar SCC – p53 and p16 IHC (PMC11609485)
+<section class="note" 
