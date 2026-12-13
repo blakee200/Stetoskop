@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykład nowej notatki – Szyjka macicy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny podręcznik – najpierw logika, potem szczegóły.
+   IDEA: rozdział jak ścieżka – kroki z numerami, między nimi wyraźne „przejścia”.
+   PICTURE: mapa rozdziału na górze (5 kroków) i pasek postępu z boku.
+   COLOUR/TYPE: hematoksylina #3d2c74 i eozyna #c8437e na bieli; Newsreader + Inter.
+   LAYOUT: jedna kolumna do czytania, stały spis kroków po lewej na dużym ekranie. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16121f);--ink:light-dark(#1d1a26,#ece8f4);--mute:light-dark(#5d5870,#a9a2bb);--he:light-dark(#3d2c74,#b8a6f0);--eo:light-dark(#c8437e,#f08bb6);--eo-bg:light-dark(#fcecf3,#3a1d2c);--he-bg:light-dark(#f1eefa,#221c33);--line:light-dark(#e3dfec,#352e46);--side:light-dark(#f7f5fb,#1b1626);--ok:light-dark(#23704d,#86c7a6);--ok-bg:light-dark(#e6f3ec,#1c2a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--he);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.top .in{max-width:1180px;margin:auto}
+.top small{display:block;opacity:.8;font-size:14px;margin-bottom:6px}
+.top h1{font:600 clamp(32px,5vw,48px)/1.05 Newsreader,Georgia,serif;margin:0 0 10px}
+.top p{margin:0;max-width:65ch;color:#ece6ff}
+.note-info{max-width:1180px;margin:16px auto 0;padding:0 max(5vw,16px)}
+.note-info div{background:var(--eo-bg);border-radius:12px;padding:12px 16px;font-size:15px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(20px,4vw,56px);max-width:1180px;margin:auto;padding:0 max(5vw,16px) 80px}
+.toc{position:sticky;top:20px;align-self:start;padding-top:28px;font-size:14px}
+.toc b{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;border-left:3px solid transparent}
+.toc a span{color:var(--eo);font-weight:600}
+.toc a.on{background:var(--he-bg);border-left-color:var(--he)}
+main{max-width:760px;padding-top:12px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+</style>
+<header class="top"><div class="in">
+<small>Przykład nowej notatki · Układ płciowy żeński · Rozdział 1</small>
+<h1>Szyjka macicy: od zakażenia HPV do raka</h1>
+<p>Cały rozdział to jedna historia: zdrowa szyjka → zakażenie HPV → zmiana przedrakowa (CIN / SIL) → rak → jak go wcześnie wykryć. Każdy krok wynika z poprzedniego.</p>
+</div></header>
+<div class="note-info"><div><b>To jest przykład.</b> Treść jest ta sama co w obecnej notatce (wartości ze slajdów bez zmian), zmienił się tylko układ i sposób tłumaczenia. Dopisek o E6 i telomerazie z sekcji „Dopisane z puli pytań” wszedł tu na swoje miejsce. Stara notatka jest w kopii zapasowej.</div></div>
+
+<style>
+.map{margin:28px 0 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:k}
+.map a{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--side);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px;font-size:14px;line-height:1.3}
+.map a b{display:block;color:var(--he);font-size:13px;margin-bottom:2px}
+.map a:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--eo);font-weight:600;z-index:1}
+@media(max-width:640px){.map{grid-template-columns:minmax(0,1fr)}.map a:not(:last-child)::after{content:"↓";right:auto;left:20px;top:auto;bottom:-14px;transform:none}}
+.step{margin-top:56px;scroll-margin-top:20px}
+.shead{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--he);padding-bottom:10px;margin-bottom:6px}
+.snum{flex:none;width:48px;height:48px;border-radius:50%;background:var(--he);color:var(--bg);display:grid;place-items:center;font:600 22px Newsreader,Georgia,serif}
+.shead h2{font:600 clamp(24px,3vw,31px)/1.15 Newsreader,Georgia,serif;margin:0;color:var(--he)}
+.shead small{display:block;color:var(--mute);font:14px Inter,sans-serif;margin-top:2px}
+.q{font:600 18px/1.35 Inter,sans-serif;margin:30px 0 6px;display:flex;gap:10px}
+.q::before{content:attr(data-k);flex:none;font-size:12px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--he-bg);color:var(--he);margin-top:2px}
+p{margin:8px 0}
+ul,ol{padding-left:1.3em;margin:8px 0}li{margin:4px 0}li::marker{color:var(--eo)}
+strong{font-weight:600}
+.why{border-left:4px solid var(--he);background:var(--he-bg);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.why b:first-child{color:var(--he)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+.chain span{background:var(--side);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14.5px}
+.chain i{font-style:normal;color:var(--eo);font-weight:600}
+.chain span.hot{background:var(--eo-bg);border-color:var(--eo)}
+.key{border:2px solid var(--ok);background:var(--ok-bg);border-radius:12px;padding:12px 16px;margin:18px 0}
+.key b:first-child{color:var(--ok)}
+.trap{border:2px solid var(--eo);background:var(--eo-bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.trap b:first-child{color:var(--eo)}
+.trans{margin:44px 0 0;padding:16px 18px;border-radius:14px;background:var(--he);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+:root[data-theme=dark] .trans,.trans{color:light-dark(#fff,#16121f)}
+.trans .arr{grid-row:span 2;font-size:28px;line-height:1}
+.trans b{font-size:13px;opacity:.85;font-weight:600}
+.trans p{margin:0}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+td+td,th+th{border-left:1px solid var(--line)}
+thead th{background:var(--he-bg);color:var(--he)}
+tbody tr:last-child td{border-bottom:0}
+details.more{border:1px dashed var(--line);border-radius:12px;padding:8px 14px;margin:14px 0;background:var(--side)}
+details.more summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
+.recap{margin-top:56px;border-radius:16px;background:var(--side);border:1px solid var(--line);padding:18px 20px}
+.recap h2{font:600 26px Newsreader,Georgia,serif;color:var(--he);margin:0 0 6px}
+.uz{font-size:12px;font-weight:600;color:var(--eo);background:var(--eo-bg);border-radius:6px;padding:0 6px;white-space:nowrap}
+</style>
+<div class="wrap">
+<nav class="toc" aria-label="Kroki rozdziału"><b>Kroki rozdziału</b>
+<a href="#k1"><span>1</span>Zdrowa szyjka</a>
+<a href="#k2"><span>2</span>HPV – przyczyna</a>
+<a href="#k3"><span>3</span>CIN / SIL – przedrak</a>
+<a href="#k4"><span>4</span>Rak szyjki</a>
+<a href="#k5"><span>5</span>Wykrywanie – cytologia</a>
+<a href="#k6"><span>✓</span>Podsumowanie</a>
+</nav>
+<main>
+
+<div class="map" aria-label="Mapa rozdziału">
+<a href="#k1"><b>Krok 1</b>Zdrowa szyjka i strefa transformacji</a>
+<a href="#k2"><b>Krok 2</b>HPV uszkadza komórki</a>
+<a href="#k3"><b>Krok 3</b>Zmiana przedrakowa CIN / SIL</a>
+<a href="#k4"><b>Krok 4</b>Rak przerywa błonę podstawną</a>
+<a href="#k5"><b>Krok 5</b>Cytologia wykrywa to wcześnie</a>
+</div>
+
+<!-- KROK 1 -->
+<section class="step" id="k1">
+<div class="shead"><div class="snum">1</div><div><h2>Zdrowa szyjka i strefa transformacji</h2><small>Gdzie to wszystko się zaczyna</small></div></div>
+
+<p class="q" data-k="CO">Z czego zbudowana jest szyjka?</p>
+<ul>
+<li><strong>Część pochwowa</strong> (tarcza) – nabłonek <strong>wielowarstwowy płaski</strong>.</li>
+<li><strong>Kanał szyjki</strong> – nabłonek <strong>gruczołowy (walcowaty)</strong>.</li>
+<li><strong>Strefa transformacji</strong> (T zone) / ectropion – miejsce, gdzie te dwa nabłonki się stykają.</li>
+</ul>
+
+<p class="q" data-k="DLACZEGO">Dlaczego strefa transformacji jest tak ważna?</p>
+<div class="why"><b>Logika:</b> w strefie transformacji nabłonek gruczołowy stale zamienia się w płaski – to <strong>metaplazja płaskonabłonkowa</strong> (epidermizacja). Komórki, które właśnie się przebudowują i intensywnie dzielą, są najbardziej podatne na zakażenie HPV. Dlatego <strong>tu powstaje większość zmian przedrakowych i raków</strong>.</div>
+<p><strong>Jajeczka Nabotha</strong> (ovula Nabothi) to efekt uboczny tej przebudowy: nabłonek płaski zamyka ujścia gruczołów, wydzielina nie ma odpływu i powstają torbielki zastoinowe. Zmiana niegroźna.</p>
+<figure><img loading="lazy" src="img/c4c22ad9-67c7.jpg" alt="Strefa transformacji"><figcaption>Strefa transformacji: epidermizacja i jajeczka Nabotha (slajd, cz. II).</figcaption></figure>
+<figure><img loading="lazy" src="img/ccd75ef8-9cc3.jpg" alt="Metaplazja płaskonabłonkowa"><figcaption>Metaplazja: nabłonek gruczołowy kanału stopniowo zastępowany wielowarstwowym płaskim (slajd, cz. II).</figcaption></figure>
+<div class="trap"><b>Pułapka z testów:</b> w strefie transformacji zachodzi metaplazja <strong>płaskonabłonkowa</strong> – nie kostna i nie jelitowa.</div>
+
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 2</b><p>Wiemy już, <em>gdzie</em> powstają zmiany – w strefie transformacji. Teraz pytanie: <em>co</em> je wywołuje? Odpowiedź to wirus HPV.</p></div>
+</section>
+
+<!-- KROK 2 -->
+<section class="step" id="k2">
+<div class="shead"><div class="snum">2</div><div><h2>HPV – przyczyna prawie wszystkich zmian</h2><small>Jak wirus zamienia zdrową komórkę w przednowotworową</small></div></div>
+
+<p class="q" data-k="CO">Czym jest HPV i które typy są groźne?</p>
+<ul>
+<li>Ok. <strong>200 typów</strong>. W szyjce dzielimy je na:
+<ul><li><strong>HPV HR</strong> (wysokiego ryzyka): <strong>16, 18, 31, 33, 45</strong> → zmiany przedrakowe i rak,</li>
+<li><strong>HPV LR</strong> (niskiego ryzyka) → kłykciny.</li></ul></li>
+<li><strong>95% HSIL</strong> powstaje w związku z HPV HR. LSIL wywołują i HR (częściej), i LR.</li>
+<li>Związek raka szyjki z HPV odkrył <strong>prof. Harald zur Hausen</strong> (Heidelberg, lata 70.); opisał typy 16 i 18, Nobel 2008.</li>
+</ul>
+
+<p class="q" data-k="DLACZEGO">Jak HPV wywołuje nowotwór? – mechanizm krok po kroku</p>
+<ol>
+<li><strong>Integracja</strong> DNA wirusa z DNA gospodarza → niestabilność genomu.</li>
+<li><strong>Nadekspresja onkoprotein E6 i E7.</strong></li>
+<li><strong>E6</strong> wiąże i niszczy <strong>p53</strong> (i aktywuje <strong>telomerazę</strong> – komórka przestaje się starzeć) <span class="uz">[uzupełnienie]</span>. <strong>E7</strong> wyłącza <strong>RB</strong>.</li>
+<li>Skutek: komórka dzieli się bez kontroli (brak RB) i nie umiera (brak p53) → proliferacja + zahamowanie apoptozy.</li>
+</ol>
+<div class="why"><b>Skąd się bierze p16 – i dlaczego to marker HPV?</b> RB to „hamulec” cyklu. Gdy E7 go wyłącza, komórka próbuje hamować dalej i produkuje dużo <strong>p16</strong> (naturalny inhibitor kinazy CDK4). Hamulec i tak nie działa, ale p16 się gromadzi. Dlatego <strong>silne, ciągłe barwienie p16 = komórka transformowana przez HPV HR</strong>.</div>
+<details class="more"><summary>Szczegóły ze slajdu: gen p16</summary>
+<ul>
+<li>p16INK4A to transkrypt genu supresorowego <strong>CDKN2A</strong>; kontroluje przejście G1 → S; inhibitor kinazy CDK4.</li>
+<li>Inaktywacja CDKN2A (hipermetylacja) → aktywacja kompleksu cyklina D/CDK4, fosforylacja pRB → wzrost dynamiki cyklu i fenotyp podatny na nowotwór.</li>
+<li>Z tego samego genu powstaje <strong>p14ARF</strong> (wiąże MDM2 – stabilizuje TP53).</li>
+</ul></details>
+
+<p class="q" data-k="KTO">Dlaczego rak rozwija się tylko u niektórych zakażonych?</p>
+<p>Większość zakażeń ustępuje samoistnie. Rak rozwija się tylko przy <strong>zakażeniu przetrwałym</strong> HPV HR, a o tym decydują: stan immunologiczny, podatność genetyczna i dodatkowe czynniki.</p>
+<div class="tw"><table><thead><tr><th>Czynniki ryzyka główne</th><th>Czynniki potencjalne</th></tr></thead><tbody>
+<tr><td>liczni partnerzy; partnerzy, którzy mieli liczne partnerki; wcześnie rozpoczęte współżycie; HPV</td><td>palenie papierosów, liczne porody, pigułki antykoncepcyjne, HIV, inne choroby przenoszone drogą płciową (np. HSV-2)</td></tr>
+</tbody></table></div>
+<p><strong>Logika:</strong> czynniki główne zwiększają szansę <em>kontaktu</em> z HPV, a czynniki potencjalne utrudniają jego <em>usunięcie</em> (osłabiona odporność).</p>
+<div class="key"><b>Zapamiętaj:</b> „<strong>E6 zjada p53, E7 bije RB</strong>” (6 – p53, 7 – RB). HPV HR: „16 i 18 – najgroźniejsze”, potem 31, 33, 45.</div>
+
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 3</b><p>Komórka zakażona HPV HR traci hamulce (RB) i ochronę przed błędami (p53). Zaczyna się dzielić nieprawidłowo – ale na razie <em>wewnątrz nabłonka</em>. Taki etap to zmiana przedrakowa: CIN / SIL.</p></div>
+</section>
+
+<!-- KROK 3 -->
+<section class="step" id="k3">
+<div class="shead"><div class="snum">3</div><div><h2>Zmiana przedrakowa – CIN / SIL</h2><small>Atypowe komórki, ale jeszcze nad błoną podstawną</small></div></div>
+
+<p class="q" data-k="CO">Czym jest CIN / SIL?</p>
+<p>To <strong>zmiany cytologiczne i architektoniczne nabłonka</strong>, z których w części przypadków może rozwinąć się rak. Zmiana małego stopnia ma bardzo małe ryzyko przejścia w raka, dużego stopnia – duże. Dawniej: dysplazja i rak przedinwazyjny.</p>
+<p><strong>Po czym poznać atypię (cechy komórek)</strong> – to zaburzenia różnicowania i dojrzewania:</p>
+<ul>
+<li>powiększenie jąder i <strong>hiperchromazja</strong>,</li>
+<li><strong>polimorfizm</strong> jąder (kształt, wielkość, zabarwienie),</li>
+<li>więcej mitoz i mitozy <strong>wyżej</strong> niż w warstwie podstawnej (także patologiczne),</li>
+<li>zaburzenia architektury nabłonka.</li>
+</ul>
+
+<p class="q" data-k="JAK">Jak ocenia się stopień? – według grubości nabłonka</p>
+<div class="why"><b>Logika:</b> zdrowy nabłonek dojrzewa od dołu do góry. Im wyżej sięgają niedojrzałe, atypowe komórki, tym poważniejsza zmiana. Stopień to po prostu „<strong>jaka część grubości nabłonka jest zajęta</strong>”.</div>
+<div class="chain"><span>Norma</span><i>→</i><span>CIN I: dolna 1/3</span><i>→</i><span>CIN II: do 2/3</span><i>→</i><span class="hot">CIN III: cała grubość</span></div>
+<figure><img loading="lazy" src="img/d3869950-07a4.jpg" alt="Norma vs CIN I"><figcaption>Norma vs CIN I: w CIN I atypowe komórki zajmują tylko dolną 1/3 nabłonka, wyżej komórki dojrzewają (slajd, cz. II).</figcaption></figure>
+<figure><img loading="lazy" src="img/2c9e3184-402c.jpg" alt="CIN I, CIN II, CIN III"><figcaption>CIN I → CIN II → CIN III: atypowe komórki zajmują coraz większą część grubości nabłonka, aż do całej grubości (slajd, cz. II).</figcaption></figure>
+
+<p class="q" data-k="NAZWY">Jak się mają do siebie nazwy CIN, SIL i dawne?</p>
+<div class="tw"><table><thead><tr><th></th><th>CIN I</th><th>CIN II</th><th>CIN III</th></tr></thead><tbody>
+<tr><td>Dawna nazwa</td><td>dysplasia gradus minoris</td><td>dysplasia gradus mediocris</td><td>dysplasia gradus maioris / ca in situ</td></tr>
+<tr><td>Cytologia (SIL)</td><td>LSIL</td><td>HSIL</td><td>HSIL</td></tr>
+<tr><td>Skorygowana histopatologia (2012)</td><td>LSIL</td><td>LSIL (p16–) / <strong>HSIL (p16+)</strong></td><td>HSIL</td></tr>
+</tbody></table></div>
+<p>HSIL obejmuje CIN III i CIN II p16+ (Waxman AG et al., Obstet Gynecol 2012). <strong>CIN II rozstrzyga p16</strong> – i to wynika wprost z kroku 2: p16+ znaczy, że HPV naprawdę przejął komórkę.</p>
+
+<p class="q" data-k="PORÓWNANIE">LSIL czy HSIL – czym się różnią?</p>
+<div class="tw"><table><thead><tr><th>Cecha</th><th>LSIL (CIN I)</th><th>HSIL (CIN II/III)</th></tr></thead><tbody>
+<tr><td>Zasięg atypii</td><td>dolna 1/3 nabłonka</td><td>2/3 lub cała grubość</td></tr>
+<tr><td>Koilocyty</td><td>liczne (efekt cytopatyczny HPV)</td><td>mniej liczne</td></tr>
+<tr><td>Mitozy</td><td>w warstwie podstawnej</td><td>w wyższych warstwach, patologiczne</td></tr>
+<tr><td>Typy HPV</td><td>HR i LR</td><td>prawie wyłącznie HR (&gt; 95%)</td></tr>
+<tr><td>Genom HPV</td><td>episomalny (wirus się namnaża)</td><td>zintegrowany z DNA gospodarza</td></tr>
+<tr><td>p16</td><td>ujemne lub plamiste</td><td>blokowo dodatnie</td></tr>
+<tr><td>Losy (slajd)</td><td>regresja 60%, progresja do HSIL 10%</td><td>regresja 33%, progresja do raka &gt; 12%</td></tr>
+</tbody></table></div>
+<div class="why"><b>Dlaczego w LSIL są koilocyty, a w HSIL mniej?</b> W LSIL wirus żyje obok DNA komórki (episomalnie) i się namnaża – stąd efekt cytopatyczny, czyli koilocyty. W HSIL wirus <strong>wbudował się</strong> w DNA gospodarza: mniej namnażania wirusa, za to silna produkcja E6/E7 → prawdziwa transformacja.</div>
+<p><strong>Czas:</strong> faza wewnątrznabłonkowa trwa <strong>kilka(naście) lat</strong> – dlatego skrining ma sens (krok 5).</p>
+<div class="key"><b>Zapamiętaj:</b> „<strong>LSIL – Lekki, HSIL – Hard</strong>”. CIN II: p16+ → HSIL, p16– → LSIL.</div>
+
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 4</b><p>Dopóki atypowe komórki są nad błoną podstawną, to tylko przedrak (nawet CIN III). Gdy <strong>przerwą błonę podstawną</strong> i wejdą w podścielisko, zaczyna się rak.</p></div>
+</section>
+
+<!-- KROK 4 -->
+<section class="step" id="k4">
+<div class="shead"><div class="snum">4</div><div><h2>Rak szyjki macicy (carcinoma colli uteri)</h2><small>Granica: błona podstawna</small></div></div>
+
+<figure><img loading="lazy" src="img/1107e154-e88b.jpg" alt="CIN III vs rak naciekający"><figcaption>Granicą jest błona podstawna: w CIN III nienaruszona, w raku naciekającym przerwana, z naciekiem podścieliska i naczyń (slajd, cz. II).</figcaption></figure>
+
+<p class="q" data-k="KTO">Kogo dotyczy?</p>
+<p>Szczyt zachorowań: <strong>45 lat</strong>. CIN występuje <strong>10–15 lat wcześniej</strong> – to ten sam proces, tylko na wcześniejszym etapie.</p>
+
+<p class="q" data-k="JAKI">Jakie są typy raka – i z którego nabłonka?</p>
+<div class="tw"><table><thead><tr><th>Typ</th><th>Odsetek</th><th>Z czego / podtypy</th></tr></thead><tbody>
+<tr><td><strong>Rak płaskonabłonkowy</strong></td><td><strong>~85%</strong></td><td>z nabłonka płaskiego (przez HSIL); keratinizing, non-keratinizing; inne (6), np. basaloid, verrucous; G1–G3</td></tr>
+<tr><td><strong>Gruczolakorak</strong></td><td>10–25%</td><td>z nabłonka gruczołowego; prekursor: <strong>adenocarcinoma in situ</strong> (HG-CGIN); endocervical adenocarcinoma, usual type; inne (10), np. mucinous, serous, clear cell</td></tr>
+<tr><td>Inne</td><td>&lt; 1%</td><td>rak gruczołowo-płaskonabłonkowy, guzy neuroendokrynne</td></tr>
+</tbody></table></div>
+<div class="why"><b>Logika:</b> dwa nabłonki z kroku 1 dają dwa główne raki. Z płaskiego – rak płaskonabłonkowy, z gruczołowego – gruczolakorak.</div>
+<p><strong>Patogeneza:</strong> dwufazowa (90%): HSIL → rak mikroinwazyjny → rak inwazyjny; jednofazowa (10%): HSIL → od razu rak inwazyjny.</p>
+
+<p class="q" data-k="JAK">Jak wygląda i jakie daje objawy?</p>
+<p><strong>Makroskopowo:</strong> guz egzofityczny, owrzodzenie albo twardy naciek; <strong>25% bez zmian makroskopowych</strong>.</p>
+<div class="chain"><span>mały guz: bez objawów</span><i>→</i><span>większy: krwawienia, krwawienia kontaktowe, upławy</span><i>→</i><span class="hot">naciek narządów obok</span></div>
+<p>Naciek sąsiednich narządów: anuria i mocznica, częstomocz, hematuria, bóle okolicy krzyżowej, przetoki pęcherzowo- i odbytniczo-pochwowe, obrzęk kończyn dolnych.</p>
+
+<p class="q" data-k="DOKĄD">Jak się szerzy i dlaczego chore umierają na mocznicę?</p>
+<ul>
+<li><strong>Naciekanie</strong> sąsiednich tkanek: szyjka, trzon, pochwa, przymacicza.</li>
+<li><strong>Drogą chłonną</strong> do węzłów chłonnych.</li>
+<li><strong>Drogą krwi</strong> rzadko i późno: płuca, wątroba, jama brzuszna, kości.</li>
+</ul>
+<div class="chain"><span>naciek przymacicz</span><i>→</i><span>ucisk moczowodów</span><i>→</i><span>wodonercze</span><i>→</i><span class="hot">mocznica = główna przyczyna zgonu</span></div>
+<figure><img loading="lazy" src="img/37be9f3f-aaa9.jpg" alt="Naciekanie szyjki, trzonu i pochwy"><figcaption>Kierunki szerzenia się raka szyjki: naciekanie szyjki, trzonu i pochwy (slajd, cz. II).</figcaption></figure>
+
+<p class="q" data-k="ILE">Jak bardzo jest zaawansowany? – stadia FIGO (wg slajdu)</p>
+<div class="why"><b>Logika stadiów:</b> 0 – nad błoną podstawną → I – w szyjce → II – poza szyjką, ale blisko → III – dolna 1/3 pochwy lub ściana miednicy → IV – pęcherz, odbytnica, przerzuty.</div>
+<div class="tw"><table><thead><tr><th>Stadium</th><th>Opis</th><th>Leczenie</th></tr></thead><tbody>
+<tr><td>0</td><td>CIN III</td><td rowspan="2">konizacja / amputacja szyjki</td></tr>
+<tr><td>IA1</td><td>rak mikroinwazyjny: głębokość &lt; 3,0 mm, rozległość do 7,0 mm</td></tr>
+<tr><td>IA2</td><td>głębokość do 5,0 mm, rozległość do 7,0 mm</td><td rowspan="3">radykalna operacja (histerektomia z limfadenektomią miedniczną i okołoaortalną) ± RCTH</td></tr>
+<tr><td>IB1</td><td>rak inwazyjny ograniczony do szyjki (&gt; IA2), zmiana &lt; 4,0 cm</td></tr>
+<tr><td>IIA1</td><td>poza szyjką, bez dolnej 1/3 pochwy i przymacicz, &lt; 4 cm</td></tr>
+<tr><td>IB2</td><td>ograniczony do szyjki, &gt; 4,0 cm</td><td rowspan="5">radiochemioterapia (RCTH)</td></tr>
+<tr><td>IIA2</td><td>jak IIA1, &gt; 4 cm</td></tr>
+<tr><td>IIB</td><td>nacieka przymacicza, nie dochodzi do ściany miednicy</td></tr>
+<tr><td>IIIA / IIIB</td><td>IIIA – nacieka 1/3 dolną pochwy; IIIB – nacieka przymacicza i dochodzi do ściany miednicy</td></tr>
+<tr><td>IVA</td><td>nacieka pęcherz / odbytnicę</td></tr>
+<tr><td>IVB</td><td>przerzuty odległe</td><td>paliatywna chemioterapia</td></tr>
+</tbody></table></div>
+<p>Radioterapia obejmuje brachyterapię i teleterapię.</p>
+<p><strong>Czynniki rokownicze:</strong> stopień zaawansowania i stan węzłów chłonnych, wielkość guza, głębokość nacieku, naciek endometrium, inwazja naczyń krwionośnych, typ histologiczny i stopień zróżnicowania.</p>
+<p><strong>Przyczyny zgonu:</strong> naciek okolicznych tkanek (moczowody → mocznica), przerzuty odległe.</p>
+
+<p class="q" data-k="IHC">Jak pomaga immunohistochemia? <span class="uz">[uzupełnienie]</span></p>
+<div class="tw"><table><thead><tr><th>Marker</th><th>Pytanie</th><th>Odpowiedź</th></tr></thead><tbody>
+<tr><td><strong>p16</strong> (blokowy)</td><td>HSIL czy LSIL / zmiana reaktywna? Czy to HPV HR?</td><td>silna, ciągła reakcja na całej grubości (lub ≥ dolnej 1/3) = HSIL; plamista = nieswoista</td></tr>
+<tr><td>Ki-67</td><td>Gdzie dzielą się komórki?</td><td>norma: tylko warstwa podstawna; CIN: dodatnie komórki wyżej</td></tr>
+<tr><td>p63, CK5/6</td><td>Czy to rak płaskonabłonkowy?</td><td>dodatnie</td></tr>
+<tr><td>p16, CEA, ER, wimentyna</td><td>Gruczolakorak szyjki czy endometrioidny z trzonu?</td><td>szyjka: p16 blokowo+, CEA+, ER/PR–, wimentyna–; trzon: p16 plamisto, CEA–, ER/PR+, wimentyna+</td></tr>
+<tr><td>HPV ISH / PCR</td><td>Czy jest HPV?</td><td>dodatnie w zmianach HPV-zależnych</td></tr>
+</tbody></table></div>
+<div class="key"><b>Zapamiętaj:</b> „<strong>85 – płaski</strong>” – rak płaskonabłonkowy to ~85% raków szyjki (tak jak endometrioidny ~85% raków endometrium).</div>
+
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 5</b><p>Od CIN do raka mija 10–15 lat, a CIN nie daje objawów. To idealna sytuacja do skriningu: wystarczy regularnie sprawdzać komórki z szyjki i wyłapać zmianę, zanim przerwie błonę podstawną.</p></div>
+</section>
+
+<!-- KROK 5 -->
+<section class="step" id="k5">
+<div class="shead"><div class="snum">5</div><div><h2>Wykrywanie – cytologia szyjki macicy</h2><small>Jak złapać zmianę, zanim stanie się rakiem</small></div></div>
+
+<p class="q" data-k="PO CO">Po co i dla kogo?</p>
+<ul>
+<li><strong>Cel:</strong> wykryć zmiany przedrakowe i raka w fazie przedklinicznej. Badanie profilaktyczne, tanie, łatwo dostępne.</li>
+<li><strong>Program w Polsce:</strong> kobiety <strong>25–64 lat, co 3 lata</strong>; co roku przy czynnikach ryzyka (HIV, HPV, leki immunosupresyjne).</li>
+<li><strong>Pobierają:</strong> ginekolodzy, położne, pielęgniarki.</li>
+<li><strong>Termin:</strong> nie w czasie miesiączki, najlepiej <strong>10.–20. dzień cyklu</strong>.</li>
+</ul>
+<div class="why"><b>Dlaczego to działa tak dobrze?</b> Znamy zmiany przedrakowe, faza przedrakowa trwa latami, szyjka jest łatwo dostępna, a obszar do zbadania jest mały – i badanie jest bardzo tanie. Dlatego cytologia pozostaje <strong>najlepszym badaniem przesiewowym kiedykolwiek wdrożonym</strong>.</div>
+
+<p class="q" data-k="JAK">Jak wygląda badanie?</p>
+<ul>
+<li>Rozmaz: <strong>50 000–300 000 komórek</strong> (330–350 pól widzenia); rozmaz konwencjonalny lub cytologia fazy płynnej (LBC).</li>
+<li><strong>Niekorzystne warunki:</strong> ciężkie zapalenie, atrofia z degeneracją, połóg, krwawienie, widoczny guz lub owrzodzenie (wtedy w rozmazie martwica i komórki zapalne, <strong>brak komórek rakowych!</strong>).</li>
+</ul>
+
+<p class="q" data-k="WYNIK">Jak czytać wynik? – system Bethesda 2014</p>
+<p>Wynik ma 3 części: <strong>A – jakość rozmazu</strong>, <strong>B – ogólna charakterystyka</strong>, <strong>C – interpretacja / wynik</strong>.</p>
+<div class="tw"><table><thead><tr><th>Grupa</th><th>Kategorie</th></tr></thead><tbody>
+<tr><td>Prawidłowy</td><td>nie stwierdza się śródnabłonkowej neoplazji ani raka</td></tr>
+<tr><td>Nabłonek płaski</td><td><strong>ASC-US</strong> (o nieokreślonym znaczeniu), <strong>ASC-H</strong> (nie można wykluczyć HSIL), <strong>LSIL</strong>, <strong>HSIL</strong> (także z cechami podejrzanymi o inwazję), rak płaskonabłonkowy</td></tr>
+<tr><td>Nabłonek gruczołowy</td><td>atypowe komórki gruczołowe (NOS), atypowe prawdopodobnie nowotworowe, gruczolakorak endocerwikalny in situ (AIS), gruczolakorak</td></tr>
+</tbody></table></div>
+<figure><img loading="lazy" src="img/e0b0c9cb-bee6.jpg" alt="Rozmaz cytologiczny – zmiana śródpłaskonabłonkowa"><figcaption>Rozmaz ze slajdu o SIL: powiększone, hiperchromatyczne jądra komórek nabłonka płaskiego (slajd, cz. II).</figcaption></figure>
+<figure><img loading="lazy" src="img/6ff73707-3d9b.jpg" alt="Rak płaskonabłonkowy w cytologii"><figcaption>Rak płaskonabłonkowy w rozmazie: polimorficzne komórki, komórki rogowaciejące o pomarańczowej cytoplazmie, tło zapalne (slajd, cz. II).</figcaption></figure>
+
+<p class="q" data-k="BŁĘDY">Gdzie popełnia się błędy?</p>
+<ul>
+<li><strong>Błędnie ujemne (killer error):</strong> <strong>błąd pobrania (4× częściej)</strong> albo błąd oceny.</li>
+<li><strong>Błędnie dodatnie:</strong> nietypowość rozmazu, niedostateczne doświadczenie.</li>
+<li>Skuteczność skriningu zależy od 2 rzeczy: <strong>sposobu pobrania</strong> i <strong>oceny rozmazu</strong>.</li>
+</ul>
+<div class="key"><b>Zapamiętaj:</b> „<strong>Killer error zaczyna się przy pobraniu</strong>”. Skrining: „<strong>25–64 co 3</strong>”.</div>
+<details class="more"><summary>Szczegóły ze slajdu: historia i kontrola jakości</summary>
+<ul>
+<li>G. Papanicolaou: 1928 – możliwość wykrycia raka w wymazie z pochwy; 1943 – monografia z H. Trautem; system Bethesda 1989 (mod. 2001, 2014).</li>
+<li>Rozmazy ujemne ocenia diagnosta laboratoryjny (&gt; 7000 badań / rok); dodatnie i podejrzane – cytomorfolog medyczny ze specjalizacją, następnie specjalista patomorfolog (kierownik); reskryning.</li>
+<li>Jakość rozmazów a liczba wykrytych zmian (Chosia, Bedner, Domagała, Ginekologia Praktyczna 2002): rozmazy A I – 1,13% wykrytych zmian patologicznych, A II – 0,80%.</li>
+</ul></details>
+</section>
+
+<section class="recap" id="k6">
+<h2>Cały rozdział w jednym zdaniu</h2>
+<div class="chain"><span>strefa transformacji (metaplazja)</span><i>→</i><span>przetrwałe HPV HR</span><i>→</i><span>E6 ⟂ p53, E7 ⟂ RB, p16 ↑</span><i>→</i><span>LSIL</span><i>→</i><span>HSIL (10–15 lat)</span><i>→</i><span>przerwanie błony podstawnej</span><i>→</i><span class="hot">rak (85% płaskonabłonkowy)</span><i>→</i><span>przymacicza → moczowody → mocznica</span></div>
+<p>Cytologia (25–64 lat, co 3 lata) wyłapuje ten łańcuch na etapie LSIL / HSIL, zanim powstanie rak.</p>
+</section>
+
+</main>
+</div>
+<script>
+{
+  const links=[...document.querySelectorAll('.toc a')];
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.step,.recap').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
