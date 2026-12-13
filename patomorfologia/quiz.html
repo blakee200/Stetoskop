@@ -272,7 +272,8 @@ $('#more').onclick=()=>{bn+=30;browse()};
 
 const T=window.StkTresc;
 Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false]).then(([d,edits,adm])=>{
-  D=d;ADMIN=adm;if(T)T.applyQuiz(D,edits);wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
+  D=d;if(T)T.applyQuiz(D,edits);
+  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
   const o=store.get('opt',null);
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));

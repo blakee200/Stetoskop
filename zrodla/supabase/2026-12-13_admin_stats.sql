@@ -1,0 +1,6 @@
+-- Zastosowane w Supabase 2026-12-13 jako migracja "admin_stats_and_visits".
+-- app_pageviews(day, path, views), app_visitors(day, vid) – anonimowy licznik odwiedzin (RLS, brak dostępu z zewnątrz)
+-- app_hit(path, vid)            publiczne; woła je /shared/tresc.js raz na wczytanie strony (tylko okno główne, nie localhost)
+-- app_hist_count(jsonb)         pomocnicza: suma odpowiedzi z patq_hist w app_progress (niewykonywalna z zewnątrz)
+-- app_admin_stats(token)        tylko admin: konta, aktywność (app_sessions.last_used), odpowiedzi, poprawki, ruch 14 dni, top strony, lista kont
+-- Pełne definicje: select pg_get_functiondef('app_admin_stats'::regproc);

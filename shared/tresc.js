@@ -38,6 +38,22 @@
     const t = token(); if (!t) return Promise.reject(new Error('Zaloguj się.'));
     return rpc('app_content_set', { p_token: t, p_subject: subject, p_kind: kind, p_item: String(item), p_data: data == null ? null : data });
   }
+  /* Tryb admina: przyciski edycji widać dopiero po jego włączeniu. Stan tylko w tej przeglądarce
+     (klucz bez prefiksu „stk:”, więc nie idzie na konto); iframe quizu dostaje zmianę przez zdarzenie storage. */
+  const MODE = 'stk-admin-tryb';
+  const adminMode = () => { try { return localStorage.getItem(MODE) === '1'; } catch (e) { return false; } };
+  const modeCbs = [];
+  function setAdminMode(v) { try { if (v) localStorage.setItem(MODE, '1'); else localStorage.removeItem(MODE); } catch (e) {} for (const f of modeCbs) f(!!v); }
+  function onModeChange(f) { modeCbs.push(f); }
+  window.addEventListener('storage', e => { if (e.key === MODE) for (const f of modeCbs) f(adminMode()); });
+  // pigułka „Tryb admina” – w #stk-admin-slot, jeśli strona go ma, inaczej pływająca w rogu
+  function modeToggle() {
+    css();
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'stk-btn stk-mode';
+    const upd = () => { const on = adminMode(); b.textContent = on ? '● Tryb admina' : '○ Tryb admina'; b.setAttribute('aria-pressed', on); b.title = on ? 'Wyłącz tryb admina' : 'Włącz tryb admina (edycja treści)'; };
+    b.onclick = () => setAdminMode(!adminMode()); onModeChange(upd); upd();
+    return b;
+  }
   const history = () => rpc('app_content_history', { p_token: token(), p_subject: subject });
 
   /* --- bezpieczny HTML: tylko znaczniki i atrybuty używane w notatkach --- */
@@ -80,6 +96,10 @@
 .stk-fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9000;display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
 .stk-btn{font:600 15px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;border:1.5px solid light-dark(#e1ded8,#32353a);background:light-dark(#fff,#222428);color:light-dark(#2b2d31,#e2e2de);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .stk-btn.pri{background:light-dark(#3f5566,#a7b9c7);border-color:light-dark(#3f5566,#a7b9c7);color:light-dark(#fff,#191b1e)}
+.stk-fab a.stk-btn,#stk-admin-slot a.stk-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.stk-btn.stk-mode{font-size:13px;min-height:36px;padding:6px 12px;opacity:.85}
+.stk-btn.stk-mode[aria-pressed=true]{opacity:1;border-color:light-dark(#9a6450,#cfa28e);color:light-dark(#9a6450,#cfa28e)}
+#stk-admin-slot .stk-btn{box-shadow:none;width:100%}
 .stk-btn.warn{color:light-dark(#9a6450,#cfa28e)}
 .stk-btn:disabled{opacity:.5;cursor:default}
 .stk-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:9001;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:light-dark(#efede8,#1f2124);border:1px solid light-dark(#e1ded8,#32353a);border-radius:14px;padding:8px;box-shadow:0 4px 20px rgba(0,0,0,.18);width:max-content;max-width:calc(100vw - 16px)}
@@ -104,6 +124,44 @@
   }
   const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { if (k === 'on') for (const ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); else if (k in e && k !== 'list') e[k] = attrs[k]; else e.setAttribute(k, attrs[k]); } for (const c of kids) if (c != null) e.append(c); return e; };
   const when = s => { try { return new Date(s).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } };
+
+  /* ================= DOK ADMINA =================
+     Dla konta admina: pigułka „Tryb admina” (w #stk-admin-slot, jeśli strona go ma, inaczej w rogu),
+     a po włączeniu trybu – link do panelu i narzędzia danej strony (dock.tools). Tylko w oknie głównym. */
+  const dock = { fab: null, tools: null, link: null, pill: null, admin: false };
+  const dockCbs = [];
+  function onDock(f) { dockCbs.push(f); if (dock.admin) f(true); }
+  function paintDock() { if (!dock.fab) return; const v = adminMode(); dock.tools.style.display = v ? 'contents' : 'none'; dock.link.style.display = (!v || location.pathname.startsWith('/admin')) ? 'none' : ''; }
+  function buildDock() {
+    css();
+    dock.tools = h('div', { style: 'display:contents' });
+    dock.link = h('a', { className: 'stk-btn', href: '/admin/', textContent: 'Panel admina' });
+    dock.pill = modeToggle();
+    dock.fab = h('div', { className: 'stk-fab' }, dock.tools);
+    const slot = document.getElementById('stk-admin-slot');
+    if (slot) slot.append(dock.link, dock.pill); else dock.fab.append(dock.link, dock.pill);
+    document.body.appendChild(dock.fab); paintDock();
+  }
+  async function dockCheck() {
+    const a = await isAdmin();
+    if (a && !dock.fab) buildDock();
+    if (!a && dock.fab) { dock.fab.remove(); dock.link.remove(); dock.pill.remove(); dock.fab = null; }
+    if (a !== dock.admin) { dock.admin = a; for (const f of dockCbs) f(a); }
+  }
+  onModeChange(paintDock);
+
+  /* anonimowy licznik odwiedzin (dzień, ścieżka, losowy identyfikator przeglądarki) */
+  function hit() {
+    if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+    let vid = null;
+    try { vid = localStorage.getItem('stk-vid'); if (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random())).replace(/[^a-z0-9]/g, '').slice(0, 24); localStorage.setItem('stk-vid', vid); } } catch (e) {}
+    rpc('app_hit', { p_path: location.pathname, p_vid: vid }).catch(() => {});
+  }
+  if (window.parent === window) {
+    const go = () => { dockCheck(); let last = token(); setInterval(() => { const t = token(); if (t !== last) { last = t; dockCheck(); } }, 2000); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    hit();
+  }
 
   /* ================= NOTATKI ================= */
   const CAND = 'p,li,td,th,h1,h2,h3,h4,h5,figcaption,summary,dt,dd,blockquote,div,small';
@@ -141,24 +199,27 @@
     });
 
     /* --- tryb edycji (tylko admin) --- */
-    let on = false, cur = null, fab, bar, panel;
-    function ui() {
-      css();
-      fab = h('div', { className: 'stk-fab' },
-        h('button', { className: 'stk-btn', type: 'button', textContent: 'Poprawki', on: { click: togglePanel } }),
-        h('button', { className: 'stk-btn pri', type: 'button', textContent: '✎ Edytuj notatki', on: { click: toggle } }));
-      document.body.appendChild(fab);
-    }
+    let on = false, cur = null, bar, panel, edBtn;
+    // przyciski notatek siedzą w doku admina (widoczne tylko przy włączonym trybie admina)
+    let mine = null;
+    onDock(a => {
+      if (a && !mine) {
+        mine = [h('button', { className: 'stk-btn', type: 'button', textContent: 'Poprawki', on: { click: togglePanel } }),
+          edBtn = h('button', { className: 'stk-btn pri', type: 'button', textContent: '✎ Edytuj notatki', on: { click: toggle } })];
+        dock.tools.append(...mine);
+      } else if (!a && mine) { if (on) toggle(); if (panel) togglePanel(); mine.forEach(x => x.remove()); mine = null; }
+    });
+    onModeChange(v => { if (!v) { if (on) toggle(); if (panel) togglePanel(); } });
     function toggle() {
       on = !on; index(); stop(false);
       document.body.classList.toggle('stk-ed-on', on);
       for (const [el, k] of keyOf) { if (on) el.setAttribute('data-stk-k', k); else el.removeAttribute('data-stk-k'); }
-      fab.lastChild.textContent = on ? '✓ Zakończ edycję' : '✎ Edytuj notatki';
+      edBtn.textContent = on ? '✓ Zakończ edycję' : '✎ Edytuj notatki';
       if (on) toast('Kliknij akapit, punkt listy lub komórkę tabeli, żeby go poprawić.');
     }
     function toast(msg) { showBar([h('span', { className: 'stk-msg', textContent: msg })]); setTimeout(() => { if (!cur) hideBar(); }, 3500); }
-    function showBar(kids) { hideBar(); bar = h('div', { className: 'stk-bar', role: 'toolbar' }, ...kids); document.body.appendChild(bar); fab.hidden = true; }
-    function hideBar() { if (bar) bar.remove(); bar = null; if (fab) fab.hidden = false; }
+    function showBar(kids) { hideBar(); bar = h('div', { className: 'stk-bar', role: 'toolbar' }, ...kids); document.body.appendChild(bar); if (dock.fab) dock.fab.hidden = true; }
+    function hideBar() { if (bar) bar.remove(); bar = null; if (dock.fab) dock.fab.hidden = false; }
     document.addEventListener('click', e => {
       if (!on || e.target.closest('.stk-bar,.stk-fab,.stk-panel')) return;
       const el = e.target.closest('[data-stk-k]');
@@ -232,11 +293,6 @@
       for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
       el.scrollIntoView({ block: 'center' });
     }
-    let admin = false;
-    async function check() { const a = await isAdmin(); if (a && !admin) { admin = true; ui(); } else if (!a && admin) { admin = false; if (on) toggle(); fab.remove(); if (panel) togglePanel(); } }
-    check();
-    // logowanie / wylogowanie na tej samej stronie
-    let last = token(); setInterval(() => { const t = token(); if (t !== last) { last = t; check(); } }, 2000);
   }
   function confirmDo(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
 
@@ -296,5 +352,5 @@
     return box;
   }
 
-  window.StkTresc = { subject, list, me, isAdmin, set, history, sanitize, initNotes, applyQuiz, restoreQuiz, quizForm, css };
+  window.StkTresc = { rpc, token, dock, onDock, adminMode, setAdminMode, onModeChange, modeToggle, subject, list, me, isAdmin, set, history, sanitize, initNotes, applyQuiz, restoreQuiz, quizForm, css };
 })();
