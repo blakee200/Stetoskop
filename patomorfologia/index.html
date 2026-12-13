@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patomorfologia – Stetoskop</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -58,8 +59,21 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{o
 .acct{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
 .acct b{color:var(--ink)}
 .acct button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:8px;min-height:34px;padding:0 10px;font:600 13px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;cursor:pointer}
-#sync.ok{color:#5a8069}#sync.err{color:var(--eo)}
-@media(max-width:700px){.acct{width:100%;justify-content:flex-end}}
+#sync.ok{color:#5a8069}
+.thm{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--side);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.thm:empty{display:none}
+#lbx{position:fixed;inset:0;z-index:60;background:rgba(15,17,20,.88);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+#lbx[hidden]{display:none}
+#lbx img{max-width:100%;max-height:calc(100vh - 70px);border-radius:8px;background:#fff}
+#lbx p{color:#e8e8e4;font-size:15px;margin:8px 0 0;text-align:center;max-width:70ch}
+#lbx button{position:fixed;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+main figure img{cursor:zoom-in}
+#resume{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;max-width:calc(100% - 24px)}
+#resume[hidden]{display:none}
+#resume span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#resume button{flex:none;border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:9px;min-height:36px;padding:0 12px;font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;cursor:pointer}
+#resume button.go{background:var(--he);border-color:var(--he);color:var(--bg)}#sync.err{color:var(--eo)}
+@media(max-width:700px){.acct{width:auto;flex:1;justify-content:flex-end}}
 </style>
 <div id="gate" hidden><form class="gbox" id="gform" autocomplete="on">
 <h2>Patomorfologia – Kolokwium 2</h2>
@@ -100,6 +114,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{o
 <div class="scroll" id="pills-mapa" hidden><a href="#mapa-szyjka">Szyjka macicy</a><a href="#mapa-trzon">Trzon macicy</a><a href="#mapa-lozysko">Łożysko</a><a href="#mapa-jajnik">Jajnik</a><a href="#mapa-srom">Srom i jajowód</a><a href="#mapa-piers">Pierś</a><a href="#mapa-jadro">Jądro</a><a href="#mapa-prostata">Prostata i prącie</a><a href="#mapa-skora">Skóra</a><a href="#mapa-tarczyca">Tarczyca</a><a href="#mapa-nadnercza">Nadnercza</a></div>
 <div class="scroll" id="pills-lite" hidden><a href="#lite-start">Wersja 80/20</a><a href="#lite-06">06 Układ płciowy żeń…</a><a href="#lite-07">07 Pierś</a><a href="#lite-08">08 Układ płciowy męs…</a><a href="#lite-09">09 Skóra</a><a href="#lite-10">10 Tarczyca i nadner…</a><a href="#lite-ihc">IHC – tylko to, o co…</a></div>
 <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Szukaj w notatkach…" aria-label="Szukaj w notatkach"><span id="cnt"></span><button type="button" id="pv" aria-label="Poprzednie">↑</button><button type="submit" aria-label="Następne">↓</button></form>
+<button type="button" class="thm" data-motyw-btn></button>
 <div class="acct" id="acct" hidden><span id="who"></span><span id="sync"></span><button type="button" id="logout">Wyloguj</button></div>
 <div class="acct" id="acctg" hidden><button type="button" id="login2">Zaloguj się</button></div>
 </div></nav>
@@ -3027,7 +3042,7 @@ body.qm .srch,body.qm .hero{display:none}
 {
   const SB='https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/', KEY='sb_publishable_qWmWbt5qHpUQDul3pSaUhQ_EvM8_RKf';
   const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
-  const SYNCED=k=>k.startsWith('patq_')||k==='pato-mode';
+  const SYNCED=k=>k.startsWith('patq_')||k==='pato-mode'||k.startsWith('stk:'); // stk:* = kalendarz, oceny, ustawienia (shared/konto.js)
   const $=id=>document.getElementById(id);
   async function rpc(fn,body){
     const r=await fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -3071,6 +3086,38 @@ body.qm .srch,body.qm .hero{display:none}
   showAcct();
   if(token){rpc('app_load',{p_token:token}).then(d=>{const remote=d&&d.data||{};if(Object.keys(remote).length){apply(remote);reloadQuiz();}sync.className='ok';sync.textContent='✓ zsynchronizowano';}).catch(e=>{if(/Sesja/.test(e.message))logout(true);else{sync.className='err';sync.textContent='offline'}});}
   else if(!LS.get('pato-guest'))openGate('');
+}
+</script>
+<div id="lbx" hidden role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button type="button" aria-label="Zamknij">×</button><div><img alt=""><p></p></div></div>
+<div id="resume" hidden role="status"><span>Wróć do: <b id="rsT"></b></span><button type="button" class="go" id="rsGo">Przejdź</button><button type="button" id="rsX" aria-label="Zamknij">×</button></div>
+<script>
+{
+  /* powiększanie zdjęć ze slajdów */
+  const lb=document.getElementById('lbx'),li=lb.querySelector('img'),lp=lb.querySelector('p');let back=null;
+  document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('main figure img');if(!im)return;
+    back=im;li.src=im.currentSrc||im.src;li.alt=im.alt||'';const cap=im.closest('figure').querySelector('figcaption');lp.textContent=cap?cap.textContent:(im.alt||'');
+    lb.hidden=false;lb.querySelector('button').focus();});
+  const close=()=>{lb.hidden=true;li.removeAttribute('src');if(back)back.focus({preventScroll:true});};
+  lb.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close();});
+
+  /* „wróć tam, gdzie skończyłeś”: ostatni nagłówek w trybie Pełne / Nowa wersja, zapisany na koncie */
+  const K='stk:patomorfologia:pozycja',$=id=>document.getElementById(id);
+  const cur=()=>{const m=[...document.querySelectorAll('.mode button')].find(b=>b.classList.contains('on'));return m?m.dataset.m:'full'};
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  const startHash=location.hash;let timer=null,ready=false;
+  setTimeout(()=>{ready=true},2500);
+  const obs=new IntersectionObserver(es=>{if(!ready)return;for(const e of es)if(e.isIntersecting&&e.target.id){
+    const m=cur();if(m!=='full'&&m!=='nowa')return;
+    const a=document.querySelector('.side a[href="#'+e.target.id+'"]');const t=(a?a.textContent:(e.target.querySelector('h1,h2,h3')||e.target).textContent||'').trim().slice(0,90);
+    clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify({m,id:e.target.id,t}))}catch(x){} if(window.patoSave)window.patoSave();},2000);}},{rootMargin:'-80px 0px -70% 0px'});
+  document.querySelectorAll('main section.note[id], main h2[id], #main-nowa .nnote[id], #main-nowa .chap[id], #main-nowa [id^=nw][id*=-k]').forEach(h=>obs.observe(h));
+  if(saved&&saved.id&&!startHash&&document.getElementById(saved.id)&&!/^(spis|nw-start|n\d\d|nw\d\d)$/.test(saved.id)){
+    $('rsT').textContent=saved.t||saved.id;$('resume').hidden=false;
+    $('rsGo').onclick=()=>{$('resume').hidden=true;const b=document.querySelector('.mode button[data-m="'+saved.m+'"]');if(b&&!b.classList.contains('on'))b.click();
+      setTimeout(()=>{const el=document.getElementById(saved.id);if(el){history.replaceState(null,'','#'+saved.id);el.scrollIntoView({behavior:'instant',block:'start'});}},60);};
+    $('rsX').onclick=()=>{$('resume').hidden=true};
+    setTimeout(()=>{$('resume').hidden=true},20000);
+  }
 }
 </script>
 <script src="/shared/tresc.js"></script>
