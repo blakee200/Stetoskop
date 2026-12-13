@@ -69,6 +69,8 @@ Projekt Supabase `xwbkflfzknqruccfvozm` (nazwa do zmiany na „stetoskop” w pa
 - Poprawki leżą w tabeli `app_content` (dziennik: `app_content_log`) i są nakładane na statyczne pliki przy wczytaniu strony przez `/shared/tresc.js` – widzi je każdy, także gość. SQL: `zrodla/supabase/2026-12-13_admin_content.sql`.
 - Notatki: admin widzi w prawym dolnym rogu „✎ Edytuj notatki” i „Poprawki”. Klucz bloku = id `main` + hash tagu i tekstu oryginału + nr powtórzenia, więc po przebudowie notatki poprawka bloku, którego tekst się zmienił, przestaje się nakładać (panel pokazuje ją jako nieaktywną).
 - Quiz: przycisk „✎ Edytuj pytanie” (quiz i Przeglądaj) – treść, odpowiedzi, poprawne, wyjaśnienie, „niepewne”. Poprawka działa tylko, dopóki treść pytania o tym id w `data.json` się nie zmieni (pole `src`).
+- Tryb admina: przyciski edycji są ukryte, dopóki admin nie włączy pigułki „Tryb admina” (prawy dolny róg albo `#stk-admin-slot`, jeśli strona go ma). Stan w `localStorage['stk-admin-tryb']` – celowo bez prefiksu `stk:`, więc nie idzie na konto. `tresc.js` jest wczytywany na wszystkich stronach (hub, kalendarz, oceny, przedmiot, quiz).
+- Panel admina: `/admin/` – statystyki z RPC `app_admin_stats` (tylko admin) + liczby notatek i pytań liczone z plików przedmiotów (`STK_PRZEDMIOTY`). Licznik odwiedzin: `app_hit` (anonimowy identyfikator `stk-vid` w localStorage). SQL: `zrodla/supabase/2026-12-13_admin_stats.sql`.
 - Przy przebudowie notatek / zmianie `data.json` warto najpierw przenieść poprawki z bazy do źródeł i je usunąć z `app_content`.
 
 ---

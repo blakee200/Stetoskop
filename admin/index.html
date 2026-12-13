@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel admina – Stetoskop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
+<script src="/shared/tresc.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/naglowek.js"></script>
+<script src="/shared/przedmioty.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/baza.css">
+<style>
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 6px}
+.kpi .card{padding:12px 16px}
+.kpi b{display:block;font:600 30px/1.15 "Source Serif 4",Georgia,serif;color:var(--he)}
+.kpi span{font-size:13.5px;color:var(--mute);font-weight:700}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:10px}
+.chart div{display:flex;flex-direction:column;justify-content:end;align-items:stretch;height:100%;gap:2px}
+.chart i{display:block;background:var(--he);border-radius:4px 4px 0 0;min-height:2px}
+.chart i.v{background:var(--eo)}
+.axis{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;font-size:11.5px;color:var(--mute);text-align:center;margin-top:4px}
+.leg{display:flex;gap:14px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--he);margin-right:5px}
+.leg i.v{background:var(--eo)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+#deny{margin-top:20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/><path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="40" cy="26" r="1.8" fill="currentColor"/></symbol></svg>
+<header class="nav"><div class="in">
+ <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <nav class="navl" aria-label="Sekcje"><a href="/#przedmioty">Przedmioty</a><a href="/kalendarz/">Kalendarz</a><a href="/oceny/">Oceny</a></nav>
+ <span class="sp"></span>
+ <button class="thm" type="button" data-motyw-btn></button>
+ <span class="acct" id="acct"></span>
+</div></header>
+
+<main class="in">
+ <h1>Panel admina</h1>
+ <p class="lead" id="lead">Sprawdzanie uprawnień…</p>
+ <div id="deny" class="note" hidden></div>
+ <div id="app" hidden>
+  <h2>Użytkownicy</h2>
+  <div class="kpi" id="kUsers"></div>
+  <h2>Ruch na stronie</h2>
+  <div class="kpi" id="kTraffic"></div>
+  <div class="card"><h3>Ostatnie 14 dni</h3><div class="chart" id="chart" aria-hidden="true"></div><div class="axis" id="axis"></div>
+   <div class="leg"><span><i></i>wyświetlenia</span><span><i class="v"></i>osoby</span></div>
+   <p class="muted" style="font-size:14px;margin:8px 0 0">Licznik działa od 13.12.2026. Liczy wejścia na strony (bez quizu w ramce) i osoby po anonimowym identyfikatorze przeglądarki.</p></div>
+  <h2>Treści</h2>
+  <div class="kpi" id="kContent"></div>
+  <div class="card tw"><table id="tSubj"><thead><tr><th>Przedmiot</th><th class="num">Notatki</th><th class="num">Rozdziały</th><th class="num">Działy quizu</th><th class="num">Pytania</th></tr></thead><tbody></tbody></table></div>
+  <h2>Najczęściej odwiedzane (30 dni)</h2>
+  <div class="card tw"><table id="tPages"><thead><tr><th>Strona</th><th class="num">Wyświetlenia</th></tr></thead><tbody></tbody></table></div>
+  <h2>Lista kont</h2>
+  <div class="card tw"><table id="tUsers"><thead><tr><th>Konto</th><th>Założone</th><th>Ostatnio aktywne</th><th class="num">Odpowiedzi</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</main>
+<footer><div class="in">Widoczne tylko dla konta z uprawnieniami administratora. Dane pobiera funkcja w bazie, która sprawdza uprawnienia.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), T=window.StkTresc;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('pl-PL');
+const dt=s=>s?new Date(s).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}):'–';
+const kpi=(el,items)=>{$(el).innerHTML=items.map(([v,l,sub])=>`<div class="card"><b>${v}</b><span>${esc(l)}</span>${sub?`<small>${esc(sub)}</small>`:''}</div>`).join('')};
+function deny(msg){$('lead').textContent='';$('deny').hidden=false;$('deny').innerHTML=msg;}
+
+async function subjects(){
+  const list=window.STK_PRZEDMIOTY||[];let tn=0,tc=0,tq=0;
+  const rows=await Promise.all(list.map(async p=>{
+    const r={nazwa:p.nazwa,sciezka:p.sciezka,notatki:'–',rozdz:'–',dzialy:'–',pytania:'–'};
+    try{const html=await fetch(p.sciezka,{cache:'no-store'}).then(x=>x.text());const d=new DOMParser().parseFromString(html,'text/html');
+      const n=[...d.querySelectorAll('#main section.note[id]')].filter(x=>/^n\d+$/.test(x.id)).length||d.querySelectorAll('#main section.note').length;const c=d.querySelectorAll('#main-nowa .chap[id]:not(.nsrc)').length;
+      r.notatki=n;r.rozdz=c||'–';tn+=n;tc+=c;}catch(e){}
+    try{const j=await fetch(p.sciezka+'data.json',{cache:'no-store'}).then(x=>x.json());r.dzialy=j.sections.length;r.pytania=j.qs.length;tq+=j.qs.length;}catch(e){if(p.pytania){r.pytania=p.pytania;tq+=p.pytania}}
+    return r;}));
+  $('tSubj').tBodies[0].innerHTML=rows.map(r=>`<tr><td><a href="${esc(r.sciezka)}">${esc(r.nazwa)}</a></td><td class="num">${r.notatki}</td><td class="num">${r.rozdz}</td><td class="num">${r.dzialy}</td><td class="num">${typeof r.pytania==='number'?nf(r.pytania):r.pytania}</td></tr>`).join('')
+    +(rows.length>1?`<tr><th>Razem</th><th class="num">${tn}</th><th class="num">${tc||'–'}</th><th></th><th class="num">${nf(tq)}</th></tr>`:'');
+  return {przedmioty:rows.length,notatki:tn,rozdz:tc,pytania:tq};
+}
+
+async function load(){
+  if(!T){deny('Nie udało się wczytać skryptu panelu.');return}
+  if(!T.token()){deny('Zaloguj się na konto administratora: <a href="/?zaloguj">logowanie</a>.');return}
+  let s;
+  try{s=await T.rpc('app_admin_stats',{p_token:T.token()})}
+  catch(e){deny(/uprawnień/.test(e.message)?'To konto nie ma uprawnień administratora.':esc(e.message==='Failed to fetch'?'Brak połączenia z serwerem.':e.message));return}
+  $('lead').textContent='Statystyki strony i kont. Odświeżone '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'.';
+  $('app').hidden=false;
+  kpi('kUsers',[[nf(s.users),'kont łącznie',`+${nf(s.users_7d)} w 7 dni, +${nf(s.users_30d)} w 30 dni`],[nf(s.active_24h),'aktywne (24 h)'],[nf(s.active_7d),'aktywne (7 dni)'],[nf(s.active_30d),'aktywne (30 dni)'],[nf(s.answers),'odpowiedzi w quizach','suma ze wszystkich kont']]);
+  kpi('kTraffic',[[nf(s.views_today),'wyświetlenia dziś'],[nf(s.visitors_today),'osoby dziś'],[nf(s.views_7d),'wyświetlenia (7 dni)'],[nf(s.visitors_7d),'osoby (7 dni)']]);
+  const days=s.days||[],max=Math.max(1,...days.map(d=>d.views));
+  $('chart').innerHTML=days.map(d=>`<div title="${d.day}: ${d.views} wyśw., ${d.visitors} os., ${d.signups} nowych kont"><i style="height:${d.views/max*100}%"></i><i class="v" style="height:${d.visitors/max*100}%"></i></div>`).join('');
+  $('axis').innerHTML=days.map((d,i)=>`<span>${i%2?'':esc(d.day.slice(8,10)+'.'+d.day.slice(5,7))}</span>`).join('');
+  $('tPages').tBodies[0].innerHTML=(s.pages||[]).map(p=>`<tr><td>${esc(p.path)}</td><td class="num">${nf(p.views)}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">Brak danych – licznik dopiero ruszył.</td></tr>';
+  $('tUsers').tBodies[0].innerHTML=(s.list||[]).map(u=>`<tr><td><b>${esc(u.username)}</b>${u.admin?' <span class="pill eo">admin</span>':''}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_active)}</td><td class="num">${nf(u.answers)}</td></tr>`).join('');
+  const c=await subjects();
+  kpi('kContent',[[nf(c.przedmioty),'przedmioty z materiałami'],[nf(c.notatki),'notatki',c.rozdz?`${nf(c.rozdz)} rozdziałów w „Nowej wersji”`:''],[nf(c.pytania),'pytań w puli'],[nf(s.edits_note+s.edits_quiz),'poprawek admina',`${nf(s.edits_note)} w notatkach, ${nf(s.edits_quiz)} w quizie`]]);
+}
+load();
+}
+</script>
+</body>
+</html>
