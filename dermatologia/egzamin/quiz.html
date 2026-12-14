@@ -181,7 +181,21 @@ function newSession(){
   pos=0;ans={};store.set('opt',{sel:[...sel],cnt:$('#cnt').value,ord:$('#ord').checked,shuf:$('#shuf').checked});
   render();stats();
 }
-function render(){
+let lastSess='';
+function saveSess(){
+  if(!D||!deck.length)return;
+  const j=JSON.stringify({d:deck.map(x=>[x.id,x.perm]),p:pos,a:ans});
+  if(j!==lastSess){lastSess=j;store.set('sess',JSON.parse(j))}
+}
+function loadSess(){
+  const s=store.get('sess',null);
+  if(!s||!Array.isArray(s.d)||!s.d.length||!(s.p>=0&&s.p<=s.d.length))return false;
+  if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])&&x[1].length===D.qs[x[0]].o.length))return false;
+  deck=s.d.map(x=>({id:x[0],perm:x[1]}));pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
+  return true;
+}
+function render(){render0();saveSess()}
+function render0(){
   const c=$('#qc');
   if(!deck.length){c.innerHTML=`<h2 class="qt">Brak pytań</h2><p class="hint">${$('#onlyWrong').checked?'Nie masz jeszcze zapisanych błędnych odpowiedzi w wybranych działach.':'Zaznacz przynajmniej jeden dział powyżej.'}</p>`;return}
   if(pos>=deck.length){summary();return}
@@ -280,7 +294,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · jednokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
-  chips();newSession();
+  chips();if(loadSess()){render();stats()}else newSession();
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});
 }
 </script>
