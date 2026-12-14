@@ -22,6 +22,7 @@ if(location.hash.length>1&&!/^#kolokwium-\d+$/.test(location.hash))location.repl
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/baza.css">
 <link rel="stylesheet" href="/shared/przedmiot.css">
+<style>.wsp{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--eo-bg);border:1px solid var(--eo);border-radius:18px;padding:16px 20px;margin:0 0 16px}.wsp b{font:600 22px/1.2 "Source Serif 4",Georgia,serif;color:var(--he)}.wsp span:last-child{font-size:15px;color:var(--mute)}.wsp:hover{border-color:var(--he)}</style>
 </head>
 <body data-przedmiot="patomorfologia">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/><path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="40" cy="26" r="1.8" fill="currentColor"/></symbol></svg>
@@ -38,6 +39,7 @@ if(location.hash.length>1&&!/^#kolokwium-\d+$/.test(location.hash))location.repl
  <h1>Patomorfologia</h1>
  <p class="lead">Materiały podzielone na 4 kolokwia. Każde kolokwium ma własne notatki i quiz, a postęp w quizie zapisuje się na koncie.</p>
  <div class="terms" id="term" hidden></div>
+ <a class="wsp" href="/patomorfologia/immunohistochemia/"><span class="pill eo">dla wszystkich kolokwiów</span><b>Immunohistochemia – zrozum, nie zakuwaj</b><span>Jak działa barwienie, cztery pytania do doboru markerów (linia, narząd, podtyp, leczenie), najczęstsze markery i pytania do przypomnienia.</span></a>
  <div class="kols" id="kol"><noscript><p>Ta strona wymaga JavaScriptu.</p></noscript></div>
 </main>
 

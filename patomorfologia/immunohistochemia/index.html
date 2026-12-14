@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immunohistochemia – Patomorfologia – Stetoskop</title>
+<meta name="description" content="Immunohistochemia bez zakuwania: jak działa barwienie, jak myśleć o markerach (linia, narząd, podtyp, terapia) i najczęstsze markery z pytaniami do samodzielnego przypomnienia.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/shared/motyw.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/naglowek.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/baza.css">
+<style>
+/* Immunohistochemia – styl zgodny z „Nową wersją” notatek patomorfologii (zmienne z baza.css) */
+#ihc{--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);max-width:800px;padding:8px 0 80px;font-size:16.5px;line-height:1.65}
+#ihc .crumb{margin:18px 0 0;font-size:15px}
+#ihc .crumb a{text-decoration:none;font-weight:700}
+#ihc .nhead{background:var(--he);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);margin:10px 0 12px}
+:root[data-theme=dark] #ihc .nhead{color:#191b1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #ihc .nhead{color:#191b1e}}
+#ihc .nhead small{display:block;opacity:.8;font-size:14px;margin-bottom:4px}
+#ihc .nhead h1{font:600 clamp(30px,4.5vw,42px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:inherit}
+#ihc .nhead p{margin:0;max-width:62ch}
+#ihc .ninfo{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--mute)}
+#ihc .cmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:14px 0 4px}
+#ihc .cmap a{display:block;hyphens:auto;overflow-wrap:break-word;text-decoration:none;color:var(--ink);background:var(--side);border:1px solid var(--line);border-left:4px solid var(--eo);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.3}
+#ihc .cmap a b{display:block;color:var(--eo);font-size:12px}
+#ihc .chap{margin-top:44px;scroll-margin-top:72px}
+#ihc .chead{border-left:6px solid var(--eo);padding:4px 0 4px 16px;margin-bottom:8px}
+#ihc .chead>span{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--eo)}
+#ihc .chead h2{font:600 clamp(26px,3.4vw,34px)/1.12 "Source Serif 4",Georgia,serif;margin:2px 0 6px;color:var(--he)}
+#ihc .chead p{margin:0;max-width:68ch}
+#ihc h3{font:600 clamp(20px,2.5vw,24px)/1.2 "Source Serif 4",Georgia,serif;margin:34px 0 4px;color:var(--he);border-bottom:3px solid var(--he);padding-bottom:6px}
+#ihc .q{font:600 17px/1.4 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;margin:24px 0 6px}
+#ihc .q::before{content:attr(data-k);display:inline-block;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--he-bg);color:var(--he);margin-right:10px;vertical-align:2px}
+#ihc p{margin:8px 0}
+#ihc ul,#ihc ol{padding-left:1.3em;margin:8px 0}
+#ihc li{margin:4px 0}
+#ihc li::marker{color:var(--eo)}
+#ihc strong{font-weight:600}
+#ihc .why{border-left:4px solid var(--he);background:var(--he-bg);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+#ihc .why b:first-child{color:var(--he)}
+#ihc .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+#ihc .chain span{background:var(--side);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+#ihc .chain i{font-style:normal;color:var(--eo);font-weight:600}
+#ihc .chain span.hot{background:var(--eo-bg);border-color:var(--eo)}
+#ihc .key{border:2px solid var(--ok);background:var(--ok-bg);border-radius:12px;padding:12px 16px;margin:18px 0}
+#ihc .key b:first-child{color:var(--ok)}
+#ihc .trap{border:2px solid var(--eo);background:var(--eo-bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+#ihc .trap b:first-child{color:var(--eo)}
+#ihc .trans{margin:40px 0 0;padding:14px 18px;border-radius:14px;background:var(--he);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+:root[data-theme=dark] #ihc .trans{color:#191b1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #ihc .trans{color:#191b1e}}
+#ihc .trans .arr{grid-row:span 2;font-size:26px;line-height:1}
+#ihc .trans b{font-size:12.5px;opacity:.85;font-weight:600;letter-spacing:.03em}
+#ihc .trans p{margin:0}
+#ihc .tw{margin:12px 0;overflow-x:auto}
+#ihc .tw table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+#ihc .tw th,#ihc .tw td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;hyphens:auto;overflow-wrap:break-word}
+#ihc thead th{background:var(--he-bg);color:var(--he)}
+#ihc td:first-child{font-weight:600}
+#ihc .recall{margin:30px 0 0;border:2px dashed var(--he);border-radius:14px;padding:12px 16px 14px}
+#ihc .recall>b{display:block;color:var(--he);margin-bottom:6px}
+#ihc details.qa{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--side)}
+#ihc details.qa>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:15.5px}
+#ihc details.qa>div{padding:8px 14px 10px;border-top:1px dashed var(--line);background:var(--bg);border-radius:0 0 10px 10px;font-size:15.5px}
+#ihc .rtool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+#ihc .recap{margin-top:44px;border-radius:16px;background:var(--side);border:1px solid var(--line);padding:16px 20px}
+#ihc .recap h3{border:0;margin:0 0 6px;padding:0}
+#ihc .nsrc{font-size:14px;color:var(--mute)}
+#ihc .uz{font-size:11.5px;font-weight:600;color:var(--eo);background:var(--eo-bg);border-radius:6px;padding:0 6px;white-space:normal}
+#ihc .loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
+#ihc .loc div{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
+#ihc .loc b{display:block;color:var(--he);font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:640px){#ihc .tw table{min-width:480px}}
+@media print{#ihc .trans,#ihc .nhead{background:none;color:#000;border:1px solid #999}#ihc details.qa>div{display:block}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M14 6v12a10 10 0 0 0 20 0V6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="6" r="2.6" fill="currentColor"/><circle cx="34" cy="6" r="2.6" fill="currentColor"/><path d="M24 28v6a8 8 0 0 0 16 0v-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="26" r="5.5" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="40" cy="26" r="1.8" fill="currentColor"/></symbol></svg>
+<header class="nav"><div class="in">
+ <a class="brand" href="/" aria-label="Stetoskop – strona główna"><svg aria-hidden="true"><use href="#logo"/></svg>Stetoskop</a>
+ <nav class="navl" aria-label="Sekcje"><a href="/#przedmioty">Przedmioty</a><a href="/kalendarz/">Kalendarz</a><a href="/oceny/">Oceny</a></nav>
+ <span class="sp"></span>
+ <button class="thm" type="button" data-motyw-btn></button>
+ <span class="acct" id="acct"></span>
+</div></header>
+
+<main class="in" id="ihc">
+<p class="crumb"><a href="/patomorfologia/">← Patomorfologia</a></p>
+
+<div class="nhead">
+<small>Patomorfologia · dla wszystkich kolokwiów</small>
+<h1>Immunohistochemia – zrozum, nie zakuwaj</h1>
+<p>Jedna historia: komórka „nosi” białka, które zdradzają, kim jest. IHC to sposób, żeby je zabarwić. Gdy zrozumiesz <strong>po co</strong> dany marker jest w panelu, większość z nich da się wyprowadzić z głowy.</p>
+</div>
+<div class="ninfo">Cała ta sekcja to <span class="uz">[uzupełnienie]</span> – nie pochodzi ze slajdów, tylko z ogólnie przyjętej wiedzy (podręczniki, WHO, wytyczne ASCO/CAP; źródła na końcu). Jeśli slajd mówi inaczej, <strong>wygrywa slajd</strong>.</div>
+
+<div class="cmap">
+<a href="#ihc-1"><b>Rozdział 1</b>Jak działa barwienie</a>
+<a href="#ihc-2"><b>Rozdział 2</b>Cztery pytania</a>
+<a href="#ihc-3"><b>Rozdział 3</b>Linia komórkowa</a>
+<a href="#ihc-4"><b>Rozdział 4</b>Narząd (adres)</a>
+<a href="#ihc-5"><b>Rozdział 5</b>Podtyp i łagodne vs złośliwe</a>
+<a href="#ihc-6"><b>Rozdział 6</b>Co z tym zrobić (terapia)</a>
+<a href="#ihc-7"><b>Rozdział 7</b>Ściąga i pułapki</a>
+</div>
+<div class="rtool"><button class="btn ghost sm" type="button" id="rozwin">Rozwiń wszystkie odpowiedzi</button><button class="btn ghost sm" type="button" id="zwin">Zwiń wszystkie</button></div>
+
+<!-- ============ 1 ============ -->
+<section class="chap" id="ihc-1">
+<div class="chead"><span>Rozdział 1</span><h2>Jak to działa – barwienie białka</h2><p>Hematoksylina i eozyna (HE) pokazują <em>wygląd</em> komórki. IHC pokazuje, <em>jakie białko</em> ma w środku.</p></div>
+
+<p class="q" data-k="CO">Idea w jednym zdaniu</p>
+<p>Przeciwciało, które rozpoznaje dokładnie jedno białko (antygen), przykleja się do niego w skrawku tkanki. Potem „dorabiamy” do przeciwciała barwny znacznik. Gdzie jest brąz, tam jest białko.</p>
+
+<div class="chain"><span>skrawek z bloczka parafinowego</span><i>→</i><span>odsłonięcie antygenu (ciepło)</span><i>→</i><span class="hot">przeciwciało pierwszorzędowe (swoiste dla markera)</span><i>→</i><span>system wykrywania (przeciwciało wtórne + enzym)</span><i>→</i><span class="hot">chromogen DAB = brązowy osad</span><i>→</i><span>hematoksylina (tło, jądra na niebiesko)</span></div>
+
+<p class="q" data-k="JAK">Po co każdy etap</p>
+<ul>
+<li><strong>Odsłonięcie antygenu (retrieval):</strong> formalina „zszywa” białka i zasłania epitopy. Ogrzanie skrawka je odsłania.</li>
+<li><strong>Przeciwciało pierwszorzędowe:</strong> to ono decyduje o swoistości („szuka” np. cytokeratyny).</li>
+<li><strong>System wykrywania:</strong> wzmacnia sygnał. Enzym (np. peroksydaza) przerabia bezbarwny substrat na barwny osad dokładnie w miejscu przeciwciała.</li>
+<li><strong>Chromogen:</strong> najczęściej DAB (brąz). W guzach z melaniną (czerniak) czasem używa się czerwonego, żeby nie pomylić z pigmentem.</li>
+<li><strong>Hematoksylina:</strong> kontrastowo barwi jądra na niebiesko, żeby było widać, <em>gdzie</em> w komórce jest brąz.</li>
+</ul>
+
+<p class="q" data-k="GDZIE">Lokalizacja sygnału to połowa odpowiedzi</p>
+<p>Prawidłowy sygnał leży tam, gdzie białko pełni funkcję. Brąz w złym miejscu = artefakt lub zła interpretacja.</p>
+<div class="loc">
+<div><b>Jądro</b>ER, PR, Ki-67, p53, TTF-1, CDX2, PAX8, GATA3, p63/p40, SOX10, OCT3/4, białka MMR, cyklina D1</div>
+<div><b>Błona</b>HER2, E-kadheryna, CD20, CD3, CD45, CD31, β-katenina (normalnie)</div>
+<div><b>Cytoplazma</b>cytokeratyny, wimentyna, desmina, chromogranina, synaptofizyna, HMB-45, Melan-A, HepPar-1, CD117, tyreoglobulina</div>
+</div>
+
+<div class="why"><b>Logika:</b> IHC wykrywa <strong>białko</strong>, nie gen i nie mRNA. Stąd dwa zastosowania: (1) „kim jest ta komórka?” (diagnostyka), (2) „czy ma białko, na które działa lek?” (predykcja). Gdy IHC nie wystarcza, dokłada się metody genetyczne (FISH/ISH, PCR, NGS), np. HER2 2+ → ISH.</div>
+
+<div class="key"><b>Zapamiętaj:</b> brak barwienia to <strong>nie zawsze</strong> „brak białka” – przyczyną może być zła fiksacja albo nieudany odczyn. Dlatego każde barwienie ma <strong>kontrolę dodatnią</strong> (tkanka, która na pewno ma marker) i <strong>wewnętrzną</strong> (prawidłowe komórki obok guza, które muszą wyjść dodatnie).</div>
+
+<div class="recall"><b>Sprawdź się – rozdział 1</b>
+<details class="qa"><summary>Jaki kolor daje najczęstszy chromogen i co oznacza?</summary><div>DAB daje brąz. Brąz w odpowiednim miejscu komórki = obecność badanego białka.</div></details>
+<details class="qa"><summary>Po co ogrzewa się skrawek przed barwieniem?</summary><div>Formalina zasłania epitopy. Ogrzanie (retrieval) je odsłania, żeby przeciwciało miało się do czego przykleić.</div></details>
+<details class="qa"><summary>Co wykrywa IHC: gen, mRNA czy białko? Co robisz, gdy IHC jest niejednoznaczne (np. HER2 2+)?</summary><div>Białko. Przy niejednoznaczności dokłada się metodę molekularną, np. ISH dla HER2.</div></details>
+<details class="qa"><summary>Po co jest kontrola wewnętrzna?</summary><div>Pokazuje, że barwienie zadziałało: prawidłowe komórki, które muszą być dodatnie (np. limfocyty, tkanka przylegająca), są dodatnie. Guz ujemny przy dodatniej kontroli = naprawdę ujemny.</div></details>
+</div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO ROZDZIAŁU 2</b><p>Skoro wiemy, że barwimy pojedyncze białko, trzeba wybrać <em>które</em>. Nie losuje się – zadaje się cztery pytania po kolei.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chap" id="ihc-2">
+<div class="chead"><span>Rozdział 2</span><h2>Cztery pytania zamiast setki markerów</h2><p>Dobór markerów to zawsze to samo rozumowanie: od ogółu do szczegółu, jak szukanie adresu.</p></div>
+
+<div class="tw"><table><thead><tr><th>Pytanie</th><th>Analogia z adresem</th><th>Typowe markery</th></tr></thead><tbody>
+<tr><td>1. Jaka <strong>linia</strong>? (rak, chłoniak, czerniak, mięsak)</td><td>kraj</td><td>cytokeratyny, CD45, S100/SOX10, wimentyna, desmina</td></tr>
+<tr><td>2. Jaki <strong>narząd</strong>? (skąd przerzut)</td><td>miasto</td><td>TTF-1, CDX2, PAX8, GATA3, PSA, HepPar-1, CK7/CK20</td></tr>
+<tr><td>3. Jaki <strong>podtyp</strong> / łagodny czy złośliwy?</td><td>ulica</td><td>p40, E-kadheryna, p63 (warstwa podstawna), AMACR, Ki-67</td></tr>
+<tr><td>4. Co z tym <strong>zrobić</strong>? (rokowanie, lek)</td><td>numer domu i klucz</td><td>ER, PR, HER2, PD-L1, MMR, ALK, p53</td></tr>
+</tbody></table></div>
+
+<div class="key"><b>Zapamiętaj:</b> „<strong>Kraj → miasto → ulica → klucz do drzwi</strong>”. Nie pytaj „co znaczy marker X?”, tylko „na które z czterech pytań on odpowiada?”.</div>
+
+<div class="why"><b>Logika panelu:</b> pojedynczy marker prawie nigdy nie jest w 100% czuły i swoisty. Dlatego dobiera się <strong>zestaw</strong>: 2 markery czułe (nie przeoczą choroby) + 2 swoiste (nie dadzą fałszywego alarmu) i szuka <em>zgodnego wzorca</em>. Czułość = „czy złapię każdy taki guz?”, swoistość = „czy łapię tylko taki guz?”.</div>
+
+<div class="recall"><b>Sprawdź się – rozdział 2</b>
+<details class="qa"><summary>Wymień 4 pytania, które zadajesz przy doborze markerów.</summary><div>(1) linia komórkowa, (2) narząd pochodzenia, (3) podtyp lub łagodny/złośliwy, (4) rokowanie i leczenie (predykcja).</div></details>
+<details class="qa"><summary>Czym różni się marker czuły od swoistego?</summary><div>Czuły: dodatni w prawie każdym guzie danego typu (mało fałszywie ujemnych). Swoisty: dodatni prawie tylko w tym typie (mało fałszywie dodatnich). W panelu łączy się jedne i drugie.</div></details>
+</div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO ROZDZIAŁU 3</b><p>Pierwsze pytanie jest najważniejsze: zanim zgadniesz narząd, musisz wiedzieć, czy to w ogóle rak, czy chłoniak, czerniak albo mięsak.</p></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chap" id="ihc-3">
+<div class="chead"><span>Rozdział 3</span><h2>Pytanie 1: jaka linia komórkowa?</h2><p>Każda linia ma własny „dowód osobisty” – charakterystyczny szkielet komórki lub białko powierzchniowe.</p></div>
+
+<div class="why"><b>Logika:</b> komórki zachowują cechy swojego zarodkowego pochodzenia. Nabłonek buduje szkielet z <strong>cytokeratyn</strong>, tkanka łączna i mięśnie z <strong>wimentyny</strong> i <strong>desminy</strong>, glej z <strong>GFAP</strong>, a limfocyty noszą na powierzchni <strong>CD45</strong>. Guz, nawet bardzo zdedyferencjowany, zwykle nadal „nosi” ten dowód.</div>
+
+<div class="tw"><table><thead><tr><th>Linia</th><th>Marker (co to „mówi”)</th></tr></thead><tbody>
+<tr><td>Nabłonek (rak)</td><td><strong>cytokeratyny</strong> (panCK, AE1/AE3), EMA</td></tr>
+<tr><td>Limfocyty / krwiotwórcze</td><td><strong>CD45</strong> (LCA); B: CD20, PAX5, CD79a; T: CD3</td></tr>
+<tr><td>Melanocyty</td><td><strong>S100, SOX10</strong> (czułe); HMB-45, Melan-A (bardziej swoiste)</td></tr>
+<tr><td>Mięśnie gładkie</td><td>desmina, aktyna mięśni gładkich (SMA), h-kaldesmon</td></tr>
+<tr><td>Mięśnie szkieletowe</td><td>desmina + <strong>miogenina / MyoD1</strong> (rabdomiosarcoma)</td></tr>
+<tr><td>Śródbłonek (naczynia)</td><td>CD31, ERG, CD34</td></tr>
+<tr><td>Neuroendokrynne</td><td>chromogranina A, synaptofizyna, CD56, INSM1</td></tr>
+<tr><td>Glej</td><td>GFAP</td></tr>
+<tr><td>Osłonki nerwów</td><td>S100, SOX10</td></tr>
+<tr><td>Ogólna tkanka łączna</td><td>wimentyna (bardzo „szeroka”, mało swoista)</td></tr>
+</tbody></table></div>
+
+<p class="q" data-k="JAK">Klasyczny panel „guz bez nazwy”</p>
+<p>Guz nisko zróżnicowany, nie wiadomo co. Cztery pytania, cztery markery:</p>
+<div class="chain"><span class="hot">cytokeratyna +</span><i>→</i><span>rak</span><span class="hot">CD45 +</span><i>→</i><span>chłoniak</span><span class="hot">S100 / SOX10 +</span><i>→</i><span>czerniak</span><span class="hot">desmina / wimentyna +</span><i>→</i><span>mięsak</span></div>
+<div class="key"><b>Zapamiętaj:</b> „<strong>Rak – Chłoniak – Czerniak – Mięsak</strong>” = „<strong>CK – CD45 – S100 – desmina/wimentyna</strong>”. Wygodna kolejność: nabłonek → krew → melanocyt → mezenchyma.</div>
+
+<div class="trap"><b>Pułapki:</b>
+<ul>
+<li><strong>Wimentyna</strong> jest w wielu nowotworach, także w niektórych rakach (np. rak nerki, rak endometrium). Dodatnia wimentyna <em>nie wyklucza</em> raka.</li>
+<li>Niektóre <strong>mięsaki dają cytokeratynę</strong> (np. mięsak maziówkowy, mięsak nabłonkowaty). Dodatnia CK nie zawsze oznacza raka.</li>
+<li><strong>S100</strong> jest czuły, ale mało swoisty (guzy osłonek nerwów, chrzęstne, tłuszczowe, część raków piersi). Dlatego do czerniaka dokłada się SOX10, HMB-45 lub Melan-A.</li>
+<li>Chłoniak anaplastyczny (ALCL) bywa <strong>CD45 ujemny</strong>, ale ma <strong>CD30+</strong> (i często ALK+).</li>
+</ul></div>
+
+<div class="recall"><b>Sprawdź się – rozdział 3</b>
+<details class="qa"><summary>Guz: CK+, CD45−, S100−. Co to jest i dlaczego?</summary><div>Rak. Cytokeratyny to szkielet nabłonka; brak CD45 wyklucza chłoniaka, brak S100 – czerniaka.</div></details>
+<details class="qa"><summary>Który marker odróżni mięsień szkieletowy od gładkiego?</summary><div>Miogenina i MyoD1 (jądrowe) – tylko mięsień szkieletowy (rabdomiosarcoma). Desmina jest w obu.</div></details>
+<details class="qa"><summary>Dlaczego do czerniaka nie wystarcza S100?</summary><div>Jest bardzo czuły, ale mało swoisty. Dokłada się SOX10 (czułe) i HMB-45 / Melan-A (bardziej swoiste).</div></details>
+<details class="qa"><summary>Podaj 3 markery neuroendokrynne.</summary><div>Chromogranina A, synaptofizyna, CD56 (także INSM1).</div></details>
+<details class="qa"><summary>Co oznacza: wimentyna dodatnia, więc to na pewno mięsak?</summary><div>Nie. Wimentyna jest w wielu guzach, także w rakach (np. nerka, endometrium). Trzeba szukać markerów swoistych.</div></details>
+</div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO ROZDZIAŁU 4</b><p>Wiemy, że to rak. Przerzut raka z nieznanego miejsca? Teraz pytanie o „miasto”: z jakiego narządu pochodzi.</p></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chap" id="ihc-4">
+<div class="chead"><span>Rozdział 4</span><h2>Pytanie 2: z jakiego narządu?</h2><p>Narząd rozpoznaje się po białkach, które odpowiadają za jego funkcję lub po czynnikach transkrypcyjnych, które „włączają” jego program.</p></div>
+
+<div class="why"><b>Logika:</b> komórka raka <strong>pamięta, z którego narządu pochodzi</strong>. Są dwa typy „adresów”: (1) <strong>czynniki transkrypcyjne</strong> (barwią jądro) – włączają geny narządu, (2) <strong>produkty funkcji</strong> narządu (PSA z prostaty, tyreoglobulina z tarczycy, arginaza z wątroby, kalcytonina z komórek C).</div>
+
+<h3>Czynniki transkrypcyjne – główne „kody pocztowe”</h3>
+<div class="tw"><table><thead><tr><th>Marker (jądro)</th><th>Narząd</th><th>Uwaga</th></tr></thead><tbody>
+<tr><td>TTF-1 (Napsyna A)</td><td>płuco (gruczolakorak), tarczyca</td><td>rak płaskonabłonkowy płuca zwykle <strong>TTF-1 −</strong>; rak drobnokomórkowy zwykle +</td></tr>
+<tr><td>CDX2</td><td>jelito (też żołądek typu jelitowego)</td><td>SATB2 jest dodatkowym markerem raka jelita grubego</td></tr>
+<tr><td>PAX8</td><td>nerka, tarczyca, narządy Müllera (jajnik, endometrium, szyjka)</td><td>raka płuca i piersi zwykle <strong>nie</strong> barwi</td></tr>
+<tr><td>GATA3</td><td>pierś, urotelium</td><td>występuje też w niektórych innych guzach (skóra, przyzwojaki)</td></tr>
+<tr><td>NKX3.1 (+ PSA)</td><td>prostata</td><td>PSA to także produkt funkcji</td></tr>
+<tr><td>p63 / p40</td><td>nabłonek płaskonabłonkowy, urotelium, warstwa podstawna</td><td>p40 jest swoistszy dla raka płaskonabłonkowego</td></tr>
+<tr><td>HepPar-1, arginaza-1</td><td>wątroba (HCC)</td><td>arginaza-1 – najlepszy kompromis czułości i swoistości</td></tr>
+</tbody></table></div>
+<div class="key"><b>Zapamiętaj:</b> „<strong>T–C–P–G</strong>”: <strong>T</strong>TF-1 = płuco/tarczyca, <strong>C</strong>DX2 = jelito, <strong>P</strong>AX8 = nerka/tarczyca/Müller, <strong>G</strong>ATA3 = pierś/urotelium.</div>
+
+<h3>CK7 / CK20 – szybka mapa</h3>
+<p>Dwie cytokeratyny, które dzielą raki na cztery grupy. Logika: różne nabłonki mają różne „zestawy” cytokeratyn.</p>
+<div class="tw"><table><thead><tr><th>Profil</th><th>Typowe nowotwory</th></tr></thead><tbody>
+<tr><td>CK7+ / CK20 −</td><td>płuco (gruczolakorak), pierś, jajnik surowiczy, endometrium, tarczyca</td></tr>
+<tr><td>CK7 − / CK20 +</td><td>rak jelita grubego (także rak z komórek Merkla: CK20 jako kropka przy jądrze)</td></tr>
+<tr><td>CK7+ / CK20 +</td><td>urotelium, trzustka i drogi żółciowe, rak śluzowy jajnika, część raków żołądka</td></tr>
+<tr><td>CK7 − / CK20 −</td><td>wątroba (HCC), nerka (jasnokomórkowy), prostata, rak płaskonabłonkowy, kora nadnerczy</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Pułapka:</b> to wzorzec <em>typowy</em>, nie bezwzględny. Zawsze łącz z TTF-1, CDX2, PAX8, GATA3 i z obrazem klinicznym. W pytaniach egzaminacyjnych najczęściej: jelito grube = <strong>CK20+, CK7−, CDX2+</strong>; płuco/pierś = <strong>CK7+, CK20−</strong>.</div>
+
+<h3>Narząd po narządzie (skrót pod kolokwia)</h3>
+<div class="tw"><table><thead><tr><th>Narząd</th><th>Co wyjdzie dodatnie i dlaczego</th></tr></thead><tbody>
+<tr><td>Płuco – gruczolakorak</td><td>TTF-1, Napsyna A; płaskonabłonkowy: <strong>p40/p63, CK5/6</strong></td></tr>
+<tr><td>Płuco – drobnokomórkowy</td><td>chromogranina, synaptofizyna, CD56, TTF-1; Ki-67 bardzo wysokie</td></tr>
+<tr><td>Jelito grube</td><td>CK20, CDX2, SATB2; CK7 −</td></tr>
+<tr><td>Wątroba – HCC</td><td>HepPar-1, arginaza-1, glypikan-3; dróg żółciowych (cholangiocarcinoma): CK7, CK19</td></tr>
+<tr><td>Pierś</td><td>GATA3, ER, mammaglobina, GCDFP-15</td></tr>
+<tr><td>Prostata</td><td>PSA, NKX3.1, AMACR (rak); brak warstwy podstawnej</td></tr>
+<tr><td>Nerka – rak jasnokomórkowy</td><td>PAX8, CD10, CAIX, antygen RCC; CK7 zwykle −</td></tr>
+<tr><td>Urotelium</td><td>GATA3, p63, CK7+, CK20+, uroplakina</td></tr>
+<tr><td>Tarczyca</td><td>brodawkowaty: TTF-1, PAX8, tyreoglobulina, CK19, HBME-1; <strong>rdzeniasty: kalcytonina, CEA, chromogranina</strong> (tyreoglobulina −)</td></tr>
+<tr><td>Nadnercza</td><td>kora: inhibina, Melan-A, SF-1 (chromogranina −); <strong>rdzeń (guz chromochłonny)</strong>: chromogranina, synaptofizyna, S100 w komórkach podporowych, CK −</td></tr>
+<tr><td>Jajnik</td><td>surowiczy G3: PAX8, WT1, p53 nieprawidłowe; jasnokomórkowy: napsyna A, HNF1B; śluzowy: CK7, CDX2</td></tr>
+<tr><td>Jądro (zarodkowe)</td><td>nasieniak: OCT3/4, SALL4, CD117, PLAP; rak zarodkowy: OCT3/4, CD30, CK+; guz woreczka żółtkowego: AFP, glypikan-3; kosmówczak: β-hCG</td></tr>
+<tr><td>Skóra</td><td>BCC: Ber-EP4+, EMA −; SCC: EMA+, p40, Ber-EP4 −; Merkel: CK20 (kropka), synaptofizyna; DFSP: CD34; dermatofibroma: czynnik XIIIa</td></tr>
+<tr><td>Przewód pokarmowy (GIST)</td><td><strong>CD117 (KIT), DOG1</strong>, często CD34</td></tr>
+</tbody></table></div>
+
+<div class="why"><b>Logika kory i rdzenia nadnerczy:</b> kora produkuje sterydy → markery „steroidowe” (inhibina, Melan-A, SF-1). Rdzeń to w istocie węzeł neuroendokrynny → chromogranina i synaptofizyna. Ta sama zasada: <em>marker = to, co komórka robi</em>.</div>
+
+<div class="recall"><b>Sprawdź się – rozdział 4</b>
+<details class="qa"><summary>Rak CK20+, CK7−, CDX2+. Skąd?</summary><div>Jelito grube.</div></details>
+<details class="qa"><summary>Rak płuca TTF-1 dodatni czy ujemny w raku płaskonabłonkowym? Które markery wtedy?</summary><div>Zwykle TTF-1 ujemny. Dodatnie: p40/p63 i CK5/6.</div></details>
+<details class="qa"><summary>Co oznacza T–C–P–G?</summary><div>TTF-1 (płuco/tarczyca), CDX2 (jelito), PAX8 (nerka/tarczyca/narządy Müllera), GATA3 (pierś/urotelium).</div></details>
+<details class="qa"><summary>Jak odróżnić raka rdzeniastego tarczycy od brodawkowatego?</summary><div>Rdzeniasty (z komórek C): kalcytonina, CEA, chromogranina; tyreoglobulina −. Brodawkowaty: tyreoglobulina +, CK19, HBME-1, TTF-1 i PAX8.</div></details>
+<details class="qa"><summary>Który guz nadnercza ma chromograninę, a który inhibinę i Melan-A?</summary><div>Chromograninę – guz chromochłonny (rdzeń). Inhibina i Melan-A – rak kory nadnerczy.</div></details>
+<details class="qa"><summary>Który marker jądrowych guzów zarodkowych świadczy o nasieniaku, a który o kosmówczaku?</summary><div>Nasieniak: OCT3/4, SALL4, CD117, PLAP. Kosmówczak: β-hCG.</div></details>
+<details class="qa"><summary>BCC czy SCC? Ber-EP4+, EMA−.</summary><div>BCC (rak podstawnokomórkowy). SCC jest odwrotnie: EMA+, Ber-EP4 −.</div></details>
+</div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO ROZDZIAŁU 5</b><p>Czasem narząd jest znany, a pytanie brzmi: który to podtyp albo czy zmiana jest w ogóle złośliwa? Tu działa logika warstwy podstawnej i klonalności.</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chap" id="ihc-5">
+<div class="chead"><span>Rozdział 5</span><h2>Pytanie 3: podtyp, łagodne czy złośliwe?</h2><p>Trzy triki myślenia załatwiają większość tych pytań.</p></div>
+
+<h3>Trik 1: czy jest warstwa komórek podstawnych (mioepitelialnych)?</h3>
+<div class="why"><b>Logika:</b> prawidłowe gruczoły (pierś, prostata) mają pod nabłonkiem <strong>warstwę komórek podstawnych / mioepitelialnych</strong> (p63+, CK5/6, kalponina). Rak <strong>inwazyjny</strong> ją <strong>traci</strong>. Zmiana łagodna lub rak in situ: warstwa jest. Rak inwazyjny: jej nie ma.</div>
+<ul>
+<li><strong>Pierś:</strong> p63, kalponina, SMMHC → obecna warstwa = in situ lub łagodne; brak = inwazja.</li>
+<li><strong>Prostata:</strong> rak: p63 −, CK wysokocząsteczkowa (34βE12) −, <strong>AMACR (P504S) +</strong>. Gruczoły łagodne: p63+, 34βE12+, AMACR −.</li>
+</ul>
+
+<h3>Trik 2: monoklonalne czy poliklonalne?</h3>
+<div class="why"><b>Logika:</b> nowotwór powstaje z jednej komórki (klon), a odczyn zapalny to mieszanka komórek. Marker „klonalności” wyłapuje tę różnicę.</div>
+<ul>
+<li><strong>Chłoniak grudkowy vs odczynowy rozrost grudek:</strong> w chłoniaku grudkowym komórki grudek mają <strong>BCL2+</strong> (t(14;18)); w odczynowych ośrodkach rozmnażania BCL2 jest ujemny.</li>
+<li><strong>Szpiczak / plazmocytoma:</strong> restrykcja łańcuchów lekkich κ <em>albo</em> λ (nigdy oba na raz), CD138.</li>
+<li><strong>Pierś, rozrost zwykły vs DCIS niskiego stopnia:</strong> w rozroście zwykłym <strong>CK5/6 barwi mozaikowo</strong> (mieszanka komórek = poliklonalne); w ADH/DCIS niskiego stopnia CK5/6 jest ujemna (jeden klon).</li>
+</ul>
+
+<h3>Trik 3: który z dwóch podobnych?</h3>
+<div class="tw"><table><thead><tr><th>Pytanie diagnostyczne</th><th>Marker</th><th>Odpowiedź</th></tr></thead><tbody>
+<tr><td>Przewodowy czy zrazikowy (pierś)?</td><td>E-kadheryna (błona)</td><td>+ = przewodowy; − = <strong>zrazikowy</strong></td></tr>
+<tr><td>Płaskonabłonkowy czy gruczolakorak płuca?</td><td>p40/p63 vs TTF-1</td><td>p40+ = płaskonabłonkowy; TTF-1+ = gruczolakorak</td></tr>
+<tr><td>Międzybłoniak czy gruczolakorak w opłucnej?</td><td>kalretynina, WT1, CK5/6, D2-40 vs Ber-EP4, MOC-31, TTF-1</td><td>pierwsze = międzybłoniak; drugie = gruczolakorak. BAP1 utracone w jądrze wspiera międzybłoniaka</td></tr>
+<tr><td>Rak endometrium czy szyjki (gruczołowy)?</td><td>ER, wimentyna vs p16</td><td>endometrium: ER+, wimentyna+, p16 plamiste; szyjka (HPV): p16 silne i rozlane, wimentyna −</td></tr>
+<tr><td>Nasieniak czy rak zarodkowy?</td><td>CD30, cytokeratyna</td><td>rak zarodkowy: CD30+, CK+; nasieniak zwykle CD30 −, CK −</td></tr>
+<tr><td>HCC czy rak dróg żółciowych?</td><td>arginaza-1, HepPar-1 vs CK7, CK19</td><td>pierwsze = HCC; drugie = dróg żółciowych</td></tr>
+<tr><td>Znamię czy czerniak?</td><td>HMB-45, Ki-67, p16</td><td>znamię: HMB-45 tylko na powierzchni („dojrzewanie”), niskie Ki-67; czerniak: HMB-45 w całej grubości, wysokie Ki-67</td></tr>
+<tr><td>Czerniak desmoplastyczny</td><td>S100/SOX10</td><td>HMB-45 i Melan-A często −, dlatego SOX10/S100 są kluczowe</td></tr>
+</tbody></table></div>
+
+<h3>Chłoniaki – ten sam sposób myślenia</h3>
+<div class="tw"><table><thead><tr><th>Cel</th><th>Markery</th></tr></thead><tbody>
+<tr><td>B-komórkowe (ogólnie)</td><td>CD20, PAX5, CD79a</td></tr>
+<tr><td>T-komórkowe (ogólnie)</td><td>CD3, CD5, CD7</td></tr>
+<tr><td>Hodgkin klasyczny (komórki Reed-Sternberga)</td><td>CD30+, CD15+, PAX5 słabo +, <strong>CD45 −</strong>, CD20 zwykle −</td></tr>
+<tr><td>Chłoniak z komórek płaszcza</td><td>CD5+, <strong>cyklina D1</strong> (t(11;14)), SOX11</td></tr>
+<tr><td>Chłoniak grudkowy</td><td>CD10+, BCL6+, <strong>BCL2+</strong> (t(14;18))</td></tr>
+<tr><td>Chłoniak Burkitta</td><td>CD10+, BCL6+, BCL2 −, <strong>Ki-67 ≈ 100%</strong> (MYC)</td></tr>
+<tr><td>CLL/SLL</td><td>CD5+, CD23+ (CD20 słabo)</td></tr>
+<tr><td>Szpiczak plazmocytowy</td><td>CD138, CD38, restrykcja κ/λ</td></tr>
+<tr><td>ALCL</td><td>CD30+, ALK (w części), CD45 często −</td></tr>
+</tbody></table></div>
+
+<div class="key"><b>Zapamiętaj:</b> trzy pytania, które rozstrzygają najwięcej: <strong>„czy jest warstwa podstawna?”</strong> (rak inwazyjny nie ma), <strong>„czy to jeden klon?”</strong> (BCL2, κ/λ, CK5/6) i <strong>„który z dwóch?”</strong> (E-kadheryna, p40 vs TTF-1, p16).</div>
+
+<div class="recall"><b>Sprawdź się – rozdział 5</b>
+<details class="qa"><summary>Rak piersi: E-kadheryna ujemna. Jaki typ?</summary><div>Zrazikowy. W przewodowym E-kadheryna jest obecna (barwienie błonowe).</div></details>
+<details class="qa"><summary>W prostacie: p63 −, 34βE12 −, AMACR +. Co to?</summary><div>Rak. Brak komórek podstawnych (p63 i 34βE12 ujemne) plus AMACR dodatnie.</div></details>
+<details class="qa"><summary>Dlaczego BCL2 odróżnia chłoniaka grudkowego od odczynowego rozrostu?</summary><div>Chłoniak grudkowy ma t(14;18), więc nadmiar BCL2. W odczynowych grudkach BCL2 jest ujemny.</div></details>
+<details class="qa"><summary>Który chłoniak: CD5+, cyklina D1+?</summary><div>Chłoniak z komórek płaszcza (t(11;14)).</div></details>
+<details class="qa"><summary>Który chłoniak ma Ki-67 ≈ 100%?</summary><div>Burkitta.</div></details>
+<details class="qa"><summary>Komórki Reed-Sternberga: który marker jest zwykle ujemny, a które dodatnie?</summary><div>CD45 − (i zwykle CD20 −). Dodatnie: CD30 i CD15.</div></details>
+<details class="qa"><summary>Rozrost zwykły czy DCIS niskiego stopnia: CK5/6 barwi mozaikowo. Co to znaczy?</summary><div>Rozrost zwykły (poliklonalny). W DCIS niskiego stopnia CK5/6 jest ujemna.</div></details>
+</div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO ROZDZIAŁU 6</b><p>Mamy rozpoznanie. Ostatnie pytanie: co z tym zrobić? Tu markery stają się narzędziem decyzji o leczeniu i rokowaniu.</p></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chap" id="ihc-6">
+<div class="chead"><span>Rozdział 6</span><h2>Pytanie 4: co z tym zrobić?</h2><p>Markery rokownicze i predykcyjne. Logika: <strong>wynik zmienia decyzję</strong>.</p></div>
+
+<div class="tw"><table><thead><tr><th>Marker</th><th>Co oznacza dodatni wynik</th><th>Decyzja</th></tr></thead><tbody>
+<tr><td>ER, PR (jądro, pierś)</td><td>guz zależny od hormonów (≥ 1% komórek z dodatnim jądrem)</td><td>leczenie hormonalne</td></tr>
+<tr><td>HER2 (błona, pierś, żołądek)</td><td>nadekspresja receptora wzrostu</td><td>leczenie anty-HER2 (trastuzumab)</td></tr>
+<tr><td>Ki-67 (jądro)</td><td>odsetek dzielących się komórek</td><td>agresywność; w guzach neuroendokrynnych G1 &lt; 3%, G2 3–20%, G3 &gt; 20%</td></tr>
+<tr><td>p53 (jądro)</td><td>nieprawidłowy wzorzec = zmutowane <em>TP53</em></td><td>rokowanie; klasyfikacja raka endometrium i jajnika</td></tr>
+<tr><td>MLH1, PMS2, MSH2, MSH6 (jądro)</td><td><strong>utrata</strong> jądrowej ekspresji = niedobór MMR (dMMR/MSI)</td><td>podejrzenie zespołu Lyncha; kwalifikacja do immunoterapii</td></tr>
+<tr><td>PD-L1</td><td>możliwa odpowiedź na inhibitory punktów kontrolnych</td><td>immunoterapia (płuco, żołądek, inne)</td></tr>
+<tr><td>ALK, ROS1 (płuco)</td><td>rearanżacja genu</td><td>inhibitory kinaz</td></tr>
+<tr><td>CD117 / DOG1 (GIST)</td><td>mutacja KIT/PDGFRA</td><td>imatynib</td></tr>
+<tr><td>p16 (HPV)</td><td>rozlane, silne barwienie = nadprodukcja przez HPV</td><td>rak szyjki, ustnej części gardła; CIN 2+</td></tr>
+</tbody></table></div>
+
+<div class="why"><b>HER2 – jak czytać:</b> liczy się <strong>błona komórkowa</strong>. 0 i 1+ = ujemny; <strong>2+ = granica → ISH</strong>; <strong>3+ = silne, kompletne, obwodowe barwienie błony w &gt; 10% komórek = dodatni</strong>.</div>
+
+<div class="why"><b>Logika MMR:</b> białka naprawcze działają w parach: <strong>MLH1 + PMS2</strong> oraz <strong>MSH2 + MSH6</strong>. Utrata MLH1 zabiera też PMS2 (bo partner się rozpada), utrata MSH2 – także MSH6. Dlatego często badasz 4 białka, a „wypadają” pary. Utrata MLH1/PMS2 bywa sporadyczna (metylacja promotora MLH1, często razem z BRAF V600E), a utrata MSH2/MSH6 częściej wskazuje na zespół Lyncha.</div>
+
+<div class="why"><b>Logika p53:</b> prawidłowe białko p53 ma bardzo krótki żywot, więc w IHC barwi słabo i mozaikowo. Mutacja missense stabilizuje białko → <strong>silne, rozlane barwienie jądrowe</strong>. Mutacja nonsens/delecja → <strong>zupełny brak</strong> białka (&bdquo;null&rdquo;; przy dodatniej kontroli wewnętrznej). Oba wzorce = <strong>nieprawidłowe</strong>. Środek (zmienne, słabe) = typ dziki.</div>
+
+<div class="why"><b>Logika p16 i HPV:</b> onkoproteina E7 wirusa wiąże i inaktywuje Rb. Komórka próbuje to „naprawić” wytwarzając ogromne ilości p16 → rozlane, silne barwienie jądra i cytoplazmy. Dlatego p16 jest <strong>zastępczym markerem HPV</strong>.</div>
+
+<div class="key"><b>Zapamiętaj:</b> raki endometrium dzieli się w praktyce m.in. IHC: <strong>p53 nieprawidłowe</strong> (najgorsze rokowanie), <strong>utrata MMR</strong> (MSI, immunoterapia), reszta „bez swoistego profilu molekularnego”; wariant z mutacją <em>POLE</em> wymaga sekwencjonowania i ma najlepsze rokowanie.</div>
+
+<div class="recall"><b>Sprawdź się – rozdział 6</b>
+<details class="qa"><summary>HER2 2+ – co dalej? A 3+?</summary><div>2+ = granica → badanie ISH. 3+ = dodatni (leczenie anty-HER2).</div></details>
+<details class="qa"><summary>Utrata MLH1 – jakie jeszcze białko będzie ujemne?</summary><div>PMS2 (partner). Analogicznie MSH2 ↔ MSH6.</div></details>
+<details class="qa"><summary>Co oznacza „null pattern” w p53?</summary><div>Całkowity brak barwienia jądrowego przy dodatniej kontroli wewnętrznej – mutacja prowadząca do utraty białka. Jest tak samo nieprawidłowy jak silna nadekspresja.</div></details>
+<details class="qa"><summary>Dlaczego p16 jest markerem HPV?</summary><div>E7 inaktywuje Rb → komórka nadprodukuje p16. Wynik: silne, rozlane (&bdquo;block&rdquo;) barwienie.</div></details>
+<details class="qa"><summary>Ki-67 w guzach neuroendokrynnych – podaj progi G1/G2/G3.</summary><div>G1 &lt; 3%, G2 3–20%, G3 &gt; 20%.</div></details>
+<details class="qa"><summary>Który marker GIST wiąże się z imatynibem?</summary><div>CD117 (KIT) – mutacja KIT/PDGFRA; dodatkowo DOG1.</div></details>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chap" id="ihc-7">
+<div class="chead"><span>Rozdział 7</span><h2>Ściąga i pułapki</h2><p>Dużo łatwiej uczyć się „pytanie → marker → odpowiedź” niż listy markerów.</p></div>
+
+<div class="tw"><table><thead><tr><th>Pytanie</th><th>Marker</th><th>Odpowiedź</th></tr></thead><tbody>
+<tr><td>Rak czy chłoniak?</td><td>CK / CD45</td><td>CK+ = rak; CD45+ = chłoniak</td></tr>
+<tr><td>To czerniak?</td><td>SOX10, S100, HMB-45, Melan-A</td><td>SOX10+ i S100+ (czułe), HMB-45/Melan-A (swoiste)</td></tr>
+<tr><td>Pochodzenie z neuroendokrynnego?</td><td>chromogranina, synaptofizyna, CD56</td><td>dodatnie = neuroendokrynny</td></tr>
+<tr><td>GIST?</td><td>CD117, DOG1</td><td>dodatnie</td></tr>
+<tr><td>Przerzut z jelita grubego?</td><td>CK20, CDX2, SATB2; CK7</td><td>+ + + i CK7 −</td></tr>
+<tr><td>Przerzut z płuca (gruczolakorak)?</td><td>TTF-1, Napsyna A</td><td>dodatnie</td></tr>
+<tr><td>Przerzut z piersi?</td><td>GATA3, ER, mammaglobina</td><td>dodatnie</td></tr>
+<tr><td>Rak prostaty?</td><td>PSA, NKX3.1; p63</td><td>PSA+, p63 −</td></tr>
+<tr><td>Rak jasnokomórkowy nerki?</td><td>PAX8, CD10, CAIX</td><td>dodatnie</td></tr>
+<tr><td>HCC?</td><td>arginaza-1, HepPar-1, glypikan-3</td><td>dodatnie</td></tr>
+<tr><td>Przewodowy czy zrazikowy?</td><td>E-kadheryna</td><td>− = zrazikowy</td></tr>
+<tr><td>Nasieniak?</td><td>OCT3/4, SALL4, CD117</td><td>dodatnie</td></tr>
+<tr><td>Kosmówczak?</td><td>β-hCG</td><td>dodatnie</td></tr>
+<tr><td>Rdzeniasty rak tarczycy?</td><td>kalcytonina</td><td>dodatnia</td></tr>
+<tr><td>Zespół Lyncha/MSI?</td><td>MLH1, PMS2, MSH2, MSH6</td><td>utrata = dMMR</td></tr>
+<tr><td>Infekcja HPV w raku szyjki?</td><td>p16</td><td>rozlane silne</td></tr>
+<tr><td>Jak szybko rośnie guz?</td><td>Ki-67</td><td>wyższy % = szybciej</td></tr>
+</tbody></table></div>
+
+<h3>Zasady, które ratują przed błędem</h3>
+<div class="trap"><b>Pułapki w interpretacji:</b>
+<ul>
+<li><strong>Żaden marker nie jest absolutnie swoisty.</strong> Zawsze patrz na obraz w HE, kliniczny kontekst i panel markerów.</li>
+<li>Zła fiksacja (za długo, za krótko, zbyt późno po zabiegu) obniża czułość – dotyczy zwłaszcza ER, PR i HER2. Stąd wymóg fiksacji w buforowanej formalinie (zwykle 6–72 godz.).</li>
+<li><strong>Lokalizacja</strong>: jądrowy marker barwiący cytoplazmę (lub odwrotnie) nie jest dodatni.</li>
+<li>Barwienie na brzegu skrawka i w martwicy to <strong>artefakt</strong>, nie wynik.</li>
+<li>Ujemna kontrola wewnętrzna → wynik ujemny <em>nie jest wiarygodny</em>.</li>
+<li>Wynik IHC nigdy nie jest „rozpoznaniem” sam w sobie – uzupełnia HE i obraz kliniczny.</li>
+</ul></div>
+
+<div class="recap">
+<h3>Cała historia w jednym łańcuchu</h3>
+<div class="chain"><span>przeciwciało przykleja się do białka</span><i>→</i><span>DAB robi brąz</span><i>→</i><span class="hot">1. linia: CK / CD45 / S100 / desmina</span><i>→</i><span class="hot">2. narząd: TTF-1, CDX2, PAX8, GATA3</span><i>→</i><span class="hot">3. podtyp i łagodne/złośliwe: p63, E-kadheryna, BCL2</span><i>→</i><span class="hot">4. leczenie: ER, HER2, MMR, PD-L1</span></div>
+</div>
+
+<div class="recall"><b>Sprawdź się – całość</b>
+<details class="qa"><summary>Guz o nieznanym pochodzeniu. Od jakich markerów zaczniesz i dlaczego?</summary><div>Od panelu linii: CK (rak), CD45 (chłoniak), S100/SOX10 (czerniak), desmina/wimentyna (mięsak). Najpierw „kraj”, potem „miasto”.</div></details>
+<details class="qa"><summary>Rak CK7+, CK20−, TTF-1+. Co najpewniej?</summary><div>Gruczolakorak płuca (ewentualnie tarczyca – wtedy dodatnia tyreoglobulina).</div></details>
+<details class="qa"><summary>Przerzut do wątroby: CK20+, CDX2+, CK7−. Źródło?</summary><div>Jelito grube.</div></details>
+<details class="qa"><summary>Dlaczego przy raku piersi robi się ER, PR, HER2 i Ki-67?</summary><div>ER/PR – leczenie hormonalne; HER2 – leczenie anty-HER2; Ki-67 – szybkość proliferacji (rokowanie, wybór chemioterapii). Razem wyznaczają podtyp molekularny w przybliżeniu IHC.</div></details>
+<details class="qa"><summary>Marker jądrowy wychodzi brązowy w cytoplazmie. Dodatni?</summary><div>Nie. Liczy się prawidłowa lokalizacja.</div></details>
+</div>
+
+<div class="nsrc" style="margin-top:36px">
+<div class="chead"><span>Źródła <span class="uz">[uzupełnienie]</span></span><h2 style="font-size:24px">Źródła</h2></div>
+<ul>
+<li>WHO Classification of Tumours (5. wyd.) – rozdziały o guzach opisanych powyżej.</li>
+<li>Wytyczne ASCO/CAP dla ER/PR i HER2 w raku piersi (progi ≥ 1% oraz zasady oceny HER2 0/1+/2+/3+).</li>
+<li>Dabbs D.J., <em>Diagnostic Immunohistochemistry</em> – klasyczny podręcznik markerów.</li>
+<li>Strony PathologyOutlines.com (przegląd markerów według guza i narządu).</li>
+</ul>
+<p>Treść ułożona z ogólnie przyjętej wiedzy, bez dosłownego kopiowania. Progi i panele mogą różnić się w zależności od pracowni i aktualizacji wytycznych – przy sprzecznościach obowiązuje to, co mówią slajdy z zajęć.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="in">Stetoskop · strona do nauki własnej. Dodatki oznaczone jako [uzupełnienie].</div></footer>
+<script>
+document.getElementById('rozwin').onclick=function(){document.querySelectorAll('#ihc details.qa').forEach(function(d){d.open=true})};
+document.getElementById('zwin').onclick=function(){document.querySelectorAll('#ihc details.qa').forEach(function(d){d.open=false})};
+</script>
+</body>
+</html>
