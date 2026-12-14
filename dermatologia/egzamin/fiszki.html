@@ -81,7 +81,23 @@ function stats(){
   $('#stat').innerHTML=`<span>Fiszek: <b>${all.length}</b></span><span>Widziane: <b>${seen}</b></span><span>Umiem (pewnie): <b>${know}</b></span><span>Nie umiem: <b>${no}</b></span><span>Do powtórki: <b>${due}</b></span>`;
 }
 function newDeck(){deck=shuffle(filt());pos=0;shown=false;head();stats();render()}
-function render(){
+const KS='stk:dermatologia:fiszki_sess';let lastSess='';
+function saveSess(){
+  if(!D)return;
+  const j=JSON.stringify({m:mode,g:[...grp],d:deck.map(x=>x.id),p:pos,s:shown});
+  if(j===lastSess)return;lastSess=j;
+  try{localStorage.setItem(KS,j)}catch(e){}try{S&&S.scheduleSave()}catch(e){}
+}
+function loadSess(){
+  let o;try{o=JSON.parse(localStorage.getItem(KS)||'null')}catch(e){return false}
+  if(!o||!MODES.some(m=>m[0]===o.m)||!Array.isArray(o.g)||!Array.isArray(o.d)||!o.d.length||!(o.p>=0&&o.p<=o.d.length))return false;
+  const by=Object.fromEntries(D.cards.map(c=>[c.id,c])),g=o.g.filter(k=>D.groups[k]);
+  if(!o.d.every(id=>by[id]))return false;
+  mode=o.m;grp=new Set(g);deck=o.d.map(id=>by[id]);pos=o.p;shown=!!o.s&&pos<deck.length;lastSess=JSON.stringify(o);
+  return true;
+}
+function render(){render0();saveSess()}
+function render0(){
   const c=$('#card');
   if(!deck.length){c.innerHTML=`<div class="empty">${mode==='no'?'Brak fiszek oznaczonych „nie umiem” w wybranych rozdziałach.':mode==='due'?'Wszystko powtórzone na dziś w wybranych rozdziałach. Wybierz „Wszystkie” albo inny rozdział.':'Zaznacz przynajmniej jeden rozdział.'}</div>`;return}
   if(pos>=deck.length){c.innerHTML=`<div class="empty"><b>Koniec talii (${deck.length}).</b><br>Fiszki „nie umiem” wrócą szybciej.<br><br><button class="btn" id="again">Zacznij od nowa</button></div>`;$('#again').onclick=newDeck;return}
@@ -103,7 +119,7 @@ document.addEventListener('keydown',e=>{if(!D||e.target.closest('input,textarea'
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;newDeck()}});
 $('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;grp.has(g)?grp.delete(g):grp.add(g);newDeck()});
 $('#reset').onclick=()=>{if(confirm('Wyzerować postęp w fiszkach?')){st={};save();newDeck()}};
-Promise.all([fetch('fiszki.json').then(r=>r.json()),S&&S.token?S.pull().catch(()=>0):0]).then(([d])=>{D=d;st=load();Object.keys(D.groups).forEach(k=>grp.add(k));newDeck()}).catch(()=>{$('#card').innerHTML='<div class="empty">Nie udało się wczytać fiszek. Odśwież stronę.</div>'});
+Promise.all([fetch('fiszki.json').then(r=>r.json()),S&&S.token?S.pull().catch(()=>0):0]).then(([d])=>{D=d;st=load();Object.keys(D.groups).forEach(k=>grp.add(k));if(loadSess()){head();stats();render()}else newDeck()}).catch(()=>{$('#card').innerHTML='<div class="empty">Nie udało się wczytać fiszek. Odśwież stronę.</div>'});
 }
 </script>
 </body>
