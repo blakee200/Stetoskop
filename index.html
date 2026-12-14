@@ -12,8 +12,8 @@
 <script src="/shared/przedmioty.js"></script>
 <script src="/shared/plan.js"></script>
 <script>
-/* stare linki typu /#quiz albo /#nw07 prowadzą dalej do patomorfologii */
-if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/'+location.hash);
+/* stare linki typu /#quiz albo /#nw07 (sprzed huba) prowadzą do patomorfologii, kolokwium 2 */
+if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/kolokwium-2/'+location.hash);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +83,7 @@ h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 
 .links a{text-decoration:none;font-size:14.5px;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:5px 11px}
 .links a:hover{border-color:var(--he);color:var(--he)}
 .card .go{margin-top:auto;align-self:flex-start}
+.links.kl span.off{font-size:14.5px;border:1px dashed var(--line);border-radius:10px;padding:5px 11px;color:var(--mute)}
 .card.soon{background:transparent;border-style:dashed;justify-content:center;align-items:flex-start}
 .card.soon h3{color:var(--mute)}
 .card.soon .ic{background:var(--side);color:var(--mute)}
@@ -141,7 +142,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
   <span class="kick">Hub do nauki · III rok</span>
   <h1>Stetoskop</h1>
   <p>Notatki, mapy pojęć i quizy z każdego przedmiotu w jednym miejscu, z postępem zapisanym na Twoim koncie.</p>
-  <div class="cta"><a class="btn pri" href="/patomorfologia/">Otwórz patomorfologię</a><a class="btn sec" href="/patomorfologia/#quiz">Szybki quiz</a></div>
+  <div class="cta"><a class="btn pri" href="/patomorfologia/">Otwórz patomorfologię</a><a class="btn sec" href="/patomorfologia/kolokwium-2/#quiz">Szybki quiz</a></div>
  </div>
  <div class="art" aria-hidden="true">
   <svg viewBox="0 0 320 260">
@@ -170,11 +171,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  </section>
 
  <h2 id="przedmioty">Przedmioty</h2>
- <p class="lead">Wybierz przedmiot. Każdy ma notatki w kilku trybach i quiz z puli pytań.</p>
+ <p class="lead">Wybierz przedmiot. Każdy jest podzielony na kolokwia, a każde kolokwium ma własne notatki i pytania.</p>
  <div class="grid" id="subj"></div>
  <h3 class="sub" id="innyT" hidden>Pozostałe przedmioty w tym semestrze</h3>
  <div class="mini" id="inny"></div>
- <noscript><p><a href="/patomorfologia/">Patomorfologia</a></p></noscript>
+ <noscript><p><a href="/patomorfologia/">Patomorfologia</a> · <a href="/patofizjologia/">Patofizjologia</a></p></noscript>
 
  <h2>Jak się tu uczyć</h2>
  <div class="how">
@@ -238,12 +239,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
  function renderSubjects(){const box=$('subj');box.textContent='';
   for(const p of window.STK_PRZEDMIOTY||[]){const a=el('article','card');
-   if(p.tag)a.append(el('span','tag',p.tag));
+   const kk=p.kolokwia||[];const tag=p.tag||(kk.length?kk.length+' '+(kk.length<5?'kolokwia':'kolokwiów'):'');if(tag)a.append(el('span','tag',tag));
    const ic=el('div','ic');ic.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'+(p.ikona||'')+'</svg>';a.append(ic);
    const h=el('h3');const l=el('a',null,p.nazwa);l.href=p.sciezka;h.append(l);a.append(h);
    if(p.opis)a.append(el('p',null,p.opis));
    const pr=el('div','prog');pr.id='prog-'+p.id;pr.hidden=true;a.append(pr);
-   if(p.linki&&p.linki.length){const ls=el('div','links');for(const[t,hh]of p.linki){const x=el('a',null,t);x.href=p.sciezka+hh;ls.append(x)}a.append(ls)}
+   if(kk.length){const ls=el('div','links kl');for(const k of kk){const x=el(k.sciezka?'a':'span',k.sciezka?null:'off','Kolokwium '+k.nr);if(k.sciezka)x.href=k.sciezka;else x.title='Materiały w przygotowaniu';ls.append(x)}a.append(ls)}
    const go=el('a','btn pri go','Otwórz');go.href=p.sciezka;a.append(go);box.append(a);}
   const soon=el('article','card soon');soon.innerHTML='<div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 8v16M8 16h16"/></svg></div><h3>Kolejny przedmiot</h3><p>Tu pojawią się następne przedmioty z notatkami i quizem.</p>';box.append(soon);
   progress();}

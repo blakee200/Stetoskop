@@ -16,8 +16,13 @@
  ],
  "redirects": [
   {
-   "source": "/patomorfologia",
-   "destination": "/patomorfologia/",
+   "source": "/:p(patomorfologia|patofizjologia)",
+   "destination": "/:p/",
+   "permanent": true
+  },
+  {
+   "source": "/:p(patomorfologia|patofizjologia)/:k(kolokwium-\\d+)",
+   "destination": "/:p/:k/",
    "permanent": true
   }
  ]
