@@ -18,6 +18,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyp
 a{color:var(--he)}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;gap:10px;align-items:center;padding:8px max(3vw,12px);max-width:1200px;margin:auto}
+.homeb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink);font:700 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.homeb:hover{background:var(--bg)}
+.homeb svg{flex:none;width:18px;height:18px}
+@media(max-width:700px){.homeb{padding:0;width:40px;justify-content:center}.homeb span{display:none}}
+@media(max-width:480px){.bar .t{display:none}.bar .in{justify-content:space-between}}
 .bar a.back{font-weight:700;text-decoration:none;white-space:nowrap}
 .bar .t{flex:1;font:600 17px "Source Serif 4",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
@@ -62,7 +67,7 @@ thead th{background:var(--he-bg);color:var(--he);font-weight:600}
 <link rel="stylesheet" href="/shared/notatki.css">
 </head>
 <body class="nv2">
-<div class="bar"><div class="in"><a class="back" href="/dermatologia/">← Dermatologia</a><span class="t">Notatki</span><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
+<div class="bar"><div class="in"><a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a><a class="back" href="/dermatologia/">← Dermatologia</a><span class="t">Notatki</span><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
 <header class="hero"><div class="in"><h1>Dermatologia – notatki</h1><p>Na podstawie prezentacji.</p></div></header>
 <div class="wrap">
 <aside class="side" id="toc" aria-label="Spis treści">{{TOC}}</aside>
