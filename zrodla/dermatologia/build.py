@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Składa dermatologia/egzamin/index.html (notatki) z fragmentów rozdzialy/*.html i kopiuje zdjęcia.
 Uruchom w tym katalogu:  python3 build.py   (wymaga Pillow; zdjęcia czyta z /tmp/derm/img/<wykład>/ – patrz README, sekcja Dermatologia)."""
-import os, re, glob, json, html
+import os, re, glob, json, html, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wspolne'))
+import czytelnosc   # styl notatek v2: porcje, podpunkty (sprawdza, że treść się nie zmieniła)
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'dermatologia', 'egzamin')
@@ -28,6 +30,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'rozdzialy', '*.html'))):
     t = re.sub(r'^<!--.*?-->\n', '', t, count=1, flags=re.S)
     t = re.sub(r'\[\[fig ([a-z_0-9]+)-(\d+)\|(.*?)\]\]', fig, t)
     t = re.sub(r'\[\[miniquiz (.*?)\]\]', lambda m: f'<div class="mq" data-s="{html.escape(m.group(1),quote=True)}"></div>', t)
+    t = czytelnosc.przetworz(t)
     cid = re.search(r'<!-- id: (\w+)', open(f, encoding='utf-8').read()).group(1)
     h2 = re.search(r'<h2>(.*?)</h2>', t).group(1)
     num = re.search(r'<span>(Rozdział \d+)</span>', t).group(1)
