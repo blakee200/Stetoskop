@@ -1,0 +1,178 @@
+/* Stetoskop – styl notatek „v2” (czytelność). Włączany klasą nv2 na <body> notatek; ładowany PO nowa.css i stylach strony.
+   Zasady (z researchu, patrz README → „Styl notatek v2”):
+   - dzielenie na porcje (chunking / segmenting): każda porcja = karta z własnym nagłówkiem, jedna myśl na kartę, dużo odstępu między kartami,
+   - sygnalizowanie: kolorowa etykieta typu porcji (CO / JAK / DLACZEGO / KTO …), pogrubione terminy, wyraźna hierarchia nagłówków,
+   - długość wiersza ok. 60–70 znaków (max-width w ch), interlinia 1.7, krótkie akapity, wypunktowania z podpunktami,
+   - ramki „Prosto / Zapamiętaj / Pułapka” w stałych kolorach; paleta chłodna: morski (główny), indygo, fiolet, zieleń, róż (ostrzeżenia). BEZ pomarańczu.
+   Odtworzenie w innym przedmiocie: <body class="nv2">, <link href="/shared/notatki.css">, <script src="/shared/notatki.js" defer>,
+   a w buildzie przepuścić HTML przez zrodla/wspolne/czytelnosc.py (owija porcje w .blok i dzieli długie punkty na podpunkty). */
+
+body.nv2{
+  --bg:light-dark(#f3f6f7,#14181b);
+  --card:light-dark(#ffffff,#1b2125);
+  --ink:light-dark(#1d2a30,#e3e9ec);
+  --mute:light-dark(#566870,#9baab2);
+  --line:light-dark(#d9e1e5,#2b353b);
+  --side:light-dark(#e9eff1,#1d2428);
+  --he:light-dark(#0f626b,#72cdd3);
+  --he-bg:light-dark(#e0f0f1,#16292c);
+  --eo:light-dark(#4553b3,#a9b3f3);
+  --eo-bg:light-dark(#e9ebf9,#1d2137);
+  --violet:light-dark(#76479c,#d0a8ec);--violet-bg:light-dark(#f0e8f6,#291f33);
+  --ok:light-dark(#2c7752,#8fd1ad);--ok-bg:light-dark(#e1f1e8,#16291f);
+  --bad:light-dark(#b13a54,#f2a3b5);--bad-bg:light-dark(#f8e5e9,#321c23);
+  --hl:light-dark(rgb(15 98 107/.14),rgb(114 205 211/.16));
+  --shadow:light-dark(0 1px 2px rgb(20 40 50/.06),0 1px 2px rgb(0 0 0/.35));
+  background:var(--bg);color:var(--ink);
+}
+.nv2 a{color:var(--he)}
+.nv2 .hero{background:light-dark(linear-gradient(135deg,#0f626b,#2d4a8f),linear-gradient(135deg,#143b40,#1f2b4d));color:#fff}
+.nv2 .hero p{color:#e3eef0}
+
+/* ----- pasek, spis treści, przycisk schowania ----- */
+.nv2 .bar .in{max-width:1240px}
+.nv2 .bar button{background:var(--card);border-color:var(--line);color:var(--ink)}
+.nv2 .bar button:hover{border-color:var(--he)}
+#tocbtn{display:inline-flex!important;align-items:center;gap:7px}
+#tocbtn::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/100% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+.nv2 .bar .prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--he),var(--eo));transition:width .15s linear}
+.nv2 .bar{position:sticky}
+.nv2 .wrap{max-width:1240px;grid-template-columns:270px minmax(0,1fr);transition:grid-template-columns .2s}
+.nv2 .wrap.noside{grid-template-columns:0 minmax(0,1fr);gap:0}
+.nv2 .wrap.noside .side{visibility:hidden;width:0;padding:0;overflow:hidden}
+.nv2 .wrap.noside>div{margin:0 auto;width:100%;max-width:860px}
+.nv2 .side a{color:var(--mute);padding:4px 10px;border-radius:8px;line-height:1.4}
+.nv2 .side a:hover,.nv2 .side a.on{background:var(--he-bg);color:var(--he)}
+.nv2 .side a.on{font-weight:700;box-shadow:inset 3px 0 0 var(--he)}
+.nv2 .side a.tch{color:var(--ink);font-weight:700;margin-top:10px}
+.nv2 .side .tc a:not(.tch){margin-left:8px}
+.nv2 #resume{background:var(--he-bg);border-color:transparent;color:var(--ink)}
+@media(max-width:900px){
+  .nv2 .wrap,.nv2 .wrap.noside{display:block}
+  .nv2 .side,.nv2 .wrap.noside .side{display:none;visibility:visible;width:auto}
+  .nv2 .side.open{display:block;position:static;max-height:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
+}
+
+/* ----- kolumna treści ----- */
+.nv2 #main-nowa{--ok:light-dark(#2c7752,#8fd1ad);--ok-bg:light-dark(#e1f1e8,#16291f);max-width:820px;font-size:17px;line-height:1.7;padding-bottom:100px}
+.nv2 #main-nowa p,.nv2 #main-nowa li{max-width:68ch}
+.nv2 #main-nowa strong{font-weight:700}
+.nv2 #main-nowa p strong,.nv2 #main-nowa li strong{background:linear-gradient(transparent 66%,var(--hl) 66%);border-radius:2px;padding:0 1px}
+.nv2 #main-nowa td strong,.nv2 #main-nowa th strong,.nv2 #main-nowa .why strong,.nv2 #main-nowa .key strong,.nv2 #main-nowa .trap strong,.nv2 #main-nowa .chain strong{background:none;padding:0}
+
+/* rozdział */
+.nv2 #main-nowa .chap{margin-top:72px}
+.nv2 #main-nowa .chap:first-child{margin-top:24px}
+.nv2 #main-nowa .chead{border:0;padding:22px clamp(18px,3vw,28px);border-radius:18px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.nv2 #main-nowa .chead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--he),var(--eo))}
+.nv2 #main-nowa .chead>span{color:var(--eo);letter-spacing:.08em}
+.nv2 #main-nowa .chead h2{color:var(--ink)}
+.nv2 #main-nowa .chead p{color:var(--mute);font-size:16px}
+.nv2 #main-nowa .map{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 0}
+.nv2 #main-nowa .map a{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.nv2 #main-nowa .map a:hover{border-color:var(--he)}
+.nv2 #main-nowa .map a b{color:var(--eo);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:11.5px}
+
+/* krok */
+.nv2 #main-nowa .step{margin-top:64px}
+.nv2 #main-nowa .shead{border:0;padding-bottom:4px;margin-bottom:14px;align-items:center}
+.nv2 #main-nowa .snum{background:linear-gradient(135deg,var(--he),var(--eo));color:light-dark(#fff,#10171a);width:46px;height:46px;font-weight:700}
+.nv2 #main-nowa .shead h3{color:var(--ink);font-size:clamp(22px,2.8vw,28px)}
+.nv2 #main-nowa .shead small{color:var(--he);font-weight:700;letter-spacing:.02em}
+
+/* porcja (karta) */
+.nv2 #main-nowa .blok{--k:var(--he);--kb:var(--he-bg);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px clamp(16px,2.6vw,26px) 18px;margin:16px 0;box-shadow:var(--shadow)}
+.nv2 #main-nowa .blok[data-k=JAK]{--k:var(--eo);--kb:var(--eo-bg)}
+.nv2 #main-nowa .blok[data-k=DLACZEGO],.nv2 #main-nowa .blok[data-k=ILE]{--k:var(--violet);--kb:var(--violet-bg)}
+.nv2 #main-nowa .blok[data-k=KTO],.nv2 #main-nowa .blok[data-k=GDZIE]{--k:var(--ok);--kb:var(--ok-bg)}
+.nv2 #main-nowa .blok>*:last-child{margin-bottom:0}
+.nv2 #main-nowa .q{display:flex;align-items:baseline;gap:10px;margin:14px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font:700 18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
+.nv2 #main-nowa .q::before{flex:none;font-size:11px;font-weight:700;letter-spacing:.07em;padding:5px 9px;border-radius:6px;background:var(--kb);color:var(--k);margin:0;vertical-align:0}
+.nv2 #main-nowa .blok>h4{margin:14px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font:700 18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
+.nv2 #main-nowa .blok[data-k=WSTEP]{padding-top:14px}
+.nv2 #main-nowa .blok>.q+*{margin-top:0}
+.nv2 #main-nowa .blok>p,.nv2 #main-nowa .blok>ul,.nv2 #main-nowa .blok>ol{margin:12px 0}
+
+/* listy i podpunkty */
+.nv2 #main-nowa ul,.nv2 #main-nowa ol{padding-left:0;list-style:none}
+.nv2 #main-nowa ul>li{position:relative;padding-left:24px;margin:10px 0}
+.nv2 #main-nowa ul>li::before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--k,var(--he))}
+.nv2 #main-nowa ol{counter-reset:o}
+.nv2 #main-nowa ol>li{position:relative;padding-left:34px;margin:10px 0;counter-increment:o}
+.nv2 #main-nowa ol>li::before{content:counter(o);position:absolute;left:0;top:.15em;width:24px;height:24px;border-radius:50%;background:var(--kb,var(--he-bg));color:var(--k,var(--he));font:700 13px/24px "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center}
+.nv2 #main-nowa li>ul,.nv2 #main-nowa li>ol{margin:6px 0 2px}
+.nv2 #main-nowa li>ul>li{margin:5px 0;font-size:.97em;color:var(--ink)}
+.nv2 #main-nowa li>ul>li::before{width:7px;height:2px;border-radius:2px;top:.8em;left:4px;background:var(--mute)}
+.nv2 #main-nowa .podp{padding-left:0;margin:8px 0 4px;border-left:2px solid var(--line);margin-left:6px}
+.nv2 #main-nowa .podp>li{padding-left:18px}
+.nv2 #main-nowa .podp>li::before{left:2px}
+.nv2 #main-nowa .zd>li{margin:9px 0}
+
+/* ramki */
+.nv2 #main-nowa .why,.nv2 #main-nowa .key,.nv2 #main-nowa .trap{border:0;border-radius:14px;padding:14px 18px 14px 20px;margin:16px 0;position:relative;max-width:none}
+.nv2 #main-nowa .why{background:var(--he-bg);box-shadow:inset 4px 0 0 var(--he)}
+.nv2 #main-nowa .key{background:var(--ok-bg);box-shadow:inset 4px 0 0 var(--ok)}
+.nv2 #main-nowa .trap{background:var(--bad-bg);box-shadow:inset 4px 0 0 var(--bad)}
+.nv2 #main-nowa .why b:first-child,.nv2 #main-nowa .key b:first-child,.nv2 #main-nowa .trap b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.nv2 #main-nowa .why b:first-child{color:var(--he)}.nv2 #main-nowa .key b:first-child{color:var(--ok)}.nv2 #main-nowa .trap b:first-child{color:var(--bad)}
+.nv2 #main-nowa .blok .why,.nv2 #main-nowa .blok .key,.nv2 #main-nowa .blok .trap{margin:16px 0 4px}
+
+/* łańcuchy */
+.nv2 #main-nowa .chain{gap:8px 6px;margin:16px 0}
+.nv2 #main-nowa .chain span{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14.5px;line-height:1.45}
+.nv2 #main-nowa .chain span.hot{background:var(--eo-bg);border-color:var(--eo)}
+.nv2 #main-nowa .chain i{color:var(--eo)}
+
+/* tabele i zdjęcia */
+.nv2 #main-nowa .tw{background:var(--card);border-radius:14px;margin:16px 0;box-shadow:var(--shadow)}
+.nv2 #main-nowa table{font-size:15px}
+.nv2 #main-nowa thead th{background:var(--he-bg);color:var(--he);font-size:13px;letter-spacing:.03em}
+.nv2 #main-nowa tbody tr:nth-child(even) td{background:light-dark(rgb(15 98 107/.035),rgb(255 255 255/.025))}
+.nv2 #main-nowa td:first-child{font-weight:600}
+.nv2 #main-nowa figure img{border-radius:12px;border-color:var(--line)}
+.nv2 #main-nowa figcaption{color:var(--mute)}
+
+/* przejścia */
+.nv2 #main-nowa .trans{margin:36px 0 0;padding:14px 18px;border-radius:14px;background:transparent;color:var(--ink);border:1px dashed var(--eo);display:grid;grid-template-columns:auto minmax(0,1fr)}
+.nv2 #main-nowa .trans .arr{color:var(--eo)}
+.nv2 #main-nowa .trans b{color:var(--eo);opacity:1;font-weight:700;letter-spacing:.07em;font-size:11.5px}
+.nv2 #main-nowa .trans p{max-width:none;color:var(--mute)}
+.nv2 #main-nowa .trans.chapter{background:var(--eo-bg);border-style:solid;margin-top:56px;padding:18px 20px}
+
+/* podsumowanie i „Sprawdź się” (aktywne przypominanie) */
+.nv2 #main-nowa .recap{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-top:48px}
+.nv2 #main-nowa .recap h3{color:var(--he);font-size:22px}
+.nv2 .rec{background:var(--card);border-radius:16px;padding:8px clamp(16px,2.6vw,26px) 14px;box-shadow:var(--shadow);margin:24px 0}
+.nv2 .rec h3{color:var(--violet);font-size:22px}
+.nv2 .rec details{border-top:1px solid var(--line);padding:0}
+.nv2 .rec summary{list-style:none;cursor:pointer;padding:12px 0 12px 28px;position:relative;font-weight:700;line-height:1.45}
+.nv2 .rec summary::-webkit-details-marker{display:none}
+.nv2 .rec summary::before{content:"?";position:absolute;left:0;top:11px;width:21px;height:21px;border-radius:50%;background:var(--violet-bg);color:var(--violet);font:700 13px/21px system-ui,sans-serif;text-align:center}
+.nv2 .rec details[open] summary::before{content:"✓";background:var(--ok-bg);color:var(--ok)}
+.nv2 .rec details>div{margin:0 0 12px 28px;padding:10px 14px;border-radius:10px;background:var(--ok-bg);box-shadow:inset 3px 0 0 var(--ok)}
+.nv2 #main-nowa details.more{background:var(--card)}
+.nv2 .mq{background:var(--card);border-color:var(--line);border-left-color:var(--violet);border-radius:16px;box-shadow:var(--shadow);margin:28px 0}
+.nv2 .mq h3{color:var(--violet)}
+.nv2 .mq .q1{border-top-color:var(--line)}
+.nv2 .mq button.o{background:var(--card)}
+.nv2 .mq button.o:hover:not(:disabled){border-color:var(--violet)}
+.nv2 .mq .go{background:var(--violet);color:light-dark(#fff,#16101c)}
+
+@media(max-width:600px){
+  .nv2 #main-nowa{font-size:16.5px;line-height:1.68}
+  .nv2 #main-nowa .blok{padding:4px 14px 14px;border-radius:14px;margin:14px -4px}
+  .nv2 #main-nowa .q{font-size:17px}
+  .nv2 #main-nowa .step{margin-top:52px}
+  .nv2 #main-nowa .chap{margin-top:56px}
+  .nv2 #main-nowa ul>li{padding-left:22px}
+  .nv2 #main-nowa .snum{width:40px;height:40px}
+  .nv2 .rec{margin-left:-4px;margin-right:-4px}
+}
+@media print{.nv2 #main-nowa .blok{box-shadow:none;break-inside:avoid}}
+
+/* punkt z podpunktami = mała „podkarta” z etykietą na górze (czytelne bloki zamiast ściany punktów) */
+.nv2 #main-nowa .blok>ul>li:has(>ul){background:var(--side);border-radius:12px;padding:11px 16px 8px;margin:14px 0;border-left:4px solid var(--k,var(--he))}
+.nv2 #main-nowa .blok>ul>li:has(>ul)::before{display:none}
+.nv2 #main-nowa .blok>ul>li:has(>ul)>strong:first-child{background:none;padding:0;font-size:1.02em;color:var(--k,var(--he))}
+.nv2 #main-nowa .blok>ul>li:has(>ul)>ul{margin-top:6px}
+.nv2 #main-nowa .blok>ul>li:has(>ul)>ul>li::before{background:var(--mute)}

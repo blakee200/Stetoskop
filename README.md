@@ -70,6 +70,13 @@ Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źró
 - Quiz (`quiz.html`) to kopia quizu patomorfologii z kluczami `stk:dermatologia:q_*`; notatki zapisują pozycję czytania w `stk:dermatologia:pozycja`.
 - Nie ma jeszcze wykładów o kolagenozach, chorobach pęcherzowych, HIV, STD, trądziku i pasożytach – te działy są tylko w quizie.
 
+### Styl notatek v2 (czytelność) – na razie tylko Dermatologia
+Pliki wielokrotnego użytku: `shared/notatki.css` (cały styl, włączany klasą `nv2` na `<body>`), `shared/notatki.js` (chowanie spisu treści zapamiętywane w `stk:notatki:spis`, pasek postępu czytania), `zrodla/wspolne/czytelnosc.py` (przekształcenie HTML w buildzie).
+- `czytelnosc.przetworz(html)` owija każdą porcję (`<p class="q">` albo `<h4>` + treść) w kartę `.blok data-k="CO|JAK|DLACZEGO|…"`, dzieli długie punkty „etykieta: a; b; c” na podpunkty (`ul.podp`) i długie akapity na krótkie punkty (`ul.zd`). **Treść się nie zmienia**: funkcja porównuje ciąg słów przed i po i przerywa build, jeśli się różni.
+- Zasady (research: NN/g o skanowaniu tekstu, Mayer – segmenting i signaling, zalecenia Baymard/Bringhurst co do długości wiersza): jedna myśl na kartę, wyraźna hierarchia (rozdział → krok → porcja → punkt → podpunkt), kolorowa etykieta typu porcji, pogrubione terminy, wiersz do ok. 68 znaków, interlinia 1.7, ramki Prosto / Zapamiętaj / Pułapka, „Sprawdź się” z pytaniem i odpowiedzią do odkrycia (aktywne przypominanie).
+- Paleta bez pomarańczu: morski (główny), indygo, fiolet, zieleń, róż (ostrzeżenia); jasny i ciemny tryb przez `light-dark()`.
+- Przeniesienie na inny przedmiot: w szablonie notatek `<body class="nv2">`, `<link href="/shared/notatki.css">` po `nowa.css`, `<script src="/shared/notatki.js">`, `<button id="tocbtn">` w pasku, a w `build.py` `t = czytelnosc.przetworz(t)` po rozwinięciu makr (patrz `zrodla/dermatologia/build.py`). Uwaga: zmiana struktury akapitów zmienia klucze poprawek admina (`tresc.js` kluczuje po tekście), więc wprowadzaj przed ewentualnymi poprawkami.
+
 ### Artefakt w claude.ai
 Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
 

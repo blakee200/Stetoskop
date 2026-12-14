@@ -55,14 +55,14 @@ thead th{background:var(--he-bg);color:var(--he);font-weight:600}
 .mq .go{margin-top:6px;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--he);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}
 .mq a{font-weight:700}
 @media(max-width:900px){.wrap{display:block}.side{display:none}.side.open{display:block;position:static;max-height:none;background:var(--side);border-radius:12px;padding:10px;margin:10px 0}}
-@media(min-width:901px){#tocbtn{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}#main-nowa{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style>{{NOWACSS}}</style>
+<link rel="stylesheet" href="/shared/notatki.css">
 </head>
-<body>
-<div class="bar"><div class="in"><a class="back" href="/dermatologia/">← Dermatologia</a><span class="t">Notatki</span><button id="tocbtn" aria-expanded="false">Spis treści</button></div></div>
+<body class="nv2">
+<div class="bar"><div class="in"><a class="back" href="/dermatologia/">← Dermatologia</a><span class="t">Notatki</span><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
 <header class="hero"><div class="in"><h1>Dermatologia – notatki</h1><p>Na podstawie prezentacji.</p></div></header>
 <div class="wrap">
 <aside class="side" id="toc" aria-label="Spis treści">{{TOC}}</aside>
@@ -71,6 +71,7 @@ thead th{background:var(--he-bg);color:var(--he);font-weight:600}
 <main id="main-nowa">{{BODY}}</main>
 </div>
 </div>
+<script src="/shared/notatki.js"></script>
 <script src="/shared/konto.js"></script>
 <script src="/shared/tresc.js"></script>
 <script>
@@ -80,8 +81,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const S=window.Stetoskop,KEY='stk:dermatologia:';
 const lsget=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}};
 const lsset=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}try{S&&S.scheduleSave()}catch(e){}};
-$('#tocbtn').onclick=()=>{const o=$('#toc').classList.toggle('open');$('#tocbtn').setAttribute('aria-expanded',o)};
-$('#toc').addEventListener('click',e=>{if(e.target.closest('a'))$('#toc').classList.remove('open')});
 /* pozycja czytania */
 const heads=[...document.querySelectorAll('#main-nowa .step,#main-nowa .chap')].filter(e=>e.id);
 let tm=null;
