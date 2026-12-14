@@ -1,10 +1,10 @@
 import xml.etree.ElementTree as ET, html, re, shutil, os, unicodedata
 
-# Ścieżki względne: zrodla/patomorfologia/build.py -> wynik w /patomorfologia/ (strona Vercel)
+# Ścieżki względne: zrodla/patomorfologia/build.py -> wynik w /patomorfologia/kolokwium-2/ (strona Vercel)
 BASE = os.path.dirname(os.path.abspath(__file__))
 XML = os.path.join(BASE, 'docs-xml')
-OUT = os.path.normpath(os.path.join(BASE, '..', '..', 'patomorfologia'))
-# Obrazy są już w /patomorfologia/img/<id>.jpg; assets.txt mapuje id bloku z Docs -> plik.
+OUT = os.path.normpath(os.path.join(BASE, '..', '..', 'patomorfologia', 'kolokwium-2'))
+# Obrazy są już w /patomorfologia/kolokwium-2/img/<id>.jpg; assets.txt mapuje id bloku z Docs -> plik.
 IMG = {}
 for l in open(f'{BASE}/assets.txt'):
     b, h = l.split()
@@ -221,8 +221,11 @@ import sys as _s; _s.path.insert(0,os.path.join(BASE,'nowa')); import assemble a
 _nwb,_nwn=_nw.build()
 _nws='<div class="nstart" id="nw-start"><b>Nowa wersja notatek.</b> Ta sama treść co w trybie „Pełne” (wartości ze slajdów bez zmian), inaczej ułożona: każda notatka to rozdziały, a rozdział to kroki, które wynikają jeden z drugiego. Między krokami i rozdziałami są wyraźne <b>przejścia</b>. W krokach: pytania (CO / DLACZEGO / JAK), ramki <b>Logika</b>, <b>Zapamiętaj</b> i <b>Pułapka</b>. Treści z „Dopisane z puli pytań” są wplecione w miejsca, do których należą. Pula pytań jest w trybie Quiz.</div>'
 page = page.replace('{{NOWACSS}}', open(os.path.join(BASE,'nowa','nowa.css')).read()).replace('{{NOWANAV}}', _nwn).replace('{{NOWA}}', _nws+_nwb)
-# Wersja na Vercel: tytuł, favicon i powrót do huba Stetoskop
-page = page.replace('<title>Patomorfologia – Kolokwium 2</title>', '<title>Patomorfologia – Stetoskop</title>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1)
-page = page.replace('<div class="in">\n<h1>Patomorfologia – Kolokwium 2</h1>', '<div class="in">\n<a href="/" style="display:inline-block;color:#dfe6eb;text-decoration:none;font-size:15px;margin-bottom:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px">← Stetoskop</a>\n<h1>Patomorfologia – Kolokwium 2</h1>', 1)
+# Wersja na Vercel: tytuł, favicon i powrót do strony przedmiotu (lista kolokwiów) i huba Stetoskop.
+# stk-subject: pod tą nazwą leżą poprawki admina w app_content (shared/tresc.js) – kolokwium 2 zostaje
+# przy „patomorfologia”, żeby poprawki zrobione przed podziałem na kolokwia dalej działały.
+page = page.replace('<title>Patomorfologia – Kolokwium 2</title>', '<title>Patomorfologia – Kolokwium 2 – Stetoskop</title>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<meta name="stk-subject" content="patomorfologia">', 1)
+_pill = 'display:inline-block;color:#dfe6eb;text-decoration:none;font-size:15px;margin:0 6px 8px 0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px'
+page = page.replace('<div class="in">\n<h1>Patomorfologia – Kolokwium 2</h1>', f'<div class="in">\n<a href="/patomorfologia/" style="{_pill}">← Patomorfologia: wszystkie kolokwia</a><a href="/" style="{_pill}">Stetoskop</a>\n<h1>Patomorfologia – Kolokwium 2</h1>', 1)
 open(os.path.join(OUT, 'index.html'), 'w').write(page)
 print('unknown', UNKNOWN, 'size', len(page))

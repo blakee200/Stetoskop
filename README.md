@@ -12,11 +12,19 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
 ```
 /index.html                  hub „Stetoskop” (strona główna, logowanie, lista przedmiotów)
 /favicon.svg                 logo (stetoskop)
-/patomorfologia/             przedmiot: Patomorfologia – Kolokwium 2 (WYGENEROWANE, nie edytuj ręcznie index.html)
-   index.html                notatki: tryby Pełne / Nowa wersja – pełne / 80/20 / Mapa / Quiz
-   quiz.html, data.json      quiz (603 pytania) – edytowane bezpośrednio, nie przez build
-   img/                      zdjęcia ze slajdów (<id>.jpg)
-   przyklad.html             pierwszy szkic nowego stylu (rozdział szyjka) – archiwum
+/shared/przedmioty.js        LISTA PRZEDMIOTÓW I KOLOKWIÓW (hub, strona przedmiotu, kalendarz, panel admina)
+/shared/przedmiot.js, .css   strona przedmiotu: karty kolokwiów (zakres, linki, postęp quizu, najbliższe terminy)
+/patomorfologia/             przedmiot: 4 kolokwia
+   index.html                strona przedmiotu (lista kolokwiów); stare linki z kotwicą (#quiz, #nw07) -> kolokwium-2/
+   kolokwium-2/              Kolokwium 2 (WYGENEROWANE, nie edytuj ręcznie index.html)
+      index.html             notatki: tryby Pełne / Nowa wersja – pełne / 80/20 / Mapa / Quiz
+      quiz.html, data.json   quiz (603 pytania) – edytowane bezpośrednio, nie przez build
+      img/                   zdjęcia ze slajdów (<id>.jpg)
+      przyklad.html          pierwszy szkic nowego stylu (rozdział szyjka) – archiwum
+/patofizjologia/             przedmiot: 3 kolokwia
+   index.html                strona przedmiotu
+   kolokwium-1/index.html    notatki (14 tematów) – samodzielna strona z Dysku (Studia/Patofizjologia/Notatki), dodany pasek i tresc.js
+   kolokwium-1/pula.html     pula 65 pytań z kolokwiów (z Dysku); quizu w formacie data.json jeszcze nie ma
 /zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
    build.py                  python3 build.py  ->  nadpisuje /patomorfologia/index.html
    template.html             szkielet strony: CSS wszystkich trybów, przełącznik trybów, wyszukiwarka, logowanie
@@ -36,13 +44,20 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
 
 Strona jest w 100% statyczna (HTML/CSS/JS, bez frameworka, bez kroku budowania na Vercelu). Build robi się lokalnie i commituje wynik.
 
+### Przedmioty i kolokwia
+Każdy przedmiot ma stronę `/<przedmiot>/` z kartami kolokwiów, a materiały kolokwium leżą w `/<przedmiot>/kolokwium-N/`. Wszystko opisuje `shared/przedmioty.js` (pole `kolokwia`: `nr`, `zakres`, a gdy są materiały: `sciezka`, `linki`, opcjonalnie `quiz`/`pytania`/`hist`). Kolokwium bez `sciezka` wyświetla się jako „w przygotowaniu”.
+- Zakres kolokwiów patomorfologii (1, 3, 4) jest odtworzony z `Zagadnienia.pdf` (Dysk: Studia/Patomorfologia) – kolejność tematów, kolokwium 2 potwierdzone treścią notatek. Do poprawy, jeśli zakład poda inny podział.
+- Nowe kolokwium z quizem: skopiować `quiz.html` z kolokwium 2 i zmienić prefiks kluczy `patq_` (np. na `stk:<przedmiot>:kN:q_`, żeby szło na konto), inaczej statystyki pomieszają się z kolokwium 2.
+- Poprawki admina (`app_content.subject`): `tresc.js` bierze `<meta name="stk-subject">`, a bez niej ścieżkę: `/<przedmiot>/kolokwium-N/` -> `<przedmiot>-kN`. Kolokwium 2 patomorfologii ma meta `patomorfologia`, żeby działały poprawki sprzed podziału.
+- Kalendarz: termin z numerem w opisie („Kolokwium 3”, „kol. 2”) liczy plan quizu tylko dla tego kolokwium.
+
 Wszystkie ścieżki w podstronie są **względne** (`img/…`, `quiz.html`, `data.json`), dlatego przedmiot musi być pod adresem z ukośnikiem na końcu (`/patomorfologia/`) – stąd przekierowanie w `vercel.json`.
 
 ### Jak przebudować patomorfologię
 ```
 cd zrodla/patomorfologia && python3 build.py
 ```
-Wynik idzie wprost do `/patomorfologia/index.html` (z tytułem „Patomorfologia – Stetoskop”, faviconą i przyciskiem „← Stetoskop”). Sprawdzone: build daje plik identyczny bajt w bajt z wersją na produkcji.
+Wynik idzie wprost do `/patomorfologia/kolokwium-2/index.html` (z tytułem „Patomorfologia – Kolokwium 2 – Stetoskop”, faviconą, `<meta name="stk-subject" content="patomorfologia">` i przyciskami „← Patomorfologia” / „Stetoskop”). Sprawdzone: build daje plik identyczny bajt w bajt z wersją na produkcji.
 
 Pułapka: `build.py` zamienia każde `[uzupełnienie]` w treści na `<span class="uz">…`. Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
 

@@ -77,16 +77,18 @@ function deny(msg){$('lead').textContent='';$('deny').hidden=false;$('deny').inn
 
 async function subjects(){
   const list=window.STK_PRZEDMIOTY||[];let tn=0,tc=0,tq=0;
-  const rows=await Promise.all(list.map(async p=>{
+  // jeden wiersz na kolokwium z materiałami (przedmioty bez podziału na kolokwia – jeden wiersz)
+  const items=list.flatMap(p=>p.kolokwia?window.STK_PRZEDMIOTY.gotowe(p).map(k=>({nazwa:p.nazwa+' – kolokwium '+k.nr,sciezka:k.sciezka,pytania:k.pytania})):[p]);
+  const rows=await Promise.all(items.map(async p=>{
     const r={nazwa:p.nazwa,sciezka:p.sciezka,notatki:'–',rozdz:'–',dzialy:'–',pytania:'–'};
     try{const html=await fetch(p.sciezka,{cache:'no-store'}).then(x=>x.text());const d=new DOMParser().parseFromString(html,'text/html');
-      const n=[...d.querySelectorAll('#main section.note[id]')].filter(x=>/^n\d+$/.test(x.id)).length||d.querySelectorAll('#main section.note').length;const c=d.querySelectorAll('#main-nowa .chap[id]:not(.nsrc)').length;
+      const n=[...d.querySelectorAll('#main section.note[id]')].filter(x=>/^n\d+$/.test(x.id)).length||d.querySelectorAll('#main section.note').length||d.querySelectorAll('#main section.topic').length;const c=d.querySelectorAll('#main-nowa .chap[id]:not(.nsrc)').length;
       r.notatki=n;r.rozdz=c||'–';tn+=n;tc+=c;}catch(e){}
-    try{const j=await fetch(p.sciezka+'data.json',{cache:'no-store'}).then(x=>x.json());r.dzialy=j.sections.length;r.pytania=j.qs.length;tq+=j.qs.length;}catch(e){if(p.pytania){r.pytania=p.pytania;tq+=p.pytania}}
+    try{if(!p.pytania)throw 0;const j=await fetch(p.sciezka+'data.json',{cache:'no-store'}).then(x=>x.json());r.dzialy=j.sections.length;r.pytania=j.qs.length;tq+=j.qs.length;}catch(e){if(p.pytania){r.pytania=p.pytania;tq+=p.pytania}}
     return r;}));
   $('tSubj').tBodies[0].innerHTML=rows.map(r=>`<tr><td><a href="${esc(r.sciezka)}">${esc(r.nazwa)}</a></td><td class="num">${r.notatki}</td><td class="num">${r.rozdz}</td><td class="num">${r.dzialy}</td><td class="num">${typeof r.pytania==='number'?nf(r.pytania):r.pytania}</td></tr>`).join('')
     +(rows.length>1?`<tr><th>Razem</th><th class="num">${tn}</th><th class="num">${tc||'–'}</th><th></th><th class="num">${nf(tq)}</th></tr>`:'');
-  return {przedmioty:rows.length,notatki:tn,rozdz:tc,pytania:tq};
+  return {przedmioty:list.length,notatki:tn,rozdz:tc,pytania:tq};
 }
 
 async function load(){

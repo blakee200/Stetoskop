@@ -16,7 +16,16 @@
   if (window.StkTresc) return;
   const SB = 'https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/';
   const KEY = 'sb_publishable_qWmWbt5qHpUQDul3pSaUhQ_EvM8_RKf';
-  const subject = (location.pathname.split('/').filter(Boolean)[0] || 'hub').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  /* Przedmiot (klucz poprawek w app_content): <meta name="stk-subject"> albo ze ścieżki:
+     /<przedmiot>/kolokwium-N/… -> "<przedmiot>-kN", /<przedmiot>/… -> "<przedmiot>".
+     Patomorfologia, kolokwium 2 ma meta "patomorfologia" (poprawki sprzed podziału na kolokwia). */
+  const subject = (() => {
+    const m = document.querySelector('meta[name="stk-subject"]');
+    const seg = location.pathname.split('/').filter(Boolean);
+    const k = /^kolokwium-(\d+)$/.exec(seg[1] || '');
+    const s = m && m.content || (seg[0] ? seg[0] + (k ? '-k' + k[1] : '') : 'hub');
+    return s.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  })();
   const token = () => { try { return localStorage.getItem('pato-token'); } catch (e) { return null; } };
 
   async function rpc(fn, body) {

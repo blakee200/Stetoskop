@@ -1,27 +1,66 @@
-/* Stetoskop – lista przedmiotów z materiałami (notatki, quizy).
-   Dodanie przedmiotu = folder /<id>/ z materiałami + wpis tutaj. Strona główna buduje z tej listy karty,
-   a kalendarz łączy z nią terminy (plan nauki z quizu).
-   Przedmioty z planu zajęć, które nie mają jeszcze materiałów, strona główna pokazuje jako „wkrótce”.
-   plan: nazwa przedmiotu w harmonogramie PUM (jeśli inna niż nazwa).
-   hist: klucz localStorage z historią quizu (obiekt {idPytania: [podejścia, trafienia]}). */
+/* Stetoskop – lista przedmiotów z materiałami (notatki, quizy), z podziałem na kolokwia.
+   Dodanie przedmiotu = folder /<id>/ ze stroną przedmiotu (kopia /patofizjologia/index.html z innym
+   data-przedmiot) + wpis tutaj. Strona główna, strona przedmiotu, kalendarz i panel admina budują się z tej listy.
+   Dodanie materiałów do kolokwium = folder /<id>/kolokwium-N/ + w jego wpisie: sciezka, linki (i quiz, pytania, hist).
+   Kolokwium bez „sciezka” jest pokazywane jako „materiały w przygotowaniu” (z zakresem, jeśli jest znany).
+   Pola przedmiotu:
+     plan       nazwa przedmiotu w harmonogramie PUM (jeśli inna niż nazwa)
+     dalej      stare linki z kotwicą (/patomorfologia/#quiz) prowadzą do tej podstrony (sprzed podziału na kolokwia)
+     pytania, hist, quiz   quiz przedmiotu dla kalendarza i paska postępu (= kolokwium, które ma quiz)
+   Pola kolokwium:
+     nr, zakres (lista tematów), sciezka, linki [[tekst, kotwica|plik]], pytania, hist, quiz
+     hist: klucz localStorage z historią quizu (obiekt {idPytania: [podejścia, trafienia]}). */
 window.STK_PRZEDMIOTY = [
   {
     id: 'patomorfologia',
     nazwa: 'Patomorfologia',
     sciezka: '/patomorfologia/',
-    tag: 'Kolokwium 2',
-    opis: 'Układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.',
+    dalej: '/patomorfologia/kolokwium-2/',
+    opis: 'Cały rok w 4 kolokwiach. Teraz: kolokwium 2 – układ żeński, pierś, układ męski, skóra, tarczyca i nadnercza.',
     ikona: '<circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/><circle cx="11" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/>',
-    linki: [
-      ['Nowa wersja notatek', '#nw-start'],
-      ['Pełne', '#spis'],
-      ['80/20', '#lite-start'],
-      ['Mapa', '#mapa-start'],
-      ['Quiz – 603 pytania', '#quiz']
+    kolokwia: [
+      { nr: 1, zakres: ['Zaburzenia w krążeniu', 'Zmiany wsteczne i rozplemowe', 'Zapalenia', 'Nowotwory 1 – rak żołądka i jelita grubego', 'Nowotwory 2 – rak płuca, rak nerki, międzybłoniak'] },
+      {
+        nr: 2,
+        zakres: ['Układ płciowy żeński', 'Pierś', 'Układ płciowy męski', 'Skóra', 'Tarczyca i nadnercza'],
+        sciezka: '/patomorfologia/kolokwium-2/',
+        linki: [
+          ['Nowa wersja notatek', '#nw-start'],
+          ['Pełne', '#spis'],
+          ['80/20', '#lite-start'],
+          ['Mapa', '#mapa-start'],
+          ['Quiz – 603 pytania', '#quiz']
+        ],
+        quiz: '/patomorfologia/kolokwium-2/#quiz',
+        pytania: 603,
+        hist: 'patq_hist'
+      },
+      { nr: 3, zakres: ['Choroby dzieci', 'Przewód pokarmowy 1 – żołądek, przełyk, pęcherzyk żółciowy', 'Przewód pokarmowy 2 – wątroba, jelito grube, trzustka, MEN, GIST', 'Układ krążenia i układ oddechowy'] },
+      { nr: 4, zakres: ['Układ ruchu', 'Głowa i szyja, układ nerwowy', 'Układ chłonny', 'Układ moczowy'] }
     ],
-    quiz: '/patomorfologia/#quiz',
+    quiz: '/patomorfologia/kolokwium-2/#quiz',
     pytania: 603,
     hist: 'patq_hist'
+  },
+  {
+    id: 'patofizjologia',
+    nazwa: 'Patofizjologia',
+    sciezka: '/patofizjologia/',
+    opis: 'Cały rok w 3 kolokwiach. Kolokwium 1 – metabolizm, cukrzyca, lipidy, otyłość, nadciśnienie, miażdżyca i niewydolność serca.',
+    ikona: '<path d="M4 17h6l3-7 4 14 3-9 2 2h6"/>',
+    kolokwia: [
+      {
+        nr: 1,
+        zakres: ['Wrodzone wady metabolizmu aminokwasów', 'Dna moczanowa', 'Węglowodany, insulina i cukrzyca (typy, powikłania, diagnostyka)', 'Lipidy i dyslipidemie', 'Leptyna i otyłość, zespół metaboliczny', 'Wysiłek fizyczny', 'Nadciśnienie tętnicze', 'Miażdżyca i ryzyko sercowo-naczyniowe', 'Niewydolność serca'],
+        sciezka: '/patofizjologia/kolokwium-1/',
+        linki: [
+          ['Notatki – 14 tematów', ''],
+          ['Pula pytań – 65', 'pula.html']
+        ]
+      },
+      { nr: 2 },
+      { nr: 3 }
+    ]
   }
 ];
 window.STK_PRZEDMIOTY.przerobione = function (p) {
@@ -32,3 +71,5 @@ window.STK_PRZEDMIOTY.znajdz = function (nazwa) {
   const n = String(nazwa || '').toLowerCase().trim(); if (!n) return null;
   return window.STK_PRZEDMIOTY.find(p => [p.nazwa, p.plan].filter(Boolean).some(x => x.toLowerCase() === n || n.includes(x.toLowerCase()))) || null;
 };
+/* kolokwia z materiałami (do panelu admina i strony głównej) */
+window.STK_PRZEDMIOTY.gotowe = function (p) { return (p.kolokwia || []).filter(k => k.sciezka); };

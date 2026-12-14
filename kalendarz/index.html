@@ -223,7 +223,15 @@ $('grClear').onclick = () => { draft = { grupy: [], fak: {} }; syncDialog(); };
 $('gr').addEventListener('close', () => { if ($('gr').returnValue === 'save') { $('grTxt').dispatchEvent(new Event('change')); setGr(draft); renderWeek(); } });
 
 /* ---------- terminy ---------- */
-function quizFor(name) { const p = window.STK_PRZEDMIOTY.znajdz(name); return p && p.pytania ? p : null; }
+/* quiz do terminu: jeśli w opisie jest numer kolokwium („Kolokwium 2”, „kol. 3”), to quiz tego kolokwium
+   (albo nic, gdy to kolokwium nie ma jeszcze quizu); bez numeru – quiz przedmiotu */
+function quizFor(name, t) {
+  const p = window.STK_PRZEDMIOTY.znajdz(name); if (!p) return null;
+  const txt = ((t && t.typ) || '') + ' ' + ((t && t.opis) || '');
+  const m = /kol(?:okwium|\.)?\s*(?:nr\s*)?(\d)/i.exec(txt) || (/kolokwium/i.test((t && t.typ) || '') && /^\s*(\d)\b/.exec((t && t.opis) || ''));
+  if (m && p.kolokwia) { const k = p.kolokwia.find(x => x.nr === +m[1]); return k && k.pytania && k.hist ? k : null; }
+  return p.pytania ? p : null;
+}
 function dniTxt(n) { return n === 0 ? 'dziś' : n === 1 ? 'jutro' : n === -1 ? 'wczoraj' : n > 0 ? 'za ' + n + ' dni' : n + ' dni temu'; }
 function renderTerms() {
   const all = terms().sort((a, b) => (a.data + (a.godz || '')).localeCompare(b.data + (b.godz || '')));
@@ -238,7 +246,7 @@ function renderTerms() {
     const tt = document.createElement('div'); tt.className = 't'; tt.textContent = t.typ + (t.przedmiot ? ' – ' + t.przedmiot : ''); mid.append(tt);
     const ss = document.createElement('div'); ss.className = 's'; const d = parse(t.data);
     ss.textContent = DNI[(d.getDay() + 6) % 7] + ', ' + fmt(d) + ' ' + d.getFullYear() + (t.godz ? ', ' + t.godz : '') + ' · ' + dniTxt(n) + (t.opis ? ' · ' + t.opis : ''); mid.append(ss);
-    const q = quizFor(t.przedmiot);
+    const q = quizFor(t.przedmiot, t);
     if (q && n > 0) {
       const done = window.STK_PRZEDMIOTY.przerobione(q), left = Math.max(0, q.pytania - done);
       const pl = document.createElement('div'); pl.className = 'plan';
