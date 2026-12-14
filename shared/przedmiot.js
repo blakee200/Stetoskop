@@ -27,7 +27,7 @@
     for (const k of p.kolokwia || []) {
       const a = el('article', 'kol' + (k.sciezka ? '' : ' soon')); a.id = 'kolokwium-' + k.nr;
       const hd = el('header');
-      const h = el('h2'); if (k.sciezka) { const l = el('a', null, 'Kolokwium ' + k.nr); l.href = k.sciezka; h.append(l); } else h.textContent = 'Kolokwium ' + k.nr;
+      const h = el('h2'); if (k.sciezka) { const l = el('a', null, k.nazwa || 'Kolokwium ' + k.nr); l.href = k.sciezka; h.append(l); } else h.textContent = k.nazwa || 'Kolokwium ' + k.nr;
       hd.append(h, el('span', 'pill' + (k.sciezka ? ' ok' : ''), k.sciezka ? 'materiały' : 'w przygotowaniu'));
       a.append(hd);
       if (k.zakres && k.zakres.length) { const ul = el('ul', 'zak'); for (const z of k.zakres) ul.append(el('li', null, z)); a.append(ul); }
@@ -38,7 +38,7 @@
           if (n) { const pr = el('div', 'prog'); pr.append(el('span', null, 'Przerobione pytania: ' + n + ' z ' + k.pytania)); const bar = el('i'); bar.style.width = Math.min(100, n / k.pytania * 100) + '%'; const t = el('span', 'bar'); t.append(bar); pr.append(t); a.append(pr); }
         }
         if (k.linki && k.linki.length) { const ls = el('div', 'links'); for (const [t, hh] of k.linki) { const x = el('a', null, t); x.href = k.sciezka + hh; ls.append(x); } a.append(ls); }
-        const go = el('a', 'btn go', 'Otwórz kolokwium ' + k.nr); go.href = k.sciezka; a.append(go);
+        const go = el('a', 'btn go', (k.nazwa ? 'Otwórz materiały' : 'Otwórz kolokwium ' + k.nr)); go.href = k.sciezka; a.append(go);
       }
       box.append(a);
     }

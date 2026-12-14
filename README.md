@@ -61,6 +61,14 @@ Wynik idzie wprost do `/patomorfologia/kolokwium-2/index.html` (z tytułem „Pa
 
 Pułapka: `build.py` zamienia każde `[uzupełnienie]` w treści na `<span class="uz">…`. Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
 
+### Dermatologia (`/dermatologia/egzamin/`)
+Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źródła w `zrodla/dermatologia/`:
+- `rozdzialy/*.html` – 8 rozdziałów notatek (styl nowej patomorfologii; makra `[[fig wykład-idx|podpis]]` i `[[miniquiz Dział]]`). `python3 build.py` składa `egzamin/index.html` z `szablon_notatek.html` i kopiuje zdjęcia (z `$DERM_IMG`, domyślnie `/tmp/derm/img`; już skopiowane zdjęcia w `egzamin/img/` są pomijane).
+- `parse_pula.py` → `pula_raw.json` (pula z PDF-a, 498 pytań) → `build_data.py` → `egzamin/data.json` (480 pytań w 16 działach; pytania bez klucza w źródle pominięte, 5 z kluczem uzupełnionym oznaczone „klucz uzupełniony”).
+- `fiszki_dane.py` (choroby: cechy + co różnicuje; lista zdjęć) → `build_fiszki.py` → `egzamin/fiszki.json`. Fiszki (`fiszki.html`): zdjęcie kliniczne, odkrycie odpowiedzi, umiem / nie umiem, powtórki Leitnera zapisane w `stk:dermatologia:fiszki`. Zestawienia „co różnicuje” to `[uzupełnienie]`.
+- Quiz (`quiz.html`) to kopia quizu patomorfologii z kluczami `stk:dermatologia:q_*`; notatki zapisują pozycję czytania w `stk:dermatologia:pozycja`.
+- Nie ma jeszcze wykładów o kolagenozach, chorobach pęcherzowych, HIV, STD, trądziku i pasożytach – te działy są tylko w quizie.
+
 ### Artefakt w claude.ai
 Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
 

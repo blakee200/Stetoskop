@@ -8,7 +8,7 @@
      dalej      stare linki z kotwicą (/patomorfologia/#quiz) prowadzą do tej podstrony (sprzed podziału na kolokwia)
      pytania, hist, quiz   quiz przedmiotu dla kalendarza i paska postępu (= kolokwium, które ma quiz)
    Pola kolokwium:
-     nr, zakres (lista tematów), sciezka, linki [[tekst, kotwica|plik]], pytania, hist, quiz
+     nr, nazwa (opcjonalnie zamiast „Kolokwium N”, np. „Egzamin”), zakres (lista tematów), sciezka, linki [[tekst, kotwica|plik]], pytania, hist, quiz
      hist: klucz localStorage z historią quizu (obiekt {idPytania: [podejścia, trafienia]}). */
 window.STK_PRZEDMIOTY = [
   {
@@ -61,6 +61,32 @@ window.STK_PRZEDMIOTY = [
       { nr: 2 },
       { nr: 3 }
     ]
+  },
+  {
+    id: 'dermatologia',
+    nazwa: 'Dermatologia',
+    sciezka: '/dermatologia/',
+    opis: 'Notatki z prezentacji, pula pytań przypisana do tematów i fiszki ze zdjęć klinicznych (umiem / nie umiem).',
+    ikona: '<path d="M16 4c5 6 8 9.5 8 13.5a8 8 0 0 1-16 0C8 13.5 11 10 16 4z"/><path d="M12 19a4 4 0 0 0 4 4" />',
+    kolokwia: [
+      {
+        nr: 1,
+        nazwa: 'Egzamin',
+        zakres: ['Semiotyka, łuszczyca i rogowacenia', 'Choroby bakteryjne, wirusowe i grzybice', 'Kiła', 'Choroby alergiczne i AZS', 'Nowotwory skóry i chłoniaki', 'Pula pytań: 480 pytań w 16 działach (m.in. HIV, STD, kolagenozy, pęcherzowe)'],
+        sciezka: '/dermatologia/egzamin/',
+        linki: [
+          ['Notatki – 8 rozdziałów', ''],
+          ['Quiz – 480 pytań', 'quiz.html'],
+          ['Fiszki ze zdjęć – 169', 'fiszki.html']
+        ],
+        quiz: '/dermatologia/egzamin/quiz.html',
+        pytania: 480,
+        hist: 'stk:dermatologia:q_hist'
+      }
+    ],
+    quiz: '/dermatologia/egzamin/quiz.html',
+    pytania: 480,
+    hist: 'stk:dermatologia:q_hist'
   }
 ];
 window.STK_PRZEDMIOTY.przerobione = function (p) {
