@@ -1,15 +1,15 @@
 id="n07" data-title="07 Pierś">
 # Patologia piersi – notatka
-Notatka obejmuje zagadnienia: 1. Rak piersi, 2. Guz liściasty piersi oraz seminarium Zmiany niezłośliwe piersi. Treści ze slajdów są przepisane w całości, z wartościami bez zmian. Prezentacja nie obejmuje raka piersi, dlatego ten temat i dodatki oznaczone [uzupełnienie] opracowano zwięźle na podstawie źródeł podanych na końcu.
+Notatka obejmuje zagadnienia: 1. Rak piersi, 2. Guz liściasty piersi oraz seminarium Zmiany niezłośliwe piersi. Treści ze slajdów są przepisane w całości, z wartościami bez zmian. Prezentacja nie obejmuje raka piersi, dlatego ten temat i dodatki spoza slajdów opracowano zwięźle na podstawie źródeł podanych na końcu.
 ## Budowa prawidłowa gruczołu piersiowego
-- Jednostka czynnościowa: TDLU (terminal duct lobular unit) – przewód końcowy + zrazik z pęcherzykami (acini). [uzupełnienie]
-- Dwie warstwy komórek w przewodach i zrazikach [uzupełnienie]:- wewnętrzna – komórki nabłonkowe (luminalne) – ER+ (slajd: barwienie ER w jądrach komórek nabłonka),
+- Jednostka czynnościowa: TDLU (terminal duct lobular unit) – przewód końcowy + zrazik z pęcherzykami (acini).
+- Dwie warstwy komórek w przewodach i zrazikach:- wewnętrzna – komórki nabłonkowe (luminalne) – ER+ (slajd: barwienie ER w jądrach komórek nabłonka),
 - zewnętrzna – komórki mioepitelialne – p63+ (slajd: barwienie p63 w jądrach warstwy zewnętrznej).
 - Wokół – błona podstawna i podścielisko (wewnątrzzrazikowe luźne, międzyzrazikowe gęste).
 [IMG img/299c8254-ea87.jpg | Zrazik gruczołu piersiowego]Zrazik gruczołu piersiowego (HE): pęcherzyki w luźnym podścielisku wewnątrzzrazikowym (slajd).
 [IMG img/ce737a1e-7551.jpg | p63 w gruczole piersiowym]p63: brązowe jądra w zewnętrznej warstwie – komórki mioepitelialne (slajd).
 [IMG img/891b3d9c-3486.jpg | ER w gruczole piersiowym]ER: brązowe jądra komórek nabłonka luminalnego (slajd).
-Dlaczego to ważne: obecność warstwy mioepitelialnej (p63+) = zmiana łagodna lub rak in situ; brak warstwy mioepitelialnej wokół gruczołów = rak inwazyjny. [uzupełnienie]
+Dlaczego to ważne: obecność warstwy mioepitelialnej (p63+) = zmiana łagodna lub rak in situ; brak warstwy mioepitelialnej wokół gruczołów = rak inwazyjny.
 Mnemotechnika: „p63 = obwódka, ER = środek”.
 ## Seminarium: zmiany niezłośliwe piersi
 Podział (slajd) – 3 grupy:
@@ -41,7 +41,7 @@ Gruczolistość prosta (adenosis simplex) (slajd):
 - fizjologiczna w ciąży – zmiany rozlane,
 - w zmianach włóknisto-torbielowatych – zmiany ogniskowe,
 - w świetle czasem mikrozwapnienia.
-[uzupełnienie] Metaplazja apokrynowa = komórki z obfitą, różową, ziarnistą cytoplazmą i „nosami” na szczycie (jak gruczoły apokrynowe skóry). Zmiany włóknisto-torbielowate wynikają z cyklicznych wpływów hormonalnych (estrogeny) – stąd wiek rozrodczy i zmienność w cyklu. Mikrozwapnienia w mammografii mogą imitować raka, więc wymagają biopsji.
+ Metaplazja apokrynowa = komórki z obfitą, różową, ziarnistą cytoplazmą i „nosami” na szczycie (jak gruczoły apokrynowe skóry). Zmiany włóknisto-torbielowate wynikają z cyklicznych wpływów hormonalnych (estrogeny) – stąd wiek rozrodczy i zmienność w cyklu. Mikrozwapnienia w mammografii mogą imitować raka, więc wymagają biopsji.
 ### 2. Zmiany rozplemowe bez atypii (laesiones proliferativae sine atypia)
 Klinika (slajd):
 - 20–40 r.ż. i przed menopauzą,
@@ -60,14 +60,14 @@ Hyperplasia epithelii sine atypia (slajd):
 - przyczyna: ↑ proliferacja lub zaburzona apoptoza,
 - postać łagodna – kilka warstw komórek w przewodzie,
 - hyperplasia florida – komórki wypełniają niemal całe światło przewodu.
-[uzupełnienie] Adenosis sclerosans = gruczolistość + włóknienie, które ściska i zniekształca gruczoły. Może imitować raka (twardy guzek, zniekształcone cewki), ale zachowana jest warstwa mioepitelialna (p63+).
+ Adenosis sclerosans = gruczolistość + włóknienie, które ściska i zniekształca gruczoły. Może imitować raka (twardy guzek, zniekształcone cewki), ale zachowana jest warstwa mioepitelialna (p63+).
 Gwiaździsta blizna (radial scar) / włókniejąca gwiaździsta zmiana (laesio radiata sclerosans) (slajd):
 - 40–60 r.ż.
 - Gwiaździsty kształt.
 - Rozmiar (zwykle) mikro.
 - Zmiana złożona = rozrosty nabłonka + gruczolistość + włóknienie + torbiele.
 - Zmiany towarzyszące: adenosis sclerosans, brodawczaki.
-[uzupełnienie] Gwiaździsty kształt w mammografii imituje raka – różnicowanie z rakiem cewkowym (tubular carcinoma), w którym brak komórek mioepitelialnych.
+ Gwiaździsty kształt w mammografii imituje raka – różnicowanie z rakiem cewkowym (tubular carcinoma), w którym brak komórek mioepitelialnych.
 Brodawczaki (papillomata) – porównanie (slajd):
 Cecha | Z małych przewodów (small duct papillomas) | Z dużych przewodów (large duct papillomas) | 
 Wiek | – | 4.–5. dekada życia | 
@@ -79,16 +79,16 @@ Współistnienie | mikrozwapnienia, metaplazja apokrynowa, zmiany rozplemowe (hy
 [IMG img/7b96bc53-e0da.jpg | Brodawczak z małego przewodu]Brodawczak z małego przewodu – niewielka brodawkowata zmiana w przewodzie (slajd).
 [IMG img/2809dbbb-8966.jpg | Brodawczak z dużego przewodu]Brodawczak z dużego przewodu – duży, rozgałęziony brodawkowaty twór w poszerzonym przewodzie (slajd).
 [IMG img/434ca687-1991.jpg | Brodawczak pod brodawką w obrazowaniu]Brodawczak z dużego przewodu tuż pod brodawką w badaniu obrazowym (strzałka; slajd).
-[uzupełnienie] Krwista wydzielina z brodawki u kobiety w średnim wieku: najczęstszą przyczyną jest brodawczak śródprzewodowy, ale zawsze trzeba wykluczyć raka brodawkowatego (w raku brak warstwy mioepitelialnej).
+ Krwista wydzielina z brodawki u kobiety w średnim wieku: najczęstszą przyczyną jest brodawczak śródprzewodowy, ale zawsze trzeba wykluczyć raka brodawkowatego (w raku brak warstwy mioepitelialnej).
 ### 3. Zmiany rozplemowe z atypią (laesiones proliferativae cum atypia)
 Hyperplasia epithelii cum atypia (slajd) – 2 postaci:
 - ADH – hyperplasia ductalis atypica (atypical ductal hyperplasia),
 - ALH – hyperplasia lobularis atypica (atypical lobular hyperplasia).
 Ryzyko raka: 4–5× (slajd).
-[uzupełnienie]
+
 - ADH – jednorodne, atypowe komórki wypełniają częściowo przewód; przypomina DCIS niskiego stopnia, ale jest mała (umownie ≤ 2 mm lub ≤ 2 przewody).
 - ALH – jednorodne, „pływające” (niespójne) komórki wypełniają częściowo zrazik; przy zajęciu > 50% zrazika = LCIS.
-### Immunohistochemia zmian niezłośliwych [uzupełnienie]
+### Immunohistochemia zmian niezłośliwych
 Marker | Rozrost bez atypii (UDH) | ADH / DCIS niskiego stopnia | ALH / LCIS | 
 CK5/6 (cytokeratyny podstawne) | mozaikowo + (mieszanina komórek) | – (klon jednorodny) | – | 
 ER | niejednorodnie + | silnie, jednorodnie + | silnie + | 
@@ -103,7 +103,7 @@ Mnemotechniki:
 - Radial scar = „gwiazda 40–60”.
 - CK5/6 mozaika = rozrost zwykły; CK5/6 – = klon (ADH/DCIS).
 ## Guzy stromalne (zagadnienie 2 + seminarium)
-Slajd: 2 guzy – włókniakogruczolak (fibroadenoma) i guz liściasty (tumor phyllodes); oba powstają z tkanki podścieliskowej wewnątrzzrazikowej. Oba są guzami włóknisto-nabłonkowymi: nowotworowe jest podścielisko, a nabłonek jest „wciągnięty” do guza. [uzupełnienie]
+Slajd: 2 guzy – włókniakogruczolak (fibroadenoma) i guz liściasty (tumor phyllodes); oba powstają z tkanki podścieliskowej wewnątrzzrazikowej. Oba są guzami włóknisto-nabłonkowymi: nowotworowe jest podścielisko, a nabłonek jest „wciągnięty” do guza.
 ### Włókniakogruczolak (fibroadenoma)
 Klinika (slajd):
 - najczęstszy łagodny guz u kobiet przed 30 r.ż.,
@@ -112,12 +112,12 @@ Klinika (slajd):
 - ↑ ryzyka rozwoju raka, szczególnie gdy współistnieje ze zmianami torbielowato-włóknistymi i/lub rozplemowymi.
 Makro (slajd): szarobiały, dobrze odgraniczony.
 Mikro (slajd): 2 komponenty – włóknista i nabłonkowa. Dwa wzory utkania:
-- wewnątrzkanalikowy (intracanaliculare) – podścielisko uciska i spłaszcza przewody w szczeliny [uzupełnienie],
-- okołokanalikowy (pericanaliculare) – podścielisko otacza okrągłe, otwarte przewody [uzupełnienie].
+- wewnątrzkanalikowy (intracanaliculare) – podścielisko uciska i spłaszcza przewody w szczeliny,
+- okołokanalikowy (pericanaliculare) – podścielisko otacza okrągłe, otwarte przewody.
 [IMG img/7696d46c-3d48.jpg | Włókniakogruczolak – 2 komponenty]Włókniakogruczolak: komponenta włóknista (podścielisko) i nabłonkowa (przewody) (slajd).
 [IMG img/b23eb711-cecc.jpg | Włókniakogruczolak wewnątrzkanalikowy]Wzór wewnątrzkanalikowy – przewody spłaszczone w szczeliny (slajd).
 [IMG img/4a7da5b4-d29c.jpg | Włókniakogruczolak okołokanalikowy]Wzór okołokanalikowy – okrągłe, otwarte przewody otoczone podścieliskiem (slajd).
-[uzupełnienie] Hormonozależny: rośnie w ciąży, zanika (szkliwieje, wapnieje) po menopauzie. Często mutacja MED12. Leczenie: obserwacja lub wyłuszczenie.
+ Hormonozależny: rośnie w ciąży, zanika (szkliwieje, wapnieje) po menopauzie. Często mutacja MED12. Leczenie: obserwacja lub wyłuszczenie.
 ### Guz liściasty (tumor phyllodes)
 Łagodny guz liściasty (slajd):
 - wiek 10–86 r.ż.,
@@ -125,16 +125,16 @@ Mikro (slajd): 2 komponenty – włóknista i nabłonkowa. Dwa wzory utkania:
 - 2 komponenty: nabłonkowa i stromalna,
 - rzadko wznowy,
 - ma swój odpowiednik złośliwy i miejscowo złośliwy.
-[uzupełnienie] Nazwa pochodzi od „liściastych” wypustek – bogatokomórkowe podścielisko wpukla się do szczelinowatych przestrzeni wyścielonych nabłonkiem. Szczyt zachorowań ok. 45 r.ż. (o ok. 15 lat później niż włókniakogruczolak). Szybki wzrost guza to sygnał alarmowy.
-Podział guzów liściastych wg WHO [uzupełnienie]:
+ Nazwa pochodzi od „liściastych” wypustek – bogatokomórkowe podścielisko wpukla się do szczelinowatych przestrzeni wyścielonych nabłonkiem. Szczyt zachorowań ok. 45 r.ż. (o ok. 15 lat później niż włókniakogruczolak). Szybki wzrost guza to sygnał alarmowy.
+Podział guzów liściastych wg WHO:
 Cecha | Łagodny | Graniczny (miejscowo złośliwy) | Złośliwy | 
 Komórkowość i atypia podścieliska | minimalna | umiarkowana | znaczna | 
 Przerost podścieliska (stromal overgrowth) | minimalny / brak | umiarkowany | znaczny | 
 Mitozy / 10 HPF | 0–4 | 5–9 | ≥ 10 | 
 Brzegi guza | dobrze odgraniczone, „pchające” | strefa mikroskopowego naciekania | naciekające | 
 Przebieg | wznowy miejscowe | częstsze wznowy | wznowy i przerzuty drogą krwi (płuca, kości), nie do węzłów chłonnych | 
-[uzupełnienie] Leczenie: szerokie wycięcie z marginesem (wznowy wynikają z niedoszczętnego usunięcia); limfadenektomia zwykle niepotrzebna.
-Włókniakogruczolak vs guz liściasty [uzupełnienie, wartości wieku i wielkości ze slajdów]:
+ Leczenie: szerokie wycięcie z marginesem (wznowy wynikają z niedoszczętnego usunięcia); limfadenektomia zwykle niepotrzebna.
+Włókniakogruczolak vs guz liściasty:
 Cecha | Włókniakogruczolak | Guz liściasty | 
 Wiek | przed 30 r.ż. | 10–86 r.ż. (najczęściej ok. 45 lat) | 
 Wielkość | 3–4 cm | 4–5 cm, nawet > 20 cm | 
@@ -142,7 +142,7 @@ Wzrost | wolny, zależny od cyklu | często szybki |
 Podścielisko | ubogokomórkowe, jednorodne | bogatokomórkowe, liściaste wypustki | 
 Wznowy | praktycznie nie | możliwe (często) | 
 Odpowiednik złośliwy | brak | graniczny i złośliwy guz liściasty | 
-IHC guza liściastego [uzupełnienie]:
+IHC guza liściastego:
 - podścielisko: CD34+ (często traci się w guzach złośliwych), Ki-67 rośnie wraz ze stopniem; cytokeratyny i p63 ujemne w podścielisku,
 - różnicowanie złośliwego guza liściastego z rakiem metaplastycznym: rak ma CK+ i p63+ w komórkach wrzecionowatych, guz liściasty – nie,
 - nabłonek: prawidłowe 2 warstwy (CK+, p63+ w mioepitelium).
@@ -152,7 +152,7 @@ Mnemotechniki:
 - „Phyllodes = Potwór: duży, szybki, liściasty, wraca”.
 - Mitozy w guzie liściastym: „< 5 – łagodny, 5–9 – graniczny, ≥ 10 – złośliwy” (jak w mięśniakomięsaku: 10 = granica złośliwości).
 - Złośliwy guz liściasty = mięsak → krew, nie węzły.
-## 1. Rak piersi [uzupełnienie]
+## 1. Rak piersi
 W skrócie: najczęstszy nowotwór złośliwy u kobiet. Prawie wszystkie raki piersi to raki gruczołowe z nabłonka TDLU. O leczeniu decyduje nie tylko typ histologiczny, ale przede wszystkim profil receptorów (ER, PR, HER2) i Ki-67.
 Czynniki ryzyka:
 - Estrogeny – wczesna pierwsza miesiączka, późna menopauza, brak poródów / późna pierwsza ciąża, brak karmienia piersią, hormonalna terapia zastępcza, otyłość po menopauzie (aromataza w tkance tłuszczowej), alkohol.
@@ -210,7 +210,7 @@ Mnemotechniki:
 - „A = Anielski: ER+, Ki-67 niski; B = Bardziej dzieli się (Ki-67 ≥ 20%)”.
 - HER2 2+ → „2 = FISH-u trzeba”.
 - Rokowanie: „węzły przede wszystkim”; przerzuty krwiopochodne: „Kości, Płuca, Wątroba, Mózg = KPWM”.
-### Pod zagadnienie egzaminacyjne: rak piersi [uzupełnienie]
+### Pod zagadnienie egzaminacyjne: rak piersi
 Epidemiologia:
 - najczęstszy nowotwór złośliwy u kobiet w Polsce i na świecie (ok. 1/4 zachorowań na nowotwory u kobiet); zachoruje ok. 1 na 8 kobiet w ciągu życia,
 - szczyt zachorowań 50–70 lat; w Polsce druga przyczyna zgonów nowotworowych u kobiet (po raku płuca),
@@ -234,7 +234,7 @@ inwazja naczyń chłonnych i krwionośnych | mutacja PIK3CA → alpelisyb |
 Ki-67, podtyp molekularny | testy wielogenowe (Oncotype DX, MammaPrint) → czy potrzebna chemioterapia | 
 wiek (bardzo młode – gorzej) | – | 
 Niektóre czynniki są jednocześnie prognostyczne i predykcyjne (np. ER i HER2).
-## Ściąga: IHC w patologii piersi [uzupełnienie]
+## Ściąga: IHC w patologii piersi
 Pytanie diagnostyczne | Marker | Odpowiedź | 
 Zmiana łagodna / in situ czy rak inwazyjny? | p63, kalponina, SMMHC (mioepitelium) | obecne = łagodna / in situ; brak = inwazja | 
 Rozrost zwykły czy ADH/DCIS? | CK5/6 | mozaika = zwykły; ujemny = ADH/DCIS | 
@@ -244,7 +244,7 @@ HER2 2+ | ISH (FISH) | amplifikacja = HER2 dodatni |
 Przerzut z piersi? | GATA3, mammaglobina, CK7+/CK20– | potwierdza pochodzenie z piersi | 
 Złośliwy guz liściasty czy rak metaplastyczny? | CK, p63 w komórkach wrzecionowatych | ujemne = guz liściasty; dodatnie = rak metaplastyczny | 
 Choroba Pageta czy czerniak? | CK7, HER2 vs S100, SOX10 | CK7+ HER2+ = Paget | 
-## Dopisane z puli pytań [uzupełnienie]
+## Dopisane z puli pytań
 Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
 ### Diagnostyka – samobadanie i mammografia
 - Samobadanie piersi – raz w miesiącu, po miesiączce (ok. 7–10 dzień cyklu), gdy piersi są najmniej obrzęknięte i tkliwe; po menopauzie – stały dzień miesiąca. Fałsz z puli: „samobadanie przed miesiączką”.
@@ -257,7 +257,7 @@ Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce
 - Rzadka – ok. 1–4% raków piersi. Fałsz z puli: „występuje u 50% chorych na raka piersi”.
 - Prawie zawsze towarzyszy jej rak przewodowy pod spodem (DCIS lub inwazyjny); komórki Pageta: CK7+, HER2+, S100– (różnicowanie z czerniakiem).
 ## Źródła
-Treści ze slajdów pochodzą z prezentacji „Patologia sutka”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (klasyfikacja WHO guzów piersi, 5. edycja) oraz na poniższych artykułach:
+Treści ze slajdów pochodzą z prezentacji „Patologia sutka”. Treści spoza slajdów oparto na podręcznikowej wiedzy z patomorfologii (klasyfikacja WHO guzów piersi, 5. edycja) oraz na poniższych artykułach:
 - St. Gallen 2013 – surogaty podtypów molekularnych (PMC4127612)
 - Luminal A vs B – progi Ki-67 i PR (PMC4095689)
 - Surogaty podtypów wg St. Gallen i WHO 2019 (PMC7490665)

@@ -1,6 +1,6 @@
 id="n09" data-title="09 Skóra">
 # Patologia skóry – notatka
-Notatka obejmuje 4 zagadnienia i seminarium Nowotwory złośliwe skóry pochodzenia nabłonkowego; zmiany przednowotworowe, z których może rozwinąć się rak płaskonabłonkowy. Prezentacja obejmuje seminarium i rak skóry: te treści są przepisane w całości, z wartościami ze slajdów. Znamiona barwnikowe, czerniak, guzy fibrohistiocytarne oraz dodatki oznaczone [uzupełnienie] opracowano zwięźle.
+Notatka obejmuje 4 zagadnienia i seminarium Nowotwory złośliwe skóry pochodzenia nabłonkowego; zmiany przednowotworowe, z których może rozwinąć się rak płaskonabłonkowy. Prezentacja obejmuje seminarium i rak skóry: te treści są przepisane w całości, z wartościami ze slajdów. Znamiona barwnikowe, czerniak, guzy fibrohistiocytarne oraz dodatki spoza slajdów opracowano zwięźle.
 ## Seminarium: zmiany przednowotworowe → rak płaskonabłonkowy
 ### Rogowacenie słoneczne (keratosis solaris, keratosis praecancerosa)
 Występowanie (slajd):
@@ -37,7 +37,7 @@ Skóra | eksponowana na słońce | nieeksponowana |
 Wielkość / liczba | plamy do 1 cm, często liczne | zmiana pojedyncza, „geograficzna” | 
 Atypia | zwykle dolne warstwy (zanikowa) | wszystkie warstwy = carcinoma in situ | 
 Skóra właściwa | elastoza słoneczna | – | 
-[uzupełnienie] Ryzyko przejścia pojedynczego rogowacenia słonecznego w raka jest małe, ale zmian jest zwykle wiele, więc ryzyko u chorego się sumuje. Na slajdzie o przerzutach raka płaskonabłonkowego rak na podłożu keratosis solaris daje przerzuty tylko w 3%.
+ Ryzyko przejścia pojedynczego rogowacenia słonecznego w raka jest małe, ale zmian jest zwykle wiele, więc ryzyko u chorego się sumuje. Na slajdzie o przerzutach raka płaskonabłonkowego rak na podłożu keratosis solaris daje przerzuty tylko w 3%.
 Patogeneza: UVB → uszkodzenie DNA keratynocytów (mutacje TP53, dimery pirymidynowe) + miejscowa immunosupresja → klon atypowych keratynocytów w warstwie podstawnej = rogowacenie słoneczne → atypia obejmuje całą grubość naskórka = rak in situ (choroba Bowena) → przerwanie błony podstawnej → rak płaskonabłonkowy inwazyjny.
 Mnemotechniki:
 - „Słoneczne = na słońcu, Bowen = Bez słońca”.
@@ -95,7 +95,7 @@ Mikro (slajd):
 - figury podziałów mitotycznych, cechy apoptozy, luźne podścielisko,
 - rzadko obecność melaniny,
 - guz Pinkusa (szczególna postać).
-[uzupełnienie] Mechanizm: mutacje szlaku Hedgehog (PTCH1, rzadziej SMO); dziedziczna mutacja PTCH1 = zespół Gorlina (liczne BCC od młodości). Typowo szczelina między gniazdami a podścieliskiem (artefakt retrakcji).
+ Mechanizm: mutacje szlaku Hedgehog (PTCH1, rzadziej SMO); dziedziczna mutacja PTCH1 = zespół Gorlina (liczne BCC od młodości). Typowo szczelina między gniazdami a podścieliskiem (artefakt retrakcji).
 Patogeneza BCC: oparzenia słoneczne w dzieciństwie / predyspozycja (Gorlin) → mutacja PTCH1 → stała aktywacja szlaku Hedgehog → proliferacja komórek podstawnych → gniazda z palisadą → powolne, miejscowe niszczenie tkanek (ulcus rodens), praktycznie bez przerzutów.
 ### Rak z komórek Merkla (carcinoma neuroendocrinale cutis)
 Epidemiologia (slajd): ludzie starsi > 70 r.ż.; 50% skóra głowy i szyi (powieki, okolica okołooczodołowa); 40% kończyny.
@@ -106,7 +106,7 @@ IHC (slajd): keratyna (+), neurofilamenty (+) – koekspresja; synaptofyzyna (+)
 [IMG img/469e8d3e-21dc.jpg | Rak z komórek Merkla – HE]Rak z komórek Merkla, HE: małe okrągłe komórki o skąpej cytoplazmie (slajd).
 [IMG img/a8bd0e9d-e41c.jpg | Rak z komórek Merkla – chromogranina]Barwienie na obecność chromograniny – dodatnie (slajd).
 [IMG img/b5ef92e5-44e4.jpg | Rak z komórek Merkla – neurofilamenty]Barwienie na obecność neurofilamentów – dodatnie (slajd).
-[uzupełnienie] Najbardziej charakterystyczny marker: CK20 z kropkowym, okołojądrowym wzorem („dot-like”); TTF-1 ujemny (odróżnienie od przerzutu raka drobnokomórkowego płuca: CK7+, TTF-1+, CK20–). Większość przypadków związana z poliomawirusem komórek Merkla (MCPyV), reszta z UV.
+ Najbardziej charakterystyczny marker: CK20 z kropkowym, okołojądrowym wzorem („dot-like”); TTF-1 ujemny (odróżnienie od przerzutu raka drobnokomórkowego płuca: CK7+, TTF-1+, CK20–). Większość przypadków związana z poliomawirusem komórek Merkla (MCPyV), reszta z UV.
 Klinika (slajd):
 - agresywny przebieg,
 - 50% w chwili rozpoznania ma przerzuty w węzłach chłonnych,
@@ -127,7 +127,7 @@ Pochodzenie | keratynocyty | komórki podstawne naskórka i przydatków | komór
 Typowy obraz | perły rakowe, mostki | palisada na obwodzie gniazd | małe okrągłe komórki, modelowanie jąder | 
 Przerzuty | zależne od podłoża (3–31%) | prawie nigdy | 50% węzły przy rozpoznaniu | 
 Przebieg | zależny od stopnia | miejscowo złośliwy | agresywny | 
-### Immunohistochemia raków skóry [uzupełnienie, IHC Merkla ze slajdu]
+### Immunohistochemia raków skóry
 Marker | Rak płaskonabłonkowy | BCC | Rak z komórek Merkla | 
 BerEP4 | – | + | + | 
 EMA | + | – | +/– | 
@@ -144,7 +144,7 @@ Mnemotechniki:
 - BCC „nad linią usta–ucho”; postać powierzchowna = tułów (Arning).
 - Merkel = „Małe, Mocno złośliwe, Modelowanie jąder”; CK20 kropka; przeżycie 88 – 72 – 55 (1, 2, 3 lata).
 - Przydatki: „Pot, Pot, Łój, Włos” – ekrynowy, apokrynowy, łojowy, tricholemmalny.
-## 1. Znamiona barwnikowe (naevi pigmentosi) [uzupełnienie]
+## 1. Znamiona barwnikowe (naevi pigmentosi)
 - Definicja: łagodne rozrosty melanocytów (komórek znamionowych) układających się w gniazda.
 - Mechanizm: najczęściej mutacja BRAF V600E (lub NRAS) → krótka proliferacja → zatrzymanie podziałów (starzenie onkogenne) → znamię stabilne.
 Znamiona nabyte – „woędrówka” melanocytów z wiekiem:
@@ -162,7 +162,7 @@ Dysplastyczne (atypowe) | > 5 mm, nieregularne brzegi, nierówny kolor; atypia a
 Patogeneza: UV / predyspozycja → mutacja BRAF w melanocycie → znamię (stabilne) → przy dodatkowych mutacjach (CDKN2A, TERT) → znamię dysplastyczne → czerniak. Większość czerniaków powstaje jednak de novo, nie ze znamienia.
 IHC: znamiona i czerniak są S100+, SOX10+, Melan-A+; w znamieniu HMB-45 barwi tylko górne warstwy (zanika w głąb), Ki-67 niski, PRAME ujemny.
 Mnemotechniki: „Znamię schodzi w dół jak wiek: granica → złożone → śródskórne”; „znamię dojrzewa w głąb, czerniak nie”.
-## 2. Czerniak złośliwy (melanoma malignum) [uzupełnienie]
+## 2. Czerniak złośliwy (melanoma malignum)
 - Nowotwór złośliwy z melanocytów; najgroźniejszy nowotwór skóry (wcześnie daje przerzuty drogą chłonną i krwią).
 - Czynniki ryzyka: przerywana intensywna ekspozycja na UV i oparzenia (zwłaszcza w dzieciństwie), jasna karnacja, liczne znamiona / znamiona dysplastyczne, wywiad rodzinny (CDKN2A), olbrzymie znamię wrodzone, immunosupresja, xeroderma pigmentosum.
 - Geny: BRAF V600E (ok. połowa; cel leczenia – inhibitory BRAF), NRAS, KIT (czerniaki akralne i śluzówkowe), CDKN2A.
@@ -209,7 +209,7 @@ Mnemotechniki:
 - „Breslow = Bardzo ważne milimetry” (najważniejszy czynnik rokowniczy); Clark = 5 pięter skóry.
 - „Guzkowy idzie od razu w dół” (brak fazy horyzontalnej).
 - Markery: „SOX-S100-Melan-HMB” = melanocyt; PRAME = Podejrzenie Raka (czerniaka).
-### Pod zagadnienie egzaminacyjne: czerniak [uzupełnienie]
+### Pod zagadnienie egzaminacyjne: czerniak
 Epidemiologia:
 - stanowi niewielki odsetek nowotworów skóry, ale odpowiada za większość zgonów z ich powodu,
 - zapadalność szybko rośnie; najwyższa w Australii i Nowej Zelandii (jasna skóra + silne słońce),
@@ -231,7 +231,7 @@ pT2 | > 1,0–2,0 mm |
 pT3 | > 2,0–4,0 mm | 
 pT4 | > 4,0 mm | 
 Podtyp a = bez owrzodzenia, b = z owrzodzeniem. Stan węzła wartowniczego (N) i przerzuty (M) uzupełniają stopień zaawansowania.
-## 4. Guzy fibrohistiocytarne [uzupełnienie]
+## 4. Guzy fibrohistiocytarne
 Guzy skóry i tkanek miękkich z komórek przypominających fibroblasty i histiocyty. Najważniejsze porównanie: włókniak skóry vs DFSP.
 Cecha | Włókniak skóry (dermatofibroma, benign fibrous histiocytoma) | DFSP (dermatofibrosarcoma protuberans) | Atypowy włókniak żółty (AFX) | 
 Charakter | łagodny | miejscowo złośliwy, częste wznowy, rzadko przerzuty | niskiego stopnia złośliwości | 
@@ -249,7 +249,7 @@ Mnemotechniki:
 - „Dołeczek = Dermatofibroma”.
 - DFSP = „wiatraczek + plaster miodu + 17;22”.
 - AFX = „stary, słońce, głowa; same minusy w IHC” (rozpoznanie z wykluczenia raka i czerniaka).
-## Ściąga: IHC w patologii skóry [uzupełnienie; IHC raka z komórek Merkla ze slajdu]
+## Ściąga: IHC w patologii skóry
 Pytanie diagnostyczne | Marker | Odpowiedź | 
 Czy to melanocyty (znamię/czerniak)? | S100, SOX10, Melan-A, HMB-45 | dodatnie | 
 Znamię czy czerniak? | PRAME, Ki-67, HMB-45 (rozkład) | czerniak: PRAME+, Ki-67 wysoki, HMB-45 na całej grubości | 
@@ -258,7 +258,7 @@ Rak z komórek Merkla? | CK20 (kropkowo), keratyna, neurofilamenty, synaptofyzyn
 Merkel czy przerzut raka drobnokomórkowego płuca? | CK20 / TTF-1 | Merkel: CK20+, TTF-1–; płuco: CK20–, TTF-1+ | 
 Włókniak skóry czy DFSP? | CD34 / czynnik XIIIa | DFSP: CD34+; włókniak: XIIIa+ | 
 AFX? | panel wykluczający | S100, SOX10, CK, desmina ujemne; CD10+ | 
-## Dopisane z puli pytań [uzupełnienie]
+## Dopisane z puli pytań
 Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
 ### Znamię Spitz i ciałka Kamino
 - Znamię Spitz – łagodne znamię z dużych komórek epitelioidnych i wrzecionowatych; głównie dzieci i młodzież, najczęściej na twarzy (i kończynach dolnych); szybko rośnie, różowo-czerwony guzek.
@@ -274,7 +274,7 @@ Mnemotechnika: „Kamino → Kamień milowy dzieciństwa → Spitz” – ciałk
 - Czerniak: S100+, SOX10+, Melan-A+, HMB-45+, wimentyna+.
 - Ujemne: cytokeratyny (raki), LCA / CD45 (chłoniaki – wszystkie leukocyty), CD19 (limfocyty B). CD19 i LCA nie są markerami czerniaka – służą do rozpoznawania chłoniaków.
 ## Źródła
-Treści ze slajdów pochodzą z prezentacji „Patologia skóry”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (WHO, guzy skóry) i poniższych źródłach:
+Treści ze slajdów pochodzą z prezentacji „Patologia skóry”. Treści spoza slajdów oparto na podręcznikowej wiedzy z patomorfologii (WHO, guzy skóry) i poniższych źródłach:
 - Melanoma pathology – DermNet (Clark, Breslow, typy)
 - IHC w czerniaku – przegląd (Cancers 2025)
 - Breslow i markery IHC (Diagnostics 2023)

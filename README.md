@@ -60,7 +60,7 @@ cd zrodla/patomorfologia && python3 build.py
 ```
 Wynik idzie wprost do `/patomorfologia/kolokwium-2/index.html` (z tytułem „Patomorfologia – Kolokwium 2 – Stetoskop”, faviconą, `<meta name="stk-subject" content="patomorfologia">` i przyciskami „← Patomorfologia” / „Stetoskop”). Sprawdzone: build daje plik identyczny bajt w bajt z wersją na produkcji.
 
-Pułapka: `build.py` zamienia każde `[uzupełnienie]` w treści na `<span class="uz">…`. Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
+Uwaga historyczna: `build.py` nadal zamienia ewentualne `[uzupełnienie]` na `<span class="uz">…` (w treści ich już nie ma). Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
 
 ### Artefakt w claude.ai
 Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
@@ -95,10 +95,10 @@ Projekt Supabase `xwbkflfzknqruccfvozm` (nazwa do zmiany na „stetoskop” w pa
 
 ### Zasady nienaruszalne
 1. **Wartości ze slajdów są ostateczne.** Liczby, odsetki, wieki, skale – przepisywać dokładnie, nawet jeśli wyglądają dziwnie. Nie „poprawiać”.
-2. **Wszystko spoza slajdów oznaczać** znacznikiem `[uzupełnienie]` (w HTML: `<span class="uz">[uzupełnienie]</span>`). Krótko – nie wpychać długich zdań do znacznika (psuje układ na telefonie).
+2. **Znaczników `[uzupełnienie]` już nie ma** (usunięte z całej strony 2026-12-14 na prośbę użytkownika) – nie dodawać ich z powrotem. Treść spoza slajdów wolno dopisywać, ale ostrożnie i zgodnie z wiedzą podręcznikową.
 3. **Przy przerabianiu stylu nic nie usuwać merytorycznie.** Użytkownik wyraźnie zwrócił uwagę, gdy zniknęły rzeczy typu „killer error” czy porównania markerów. Porównania, tabele IHC, skale i pułapki są najcenniejsze.
-4. **Nie dopisywać faktów „od siebie” przy zmianie stylu** – zmiana stylu ≠ nowa treść. Jeśli coś nowego jest potrzebne, to jako `[uzupełnienie]` i świadomie.
-5. Źródła `[uzupełnienie]` podawać na końcu notatki (artykuły PMC/PubMed, PathologyOutlines, WHO).
+4. **Nie dopisywać faktów „od siebie” przy zmianie stylu** – zmiana stylu ≠ nowa treść. Jeśli coś nowego jest potrzebne, to świadomie i krótko.
+5. Źródła dodatków spoza slajdów podawać na końcu notatki (artykuły PMC/PubMed, PathologyOutlines, WHO).
 
 ### Struktura, która działa („Nowa wersja – pełne”)
 - **Notatka → rozdziały → kroki.** Kolejność według logiki, nie według kolejności slajdów:

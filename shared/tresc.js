@@ -245,8 +245,7 @@
       const cmd = (c, v) => h('button', { className: 'stk-btn', type: 'button', on: { mousedown: e => e.preventDefault(), click: () => document.execCommand(c, false, v) } });
       const b = cmd('bold'); b.innerHTML = '<b>B</b>'; b.title = 'Pogrubienie';
       const i = cmd('italic'); i.innerHTML = '<i>I</i>'; i.title = 'Kursywa';
-      const uz = h('button', { className: 'stk-btn', type: 'button', textContent: '+[uzupełnienie]', title: 'Wstaw znacznik treści spoza slajdów', on: { mousedown: e => e.preventDefault(), click: () => document.execCommand('insertHTML', false, '<span class="uz">[uzupełnienie]</span>&nbsp;') } });
-      showBar([msg, b, i, uz,
+      showBar([msg, b, i,
         h('button', { className: 'stk-btn pri', type: 'button', textContent: 'Zapisz', on: { click: () => stop(true) } }),
         h('button', { className: 'stk-btn', type: 'button', textContent: 'Anuluj', on: { click: () => stop(false) } }),
         has ? h('button', { className: 'stk-btn warn', type: 'button', textContent: 'Przywróć oryginał', on: { click: () => revert(k) } }) : null]);
