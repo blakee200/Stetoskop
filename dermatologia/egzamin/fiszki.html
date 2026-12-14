@@ -54,7 +54,7 @@ main{max-width:860px;margin:auto;padding:14px max(4vw,14px) 60px}
 <div class="opts" id="groups" role="group" aria-label="Rozdział"></div>
 <div class="stat" id="stat"></div>
 <div class="card" id="card"></div>
-<p class="small">Cechy pochodzą z notatek (slajdy). Zestawienie „Co różnicuje” to krótkie porównanie z podobnymi chorobami – oznaczone <span class="uz">[uzupełnienie]</span>. Postęp zapisuje się na koncie. <button id="reset">Wyzeruj postęp</button></p>
+<p class="small">Cechy pochodzą z notatek (slajdy), „Co różnicuje” to krótkie porównanie z podobnymi chorobami. Postęp zapisuje się na koncie. <button id="reset">Wyzeruj postęp</button></p>
 </main>
 <script src="/shared/konto.js"></script>
 <script>
@@ -86,7 +86,7 @@ function render(){
   if(!deck.length){c.innerHTML=`<div class="empty">${mode==='no'?'Brak fiszek oznaczonych „nie umiem” w wybranych rozdziałach.':mode==='due'?'Wszystko powtórzone na dziś w wybranych rozdziałach. Wybierz „Wszystkie” albo inny rozdział.':'Zaznacz przynajmniej jeden rozdział.'}</div>`;return}
   if(pos>=deck.length){c.innerHTML=`<div class="empty"><b>Koniec talii (${deck.length}).</b><br>Fiszki „nie umiem” wrócą szybciej.<br><br><button class="btn" id="again">Zacznij od nowa</button></div>`;$('#again').onclick=newDeck;return}
   const d=deck[pos];
-  const ans=shown?`<div class="ans"><h2>${esc(d.d)}</h2><h3>Cechy charakterystyczne</h3><ul>${d.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Co różnicuje <span class="uz">[uzupełnienie]</span></h3><ul>${d.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="lnk" href="index.html#c-${esc(d.ch)}">Notatki: ${esc(D.groups[d.ch])} →</a><div class="row"><button class="btn no" id="no">Nie umiem <small>(1)</small></button><button class="btn yes" id="yes">Umiem <small>(2)</small></button></div></div>`:`<p class="hint">Co to za choroba / zespół? Pomyśl, potem odkryj odpowiedź.</p><button class="btn" id="show">Pokaż odpowiedź <small>(spacja)</small></button>`;
+  const ans=shown?`<div class="ans"><h2>${esc(d.d)}</h2><h3>Cechy charakterystyczne</h3><ul>${d.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Co różnicuje</h3><ul>${d.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="lnk" href="index.html#c-${esc(d.ch)}">Notatki: ${esc(D.groups[d.ch])} →</a><div class="row"><button class="btn no" id="no">Nie umiem <small>(1)</small></button><button class="btn yes" id="yes">Umiem <small>(2)</small></button></div></div>`:`<p class="hint">Co to za choroba / zespół? Pomyśl, potem odkryj odpowiedź.</p><button class="btn" id="show">Pokaż odpowiedź <small>(spacja)</small></button>`;
   c.innerHTML=`<div class="ph"><img src="${esc(d.img)}" alt="Zdjęcie kliniczne do rozpoznania"></div><div class="bd"><p class="hint" style="margin-bottom:6px">${pos+1} / ${deck.length}</p>${ans}</div>`;
   if(shown){$('#no').onclick=()=>rate(false);$('#yes').onclick=()=>rate(true)}else $('#show').onclick=reveal;
 }

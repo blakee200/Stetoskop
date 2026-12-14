@@ -66,7 +66,7 @@ Uwaga historyczna: `build.py` nadal zamienia ewentualne `[uzupełnienie]` na `<s
 Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źródła w `zrodla/dermatologia/`:
 - `rozdzialy/*.html` – 8 rozdziałów notatek (styl nowej patomorfologii; makra `[[fig wykład-idx|podpis]]` i `[[miniquiz Dział]]`). `python3 build.py` składa `egzamin/index.html` z `szablon_notatek.html` i kopiuje zdjęcia (z `$DERM_IMG`, domyślnie `/tmp/derm/img`; już skopiowane zdjęcia w `egzamin/img/` są pomijane).
 - `parse_pula.py` → `pula_raw.json` (pula z PDF-a, 498 pytań) → `build_data.py` → `egzamin/data.json` (480 pytań w 16 działach; pytania bez klucza w źródle pominięte, 5 z kluczem uzupełnionym oznaczone „klucz uzupełniony”).
-- `fiszki_dane.py` (choroby: cechy + co różnicuje; lista zdjęć) → `build_fiszki.py` → `egzamin/fiszki.json`. Fiszki (`fiszki.html`): zdjęcie kliniczne, odkrycie odpowiedzi, umiem / nie umiem, powtórki Leitnera zapisane w `stk:dermatologia:fiszki`. Zestawienia „co różnicuje” to `[uzupełnienie]`.
+- `fiszki_dane.py` (choroby: cechy + co różnicuje; lista zdjęć) → `build_fiszki.py` → `egzamin/fiszki.json`. Fiszki (`fiszki.html`): zdjęcie kliniczne, odkrycie odpowiedzi, umiem / nie umiem, powtórki Leitnera zapisane w `stk:dermatologia:fiszki`.
 - Quiz (`quiz.html`) to kopia quizu patomorfologii z kluczami `stk:dermatologia:q_*`; notatki zapisują pozycję czytania w `stk:dermatologia:pozycja`.
 - Nie ma jeszcze wykładów o kolagenozach, chorobach pęcherzowych, HIV, STD, trądziku i pasożytach – te działy są tylko w quizie.
 
