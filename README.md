@@ -21,7 +21,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
       quiz.html, data.json   quiz (603 pytania) – edytowane bezpośrednio, nie przez build
       img/                   zdjęcia ze slajdów (<id>.jpg)
       przyklad.html          pierwszy szkic nowego stylu (rozdział szyjka) – archiwum
-   immunohistochemia/     sekcja ogólna „IHC – zrozum, nie zakuwaj” (RĘCZNIE pisany index.html, bez buildu; link na stronie przedmiotu). Cała treść to [uzupełnienie]
+   immunohistochemia/     sekcja ogólna „IHC – zrozum, nie zakuwaj” (RĘCZNIE pisany index.html, bez buildu; link na stronie przedmiotu). Treść spoza slajdów, na prośbę użytkownika BEZ znaczników [uzupełnienie] (informacja tylko w ramce na górze)
 /patofizjologia/             przedmiot: 3 kolokwia
    index.html                strona przedmiotu
    kolokwium-1/index.html    notatki (14 tematów) – samodzielna strona z Dysku (Studia/Patofizjologia/Notatki), dodany pasek i tresc.js

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/shared/baza.css">
 <style>
 /* Immunohistochemia – styl zgodny z „Nową wersją” notatek patomorfologii (zmienne z baza.css) */
-#ihc{--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);max-width:800px;padding:8px 0 80px;font-size:16.5px;line-height:1.65}
+#ihc{--eo:light-dark(#7a5a9a,#c5aee0);--eo-bg:light-dark(#f0ebf5,#25202c);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);max-width:800px;padding:8px 0 80px;font-size:16.5px;line-height:1.65}
 #ihc .crumb{margin:18px 0 0;font-size:15px}
 #ihc .crumb a{text-decoration:none;font-weight:700}
 #ihc .nhead{background:var(--he);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);margin:10px 0 12px}
@@ -71,7 +71,6 @@
 #ihc .recap{margin-top:44px;border-radius:16px;background:var(--side);border:1px solid var(--line);padding:16px 20px}
 #ihc .recap h3{border:0;margin:0 0 6px;padding:0}
 #ihc .nsrc{font-size:14px;color:var(--mute)}
-#ihc .uz{font-size:11.5px;font-weight:600;color:var(--eo);background:var(--eo-bg);border-radius:6px;padding:0 6px;white-space:normal}
 #ihc .loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
 #ihc .loc div{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
 #ihc .loc b{display:block;color:var(--he);font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
@@ -97,7 +96,7 @@
 <h1>Immunohistochemia – zrozum, nie zakuwaj</h1>
 <p>Jedna historia: komórka „nosi” białka, które zdradzają, kim jest. IHC to sposób, żeby je zabarwić. Gdy zrozumiesz <strong>po co</strong> dany marker jest w panelu, większość z nich da się wyprowadzić z głowy.</p>
 </div>
-<div class="ninfo">Cała ta sekcja to <span class="uz">[uzupełnienie]</span> – nie pochodzi ze slajdów, tylko z ogólnie przyjętej wiedzy (podręczniki, WHO, wytyczne ASCO/CAP; źródła na końcu). Jeśli slajd mówi inaczej, <strong>wygrywa slajd</strong>.</div>
+<div class="ninfo">Ta sekcja nie pochodzi ze slajdów, tylko z ogólnie przyjętej wiedzy (podręczniki, WHO, wytyczne ASCO/CAP; źródła na końcu). Jeśli slajd mówi inaczej, <strong>wygrywa slajd</strong>.</div>
 
 <div class="cmap">
 <a href="#ihc-1"><b>Rozdział 1</b>Jak działa barwienie</a>
@@ -416,7 +415,7 @@
 </div>
 
 <div class="nsrc" style="margin-top:36px">
-<div class="chead"><span>Źródła <span class="uz">[uzupełnienie]</span></span><h2 style="font-size:24px">Źródła</h2></div>
+<div class="chead"><span>Do dalszej lektury</span><h2 style="font-size:24px">Źródła</h2></div>
 <ul>
 <li>WHO Classification of Tumours (5. wyd.) – rozdziały o guzach opisanych powyżej.</li>
 <li>Wytyczne ASCO/CAP dla ER/PR i HER2 w raku piersi (progi ≥ 1% oraz zasady oceny HER2 0/1+/2+/3+).</li>
@@ -428,7 +427,7 @@
 </section>
 </main>
 
-<footer><div class="in">Stetoskop · strona do nauki własnej. Dodatki oznaczone jako [uzupełnienie].</div></footer>
+<footer><div class="in">Stetoskop · strona do nauki własnej. Treści spoza slajdów.</div></footer>
 <script>
 document.getElementById('rozwin').onclick=function(){document.querySelectorAll('#ihc details.qa').forEach(function(d){d.open=true})};
 document.getElementById('zwin').onclick=function(){document.querySelectorAll('#ihc details.qa').forEach(function(d){d.open=false})};
