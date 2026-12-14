@@ -52,11 +52,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 .opts select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
 .lnk{background:none;border:0;color:var(--h);text-decoration:underline;cursor:pointer;padding:6px 2px;font-size:15px}
 .go{background:var(--h);color:var(--hon);border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.homeq{display:inline-block;margin-bottom:6px;color:var(--h);font-weight:700;text-decoration:none;padding:6px 0;min-height:32px}
+.homeq:hover{text-decoration:underline}
+.framed .homeq{display:none}
 </style>
+<script>if(window.top!==window)document.documentElement.classList.add("framed");</script>
 <header class="top band">
  <div class="wrap">
   <div class="hrow">
-   <div><h1>Patomorfologia – pula pytań</h1><p id="sub">Ładowanie pytań…</p></div>
+   <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Patomorfologia – pula pytań</h1><p id="sub">Ładowanie pytań…</p></div>
    <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button></div>
   </div>
   <div class="chips" id="chips" aria-label="Działy"></div>
