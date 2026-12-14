@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="stk-subject" content="dermatologia">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dermatologia – fiszki ze zdjęć</title>
+<meta name="claude:search" content="Fiszki z dermatologii: rozpoznawanie chorób skóry na zdjęciach klinicznych. Zgadujesz, odkrywasz rozpoznanie, cechy charakterystyczne i różnicowanie, zaznaczasz umiem / nie umiem. Powtórki rozłożone w czasie.">
+<script src="/shared/motyw.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);--bad:light-dark(#a24a4a,#d99);--bad-bg:light-dark(#f6e8e8,#2c2121)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--he)}
+.top{background:light-dark(#3f5566,#263039);color:#fff}
+.top .in{max-width:860px;margin:auto;padding:14px max(4vw,14px) 16px}
+.top a{color:#dfe6eb;font-weight:700;text-decoration:none;font-size:15px}
+.top h1{font:600 clamp(24px,5vw,34px)/1.1 "Source Serif 4",Georgia,serif;margin:6px 0 4px;color:#fff}
+.top p{margin:0;color:#dfe6eb;font-size:15px}
+main{max-width:860px;margin:auto;padding:14px max(4vw,14px) 60px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chip{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--he);color:var(--bg);border-color:var(--he)}
+.chip small{opacity:.8;font-weight:400}
+.stat{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin:6px 0 12px}
+.stat b{color:var(--ink)}
+.card{background:var(--side);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .ph{background:#000;display:grid;place-items:center}
+.card .ph img{display:block;width:100%;max-height:min(70vh,560px);object-fit:contain}
+.card .bd{padding:14px 16px 16px}
+.hint{color:var(--mute);margin:0 0 10px}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;font:700 16px inherit;font-family:inherit;cursor:pointer;background:var(--he);color:var(--bg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.row .btn.no{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.row .btn.yes{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.ans h2{font:600 clamp(22px,4.5vw,28px)/1.15 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:var(--he)}
+.ans h3{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--eo);margin:14px 0 4px}
+.ans ul{margin:0;padding-left:20px}.ans li{margin:2px 0}
+.uz{color:var(--eo);font-size:.8em;font-weight:700;text-transform:none;letter-spacing:0}
+.ans .lnk{display:inline-block;margin-top:10px;font-weight:700}
+.empty{padding:26px 8px;text-align:center;color:var(--mute)}
+.small{font-size:13px;color:var(--mute);margin-top:18px}
+.small button{border:0;background:none;color:var(--he);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media(max-width:480px){body{font-size:16px}.card .bd{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/dermatologia/">← Dermatologia</a><h1>Fiszki ze zdjęć</h1><p>Rozpoznaj chorobę na zdjęciu klinicznym, odkryj odpowiedź i oceń się: umiem / nie umiem.</p></div></header>
+<main>
+<div class="opts" id="modes" role="group" aria-label="Tryb"></div>
+<div class="opts" id="groups" role="group" aria-label="Rozdział"></div>
+<div class="stat" id="stat"></div>
+<div class="card" id="card"></div>
+<p class="small">Cechy pochodzą z notatek (slajdy). Zestawienie „Co różnicuje” to krótkie porównanie z podobnymi chorobami – oznaczone <span class="uz">[uzupełnienie]</span>. Postęp zapisuje się na koncie. <button id="reset">Wyzeruj postęp</button></p>
+</main>
+<script src="/shared/konto.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=window.Stetoskop,K='stk:dermatologia:fiszki';
+const DAY=864e5,INT=[0,1,3,7,14,30];
+let D=null,st={},mode='due',grp=new Set(),deck=[],pos=0,shown=false;
+const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}try{S&&S.scheduleSave()}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sg=c=>c.id.split('-')[0]==='semiotyka'?'semiotyka':c.ch;
+const isDue=c=>{const s=st[c.id];return !s||s[1]<=Date.now()};
+const isNo=c=>{const s=st[c.id];return s&&s[2]>0&&s[0]===0};
+const MODES=[['due','Do powtórki'],['no','Tylko „nie umiem”'],['all','Wszystkie']];
+function filt(){return D.cards.filter(c=>grp.has(c.ch)&&(mode==='all'||(mode==='no'?isNo(c):isDue(c))))}
+function head(){
+  $('#modes').innerHTML=MODES.map(([k,t])=>`<button class="chip" data-m="${k}" aria-pressed="${mode===k}">${t}</button>`).join('');
+  $('#groups').innerHTML=Object.entries(D.groups).map(([k,t])=>`<button class="chip" data-g="${k}" aria-pressed="${grp.has(k)}">${esc(t)} <small>${D.cards.filter(c=>c.ch===k).length}</small></button>`).join('');
+}
+function stats(){
+  const all=D.cards,seen=all.filter(c=>st[c.id]&&st[c.id][2]>0).length,know=all.filter(c=>st[c.id]&&st[c.id][0]>=2).length,no=all.filter(isNo).length,due=all.filter(isDue).length;
+  $('#stat').innerHTML=`<span>Fiszek: <b>${all.length}</b></span><span>Widziane: <b>${seen}</b></span><span>Umiem (pewnie): <b>${know}</b></span><span>Nie umiem: <b>${no}</b></span><span>Do powtórki: <b>${due}</b></span>`;
+}
+function newDeck(){deck=shuffle(filt());pos=0;shown=false;head();stats();render()}
+function render(){
+  const c=$('#card');
+  if(!deck.length){c.innerHTML=`<div class="empty">${mode==='no'?'Brak fiszek oznaczonych „nie umiem” w wybranych rozdziałach.':mode==='due'?'Wszystko powtórzone na dziś w wybranych rozdziałach. Wybierz „Wszystkie” albo inny rozdział.':'Zaznacz przynajmniej jeden rozdział.'}</div>`;return}
+  if(pos>=deck.length){c.innerHTML=`<div class="empty"><b>Koniec talii (${deck.length}).</b><br>Fiszki „nie umiem” wrócą szybciej.<br><br><button class="btn" id="again">Zacznij od nowa</button></div>`;$('#again').onclick=newDeck;return}
+  const d=deck[pos];
+  const ans=shown?`<div class="ans"><h2>${esc(d.d)}</h2><h3>Cechy charakterystyczne</h3><ul>${d.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Co różnicuje <span class="uz">[uzupełnienie]</span></h3><ul>${d.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="lnk" href="index.html#c-${esc(d.ch)}">Notatki: ${esc(D.groups[d.ch])} →</a><div class="row"><button class="btn no" id="no">Nie umiem <small>(1)</small></button><button class="btn yes" id="yes">Umiem <small>(2)</small></button></div></div>`:`<p class="hint">Co to za choroba / zespół? Pomyśl, potem odkryj odpowiedź.</p><button class="btn" id="show">Pokaż odpowiedź <small>(spacja)</small></button>`;
+  c.innerHTML=`<div class="ph"><img src="${esc(d.img)}" alt="Zdjęcie kliniczne do rozpoznania"></div><div class="bd"><p class="hint" style="margin-bottom:6px">${pos+1} / ${deck.length}</p>${ans}</div>`;
+  if(shown){$('#no').onclick=()=>rate(false);$('#yes').onclick=()=>rate(true)}else $('#show').onclick=reveal;
+}
+function reveal(){shown=true;render()}
+function rate(ok){
+  const d=deck[pos],s=st[d.id]||[0,0,0,0];
+  s[2]++;if(ok){s[0]=Math.min(s[0]+1,INT.length-1);s[3]++}else s[0]=0;
+  s[1]=Date.now()+(ok?INT[s[0]]*DAY:0);st[d.id]=s;save();
+  if(!ok&&mode!=='no')deck.push(d); /* „nie umiem” wraca jeszcze w tej sesji */
+  pos++;shown=false;stats();render();scrollTo({top:0})
+}
+document.addEventListener('keydown',e=>{if(!D||e.target.closest('input,textarea'))return;
+  if(e.key===' '&&!shown&&deck[pos]){e.preventDefault();reveal()}else if(shown&&e.key==='1')rate(false);else if(shown&&e.key==='2')rate(true)});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;newDeck()}});
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;grp.has(g)?grp.delete(g):grp.add(g);newDeck()});
+$('#reset').onclick=()=>{if(confirm('Wyzerować postęp w fiszkach?')){st={};save();newDeck()}};
+Promise.all([fetch('fiszki.json').then(r=>r.json()),S&&S.token?S.pull().catch(()=>0):0]).then(([d])=>{D=d;st=load();Object.keys(D.groups).forEach(k=>grp.add(k));newDeck()}).catch(()=>{$('#card').innerHTML='<div class="empty">Nie udało się wczytać fiszek. Odśwież stronę.</div>'});
+}
+</script>
+</body>
+</html>

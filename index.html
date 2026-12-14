@@ -244,7 +244,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
    const h=el('h3');const l=el('a',null,p.nazwa);l.href=p.sciezka;h.append(l);a.append(h);
    if(p.opis)a.append(el('p',null,p.opis));
    const pr=el('div','prog');pr.id='prog-'+p.id;pr.hidden=true;a.append(pr);
-   if(kk.length){const ls=el('div','links kl');for(const k of kk){const x=el(k.sciezka?'a':'span',k.sciezka?null:'off','Kolokwium '+k.nr);if(k.sciezka)x.href=k.sciezka;else x.title='Materiały w przygotowaniu';ls.append(x)}a.append(ls)}
+   if(kk.length){const ls=el('div','links kl');for(const k of kk){const x=el(k.sciezka?'a':'span',k.sciezka?null:'off',k.nazwa||'Kolokwium '+k.nr);if(k.sciezka)x.href=k.sciezka;else x.title='Materiały w przygotowaniu';ls.append(x)}a.append(ls)}
    const go=el('a','btn pri go','Otwórz');go.href=p.sciezka;a.append(go);box.append(a);}
   const soon=el('article','card soon');soon.innerHTML='<div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 8v16M8 16h16"/></svg></div><h3>Kolejny przedmiot</h3><p>Tu pojawią się następne przedmioty z notatkami i quizem.</p>';box.append(soon);
   progress();}
