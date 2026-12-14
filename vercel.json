@@ -16,6 +16,11 @@
  ],
  "redirects": [
   {
+   "source": "/patomorfologia/quiz.html",
+   "destination": "/patomorfologia/kolokwium-2/quiz.html",
+   "permanent": true
+  },
+  {
    "source": "/:p(patomorfologia|patofizjologia)",
    "destination": "/:p/",
    "permanent": true
