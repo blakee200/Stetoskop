@@ -86,8 +86,8 @@ body.nv2{
 .nv2 #main-nowa .blok[data-k=DLACZEGO],.nv2 #main-nowa .blok[data-k=ILE]{--k:var(--violet);--kb:var(--violet-bg)}
 .nv2 #main-nowa .blok[data-k=KTO],.nv2 #main-nowa .blok[data-k=GDZIE]{--k:var(--ok);--kb:var(--ok-bg)}
 .nv2 #main-nowa .blok>*:last-child{margin-bottom:0}
-.nv2 #main-nowa .q{display:flex;align-items:baseline;gap:10px;margin:14px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font:700 18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
-.nv2 #main-nowa .q::before{flex:none;font-size:11px;font-weight:700;letter-spacing:.07em;padding:5px 9px;border-radius:6px;background:var(--kb);color:var(--k);margin:0;vertical-align:0}
+.nv2 #main-nowa .q{display:block;margin:14px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font:700 18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
+.nv2 #main-nowa .q::before{display:inline-block;margin-right:10px!important;font-size:11px;line-height:1.2;vertical-align:.15em;font-weight:700;letter-spacing:.07em;padding:5px 9px;border-radius:6px;background:var(--kb);color:var(--k);margin:0;vertical-align:0}
 .nv2 #main-nowa .blok>h4{margin:14px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font:700 18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink)}
 .nv2 #main-nowa .blok[data-k=WSTEP]{padding-top:14px}
 .nv2 #main-nowa .blok>.q+*{margin-top:0}
