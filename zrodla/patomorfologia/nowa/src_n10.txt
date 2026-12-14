@@ -1,6 +1,6 @@
 id="n10" data-title="10 Tarczyca i nadnercza">
 # Patologia tarczycy i nadnerczy – notatka
-Notatka obejmuje 3 zagadnienia i seminarium Zapalenia tarczycy; pheochromocytoma. Prezentacja obejmuje zapalenia tarczycy, wole guzowate i guz chromochłonny: te treści są przepisane w całości, z wartościami ze slajdów. Nowotwory tarczycy oraz dodatki oznaczone [uzupełnienie] opracowano zwięźle.
+Notatka obejmuje 3 zagadnienia i seminarium Zapalenia tarczycy; pheochromocytoma. Prezentacja obejmuje zapalenia tarczycy, wole guzowate i guz chromochłonny: te treści są przepisane w całości, z wartościami ze slajdów. Nowotwory tarczycy oraz dodatki spoza slajdów opracowano zwięźle.
 ## 1. Zapalenia tarczycy (thyreoiditis)
 Typy (slajd) – 5:
 - Ostre infekcyjne.
@@ -42,11 +42,11 @@ Patogeneza Hashimoto w skrócie: predyspozycja (HLA-DR3/DR5, kobiety) → utrata
 - przebieg czynności: hyperthyreosis → hypothyreosis → norma,
 - faza wczesna: mikroropnie, ziarniniaki nabłonkowatokomórkowe,
 - faza późna: nacieki z komórek limfoidalnych, ogniskowe włóknienie.
-[uzupełnienie] W ziarniniakach typowe są olbrzymie komórki wielojądrowe pochłaniające koloid; OB bardzo wysokie; wychwyt jodu obniżony.
+ W ziarniniakach typowe są olbrzymie komórki wielojądrowe pochłaniające koloid; OB bardzo wysokie; wychwyt jodu obniżony.
 ### Zapalenie tarczycy typu Riedla (wole Riedla, struma lignosa) (slajd)
 Klinika: 30–60 lat; K:M = 3:1; bezbolesne wole; stridor, dysfagia, podrażnienie nerwu krtaniowego wstecznego, duszność; niedoczynność.
 Morfologia: twarda, asymetryczna, guzkowa tarczyca; włóknienie obejmujące torebkę i otaczające tkanki; atrofia miąższu; ogniskowy naciek z limfocytów; fibromatoza?
-[uzupełnienie] Obecnie zaliczane często do choroby IgG4-zależnej (liczne plazmocyty IgG4+); klinicznie imituje raka (twarda, nieruchoma tarczyca).
+ Obecnie zaliczane często do choroby IgG4-zależnej (liczne plazmocyty IgG4+); klinicznie imituje raka (twarda, nieruchoma tarczyca).
 ### Podostre limfocytowe zapalenie tarczycy (slajd)
 - rzadka przyczyna nadczynności tarczycy,
 - K > M (okres po porodzie),
@@ -68,14 +68,14 @@ Powikłanie | chłoniak MALT | samoistne ustępowanie | ucisk tchawicy, przełyk
 - najczęstsza przyczyna powiększenia tarczycy z tworzeniem guzków,
 - powstaje w wyniku długo trwającego wola prostego; może być czynne hormonalnie,
 - histologicznie: różnej wielkości guzki zawierające koloid.
-[uzupełnienie] Przyczyna: niedobór jodu lub zaburzenia syntezy hormonów → ↑ TSH → przerost tarczycy → nierównomierna proliferacja → guzki. Wtórnie: wylewy, włóknienie, zwapnienia. Guzek autonomiczny daje nadczynność (wole guzowate toksyczne, choroba Plummera).
+ Przyczyna: niedobór jodu lub zaburzenia syntezy hormonów → ↑ TSH → przerost tarczycy → nierównomierna proliferacja → guzki. Wtórnie: wylewy, włóknienie, zwapnienia. Guzek autonomiczny daje nadczynność (wole guzowate toksyczne, choroba Plummera).
 Mnemotechniki:
 - Hashimoto = „Hałas limfocytów” – grudki chłonne, kobiety 10–20:1, bezbolesne, MALT.
 - De Quervain = „Doloroso” (boli) + „Duch wirusa latem” – ziarniniaki, HLA-B35; czynność „hiper → hipo → norma”.
 - Riedel = „Riedel jak drewno” (struma lignosa) – twarda, włóknienie poza torebkę, ucisk (stridor, dysfagia).
 - Podostre limfocytowe = „po porodzie”.
 - 3 mechanizmy CD4+ w Hashimoto: „CD8, Makrofag, Plazmocyt”.
-## 2. Nowotwory tarczycy [uzupełnienie]
+## 2. Nowotwory tarczycy
 - Pochodzenie: z komórek pęcherzykowych (gruczolak, rak brodawkowaty, pęcherzykowy, słabo zróżnicowany, anaplastyczny) albo z komórek C (rak rdzeniasty).
 - Czynniki ryzyka: promieniowanie jonizujące w dzieciństwie (szczególnie rak brodawkowaty), niedobór jodu (rak pęcherzykowy), zespoły genetyczne (MEN2 – rak rdzeniasty).
 - Gruczolak pęcherzykowy – łagodny, pojedynczy, otoczony torebką, bez naciekania torebki i naczyń; od raka pęcherzykowego różni się wyłącznie brakiem inwazji.
@@ -88,7 +88,7 @@ Szerzenie | chłonka → węzły szyjne | krew → kości, płuca | węzły i kr
 Genetyka | BRAF V600E, rearanżacje RET/PTC | RAS, PAX8-PPARγ | RET (MEN2A, MEN2B, rodzinny) | TP53, TERT | 
 Marker w surowicy | tyreoglobulina (kontrola po leczeniu) | tyreoglobulina | kalcytonina, CEA | – | 
 Rokowanie | bardzo dobre | dobre | pośrednie | bardzo złe (miesiące) | 
-[uzupełnienie] NIFTP – nieinwazyjny nowotwór pęcherzykowy z jądrami jak w raku brodawkowatym; dawniej uważany za raka, obecnie za zmianę o bardzo małym ryzyku.
+ NIFTP – nieinwazyjny nowotwór pęcherzykowy z jądrami jak w raku brodawkowatym; dawniej uważany za raka, obecnie za zmianę o bardzo małym ryzyku.
 Patogeneza: promieniowanie w dzieciństwie → rearanżacje RET/PTC lub mutacja BRAF V600E → stała aktywacja szlaku MAPK → rak brodawkowaty (szerzy się chłonką do węzłów szyjnych). Niedobór jodu → mutacje RAS → gruczolak / rak pęcherzykowy (krew → kości). Mutacja germinalna RET → rozrost komórek C → rak rdzeniasty (kalcytonina → złogi amyloidu) + MEN2. Kolejne mutacje (TP53) → rak anaplastyczny.
 ### Immunohistochemia
 Marker | Brodawkowaty / pęcherzykowy | Rdzeniasty | Anaplastyczny | 
@@ -105,8 +105,8 @@ Mnemotechniki:
 - „Rdzeniasty = RET, kalcytonina, amyloid, MEN2”.
 - „Anaplastyczny = Agresywny, starzec, miesiące życia”.
 - Tyreoglobulina = „pochodzi z pęcherzyka”; kalcytonina = „pochodzi z komórki C”.
-### Pod zagadnienie egzaminacyjne: raki tarczycy [uzupełnienie]
-Epidemiologia (uzupełnienie):
+### Pod zagadnienie egzaminacyjne: raki tarczycy
+Epidemiologia:
 - najczęstszy nowotwór złośliwy narządów wydzielania wewnętrznego; zapadalność rośnie (więcej wykrywanych małych raków w USG),
 - K:M ok. 3:1,
 - wiek: rak brodawkowaty 20–50 lat (też dzieci, szczególnie po napromienianiu), pęcherzykowy 40–60 lat, rdzeniasty – sporadyczny 50–60 lat, w MEN2 dzieci i młodzi, anaplastyczny > 65 lat,
@@ -126,7 +126,7 @@ Nowotwory rdzenia nadnerczy (slajd, wykład):
 - Wydziela katecholaminy → nadciśnienie (usunięcie guza → normalizacja ciśnienia).
 - Może wydzielać inne hormony (ACTH → zespół Cushinga).
 - Diagnostyka – badanie moczu.
-[uzupełnienie] W moczu dobowym (lub w osoczu) oznacza się metoksykatecholaminy (metanefryny). Typowe objawy to napadowe nadciśnienie, ból głowy, poty i kołatanie serca.
+ W moczu dobowym (lub w osoczu) oznacza się metoksykatecholaminy (metanefryny). Typowe objawy to napadowe nadciśnienie, ból głowy, poty i kołatanie serca.
 Reguła dziesiątek (slajd):
 10% guzów |  | 
 10% | w zespołach wrodzonych | 
@@ -134,18 +134,18 @@ Reguła dziesiątek (slajd):
 10% | obustronnych | 
 10% | biologicznie złośliwych | 
 10% | u dzieci | 
-[uzupełnienie] Reguła jest dziś uznawana za uproszczenie: mutacje germinalne wykrywa się w ok. 30–40% guzów. Zespoły: MEN2 (RET), von Hippel-Lindau (VHL), neurofibromatoza typu 1 (NF1), mutacje SDH (zwłaszcza SDHB – większe ryzyko złośliwości). Guz poza nadnerczami nazywa się przyzwojakiem (paraganglioma).
+ Reguła jest dziś uznawana za uproszczenie: mutacje germinalne wykrywa się w ok. 30–40% guzów. Zespoły: MEN2 (RET), von Hippel-Lindau (VHL), neurofibromatoza typu 1 (NF1), mutacje SDH (zwłaszcza SDHB – większe ryzyko złośliwości). Guz poza nadnerczami nazywa się przyzwojakiem (paraganglioma).
 Obraz makroskopowy (slajd):
 - różnorodna wielkość: 1–4000 g,
 - odgraniczony od otoczenia,
 - na przekroju żółtawy z polami wylewów krwotocznych, zmian torbielowatych i martwicy.
 Obraz mikroskopowy (slajd):
-- gniazda komórek chromochłonnych otoczone komórkami podporowymi i bogatą siecią naczyń (układ „zellballen” – uzupełnienie),
+- gniazda komórek chromochłonnych otoczone komórkami podporowymi i bogatą siecią naczyń (układ „zellballen”),
 - komórki wieloboczne lub wydłużone,
 - ziarnista cytoplazma (katecholaminy).
 Kryteria złośliwości (slajd): brak jednoznacznych kryteriów histologicznych określających zachowanie biologiczne; jednoznacznym dowodem złośliwości jest obecność przerzutów (regionalne węzły chłonne, wątroba, płuca, kości).
-[uzupełnienie] Pomocnicze systemy punktowe (PASS, GAPP) szacują ryzyko agresywnego przebiegu, ale są niedoskonałe.
-### Immunohistochemia guza chromochłonnego [uzupełnienie]
+ Pomocnicze systemy punktowe (PASS, GAPP) szacują ryzyko agresywnego przebiegu, ale są niedoskonałe.
+### Immunohistochemia guza chromochłonnego
 Marker | Komórki | Wynik / znaczenie | 
 Chromogranina A, synaptofyzyna (INSM1) | komórki chromochłonne (główne) | + – charakter neuroendokrynny | 
 S100, SOX10 | komórki podporowe (sustentacular) | + wokół gniazd | 
@@ -153,7 +153,7 @@ GATA3 | komórki guza | + |
 Cytokeratyny | – | ujemne (odróżnienie od guzów kory nadnercza i raków) | 
 SDHB | komórki guza | utrata = guz z niedoborem SDH (często dziedziczny, wyższe ryzyko przerzutów) | 
 Ki-67 | – | wysoki indeks przemawia za agresywnością | 
-Guz chromochłonny vs guzy kory nadnercza [uzupełnienie]:
+Guz chromochłonny vs guzy kory nadnercza:
 Cecha | Guz chromochłonny (rdzeń) | Gruczolak / rak kory | 
 Hormony | katecholaminy (± ACTH) | kortyzol, aldosteron, androgeny | 
 Objaw wiodący | napadowe nadciśnienie | zespół Cushinga, Conna, wirylizacja | 
@@ -166,7 +166,7 @@ Mnemotechniki:
 - Objawy „3 × P”: Pot, Pulsujący ból głowy, Palpitacje + nadciśnienie.
 - „Chromochłonny = Chromogranina”; komórki podporowe = S100.
 - Złośliwość = tylko przerzuty.
-## Ściąga: IHC w patologii tarczycy i nadnerczy [uzupełnienie]
+## Ściąga: IHC w patologii tarczycy i nadnerczy
 Pytanie diagnostyczne | Marker | Odpowiedź | 
 Czy guz pochodzi z komórek pęcherzykowych tarczycy? | tyreoglobulina, TTF-1, PAX8 | dodatnie | 
 Rak rdzeniasty? | kalcytonina, CEA, chromogranina; amyloid (czerwień Kongo) | dodatnie; tyreoglobulina – | 
@@ -174,7 +174,7 @@ Rak brodawkowaty z BRAF? | BRAF V600E (VE1) | dodatni |
 Guz chromochłonny? | chromogranina, synaptofyzyna; S100 (komórki podporowe); CK – | dodatnie; CK ujemne | 
 Dziedziczny guz chromochłonny? | SDHB | utrata = niedobór SDH | 
 Guz rdzenia czy kory nadnercza? | chromogranina vs SF1, inhibina, Melan-A | rdzeń: chromogranina+; kora: SF1+ | 
-## Dopisane z puli pytań [uzupełnienie]
+## Dopisane z puli pytań
 Rzeczy, o które pytano na kolokwiach, a których wcześniej nie było w notatce.
 ### Guzek tarczycy – kiedy klinicznie podejrzany o raka
 Przemawia za rakiem (podejrzany) | Przemawia za zmianą łagodną | 
@@ -191,7 +191,7 @@ Mnemotechnika: „Samotny, zimny mężczyzna – młody albo stary – po naświ
 - Komórki oksyfilne + naciek limfocytów z grudkami chłonnymi = zapalenie Hashimoto.
 - Występują też w gruczolaku i raku onkocytarnym (Hürthle) tarczycy.
 ## Źródła
-Treści ze slajdów pochodzą z prezentacji „Patologia tarczycy i nadnerczy”. Treści oznaczone [uzupełnienie] oparto na podręcznikowej wiedzy z patomorfologii (WHO 2022, guzy endokrynne) i poniższych źródłach:
+Treści ze slajdów pochodzą z prezentacji „Patologia tarczycy i nadnerczy”. Treści spoza slajdów oparto na podręcznikowej wiedzy z patomorfologii (WHO 2022, guzy endokrynne) i poniższych źródłach:
 - Thyroid tumors – Schaberg
 - IHC w nowotworach tarczycy (Front Endocrinol 2023)
 - Profile IHC raków tarczycy (PMC8349723)

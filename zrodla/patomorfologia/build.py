@@ -216,7 +216,7 @@ mp=''.join(f'<a href="#{o[0]}">{o[1].split(" –")[0]}</a>' for o in _m.ORG)
 tpl = open(f'{BASE}/template.html').read().replace('{{MAPA}}', mapa).replace('{{MAPANAV}}', '<a class="top" href="#mapa-start">Legenda i filtr</a>'+mnav).replace('{{MAPAPILLS}}', mp).replace('{{LITE}}', lite).replace('{{LITENAV}}', ''.join(lnav)).replace('{{LITEPILLS}}', ''.join(lp))
 page = (tpl.replace('{{NAV}}', navhtml())
            .replace('{{CONTENT}}', hub + ''.join(sections) + f'<section class="note" id="pula" data-title="Pula pytań">{pula_body}</section>'))
-page = page.replace('[uzupełnienie]', '<span class="uz">[uzupełnienie]</span>')
+page = page.replace('', '')
 import sys as _s; _s.path.insert(0,os.path.join(BASE,'nowa')); import assemble as _nw
 _nwb,_nwn=_nw.build()
 _nws='<div class="nstart" id="nw-start"><b>Nowa wersja notatek.</b> Ta sama treść co w trybie „Pełne” (wartości ze slajdów bez zmian), inaczej ułożona: każda notatka to rozdziały, a rozdział to kroki, które wynikają jeden z drugiego. Między krokami i rozdziałami są wyraźne <b>przejścia</b>. W krokach: pytania (CO / DLACZEGO / JAK), ramki <b>Logika</b>, <b>Zapamiętaj</b> i <b>Pułapka</b>. Treści z „Dopisane z puli pytań” są wplecione w miejsca, do których należą. Pula pytań jest w trybie Quiz.</div>'
