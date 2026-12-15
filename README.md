@@ -68,6 +68,7 @@ Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źró
 - `parse_pula.py` → `pula_raw.json` (pula z PDF-a, 498 pytań) → `build_data.py` → `egzamin/data.json` (480 pytań w 16 działach; pytania bez klucza w źródle pominięte, 5 z kluczem uzupełnionym oznaczone „klucz uzupełniony”).
 - `fiszki_dane.py` (choroby: cechy + co różnicuje; lista zdjęć) → `build_fiszki.py` → `egzamin/fiszki.json`. Fiszki (`fiszki.html`): zdjęcie kliniczne, odkrycie odpowiedzi, umiem / nie umiem, powtórki Leitnera zapisane w `stk:dermatologia:fiszki`.
 - Quiz (`quiz.html`) to kopia quizu patomorfologii z kluczami `stk:dermatologia:q_*`; notatki zapisują pozycję czytania w `stk:dermatologia:pozycja`.
+- Active recall w notatkach: `zrodla/dermatologia/recall.py` (`KROKI` – pytania po każdym kroku, `POWTORKI` – mieszane pytania z wcześniejszych rozdziałów na początku rozdziału). Format jak w puli: 5 odpowiedzi, jedna poprawna, kliknięcie pokazuje wyjaśnienie (JS w `shared/notatki.js`, styl `.ar` w `shared/notatki.css`). Kolejność odpowiedzi miesza `build.py` deterministycznie; wiedza tylko z notatek/slajdów.
 - Nie ma jeszcze wykładów o kolagenozach, chorobach pęcherzowych, HIV, STD, trądziku i pasożytach – te działy są tylko w quizie.
 
 ### Styl notatek v2 (czytelność) – na razie tylko Dermatologia

@@ -31,3 +31,23 @@
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 })();
+
+/* Active recall: klik w odpowiedź pokazuje, czy była dobra, i wyjaśnienie; „Jeszcze raz” zeruje pytanie */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.ar button');
+  if (!b) return;
+  var q = b.closest('.arq');
+  if (b.classList.contains('again')) {
+    q.querySelectorAll('button.o').forEach(function (x) { x.disabled = false; x.classList.remove('ok', 'bad'); });
+    q.querySelector('.are').hidden = true; b.remove(); return;
+  }
+  if (!b.classList.contains('o') || b.disabled) return;
+  q.querySelectorAll('button.o').forEach(function (x) {
+    x.disabled = true;
+    if (x.dataset.ok === '1') x.classList.add('ok');
+  });
+  if (b.dataset.ok !== '1') b.classList.add('bad');
+  q.querySelector('.are').hidden = false;
+  var r = document.createElement('button'); r.type = 'button'; r.className = 'again'; r.textContent = 'Jeszcze raz';
+  q.appendChild(r);
+});

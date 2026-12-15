@@ -176,3 +176,23 @@ body.nv2{
 .nv2 #main-nowa .blok>ul>li:has(>ul)>strong:first-child{background:none;padding:0;font-size:1.02em;color:var(--k,var(--he))}
 .nv2 #main-nowa .blok>ul>li:has(>ul)>ul{margin-top:6px}
 .nv2 #main-nowa .blok>ul>li:has(>ul)>ul>li::before{background:var(--mute)}
+
+/* Active recall: „Przypomnij sobie” (pytania jak w puli, 5 odpowiedzi, odkrywane po kliknięciu) */
+.nv2 .ar{margin:28px 0;padding:14px clamp(14px,2.6vw,24px) 6px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px dashed var(--violet)}
+.nv2 .ar.ar-p{border-style:solid;border-left:4px solid var(--violet)}
+.nv2 .arh{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.nv2 .arh b{font:600 20px "Source Serif 4",Georgia,serif;color:var(--violet)}
+.nv2 .arh small{color:var(--mute);font-size:13.5px}
+.nv2 .arq{padding:12px 0 14px;border-top:1px solid var(--line)}
+.nv2 .arq:first-of-type{border-top:0}
+.nv2 .arp{margin:0 0 10px;font-weight:700;line-height:1.5}
+.nv2 .aro button.o{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.45;cursor:pointer}
+.nv2 .aro button.o b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--violet-bg);color:var(--violet);font:700 12.5px/22px system-ui,sans-serif;text-align:center}
+.nv2 .aro button.o:hover:not(:disabled){border-color:var(--violet)}
+.nv2 .aro button.o:disabled{cursor:default;opacity:1;color:var(--ink)}
+.nv2 .aro button.o.ok{background:var(--ok-bg);border-color:var(--ok)}
+.nv2 .aro button.o.bad{background:var(--bad-bg);border-color:var(--bad)}
+.nv2 .are{margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--ok-bg);box-shadow:inset 3px 0 0 var(--ok);line-height:1.55;font-size:15.5px}
+.nv2 .are[hidden]{display:none}
+.nv2 .are b{color:var(--ok)}
+.nv2 .arq button.again{margin-top:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--violet);font:600 14px inherit;font-family:inherit;cursor:pointer}
