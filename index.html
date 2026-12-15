@@ -13,7 +13,7 @@
 <script src="/shared/plan.js"></script>
 <script>
 /* stare linki typu /#quiz albo /#nw07 (sprzed huba) prowadzą do patomorfologii, kolokwium 2 */
-if(location.hash&&location.hash.length>1)location.replace('/patomorfologia/kolokwium-2/'+location.hash);
+if(location.hash.length>1&&!/^#(przedmioty|top|ost|dzien|zaj|ter|subj|inny|logo|acct)$/.test(location.hash))location.replace('/patomorfologia/kolokwium-2/'+location.hash);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
