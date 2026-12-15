@@ -87,6 +87,26 @@ window.STK_PRZEDMIOTY = [
     quiz: '/dermatologia/egzamin/quiz.html',
     pytania: 480,
     hist: 'stk:dermatologia:q_hist'
+  },
+  {
+    id: 'choroby-wewnetrzne',
+    nazwa: 'Choroby wewnętrzne',
+    sciezka: '/choroby-wewnetrzne/',
+    opis: 'Poradnik podstawowego badania fizykalnego od A do Z: serce, płuca, brzuch, głowa i szyja. Ze schematami i nagraniami tonów serca, szmerów i dźwięków płucnych.',
+    ikona: '<path d="M10 4v8a6 6 0 0 0 12 0V4"/><path d="M16 18v3a5 5 0 0 0 10 0v-2"/><circle cx="26" cy="16" r="3"/><circle cx="10" cy="4" r="1.4" fill="currentColor" stroke="none"/><circle cx="22" cy="4" r="1.4" fill="currentColor" stroke="none"/>',
+    kolokwia: [
+      {
+        nr: 1,
+        nazwa: 'Poradnik badania fizykalnego',
+        zakres: ['Przygotowanie i badanie ogólne (parametry życiowe, skóra, obrzęki, węzły chłonne)', 'Serce: punkty osłuchiwania, tony S1–S4, szmery', 'Płuca: opukiwanie, szmery prawidłowe, rzężenia, świsty, stridor, tarcie', 'Brzuch: perystaltyka, palpacja narządów, objawy otrzewnowe', 'Głowa, szyja, kończyny i badanie neurologiczne w skrócie', 'Zapis badania i czerwone flagi'],
+        sciezka: '/choroby-wewnetrzne/badanie-fizykalne/',
+        linki: [
+          ['Poradnik – 6 rozdziałów', ''],
+          ['Serce i szmery – nagrania', '#c-serce'],
+          ['Płuca – nagrania', '#c-pluca']
+        ]
+      }
+    ]
   }
 ];
 window.STK_PRZEDMIOTY.przerobione = function (p) {

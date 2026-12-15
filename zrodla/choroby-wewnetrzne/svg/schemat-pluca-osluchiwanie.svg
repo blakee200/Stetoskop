@@ -1,0 +1,12 @@
+<svg class="sch" viewBox="0 0 660 300" role="img" aria-label="Kolejność osłuchiwania płuc z przodu i z tyłu">
+<g><path class="o" d="M60 40Q150 18 240 40L262 110 246 280H54L38 110Z"/><text class="s" x="150" y="296" text-anchor="middle">PRZÓD</text>
+<path class="o" d="M120 56Q104 90 100 160 96 200 122 206 140 200 142 150 144 100 140 62Z" opacity=".5"/><path class="o" d="M180 56Q196 90 200 160 204 200 178 206 160 200 158 150 156 100 160 62Z" opacity=".5"/>
+<g class="pt"><circle cx="118" cy="80" r="8"/><circle cx="182" cy="80" r="8"/><circle cx="112" cy="118" r="8"/><circle cx="188" cy="118" r="8"/><circle cx="108" cy="156" r="8"/><circle cx="192" cy="156" r="8"/><circle cx="110" cy="190" r="8"/><circle cx="190" cy="190" r="8"/></g>
+<g class="pn"><text x="118" y="84">1</text><text x="182" y="84">2</text><text x="112" y="122">3</text><text x="188" y="122">4</text><text x="108" y="160">5</text><text x="192" y="160">6</text><text x="110" y="194">7</text><text x="190" y="194">8</text></g></g>
+<g transform="translate(340 0)"><path class="o" d="M60 40Q150 18 240 40L262 110 246 280H54L38 110Z"/><text class="s" x="150" y="296" text-anchor="middle">TYŁ</text>
+<line class="m" x1="150" y1="40" x2="150" y2="280"/>
+<path class="o" d="M112 60Q94 100 90 170 90 220 124 232 142 220 144 160 146 100 142 64Z" opacity=".5"/><path class="o" d="M188 60Q206 100 210 170 210 220 176 232 158 220 156 160 154 100 158 64Z" opacity=".5"/>
+<g class="pt"><circle cx="116" cy="84" r="8"/><circle cx="184" cy="84" r="8"/><circle cx="110" cy="124" r="8"/><circle cx="190" cy="124" r="8"/><circle cx="106" cy="164" r="8"/><circle cx="194" cy="164" r="8"/><circle cx="108" cy="204" r="8"/><circle cx="192" cy="204" r="8"/></g>
+<g class="pn"><text x="116" y="88">1</text><text x="184" y="88">2</text><text x="110" y="128">3</text><text x="190" y="128">4</text><text x="106" y="168">5</text><text x="194" y="168">6</text><text x="108" y="208">7</text><text x="192" y="208">8</text></g></g>
+<text class="s" x="330" y="14" text-anchor="middle">Porównuj lewą i prawą stronę w parach (1–2, 3–4 …) – to „zygzak”</text>
+</svg>
