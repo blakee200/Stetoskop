@@ -62,6 +62,9 @@ Wynik idzie wprost do `/patomorfologia/kolokwium-2/index.html` (z tytułem „Pa
 
 Uwaga historyczna: `build.py` nadal zamienia ewentualne `[uzupełnienie]` na `<span class="uz">…` (w treści ich już nie ma). Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
 
+### Ustawienia (`/ustawienia/`)
+Osobna zakładka: motyw (auto / jasny / ciemny), rozmiar tekstu (90 / 100 / 112 / 125 %, przez CSS `zoom` na `<html>`) i paleta barw (domyślna + Nord, Catppuccin, Gruvbox, Rosé Pine, Everforest). Całość obsługuje `shared/motyw.js` (ładowany w `<head>` każdej strony): klucze `stk:ust:motyw|rozmiar|paleta` synchronizują się z kontem. Paleta nadpisuje zmienne CSS (`:root:root` i `body.nv2`, razem z aliasami quizu `--h`, `--e`, `--mut` …), więc nowa podstrona dostaje ją za darmo, o ile ładuje `motyw.js`. Wartości palet mają kontrast min. 4,5:1 (sprawdzone skryptem). Dodanie palety = jeden wpis w `PALETTES`.
+
 ### Dermatologia (`/dermatologia/egzamin/`)
 Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źródła w `zrodla/dermatologia/`:
 - `rozdzialy/*.html` – 8 rozdziałów notatek (styl nowej patomorfologii; makra `[[fig wykład-idx|podpis]]` i `[[miniquiz Dział]]`). `python3 build.py` składa `egzamin/index.html` z `szablon_notatek.html` i kopiuje zdjęcia (z `$DERM_IMG`, domyślnie `/tmp/derm/img`; już skopiowane zdjęcia w `egzamin/img/` są pomijane).
