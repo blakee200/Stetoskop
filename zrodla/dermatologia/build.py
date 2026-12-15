@@ -3,6 +3,7 @@
 Uruchom w tym katalogu:  python3 build.py   (wymaga Pillow; zdjęcia czyta z /tmp/derm/img/<wykład>/ – patrz README, sekcja Dermatologia)."""
 import os, re, glob, json, html, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wspolne'))
+import recall, zlib, random
 import czytelnosc   # styl notatek v2: porcje, podpunkty (sprawdza, że treść się nie zmieniła)
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +25,36 @@ def fig(m):
     lec, idx, cap = m.group(1), m.group(2), m.group(3)
     copy_img(lec, idx)
     return f'<figure><img loading="lazy" src="img/{lec}-{idx}.jpg" alt="{html.escape(re.sub("<[^>]+>","",cap),quote=True)}"><figcaption>{cap}</figcaption></figure>'
+
+def _ar_pytanie(q, a, bledne, wyj):
+    """Jedno pytanie active recall (5 odpowiedzi, kolejność mieszana deterministycznie)."""
+    opcje = [(a, 1)] + [(b, 0) for b in bledne]
+    random.Random(zlib.crc32(q.encode('utf-8'))).shuffle(opcje)
+    lit = 'ABCDE'
+    btn = ''.join(f'<button type="button" class="o" data-ok="{ok}"><b>{lit[i]}</b><span>{html.escape(t)}</span></button>' for i, (t, ok) in enumerate(opcje))
+    return (f'<div class="arq"><p class="arp">{html.escape(q)}</p><div class="aro">{btn}</div>'
+            f'<div class="are" hidden><b>Poprawna: {html.escape(a)}.</b> {html.escape(wyj)}</div></div>')
+def ar_blok(pytania, tytul, podpis, klasa=''):
+    return (f'<div class="ar {klasa}"><div class="arh"><b>{html.escape(tytul)}</b><small>{html.escape(podpis)}</small></div>'
+            + ''.join(_ar_pytanie(*p) for p in pytania) + '</div>')
+def wstaw_recall(t, cid):
+    """Pytania po każdym kroku (przed „przejściem”) i powtórka z wcześniejszych rozdziałów na początku rozdziału."""
+    for sid, pyt in recall.KROKI.items():
+        if not sid.startswith(RECALL_PREF[cid] + '-'): continue
+        m = re.search(r'<section class="step" id="%s">.*?</section>' % re.escape(sid), t, flags=re.S)
+        assert m, sid
+        sec = m.group(0)
+        blok = ar_blok(pyt, 'Przypomnij sobie', 'Odpowiedz z pamięci, zanim zajrzysz wyżej')
+        i = sec.find('<div class="trans">')
+        nowa = sec[:i] + blok + sec[i:] if i >= 0 else sec[:-len('</section>')] + blok + '</section>'
+        t = t.replace(sec, nowa, 1)
+    if cid in recall.POWTORKI:
+        tyt, pyt = recall.POWTORKI[cid]
+        blok = ar_blok(pyt, tyt, 'Przeplatanie: wróć do wcześniejszego materiału, zanim ruszysz dalej', 'ar-p')
+        i = t.find('<section class="step"')
+        t = t[:i] + blok + t[i:]
+    return t
+RECALL_PREF = {'semiotyka': 'sem', 'luszczyca': 'lu', 'bakteryjne': 'ba', 'kila': 'ki', 'wirusowe': 'wi', 'grzybice': 'gr', 'alergiczne': 'al', 'nowotwory': 'no'}
 chapters = []
 for f in sorted(glob.glob(os.path.join(HERE, 'rozdzialy', '*.html'))):
     t = open(f, encoding='utf-8').read()
@@ -32,6 +63,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'rozdzialy', '*.html'))):
     t = re.sub(r'\[\[miniquiz (.*?)\]\]', lambda m: f'<div class="mq" data-s="{html.escape(m.group(1),quote=True)}"></div>', t)
     t = czytelnosc.przetworz(t)
     cid = re.search(r'<!-- id: (\w+)', open(f, encoding='utf-8').read()).group(1)
+    t = wstaw_recall(t, cid)
     h2 = re.search(r'<h2>(.*?)</h2>', t).group(1)
     num = re.search(r'<span>(Rozdział \d+)</span>', t).group(1)
     steps = re.findall(r'<section class="step" id="([^"]+)">.*?<h3>(.*?)</h3>', t, flags=re.S)
