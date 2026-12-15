@@ -36,8 +36,11 @@
   function apply(d) {
     for (const k of LS.keys()) if (synced(k)) LS.del(k);
     for (const k in (d || {})) if (synced(k)) LS.set(k, d[k]);
+    repaint();
   }
-  function clearData() { for (const k of LS.keys()) if (synced(k)) LS.del(k); }
+  function clearData() { for (const k of LS.keys()) if (synced(k)) LS.del(k); repaint(); }
+  /* motyw, rozmiar tekstu i paleta z konta (shared/motyw.js) */
+  function repaint() { const m = window.StkMotyw; if (m) { m.paint(); m.paintLook(); } document.dispatchEvent(new CustomEvent('stk-wyglad')); }
 
   const listeners = [];
   const emit = ev => { for (const f of listeners) { try { f(ev); } catch (e) {} } };
