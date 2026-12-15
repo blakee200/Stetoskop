@@ -57,6 +57,6 @@ function allQa(open){document.querySelectorAll('details.qa').forEach(function(d)
 function allSub(open){document.querySelectorAll('details.sub').forEach(function(d){d.open=open})}
 function allVals(hide){document.querySelectorAll('td.v').forEach(function(c){c.classList.toggle('hid',hide)});if(!hide)document.querySelectorAll('td.lab').forEach(function(c){c.classList.remove('hid')})}
 document.querySelectorAll('nav#toc a').forEach(function(a){a.addEventListener('click',function(){var id=a.getAttribute('href').slice(1);var e=document.getElementById(id);if(e&&e.tagName==='DETAILS')e.open=true})});
-</script><script src="/shared/tresc.js"></script>
+</script><script src="/shared/konto.js"></script><script src="/shared/tresc.js"></script>
 <script>window.StkTresc&&StkTresc.initNotes(['main'])</script>
 </body></html>
