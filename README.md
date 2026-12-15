@@ -74,11 +74,12 @@ Jeden „egzamin” zamiast kolokwiów (`nazwa` w `shared/przedmioty.js`). Źró
 - Active recall w notatkach: `zrodla/dermatologia/recall.py` (`KROKI` – pytania po każdym kroku, `POWTORKI` – mieszane pytania z wcześniejszych rozdziałów na początku rozdziału). Format jak w puli: 5 odpowiedzi, jedna poprawna, kliknięcie pokazuje wyjaśnienie (JS w `shared/notatki.js`, styl `.ar` w `shared/notatki.css`). Kolejność odpowiedzi miesza `build.py` deterministycznie; wiedza tylko z notatek/slajdów.
 - Nie ma jeszcze wykładów o kolagenozach, chorobach pęcherzowych, HIV, STD, trądziku i pasożytach – te działy są tylko w quizie.
 
-### Styl notatek v2 (czytelność) – na razie tylko Dermatologia
+### Styl notatek v2 (czytelność) – Dermatologia i tryb „Nowa” patomorfologii (od 2026-12-15)
 Pliki wielokrotnego użytku: `shared/notatki.css` (cały styl, włączany klasą `nv2` na `<body>`), `shared/notatki.js` (chowanie spisu treści zapamiętywane w `stk:notatki:spis`, pasek postępu czytania), `zrodla/wspolne/czytelnosc.py` (przekształcenie HTML w buildzie).
 - `czytelnosc.przetworz(html)` owija każdą porcję (`<p class="q">` albo `<h4>` + treść) w kartę `.blok data-k="CO|JAK|DLACZEGO|…"`, dzieli długie punkty „etykieta: a; b; c” na podpunkty (`ul.podp`) i długie akapity na krótkie punkty (`ul.zd`). **Treść się nie zmienia**: funkcja porównuje ciąg słów przed i po i przerywa build, jeśli się różni.
 - Zasady (research: NN/g o skanowaniu tekstu, Mayer – segmenting i signaling, zalecenia Baymard/Bringhurst co do długości wiersza): jedna myśl na kartę, wyraźna hierarchia (rozdział → krok → porcja → punkt → podpunkt), kolorowa etykieta typu porcji, pogrubione terminy, wiersz do ok. 68 znaków, interlinia 1.7, ramki Prosto / Zapamiętaj / Pułapka, „Sprawdź się” z pytaniem i odpowiedzią do odkrycia (aktywne przypominanie).
 - Paleta bez pomarańczu: morski (główny), indygo, fiolet, zieleń, róż (ostrzeżenia); jasny i ciemny tryb przez `light-dark()`.
+- Patomorfologia: `<body class="nv2">` w `template.html` (paleta i pasek postępu w każdym trybie), a `nowa/assemble.py` przepuszcza każdą notatkę przez `czytelnosc.przetworz`. Pasek postępu (`.prog`) tworzy `notatki.js` na każdej stronie z `.bar`.
 - Przeniesienie na inny przedmiot: w szablonie notatek `<body class="nv2">`, `<link href="/shared/notatki.css">` po `nowa.css`, `<script src="/shared/notatki.js">`, `<button id="tocbtn">` w pasku, a w `build.py` `t = czytelnosc.przetworz(t)` po rozwinięciu makr (patrz `zrodla/dermatologia/build.py`). Uwaga: zmiana struktury akapitów zmienia klucze poprawek admina (`tresc.js` kluczuje po tekście), więc wprowadzaj przed ewentualnymi poprawkami.
 
 ### Artefakt w claude.ai
