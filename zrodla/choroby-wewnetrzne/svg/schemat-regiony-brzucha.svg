@@ -1,0 +1,7 @@
+<svg class="sch" viewBox="0 0 320 330" role="img" aria-label="Dziewięć regionów brzucha i punkty ból">
+<path class="o" d="M70 20H250L270 140 250 280H70L50 140Z"/>
+<g class="g"><line x1="130" y1="20" x2="124" y2="280"/><line x1="190" y1="20" x2="196" y2="280"/><line x1="56" y1="104" x2="264" y2="104"/><line x1="52" y1="176" x2="268" y2="176"/></g>
+<g class="t c"><text x="92" y="60">podżebrze<tspan x="92" dy="13">prawe</tspan></text><text x="160" y="60">nadbrzusze</text><text x="228" y="60">podżebrze<tspan x="228" dy="13">lewe</tspan></text><text x="92" y="136">okolica<tspan x="92" dy="13">boczna P</tspan></text><text x="160" y="136">okolica<tspan x="160" dy="13">pępkowa</tspan></text><text x="228" y="136">okolica<tspan x="228" dy="13">boczna L</tspan></text><text x="92" y="228">dół<tspan x="92" dy="13">biodrowy P</tspan></text><text x="160" y="228">podbrzusze</text><text x="228" y="228">dół<tspan x="228" dy="13">biodrowy L</tspan></text></g>
+<g class="pt"><circle cx="80" cy="206" r="7"/><circle cx="76" cy="82" r="7"/></g>
+<g class="s"><text x="8" y="304">● prawy dół biodrowy: punkt McBurneya (wyrostek)</text><text x="8" y="321">● prawe podżebrze: objaw Murphy’ego (pęcherzyk)</text></g>
+</svg>

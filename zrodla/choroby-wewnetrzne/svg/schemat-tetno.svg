@@ -1,0 +1,5 @@
+<svg class="sch" viewBox="0 0 300 360" role="img" aria-label="Miejsca badania tętna">
+<g class="o"><circle cx="140" cy="30" r="18"/><path d="M118 52L96 60 52 190M162 52L184 60 228 190M118 60V190L110 340M162 60V190L170 340M118 190H162"/></g>
+<g class="pt"><circle cx="128" cy="62" r="6"/><circle cx="72" cy="104" r="6"/><circle cx="56" cy="182" r="6"/><circle cx="116" cy="204" r="6"/><circle cx="120" cy="262" r="6"/><circle cx="112" cy="318" r="6"/><circle cx="110" cy="340" r="6"/></g>
+<g class="t"><text x="150" y="66">t. szyjna</text><text x="86" y="108" text-anchor="start" opacity="0">.</text><text x="8" y="132">ramienna</text><text x="8" y="176" opacity="0">.</text><text x="12" y="204">promieniowa</text><text x="132" y="208">udowa (pachwina)</text><text x="136" y="266">podkolanowa</text><text x="128" y="322">piszczelowa tylna</text><text x="128" y="346">grzbietowa stopy</text></g>
+</svg>

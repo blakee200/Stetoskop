@@ -26,6 +26,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
    index.html                strona przedmiotu
    kolokwium-1/index.html    notatki (14 tematów) – samodzielna strona z Dysku (Studia/Patofizjologia/Notatki), dodany pasek i tresc.js
    kolokwium-1/pula.html     pula 65 pytań z kolokwiów (z Dysku); quizu w formacie data.json jeszcze nie ma
+/choroby-wewnetrzne/         przedmiot: poradnik badania fizykalnego (GENEROWANY z zrodla/choroby-wewnetrzne/)
 /zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
    build.py                  python3 build.py  ->  nadpisuje /patomorfologia/index.html
    template.html             szkielet strony: CSS wszystkich trybów, przełącznik trybów, wyszukiwarka, logowanie
@@ -81,6 +82,12 @@ Pliki wielokrotnego użytku: `shared/notatki.css` (cały styl, włączany klasą
 - Paleta bez pomarańczu: morski (główny), indygo, fiolet, zieleń, róż (ostrzeżenia); jasny i ciemny tryb przez `light-dark()`.
 - Patomorfologia: `<body class="nv2">` w `template.html` (paleta i pasek postępu w każdym trybie), a `nowa/assemble.py` przepuszcza każdą notatkę przez `czytelnosc.przetworz`. Pasek postępu (`.prog`) tworzy `notatki.js` na każdej stronie z `.bar`.
 - Przeniesienie na inny przedmiot: w szablonie notatek `<body class="nv2">`, `<link href="/shared/notatki.css">` po `nowa.css`, `<script src="/shared/notatki.js">`, `<button id="tocbtn">` w pasku, a w `build.py` `t = czytelnosc.przetworz(t)` po rozwinięciu makr (patrz `zrodla/dermatologia/build.py`). Uwaga: zmiana struktury akapitów zmienia klucze poprawek admina (`tresc.js` kluczuje po tekście), więc wprowadzaj przed ewentualnymi poprawkami.
+
+### Choroby wewnętrzne (`/choroby-wewnetrzne/badanie-fizykalne/`)
+Poradnik podstawowego badania fizykalnego (6 rozdziałów: ogólne, serce, płuca, brzuch, głowa/szyja/neurologia, zapis i czerwone flagi). Treść z wiedzy podręcznikowej, NIE ze slajdów (na końcu jest o tym uwaga). Źródła w `zrodla/choroby-wewnetrzne/`:
+- `rozdzialy/*.html` – rozdziały (styl jak dermatologia; makra `[[svg nazwa|podpis]]` i `[[audio id|podpis]]`), `svg/schemat-*.svg` – ręcznie rysowane schematy (kolory przez zmienne CSS strony, więc działają w trybie ciemnym),
+- `dzwieki.py` – generuje SYNTETYCZNE nagrania (tony serca, szmery, dźwięki płucne, perystaltyka; numpy + ffmpeg) do `badanie-fizykalne/audio/*.mp3` oraz wykresy fal `svg/fala-*.svg`. To modele, nie nagrania pacjentów (sandbox nie ma dostępu do Wikimedia Commons),
+- `build.py` – składa `badanie-fizykalne/index.html` (`python3 dzwieki.py` raz, potem `python3 build.py`). Na stronie jest znacznik postępu odtwarzania na wykresie fali.
 
 ### Artefakt w claude.ai
 Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
