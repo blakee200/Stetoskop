@@ -92,6 +92,15 @@ h2{font:600 28px/1.2 "Source Serif 4",Georgia,serif;color:var(--he);margin:28px 
 .mini a:hover{border-color:var(--he)}
 .mini b{display:block;color:var(--ink);font-size:15.5px;line-height:1.3}
 .mini span{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);margin-top:2px}
+.ost{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--he);border-radius:14px;background:var(--side)}
+.ost .lbl{display:block;font-size:13.5px;color:var(--mute)}
+.ost .main{flex:1 1 260px;min-width:0;text-decoration:none}
+.ost .main b{display:block;color:var(--he);font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.ost .main:hover b{text-decoration:underline}
+.ost .go2{flex:none;padding:8px 16px;border-radius:999px;background:var(--he);color:var(--bg);font-weight:700;text-decoration:none}
+.ost .more2{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14.5px;color:var(--mute)}
+.ost .more2 a{border:1px solid var(--line);border-radius:999px;padding:2px 11px;text-decoration:none}
+.ost .more2 a:hover{border-color:var(--he)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
 .how div{border-left:3px solid var(--he);background:var(--side);border-radius:0 14px 14px 0;padding:12px 16px}
 .how b{display:block;color:var(--he);margin-bottom:2px}
@@ -136,6 +145,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  <span class="acct" id="acct"><button class="sbtn" id="loginBtn" type="button">Zaloguj się</button></span>
 </div></header>
 
+<div class="in"><section id="ost" aria-label="Wróć do ostatniej nauki" hidden></section></div>
 <section class="hero"><div class="in">
  <div>
   <h1>Stetoskop</h1>
@@ -210,7 +220,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
   if(S.token){const t=document.createElement('span');t.className='lbl';t.textContent='Zalogowano jako ';a.append(t);const b=document.createElement('b');b.textContent=S.user;a.append(b);
    const o=document.createElement('button');o.className='sbtn ghost';o.type='button';o.textContent='Wyloguj';o.onclick=()=>S.logout(false);a.append(o);}
   else{const l=document.createElement('button');l.className='sbtn';l.type='button';l.textContent='Zaloguj się';l.onclick=()=>openM('login');a.append(l);}
-  progress();renderDay();renderOthers();}
+  progress();renderLast();renderDay();renderOthers();}
  /* ---- twój plan: najbliższe zajęcia i terminy ---- */
  function line(box,w,t,d,soon){const r=document.createElement('div');r.className='li'+(soon?' soon':'');const a=document.createElement('span');a.className='w';a.textContent=w;
   const b=document.createElement('div');b.textContent=t;if(d){const c=document.createElement('div');c.className='d';c.textContent=d;b.append(c);}r.append(a,b);box.append(r);}
@@ -255,6 +265,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
   for(const n of names){const a=el('a');a.href='/kalendarz/?p='+encodeURIComponent(n);a.append(el('b',null,n));
    const z=next[n];a.append(el('span',null,z?'Najbliższe: '+P.DNI[(P.parse(z.data).getDay()+6)%7].slice(0,3)+'. '+P.fmt(P.parse(z.data))+', '+z.od:'Materiały wkrótce'));box.append(a)}
   $('innyT').hidden=!names.length;}
+ /* ---- wróć do ostatniej nauki (notatki, quiz, pula, fiszki) ---- */
+ function ago(ts){const m=Math.round((Date.now()-ts)/60000);if(m<2)return 'przed chwilą';if(m<60)return m+' min temu';const h=Math.round(m/60);if(h<24)return h+' godz. temu';const d=Math.round(h/24);return d===1?'wczoraj':d+' dni temu';}
+ function renderLast(){const box=$('ost');let l=[];try{l=JSON.parse(localStorage.getItem('stk:hub:ostatnio')||'[]')}catch(e){}
+  l=(Array.isArray(l)?l:[]).filter(x=>x&&typeof x.u==='string'&&x.u[0]==='/'&&x.u[1]!=='/'&&x.t);
+  box.textContent='';if(!l.length){box.hidden=true;return}box.hidden=false;box.className='ost';
+  const a=el('a','main');a.href=l[0].u;const s=el('span','lbl','Wróć do ostatniej nauki · '+ago(l[0].ts||0));a.append(s,el('b',null,l[0].t));
+  const g=el('a','go2','Kontynuuj →');g.href=l[0].u;box.append(a,g);
+  if(l.length>1){const m=el('div','more2','Wcześniej:');for(const x of l.slice(1,4)){const c=el('a',null,x.t);c.href=x.u;m.append(c)}box.append(m)}}
  /* ---- okno logowania ---- */
  function setMode(m){mode=m;document.querySelectorAll('.mt button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('mbtn').textContent=m==='login'?'Zaloguj się':'Załóż konto';$('mp').autocomplete=m==='login'?'current-password':'new-password';$('mnote').hidden=m==='login';$('merr').textContent='';}
