@@ -1,6 +1,8 @@
 """Składa nowe notatki (styl „Nowa wersja – pełne”) z fragmentów w jeden HTML: out_nowa.html + nav_nowa.html."""
-import re, html, pathlib
+import re, html, pathlib, sys
 D = pathlib.Path(__file__).parent
+sys.path.insert(0, str(D / '..' / '..' / 'wspolne'))
+import czytelnosc   # styl notatek v2 (porcje, podpunkty); sprawdza, że treść się nie zmieniła
 
 NOTES = [
  dict(id='nw06', title='06 Układ płciowy żeński', h1='Patologia układu płciowego żeńskiego',
@@ -28,7 +30,7 @@ def strip(t):
 def build():
     body, nav = [], []
     for n in NOTES:
-        frag = ''.join((D / f).read_text() for f in n['files'])
+        frag = czytelnosc.przetworz(''.join((D / f).read_text() for f in n['files']))
         chaps = re.findall(r'<div class="chap" id="([^"]+)">\s*<div class="chead"><span>([^<]*)</span><h2>(.*?)</h2>', frag, flags=re.S)
         cmap = ''.join(f'<a href="#{cid}"><b>{html.escape(lab)}</b>{strip(h).replace("","").strip()}</a>' for cid, lab, h in chaps)
         src = ''.join(f'<li>{html.escape(s)}</li>' for s in n['src'])

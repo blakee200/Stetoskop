@@ -22,7 +22,7 @@ a{color:var(--he)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="nv2">
 <style>
 .hero{position:relative;background:light-dark(#3f5566,#263039);color:#fff;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
@@ -296,6 +296,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
 <main id="main">{{CONTENT}}</main>
 </div>
 <style>{{NOWACSS}}</style>
+<link rel="stylesheet" href="/shared/notatki.css">
 <div class="wrap" id="v-nowa" hidden>
 <aside class="side" aria-label="Spis treści – nowa wersja">{{NOWANAV}}</aside>
 <main id="main-nowa">{{NOWA}}</main>
@@ -508,6 +509,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
   offer();
 }
 </script>
+<script src="/shared/notatki.js"></script>
 <script src="/shared/tresc.js"></script>
 <script>window.StkTresc&&StkTresc.initNotes(['main','main-nowa','main-lite','main-mapa'])</script>
 </body>

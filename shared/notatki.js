@@ -1,8 +1,14 @@
 /* Stetoskop – zachowanie notatek „v2”: chowanie spisu treści (zapamiętywane) i pasek postępu czytania.
-   Wymaga: <button id="tocbtn">, <aside id="toc" class="side">, <div class="wrap">, <div class="bar"><div class="in">. */
+   Pasek postępu działa na każdej stronie z .bar; chowanie spisu wymaga: <button id="tocbtn">, <aside id="toc" class="side">, <div class="wrap">, <div class="bar"><div class="in">. */
 (function () {
   'use strict';
   var KEY = 'stk:notatki:spis';
+  /* pasek postępu */
+  var bar = document.querySelector('.bar'), pr = document.createElement('div'), tick = false;
+  pr.className = 'prog'; bar && bar.appendChild(pr);
+  function upd() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; pr.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'; }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
   var wrap = document.querySelector('.wrap'), toc = document.getElementById('toc'), btn = document.getElementById('tocbtn');
   if (!wrap || !toc || !btn) return;
   var desk = matchMedia('(min-width:901px)');
@@ -24,12 +30,6 @@
   toc.addEventListener('click', function (e) { if (!desk.matches && e.target.closest('a')) { toc.classList.remove('open'); render(); } });
   desk.addEventListener('change', function () { toc.classList.remove('open'); render(); });
   render();
-  /* pasek postępu */
-  var bar = document.querySelector('.bar'), pr = document.createElement('div'), tick = false;
-  pr.className = 'prog'; bar && bar.appendChild(pr);
-  function upd() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; pr.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'; }
-  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-  upd();
 })();
 
 /* Active recall: klik w odpowiedź pokazuje, czy była dobra, i wyjaśnienie; „Jeszcze raz” zeruje pytanie */

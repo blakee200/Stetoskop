@@ -137,6 +137,7 @@ body.nv2{
 .nv2 #main-nowa .trans .arr{color:var(--eo)}
 .nv2 #main-nowa .trans b{color:var(--eo);opacity:1;font-weight:700;letter-spacing:.07em;font-size:11.5px}
 .nv2 #main-nowa .trans p{max-width:none;color:var(--mute)}
+.nv2 #main-nowa .trans>p,.nv2 #main-nowa .trans>ul{grid-column:2;min-width:0}
 .nv2 #main-nowa .trans.chapter{background:var(--eo-bg);border-style:solid;margin-top:56px;padding:18px 20px}
 
 /* podsumowanie i „Sprawdź się” (aktywne przypominanie) */
