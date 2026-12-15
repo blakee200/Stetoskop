@@ -67,6 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
   <div class="opts">
    <button class="lnk" id="all">Zaznacz wszystkie</button><button class="lnk" id="none">Odznacz</button>
    <label>Liczba pytań <select id="cnt"><option value="0">wszystkie</option><option>10</option><option>20</option><option>40</option><option>80</option></select></label>
+   <label>Czas na pytanie <select id="tmr"><option value="0">bez limitu</option><option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option><option value="90">1,5 min</option><option value="120">2 min</option><option value="180">3 min</option></select></label>
    <label><input type="checkbox" id="ord"> po kolei (bez losowania)</label>
    <label><input type="checkbox" id="shuf" checked> mieszaj odpowiedzi</label>
    <label><input type="checkbox" id="onlyWrong"> tylko moje błędne</label>
@@ -116,6 +117,9 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
 .btn.pri{background:var(--h);border-color:var(--h);color:var(--hon)}
 .btn:disabled{opacity:.45;cursor:default}
+.tm{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--h);border:1.5px solid var(--h);border-radius:999px;padding:2px 12px;font-size:14px}
+.tm.low{color:var(--e);border-color:var(--e)}
+.tmb{height:6px;border-radius:99px;background:var(--hl);overflow:hidden;margin:-4px 0 14px}.tmb i{display:block;height:100%;background:var(--h);transition:width .25s linear}.tmb.low i{background:var(--e)}
 .keys{margin-left:auto;color:var(--mut);font-size:13px}
 @media(max-width:600px){.keys{display:none}.nav .btn{flex:1}}
 </style>
@@ -182,7 +186,7 @@ function newSession(){
   if(!$('#ord').checked)shuffle(p);
   const n=+$('#cnt').value; if(n)p=p.slice(0,n);
   deck=p.map(id=>({id,perm:$('#shuf').checked?shuffle(D.qs[id].o.map((_,i)=>i)):D.qs[id].o.map((_,i)=>i)}));
-  pos=0;ans={};store.set('opt',{sel:[...sel],cnt:$('#cnt').value,ord:$('#ord').checked,shuf:$('#shuf').checked});
+  pos=0;ans={};store.set('opt',{sel:[...sel],cnt:$('#cnt').value,ord:$('#ord').checked,shuf:$('#shuf').checked,tmr:$('#tmr').value});
   render();stats();
 }
 let lastSess='';
@@ -197,6 +201,22 @@ function loadSess(){
   if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])&&x[1].length===D.qs[x[0]].o.length))return false;
   deck=s.d.map(x=>({id:x[0],perm:x[1]}));pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
   return true;
+}
+let tmId=0,tmEnd=0,tmKey=null;
+function startTimer(done){
+  const lim=+$('#tmr').value;
+  if(done||!lim||pos>=deck.length){clearInterval(tmId);tmId=0;tmKey=null;return}
+  const key=deck[pos].id+':'+pos;
+  if(key!==tmKey){tmKey=key;tmEnd=Date.now()+lim*1000}
+  const tick=()=>{
+    const left=Math.max(0,tmEnd-Date.now()),el=$('#tm'),bar=$('#tmb');
+    if(!el){clearInterval(tmId);tmId=0;return}
+    const s=Math.ceil(left/1000),low=left<=Math.min(10000,lim*1000/3);
+    el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',low);
+    bar.classList.toggle('low',low);bar.firstChild.style.width=(left/(lim*1000)*100)+'%';
+    if(left<=0){clearInterval(tmId);tmId=0;if($('#chk'))check()}
+  };
+  clearInterval(tmId);tmId=setInterval(tick,250);tick();
 }
 function render(){render0();saveSess()}
 function render0(){
@@ -220,10 +240,11 @@ function render0(){
     return `<li><label class="op ${cls}"><input type="checkbox" data-o="${oi}" ${isP?'checked':''} ${done?'disabled':''}><span>${esc(q.o[oi])}</span><span class="k">${k+1}</span>${why?`<span class="why">${why}</span>`:''}</label></li>`}).join('');
   let res='';
   if(done){const ok=a.score===1,part=!ok&&a.score>0;
-    res=`<div class="res on ${ok?'good':part?'part':'bad'}"><h3>${ok?'Dobrze!':part?'Częściowo dobrze':'Niestety źle'}</h3><p>Poprawne: <b>${q.c.map(oi=>L[d.perm.indexOf(oi)]).sort().join(', ').toUpperCase()}</b> (${q.c.length} z ${q.o.length})</p><p>${esc(q.e)}</p>${q.n?`<div class="src">Z opracowania: ${esc(q.n)}</div>`:''}${xb(q,true)}</div>`}
+    res=`<div class="res on ${ok?'good':part?'part':'bad'}"><h3>${ok?'Dobrze!':part?'Częściowo dobrze':'Niestety źle'}</h3><p>Poprawne: <b>${q.c.map(oi=>L[d.perm.indexOf(oi)]).sort().join(', ').toUpperCase()}</b></p><p>${esc(q.e)}</p>${q.n?`<div class="src">Z opracowania: ${esc(q.n)}</div>`:''}${xb(q,true)}</div>`}
   c.className='card'+(done?' done':'');
-  c.innerHTML=`<div class="meta">${tags.join('')}<span style="margin-left:auto">${pos+1} / ${deck.length}</span></div><h2 class="qt">${esc(q.q)}</h2><p class="hint">${multi?`Wielokrotny wybór – zaznacz wszystkie poprawne (${q.c.length}).`:'Jednokrotny wybór – zaznacz jedną odpowiedź.'}</p><ol class="ol">${ops.replace(/<span class="k">(\d+)<\/span>/g,(m,n)=>`<span class="k">${L[n-1].toUpperCase()}</span>`)}</ol>${res}<div class="nav"><button class="btn" id="prev" ${pos?'':'disabled'}>← Poprzednie</button>${done?`<button class="btn pri" id="next">${pos+1<deck.length?'Następne →':'Podsumowanie'}</button>`:`<button class="btn pri" id="chk">Sprawdź</button><button class="btn" id="skip">Pomiń</button>`}${ADMIN?'<button class="btn" id="edq" style="flex-basis:100%">✎ Edytuj pytanie</button>':''}<span class="keys">1–8 zaznacz · Enter sprawdź/dalej · ←/→</span></div>`;
+  c.innerHTML=`<div class="meta">${tags.join('')}<span style="margin-left:auto">${pos+1} / ${deck.length}</span>${!done&&+$('#tmr').value?'<span class="tm" id="tm"></span>':''}</div>${!done&&+$('#tmr').value?'<div class="tmb" id="tmb"><i></i></div>':''}<h2 class="qt">${esc(q.q)}</h2><p class="hint">${multi?'Pytanie wielokrotnego wyboru – zaznacz wszystkie poprawne odpowiedzi.':'Pytanie jednokrotnego wyboru – zaznacz jedną odpowiedź.'}</p><ol class="ol">${ops.replace(/<span class="k">(\d+)<\/span>/g,(m,n)=>`<span class="k">${L[n-1].toUpperCase()}</span>`)}</ol>${res}<div class="nav"><button class="btn" id="prev" ${pos?'':'disabled'}>← Poprzednie</button>${done?`<button class="btn pri" id="next">${pos+1<deck.length?'Następne →':'Podsumowanie'}</button>`:`<button class="btn pri" id="chk">Sprawdź</button><button class="btn" id="skip">Pomiń</button>`}${ADMIN?'<button class="btn" id="edq" style="flex-basis:100%">✎ Edytuj pytanie</button>':''}<span class="keys">1–8 zaznacz · Enter sprawdź/dalej · ←/→</span></div>`;
   c._pick=picked.slice();
+  startTimer(done);
   $('#sc2').textContent=`Pytanie ${Math.min(pos+1,deck.length)} z ${deck.length}`;
 }
 function xb(q,open){return (q.x||[]).map(k=>D.blocks[k]).filter(Boolean).map((b,i)=>`<details class="xb" ${open&&i===0?'open':''}><summary>Szerzej: ${b.t}</summary><div class="xbody">${b.h}</div></details>`).join('')}
@@ -274,6 +295,7 @@ $('#chips').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.targe
 $('#all').onclick=()=>{D.sections.forEach((_,i)=>sel.add(i));chips();newSession();if(!$('#browse').hidden)browse()};
 $('#none').onclick=()=>{sel.clear();chips();newSession();if(!$('#browse').hidden)browse()};
 ['#cnt','#ord','#shuf','#onlyWrong'].forEach(s=>$(s).addEventListener('change',newSession));
+$('#tmr').addEventListener('change',()=>{store.set('opt',{...store.get('opt',{}),tmr:$('#tmr').value});render0()});
 $('#start').onclick=newSession;
 
 function mode(b){$('#quiz').hidden=b;$('#browse').hidden=!b;$('#side').hidden=b;$('#tQuiz').setAttribute('aria-pressed',!b);$('#tBrowse').setAttribute('aria-pressed',b);if(b){bn=30;browse()}}
@@ -295,7 +317,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   D=d;if(T)T.applyQuiz(D,edits);
   if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
   const o=store.get('opt',null);
-  if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false}
+  if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · jednokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
