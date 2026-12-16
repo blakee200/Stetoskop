@@ -27,6 +27,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
    kolokwium-1/index.html    notatki (14 tematów) – samodzielna strona z Dysku (Studia/Patofizjologia/Notatki), dodany pasek i tresc.js
    kolokwium-1/pula.html     pula 65 pytań z kolokwiów (z Dysku); quizu w formacie data.json jeszcze nie ma
 /choroby-wewnetrzne/         przedmiot: poradnik badania fizykalnego (GENEROWANY z zrodla/choroby-wewnetrzne/)
+/patomorfologia/kolokwium-2/prezentacje/   „Notatka z prezentacji” (GENEROWANA z zrodla/patomorfologia/prezentacje/: python3 build.py; treść wyłącznie ze slajdów eu_06–eu_10, rozdzialy/*.html; pytania kontrolne (10–15 na temat, jednokrotny wybór) w pytania.py)
 /zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
    build.py                  python3 build.py  ->  nadpisuje /patomorfologia/index.html
    template.html             szkielet strony: CSS wszystkich trybów, przełącznik trybów, wyszukiwarka, logowanie

@@ -26,6 +26,7 @@ window.STK_PRZEDMIOTY = [
         sciezka: '/patomorfologia/kolokwium-2/',
         linki: [
           ['Nowa wersja notatek', '#nw-start'],
+          ['Notatka z prezentacji', 'prezentacje/'],
           ['Pełne', '#spis'],
           ['80/20', '#lite-start'],
           ['Mapa', '#mapa-start'],
