@@ -108,19 +108,6 @@ b += '<rect class="sw z-j" x="20" y="430" width="22" height="16"/>' + T(48, 443,
 b += '<rect class="sw z-b" x="20" y="478" width="22" height="16"/>' + T(48, 491, 'bębenkowy – powietrze w żołądku i jelitach')
 save('opukiwanie', 420, 506, b, 'Dźwięki opukowe nad klatką piersiową i brzuchem')
 
-# 6. miejsca badania tętna
-b = ''
-body = ('M200 66C176 70 150 78 140 100C136 130 130 150 118 200L96 264L110 270L136 214L144 150C146 220 150 270 152 310L146 470L172 474L186 336L200 326L214 336L228 474L254 470L248 310C250 270 254 220 256 150L264 214L290 270L304 264L282 200C270 150 264 130 260 100C250 78 224 70 200 66Z')
-b += f'<circle class="body" cx="200" cy="38" r="26"/><path class="body" d="{body}"/>'
-P = [(188, 74, 'szyjna', 'R', (310, 54)), (136, 150, 'ramienna', 'L', (8, 128)), (100, 262, 'promieniowa', 'L', (8, 290)),
-     (176, 300, 'udowa', 'R', (310, 296)), (172, 396, 'podkolanowa', 'R', (310, 398)),
-     (178, 458, 'piszczelowa tylna', 'R', (310, 450)), (162, 484, 'grzbietowa stopy', 'R', (310, 490))]
-for i, (x, y, name, side, (lx, ly)) in enumerate(P, 1):
-    b += lead(x, y, lx - (6 if side == 'L' else -6), ly - 5) + pin(x, y, i, 10)
-    b += T(lx, ly, f'{i}. {name}', 'lb', 'start')
-b += T(8, 516, 'Tętnic szyjnych nigdy nie uciskaj obustronnie.', 'sm')
-save('tetno', 490, 530, b, 'Miejsca badania tętna')
-
 # 7. żyły szyjne
 b = '<line class="bed" x1="20" y1="262" x2="400" y2="262"/>'
 b += '<line class="mid" x1="96" y1="140" x2="404" y2="140"/><line class="mid" x1="148" y1="104" x2="404" y2="104"/>'
