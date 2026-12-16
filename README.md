@@ -85,7 +85,7 @@ Pliki wielokrotnego użytku: `shared/notatki.css` (cały styl, włączany klasą
 
 ### Choroby wewnętrzne (`/choroby-wewnetrzne/badanie-fizykalne/`)
 Poradnik podstawowego badania fizykalnego (6 rozdziałów: ogólne, serce, płuca, brzuch, głowa/szyja/neurologia, zapis i czerwone flagi). Treść z wiedzy podręcznikowej, NIE ze slajdów (na końcu jest o tym uwaga). Źródła w `zrodla/choroby-wewnetrzne/`:
-- `rozdzialy/*.html` – rozdziały (styl jak dermatologia; makra `[[svg nazwa|podpis]]` i `[[audio id|podpis]]`), `svg/schemat-*.svg` – ręcznie rysowane schematy (kolory przez zmienne CSS strony, więc działają w trybie ciemnym),
+- `rozdzialy/*.html` – rozdziały (styl jak dermatologia; makra `[[svg nazwa|podpis]]` i `[[audio id|podpis]]`), `schematy.py` → `svg/schemat-*.svg` – schematy generowane skryptem (kolory przez zmienne CSS strony, więc działają w trybie ciemnym; po zmianie uruchom `python3 schematy.py`, potem `build.py`),
 - `dzwieki.py` – generuje SYNTETYCZNE nagrania (tony serca, szmery, dźwięki płucne, perystaltyka; numpy + ffmpeg) do `badanie-fizykalne/audio/*.mp3` oraz wykresy fal `svg/fala-*.svg`. To modele, nie nagrania pacjentów (sandbox nie ma dostępu do Wikimedia Commons),
 - `build.py` – składa `badanie-fizykalne/index.html` (`python3 dzwieki.py` raz, potem `python3 build.py`). Na stronie jest znacznik postępu odtwarzania na wykresie fali.
 
