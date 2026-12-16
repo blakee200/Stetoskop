@@ -1,14 +1,1 @@
-<svg class="sch" viewBox="0 0 320 230" role="img" aria-label="Ocena ciśnienia żylnego: kąt mostka i pulsacja żyły szyjnej">
-<path class="o" d="M30 200L170 70" stroke-width="26" opacity=".25"/>
-<path class="o" d="M30 200H150"/>
-<circle class="o" cx="190" cy="42" r="22"/>
-<circle class="pt" cx="104" cy="137" r="0"/>
-<g class="pt"><circle cx="104" cy="137" r="6"/><circle cx="172" cy="90" r="6"/></g>
-<line class="m" x1="104" y1="137" x2="312" y2="137"/>
-<line class="m" x1="172" y1="90" x2="312" y2="90"/>
-<path d="M250 94V133" stroke="var(--he)" stroke-width="2.5" fill="none"/><path d="M244 100L250 92 256 100M244 127L250 135 256 127" stroke="var(--he)" stroke-width="2.5" fill="none"/>
-<text class="s" x="312" y="154" text-anchor="end">poziom kąta mostka</text>
-<text class="s" x="312" y="85" text-anchor="end">szczyt pulsacji żyły</text>
-<text class="t" x="240" y="119" text-anchor="end" style="fill:var(--he);font-weight:700">3–4 cm = norma</text>
-<text class="t" x="8" y="222">Pacjent półleży pod kątem ok. 45°.</text>
-</svg>
+<svg class="sch" viewBox="0 0 420 330" role="img" aria-label="Ocena ciśnienia żylnego: kąt mostka i szczyt pulsacji żyły szyjnej"><line class="bed" x1="20" y1="262" x2="400" y2="262"/><line class="mid" x1="96" y1="140" x2="404" y2="140"/><line class="mid" x1="148" y1="104" x2="404" y2="104"/><g transform="translate(-50 0)"><path class="body" d="M44 232L150 128C164 114 190 114 204 128L214 138C198 152 190 166 176 180L84 266Z" style="fill:var(--side)"/><circle class="body" cx="246" cy="90" r="30"/><path class="body" d="M206 126L226 112L238 124L218 138Z"/></g><circle class="pin" cx="96" cy="140" r="9"/><circle class="pin" cx="148" cy="104" r="9"/><path class="dim" d="M336 108V136M330 116L336 106 342 116M330 128L336 138 342 128"/><text class="lb" x="396" y="88" text-anchor="end">szczyt pulsacji</text><text class="lb" x="396" y="68" text-anchor="end">żyły szyjnej</text><text class="lb" x="396" y="164" text-anchor="end">kąt mostka (Ludwiga)</text><text class="lbb" x="326" y="128" text-anchor="end">3–4 cm</text><text class="lb" x="20" y="296" text-anchor="start">pacjent półleży pod kątem ok. 45°, głowa lekko w bok</text><text class="sm" x="20" y="318" text-anchor="start">pulsacja wyżej niż 3–4 cm nad kątem mostka = podwyższone ciśnienie żylne</text></svg>
