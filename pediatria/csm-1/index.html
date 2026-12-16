@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="stk-subject" content="pediatria">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pediatria – CSM 1 – notatki</title>
+<meta name="claude:search" content="Pediatria, CSM 1 (BLS u dziecka): notatka z oceną ABCDE, wywiadem SAMPLE i algorytmem BLS, pytania sprawdzające na poziomie wejściówki.">
+<script src="/shared/motyw.js"></script><script src="/shared/ostatnio.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);--bad:light-dark(#a24a4a,#d99);--bad-bg:light-dark(#f6e8e8,#2c2121)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--he)}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:10px;align-items:center;padding:8px max(3vw,12px);max-width:1200px;margin:auto}
+.homeb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink);font:700 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.homeb:hover{background:var(--bg)}
+.homeb svg{flex:none;width:18px;height:18px}
+@media(max-width:700px){.homeb{padding:0;width:40px;justify-content:center}.homeb span{display:none}}
+@media(max-width:480px){.bar .t{display:none}.bar .in{justify-content:space-between}}
+.bar a.back{font-weight:700;text-decoration:none;white-space:nowrap}
+.bar .t{flex:1;font:600 17px "Source Serif 4",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:12px 0;font-size:14px}
+.side .tc{margin-bottom:10px}.side a{display:block;text-decoration:none;color:var(--mute);padding:3px 8px;border-radius:6px}
+.side a:hover,.side a.on{background:var(--side);color:var(--ink)}.side a.tch{font-weight:700;color:var(--he);margin-top:6px}
+.hero{background:light-dark(#3f5566,#263039);color:#fff}
+.hero .in{padding:clamp(20px,4vw,36px) max(5vw,16px);max-width:1200px;margin:auto}
+.hero h1{font:600 clamp(28px,4.4vw,42px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:#fff}
+.hero p{margin:0;max-width:62ch;color:#dfe6eb}
+#resume{display:none;margin:14px 0 0;background:var(--he-bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+#resume.on{display:block}
+#main-nowa{min-width:0}
+figure{margin:16px 0 4px}
+figure img{display:block;max-width:100%;max-height:520px;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+td+td,th+th{border-left:1px solid var(--line)}
+thead th{background:var(--he-bg);color:var(--he);font-weight:600}
+#main-nowa h4{font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--eo);margin:20px 0 6px}
+.rec{margin:20px 0;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:6px 16px 12px}
+.rec h3{font:600 20px "Source Serif 4",Georgia,serif;margin:10px 0 6px;color:var(--he)}
+.rec details{border-top:1px solid var(--line);padding:8px 0}.rec details:first-of-type{border-top:0}
+.rec summary{cursor:pointer;font-weight:700;color:var(--ink)}.rec details>div{margin-top:6px;color:var(--ink)}
+.uz{color:var(--eo);font-size:.82em;font-weight:700}
+.mq{margin:24px 0;border:1px solid var(--line);border-left:4px solid var(--he);border-radius:12px;padding:12px 16px;background:var(--he-bg)}
+.mq h3{font:600 20px "Source Serif 4",Georgia,serif;margin:0 0 4px;color:var(--he)}.mq small{color:var(--mute)}
+.mq .q1{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}.mq .q1 p{margin:0 0 8px;font-weight:700}
+.mq button.o{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.mq button.o:hover:not(:disabled){border-color:var(--he)}
+.mq button.o.ok{background:var(--ok-bg);border-color:var(--ok)}.mq button.o.bad{background:var(--bad-bg);border-color:var(--bad)}
+.mq button.o:disabled{cursor:default;opacity:1}
+.mq .go{margin-top:6px;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--he);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.mq a{font-weight:700}
+@media(max-width:900px){.wrap{display:block}.side{display:none}.side.open{display:block;position:static;max-height:none;background:var(--side);border-radius:12px;padding:10px;margin:10px 0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}#main-nowa{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>/* ===== Nowa wersja – pełne (styl z przyklad.html, ograniczony do #main-nowa) ===== */
+#main-nowa{--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);max-width:800px;padding:8px 0 80px;font-size:16.5px;line-height:1.65}
+#main-nowa .nstart{margin:24px 0 8px;background:var(--eo-bg);border-radius:12px;padding:12px 16px;font-size:15px}
+#main-nowa .nstart b{color:var(--eo)}
+#main-nowa .nnote{margin-top:48px;scroll-margin-top:72px}
+#main-nowa .nnote:first-of-type{margin-top:24px}
+#main-nowa .nhead{background:var(--he);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);margin-bottom:12px}
+:root[data-theme=dark] #main-nowa .nhead{color:#191b1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #main-nowa .nhead{color:#191b1e}}
+#main-nowa .nhead small{display:block;opacity:.8;font-size:14px;margin-bottom:4px}
+#main-nowa .nhead h1{font:600 clamp(30px,4.5vw,42px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:inherit}
+#main-nowa .nhead p{margin:0;max-width:62ch}
+#main-nowa .ninfo{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--mute)}
+#main-nowa .cmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:14px 0 4px}
+#main-nowa .cmap a{display:block;hyphens:auto;overflow-wrap:break-word;text-decoration:none;color:var(--ink);background:var(--side);border:1px solid var(--line);border-left:4px solid var(--eo);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.3}
+#main-nowa .cmap a b{display:block;color:var(--eo);font-size:12px}
+#main-nowa .cmap a .uz{display:none}
+#main-nowa .chap{margin-top:40px;scroll-margin-top:72px}
+#main-nowa .chead{border-left:6px solid var(--eo);padding:4px 0 4px 16px;margin-bottom:8px}
+#main-nowa .chead>span{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--eo)}
+#main-nowa .chead h2{font:600 clamp(26px,3.4vw,34px)/1.12 "Source Serif 4",Georgia,serif;margin:2px 0 6px;color:var(--he)}
+#main-nowa .chead p{margin:0;max-width:68ch}
+#main-nowa .map{margin:20px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+#main-nowa .map a{position:relative;display:block;hyphens:auto;overflow-wrap:break-word;text-decoration:none;color:var(--ink);background:var(--side);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.3}
+#main-nowa .map a b{display:block;color:var(--he);font-size:12.5px;margin-bottom:2px}
+#main-nowa .step{margin-top:44px;scroll-margin-top:72px}
+#main-nowa .shead{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--he);padding-bottom:10px;margin-bottom:6px}
+#main-nowa .snum{flex:none;width:44px;height:44px;border-radius:50%;background:var(--he);color:var(--bg);display:grid;place-items:center;font:600 21px "Source Serif 4",Georgia,serif}
+#main-nowa .shead h3{font:600 clamp(21px,2.6vw,26px)/1.18 "Source Serif 4",Georgia,serif;margin:0;color:var(--he)}
+#main-nowa .shead small{display:block;color:var(--mute);font:14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;margin-top:2px}
+#main-nowa .q{font:600 17px/1.4 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;margin:26px 0 6px}
+#main-nowa .q::before{content:attr(data-k);display:inline-block;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--he-bg);color:var(--he);margin-right:10px;vertical-align:2px}
+#main-nowa p{margin:8px 0}
+#main-nowa ul,#main-nowa ol{padding-left:1.3em;margin:8px 0}
+#main-nowa li{margin:4px 0}
+#main-nowa li::marker{color:var(--eo)}
+#main-nowa strong{font-weight:600}
+#main-nowa .why{border-left:4px solid var(--he);background:var(--he-bg);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+#main-nowa .why b:first-child{color:var(--he)}
+#main-nowa .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+#main-nowa .chain span{background:var(--side);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+#main-nowa .chain i{font-style:normal;color:var(--eo);font-weight:600}
+#main-nowa .chain span.hot{background:var(--eo-bg);border-color:var(--eo)}
+#main-nowa .key{border:2px solid var(--ok);background:var(--ok-bg);border-radius:12px;padding:12px 16px;margin:18px 0}
+#main-nowa .key b:first-child{color:var(--ok)}
+#main-nowa .trap{border:2px solid var(--eo);background:var(--eo-bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+#main-nowa .trap b:first-child{color:var(--eo)}
+#main-nowa .trans{margin:40px 0 0;padding:14px 18px;border-radius:14px;background:var(--he);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+:root[data-theme=dark] #main-nowa .trans{color:#191b1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #main-nowa .trans{color:#191b1e}}
+#main-nowa .trans .arr{grid-row:span 2;font-size:26px;line-height:1}
+#main-nowa .trans b{font-size:12.5px;opacity:.85;font-weight:600;letter-spacing:.03em}
+#main-nowa .trans p{margin:0}
+#main-nowa .trans strong,#main-nowa .trans em{color:inherit}
+#main-nowa .trans.chapter{margin:56px 0 0;background:var(--eo);padding:18px 20px}
+#main-nowa figure{margin:14px 0}
+#main-nowa figure img{max-height:420px}
+#main-nowa figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+#main-nowa .figrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#main-nowa .figrow figure{margin:6px 0}
+#main-nowa .tw{margin:12px 0}
+#main-nowa .tw table{min-width:520px}
+#main-nowa thead th{background:var(--he-bg);color:var(--he)}
+#main-nowa details.more{border:1px dashed var(--line);border-radius:12px;padding:8px 14px;margin:14px 0;background:var(--side)}
+#main-nowa details.more summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
+#main-nowa .recap{margin-top:44px;border-radius:16px;background:var(--side);border:1px solid var(--line);padding:16px 20px}
+#main-nowa .recap h3{font:600 24px "Source Serif 4",Georgia,serif;color:var(--he);margin:0 0 6px}
+#main-nowa .nsrc{font-size:14px;color:var(--mute)}
+#main-nowa .nsrc .chead{border-left-color:var(--line)}
+#main-nowa .nsrc .chead h2{font-size:24px}
+#main-nowa .uz{font-size:11.5px;font-weight:600;color:var(--eo);background:var(--eo-bg);border-radius:6px;padding:0 6px;white-space:normal}
+#main-nowa .chead h2 .uz,#main-nowa .shead h3 .uz{vertical-align:middle;font-family:"Atkinson Hyperlegible",Inter,system-ui,sans-serif}
+@media(max-width:640px){#main-nowa .figrow{grid-template-columns:minmax(0,1fr)}#main-nowa .tw table{min-width:480px}#main-nowa .snum{width:38px;height:38px;font-size:18px}}
+@media print{#main-nowa .trans,#main-nowa .nhead{background:none;color:#000;border:1px solid #999}}
+</style>
+<link rel="stylesheet" href="/shared/notatki.css">
+</head>
+<body class="nv2">
+<div class="bar"><div class="in"><a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a><a class="back" href="/pediatria/">← Pediatria</a><span class="t">CSM 1</span><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
+<header class="hero"><div class="in"><h1>Pediatria – CSM 1</h1><p>BLS u dziecka: ocena ABCDE, wywiad SAMPLE, algorytm resuscytacji i pytania na wejściówkę.</p></div></header>
+<div class="wrap">
+<aside class="side" id="toc" aria-label="Spis treści"><div class="tc"><a class="tch" href="#c-abcde">Rozdział 1. Ocena ABCDE dziecka</a><a href="#ab-k1">Po co ABCDE i dlaczego w tej kolejności</a><a href="#ab-k2">A – Airway (drogi oddechowe)</a><a href="#ab-k3">B – Breathing (oddychanie)</a><a href="#ab-k4">C – Circulation (krążenie)</a><a href="#ab-k5">D – Disability (stan neurologiczny)</a><a href="#ab-k6">E – Exposure (odsłonięcie i otoczenie)</a><a href="#ab-k7">Normy parametrów życiowych wg wieku</a></div><div class="tc"><a class="tch" href="#c-sample">Rozdział 2. Wywiad SAMPLE</a><a href="#sa-k1">Czym jest SAMPLE i kiedy go zadajesz</a><a href="#sa-k2">S – Signs / Symptoms (objawy)</a><a href="#sa-k3">A – Allergies (alergie)</a><a href="#sa-k4">M – Medications (leki)</a><a href="#sa-k5">P – Past medical history (przeszłość medyczna)</a><a href="#sa-k6">L – Last oral intake (ostatni posiłek lub picie)</a><a href="#sa-k7">E – Events (zdarzenia poprzedzające)</a></div><div class="tc"><a class="tch" href="#c-bls">Rozdział 3. BLS u dziecka</a><a href="#bl-k1">Dlaczego BLS u dziecka jest inny</a><a href="#bl-k2">Algorytm BLS krok po kroku</a><a href="#bl-k3">Oddechy ratownicze</a><a href="#bl-k4">Uciśnięcia klatki piersiowej</a><a href="#bl-k5">AED u dziecka</a><a href="#bl-k6">Ciało obce w drogach oddechowych</a><a href="#bl-k7">Kiedy kończysz i co dalej</a></div><div class="tc"><a class="tch" href="#c-pytania">Rozdział 4. Pytania sprawdzające</a><a href="#py-k1">Pytania: ABCDE</a><a href="#py-k2">Pytania: SAMPLE</a><a href="#py-k3">Pytania: BLS</a></div></aside>
+<div>
+<div id="resume"></div>
+<main id="main-nowa"><section class="chap" id="c-abcde"><div class="chead"><span>Rozdział 1</span><h2>Ocena ABCDE dziecka</h2><p>ABCDE to stała kolejność badania dziecka w stanie zagrożenia życia: od tego, co zabija najszybciej, do tego, co zabija wolniej. Każdą nieprawidłowość naprawiasz od razu, zanim przejdziesz do następnej litery.</p></div>
+<div class="map">
+<a href="#ab-k1"><b>Krok 1</b>Po co ABCDE</a>
+<a href="#ab-k2"><b>Krok 2</b>A – drogi oddechowe</a>
+<a href="#ab-k3"><b>Krok 3</b>B – oddychanie</a>
+<a href="#ab-k4"><b>Krok 4</b>C – krążenie</a>
+<a href="#ab-k5"><b>Krok 5</b>D – świadomość</a>
+<a href="#ab-k6"><b>Krok 6</b>E – odsłonięcie</a>
+<a href="#ab-k7"><b>Krok 7</b>Normy wg wieku</a>
+</div>
+
+<section class="step" id="ab-k1">
+<div class="shead"><div class="snum">1</div><div><h3>Po co ABCDE i dlaczego w tej kolejności</h3><small>Stan zagrożenia życia i zasada „oceń – zadziałaj – oceń ponownie”</small></div></div><div class="blok" data-k="CO"><p class="q" data-k="CO">Stan zagrożenia życia (slajd)</p>
+<p>To <strong>czasowa niewydolność lub ustanie czynności podstawowych układów</strong> ustroju: oddechowego, krążenia i nerwowego. Nieleczony prowadzi do zatrzymania krążenia i trwałego uszkodzenia OUN, a potem do śmierci.</p></div>
+<div class="blok" data-k="DLACZEGO"><p class="q" data-k="DLACZEGO">Dlaczego najpierw A i B</p>
+<p>U dzieci zatrzymanie krążenia <strong>rzadko ma przyczynę kardiologiczną</strong>, a najczęstszą przyczyną jest <strong>niedotlenienie</strong> (slajd). Dlatego najpierw sprawdzasz drogi oddechowe i oddychanie, a dopiero potem krążenie.</p>
+<div class="why"><b>Prosto:</b> kolejność liter to kolejność, w jakiej dziecko umiera. Bez drożnych dróg oddechowych liczą się minuty, bez oddechu też, bez krążenia też, a zaburzenia świadomości są zwykle skutkiem tamtych trzech. Po 4 minutach bez oddychania lub krążenia dochodzi do trwałego uszkodzenia OUN (slajd).</div></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Zasada pracy</p>
+<ul>
+<li><strong>pierwsze wrażenie</strong> (3–5 s od progu, spoza slajdów): jak dziecko wygląda i zachowuje się, jak oddycha, jaki ma kolor skóry</li>
+<li>ocena litery → <strong>interwencja od razu</strong> → ocena tej samej litery ponownie → dopiero następna litera</li>
+<li>po <strong>każdej</strong> interwencji i przy każdym pogorszeniu wracasz do <strong>A</strong></li>
+<li>wołasz o pomoc od razu, gdy wykryjesz zagrożenie (nie po skończeniu badania).</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Co zaniepokoi rodzica (slajd)</p>
+<ul>
+<li>senność z brakiem lub małym zainteresowaniem otoczeniem</li>
+<li>pobudliwość z niemożnością uspokojenia dziecka</li>
+<li>słaby płacz lub jego brak, mimo bolesnych zabiegów</li>
+<li>ból głowy lub światłowstręt</li>
+<li>niedożywienie i brak apetytu</li>
+<li>uporczywe wymioty, niezależne od karmienia.</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Objawy kliniczne stanu zagrożenia życia (slajd)</p>
+<ul>
+<li>drgawki, gorączka lub hipotermia</li>
+<li>zimna i marmurkowata skóra</li>
+<li>zaburzenia czynności oddechowej, duszność</li>
+<li>sinica (wargi, dystalne części ciała, upośledzona perfuzja, zaburzenia tętna)</li>
+<li>poważne niedociśnienie</li>
+<li>stan po urazie.</li>
+</ul>
+<div class="chain"><span>ocena litery</span><i>→</i><span class="hot">interwencja od razu</span><i>→</i><span>ocena ponowna</span><i>→</i><span>następna litera</span><i>→</i><span>po każdej zmianie wróć do A</span></div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 2</b><p>Zaczynamy od A, bo bez drożnych dróg oddechowych każda dalsza interwencja jest bezcelowa.</p></div>
+</section>
+
+<section class="step" id="ab-k2">
+<div class="shead"><div class="snum">2</div><div><h3>A – Airway (drogi oddechowe)</h3><small>Czy powietrze ma którędy wejść</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Jak oceniasz drożność</p>
+<ul>
+<li><strong>patrz – słuchaj – czuj</strong> (do 10 s): ruchy klatki piersiowej, szmer oddechowy, ruch powietrza na policzku</li>
+<li>dziecko, które <strong>płacze lub mówi</strong>, ma drożne drogi oddechowe, oddycha i ma perfundowany mózg – to szybki test A, B i D naraz (spoza slajdów)</li>
+<li>objawy niedrożności: <strong>stridor</strong>, chrypka, ślinotok, wymuszona pozycja, wciąganie okolic mostka, <strong>paradoksalne ruchy</strong> klatki i brzucha, brak szmeru oddechowego.</li>
+</ul></div>
+<div class="blok" data-k="KTO"><p class="q" data-k="KTO">Najczęstsze przyczyny niedrożności</p>
+<ul>
+<li><strong>ciało obce</strong> – najczęstsza przyczyna niedrożności dróg oddechowych u dzieci (slajd)</li>
+<li>utrata przytomności (język opada), zachłyśnięcie np. wymiotami</li>
+<li>stan zapalny nagłośni, krtani, płuc; wady wrodzone; uraz (slajd).</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Zapalenie nagłośni (slajd)</p>
+<ul>
+<li>&gt; 90% etiologii bakteryjnej, głównie <strong>Haemophilus influenzae typu B</strong>; głównie do 7 r.ż.; w 75–90% przebiega z bakteriemią</li>
+<li><strong>nagły początek</strong> z wysoką gorączką, silny ból gardła uniemożliwiający połykanie, <strong>duszność wdechowa ze stridorem</strong></li>
+<li>różnicuj z podgłośniowym zapaleniem krtani (<strong>pseudokrup</strong>)</li>
+<li>leczenie: bezwzględnie hospitalizacja (OIT dla dzieci), rozważ pilną intubację, parenteralna cefalosporyna III generacji – pierwsza dawka najlepiej już na izbie przyjęć.</li>
+</ul>
+<div class="trap"><b>Pułapka (spoza slajdów):</b> przy podejrzeniu zapalenia nagłośni nie badaj gardła szpatułką i nie układaj dziecka na siłę na plecach. Może to wywołać całkowitą niedrożność. Dziecko samo przyjmuje najwygodniejszą pozycję.</div></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Jak udrażniasz (spoza slajdów)</p>
+<ul>
+<li><strong>niemowlę</strong>: głowa w pozycji <strong>neutralnej</strong> (duża potylica; przeprost zamknie drogi oddechowe)</li>
+<li><strong>dziecko</strong>: lekki przeprost głowy (pozycja „wąchania”) i wysunięcie żuchwy</li>
+<li><strong>podejrzenie urazu kręgosłupa szyjnego</strong>: wysunięcie żuchwy bez ruchu głową</li>
+<li>odsysanie tylko tego, co widać; <strong>bez ślepego wybierania</strong> palcem</li>
+<li>nieprzytomne dziecko bez odruchu wymiotnego: rurka ustno-gardłowa (Guedela), dobrana „od kącika ust do kąta żuchwy”</li>
+<li>ciało obce: patrz rozdział 3, krok 6 (uderzenia w plecy, uciśnięcia, Heimlich).</li>
+</ul></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 3</b><p>Drogi są drożne, więc pytamy, czy powietrze faktycznie wymienia się w płucach.</p></div>
+</section>
+
+<section class="step" id="ab-k3">
+<div class="shead"><div class="snum">3</div><div><h3>B – Breathing (oddychanie)</h3><small>Częstość, wysiłek, wymiana gazowa</small></div></div><div class="blok" data-k="CO"><p class="q" data-k="CO">Niewydolność oddechowa (slajd)</p>
+<p>Zaburzenie wymiany gazowej w płucach (O<sub>2</sub> i CO<sub>2</sub>) powodujące <strong>niedotlenienie tkanek</strong>: dziecko nie jest w stanie wykonać wysiłku oddechowego potrzebnego do wymiany gazowej i zaspokojenia potrzeb metabolicznych.</p></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Co oceniasz (spoza slajdów)</p>
+<ul>
+<li><strong>częstość oddechów</strong> (normy w kroku 7): przyspieszenie to pierwszy objaw, a zwolnienie lub bezdech to objaw zmęczenia i zagrożenia zatrzymaniem krążenia</li>
+<li><strong>wysiłek oddechowy</strong>: wciąganie przestrzeni międzyżebrowych, podżebrowych i dołu nadmostkowego, poszerzanie skrzydełek nosa, <strong>stękanie</strong> wydechowe (typowe u niemowląt), kiwanie głową, użycie dodatkowych mięśni</li>
+<li><strong>osłuchiwanie</strong>: symetria, świsty (obturacja dolnych dróg), rzężenia, stridor wdechowy (górne drogi); „cicha klatka” = ciężka obturacja</li>
+<li><strong>saturacja</strong>: cel co najmniej 94%; <strong>sinica</strong> (wargi, części dystalne – slajd) jest objawem późnym.</li>
+</ul></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Interwencje (spoza slajdów)</p>
+<ul>
+<li>tlen w wysokim przepływie (maska z rezerwuarem, około 15 l/min) u każdego dziecka w stanie zagrożenia</li>
+<li>wentylacja workiem z maską, gdy oddech jest niewystarczający lub go brak</li>
+<li>leczenie przyczyny (np. obturacja, ciało obce).</li>
+</ul>
+<div class="key"><b>Zapamiętaj:</b> bradykardia u dziecka z niewydolnością oddechową to zwykle <strong>skutek niedotlenienia</strong>, zapowiedź zatrzymania krążenia. Pierwszym lekarstwem jest tlen i wentylacja, nie leki.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 4</b><p>Gdy tlen jest już dostarczany do płuc, sprawdzamy, czy krew go rozwozi.</p></div>
+</section>
+
+<section class="step" id="ab-k4">
+<div class="shead"><div class="snum">4</div><div><h3>C – Circulation (krążenie)</h3><small>Tętno, perfuzja, ciśnienie, szok</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Co oceniasz</p>
+<ul>
+<li><strong>tętno</strong> – częstość i jakość, centralne i obwodowe; <strong>niemowlę</strong>: tętnica ramienna, <strong>dziecko</strong>: szyjna lub ramienna (slajd: t. szyjna, t. ramienna), także udowa</li>
+<li><strong>czas powrotu włośniczkowego</strong> (spoza slajdów): ucisk 5 s na mostku lub opuszce palca na wysokości serca; norma do 2 s, dłuższy = upośledzona perfuzja</li>
+<li><strong>skóra</strong>: zimna i marmurkowata (slajd), blada, spocona, sinica</li>
+<li><strong>ciśnienie tętnicze</strong>: niedociśnienie jest objawem <strong>późnym</strong> – dziecko długo kompensuje szok tachykardią i skurczem naczyń (spoza slajdów)</li>
+<li>diureza, stan świadomości, napięcie ciemiączka u niemowlęcia.</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Wstrząs (slajd)</p>
+<p>Stan zagrożenia życia, w którym <strong>zapotrzebowanie na tlen nie może być pokryte</strong> na skutek uogólnionego zmniejszonego przepływu krwi obwodowej. Objawy: <strong>obniżenie ciśnienia</strong> i <strong>przyspieszenie tętna</strong>.</p></div>
+<div class="blok" data-k="KTO"><p class="q" data-k="KTO">Rodzaje wstrząsu (slajd)</p>
+<ul>
+<li>hipowolemiczny (krwotoczny), kardiogenny, urazowy, septyczny</li>
+<li>dystrybucyjny: <strong>anafilaktyczny</strong> i <strong>neurogenny</strong>.</li>
+</ul></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Interwencje (spoza slajdów, chyba że zaznaczono)</p>
+<ul>
+<li>monitorowanie (EKG, saturacja, ciśnienie), <strong>dostęp dożylny lub doszpikowy</strong></li>
+<li>wstrząs hipowolemiczny: <strong>bolus 10 ml/kg</strong> izotonicznego krystaloidu i ponowna ocena</li>
+<li><strong>uciśnięcie miejsca krwawienia</strong> (slajd)</li>
+<li>wstrząs anafilaktyczny: adrenalina, tlenoterapia, pozycja, hospitalizacja (slajd; szczegóły to temat CSM 2).</li>
+</ul>
+<div class="trap"><b>Pułapka:</b> prawidłowe ciśnienie <em>nie</em> wyklucza wstrząsu u dziecka. Szukaj tachykardii, wydłużonego powrotu włośniczkowego, zimnej marmurkowatej skóry i zaburzeń świadomości.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 5</b><p>Skoro tlen i krew działają, sprawdzamy, czy mózg dostaje to, czego potrzebuje.</p></div>
+</section>
+
+<section class="step" id="ab-k5">
+<div class="shead"><div class="snum">5</div><div><h3>D – Disability (stan neurologiczny)</h3><small>AVPU, skala Glasgow, źrenice, glikemia, drgawki</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Skala AVPU (slajd)</p>
+<div class="tw"><table><thead><tr><th>Litera</th><th>Znaczenie</th></tr></thead><tbody>
+<tr><td><strong>A</strong> – alert</td><td>przytomny</td></tr>
+<tr><td><strong>V</strong> – voice</td><td>reaguje na głos</td></tr>
+<tr><td><strong>P</strong> – pain</td><td>reaguje na ból</td></tr>
+<tr><td><strong>U</strong> – unresponsive</td><td>brak reakcji na bodźce</td></tr>
+</tbody></table></div></div>
+<div class="blok" data-k="ILE"><p class="q" data-k="ILE">Skala Glasgow – 3 elementy (slajd)</p>
+<p>Oceniasz <strong>otwieranie oczu</strong> (E, maks. 4), <strong>najlepszą odpowiedź słowną</strong> (V, maks. 5) i <strong>najlepszą odpowiedź ruchową</strong> (M, maks. 6). Wynik: 3–15 punktów.</p>
+<div class="tw"><table><thead><tr><th>Pkt</th><th>Oczy (E4)</th><th>Odpowiedź słowna (V5)</th><th>Odpowiedź ruchowa (M6)</th></tr></thead><tbody>
+<tr><td>6</td><td></td><td></td><td>0–1 r.ż.: porusza się spontanicznie i adekwatnie; &gt; 1 r.ż.: wypełnia polecenia</td></tr>
+<tr><td>5</td><td></td><td>0–2 r.ż.: odpowiedni płacz, uśmiech; 2–5 lat: odpowiednie słowa i wyrazy; &gt; 5 lat: zorientowany, odpowiada</td><td>lokalizuje ból</td></tr>
+<tr><td>4</td><td>spontanicznie</td><td>0–2 r.ż.: płacze; 2–5 lat: nieodpowiednie słowa; &gt; 5 lat: splątany</td><td>zgięcie na ból</td></tr>
+<tr><td>3</td><td>0–1 r.ż.: na krzyk; &gt; 1 r.ż.: na głos</td><td>0–2 r.ż.: nieodpowiedni płacz; 2–5 lat: płacz, krzyk; &gt; 5 lat: niewłaściwe słowa</td><td>odkorowana (zgięciowa)</td></tr>
+<tr><td>2</td><td>na ból</td><td>charczenie; niezrozumiały dźwięk</td><td>odmóżdżeniowa (wyprostna)</td></tr>
+<tr><td>1</td><td>brak reakcji</td><td>brak reakcji</td><td>brak reakcji</td></tr>
+</tbody></table></div>
+<div class="key"><b>Zapamiętaj:</b> odpowiedź słowną oceniasz <strong>w trzech grupach wiekowych</strong> (0–2 lata, 2–5 lat, powyżej 5 lat), oczy i ruch w dwóch (0–1 rok i powyżej 1 roku). Wynik 8 punktów lub mniej oznacza ryzyko utraty drożności dróg oddechowych (spoza slajdów).</div></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Reszta litery D (spoza slajdów, chyba że zaznaczono)</p>
+<ul>
+<li><strong>źrenice</strong>: wielkość, równość, reakcja na światło</li>
+<li><strong>glikemia</strong> zawsze: hipoglikemia (poniżej 3 mmol/l) wymaga natychmiastowego leczenia glukozą</li>
+<li><strong>drgawki</strong>: <ul class="podp"><li>stan drgawkowy to napad trwający 30 min lub dłużej albo nawracające napady bez odzyskania świadomości (slajd)</li><li>lek objawowy: diazepam 0,1–0,4 mg/kg i.v. lub klonazepam 0,03–0,15 mg/kg (slajd)</li></ul></li>
+<li>przy pierwszym stanie drgawkowym z gorączką wyklucz zapalenie opon mózgowo-rdzeniowych (slajd).</li>
+</ul></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 6</b><p>Na koniec odsłaniamy dziecko, żeby nie przeoczyć niczego, co ukrywają ubrania.</p></div>
+</section>
+
+<section class="step" id="ab-k6">
+<div class="shead"><div class="snum">6</div><div><h3>E – Exposure (odsłonięcie i otoczenie)</h3><small>Całe ciało, temperatura, wysypka, urazy</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Co robisz (spoza slajdów, chyba że zaznaczono)</p>
+<ul>
+<li><strong>rozbierz dziecko</strong> i obejrzyj całe ciało, a potem <strong>od razu przykryj</strong> – dzieci szybko tracą ciepło</li>
+<li><strong>temperatura</strong>: gorączka lub hipotermia (slajd)</li>
+<li><strong>wysypka</strong>: wybroczyny i plamica nieblednące pod uciskiem sugerują sepsę meningokokową</li>
+<li><strong>urazy</strong>, siniaki, oparzenia (skóra dziecka jest cienka, więc oparzenia są cięższe niż u dorosłych – slajd), ślady przemocy</li>
+<li><strong>ból</strong> – oceń i leczyć</li>
+<li><strong>masa ciała</strong> do dawek leków: orientacyjnie 2 × (wiek w latach + 4) kg dla 1–10 lat.</li>
+</ul>
+<div class="why"><b>Prosto:</b> dziecko ma dużą powierzchnię ciała w stosunku do masy, więc szybko się wychładza. Dlatego E to „odsłoń, zbadaj, przykryj”, a nie „zostaw rozebrane”.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 7</b><p>Żeby wiedzieć, czy tętno lub oddech jest za szybki, musisz znać normę dla wieku.</p></div>
+</section>
+
+<section class="step" id="ab-k7">
+<div class="shead"><div class="snum">7</div><div><h3>Normy parametrów życiowych wg wieku</h3><small>Wartości orientacyjne (APLS), spoza slajdów</small></div></div><div class="blok" data-k="WSTEP"><div class="tw"><table><thead><tr><th>Wiek</th><th>Oddechy / min</th><th>Tętno / min</th><th>Skurczowe RR (mmHg)</th></tr></thead><tbody>
+<tr><td>&lt; 1 roku</td><td>30–40</td><td>110–160</td><td>70–90</td></tr>
+<tr><td>1–2 lata</td><td>25–35</td><td>100–150</td><td>80–95</td></tr>
+<tr><td>2–5 lat</td><td>25–30</td><td>95–140</td><td>80–100</td></tr>
+<tr><td>5–12 lat</td><td>20–25</td><td>80–120</td><td>90–110</td></tr>
+<tr><td>&gt; 12 lat</td><td>15–20</td><td>60–100</td><td>100–120</td></tr>
+</tbody></table></div>
+<p>Dolna granica skurczowego ciśnienia (hipotensja): <strong>70 + 2 × wiek w latach</strong> mmHg dla 1–10 lat, poniżej 1 roku <strong>70 mmHg</strong>.</p>
+<div class="recap"><h3>Cały rozdział w jednym łańcuchu</h3>
+<div class="chain"><span>A: drożne? (patrz–słuchaj–czuj)</span><i>→</i><span>B: oddech, wysiłek, SpO<sub>2</sub>, tlen</span><i>→</i><span>C: tętno, powrót włośniczkowy, RR</span><i>→</i><span>D: AVPU, Glasgow, glikemia</span><i>→</i><span>E: odsłoń, temperatura, wysypka</span><i>→</i><span class="hot">po każdej interwencji wróć do A</span></div></div>
+<div class="rec">
+<h3>Sprawdź się</h3>
+<details><summary>Dlaczego w stanie zagrożenia życia dziecka zaczynasz od A i B?</summary><div>Przyczyną zatrzymania krążenia u dzieci jest najczęściej niedotlenienie, nie choroba serca (slajd).</div></details>
+<details><summary>Wymień 4 stopnie skali AVPU.</summary><div>Alert (przytomny), Voice (reakcja na głos), Pain (reakcja na ból), Unresponsive (brak reakcji).</div></details>
+<details><summary>Z jakich trzech elementów składa się skala Glasgow i ile punktów maksymalnie?</summary><div>Otwieranie oczu (4), odpowiedź słowna (5), odpowiedź ruchowa (6): maksymalnie 15 punktów.</div></details>
+<details><summary>Jaki jest prawidłowy czas powrotu włośniczkowego?</summary><div>Do 2 sekund.</div></details>
+<details><summary>Co robisz po każdej interwencji w ABCDE?</summary><div>Oceniasz ponownie, zaczynając od A.</div></details>
+</div></div>
+</section>
+</section><section class="chap" id="c-sample"><div class="chead"><span>Rozdział 2</span><h2>Wywiad SAMPLE</h2><p>ABCDE mówi, w jakim stanie jest dziecko. SAMPLE mówi, co się stało i kogo leczysz. To krótki wywiad z opiekunem lub świadkiem, który zadajesz zaraz po ustabilizowaniu A–E, albo równolegle, gdy zajmuje się tym drugi ratownik.</p></div>
+<div class="map">
+<a href="#sa-k1"><b>Krok 1</b>Czym jest SAMPLE</a>
+<a href="#sa-k2"><b>Krok 2</b>S – objawy</a>
+<a href="#sa-k3"><b>Krok 3</b>A – alergie</a>
+<a href="#sa-k4"><b>Krok 4</b>M – leki</a>
+<a href="#sa-k5"><b>Krok 5</b>P – przeszłość</a>
+<a href="#sa-k6"><b>Krok 6</b>L – ostatni posiłek</a>
+<a href="#sa-k7"><b>Krok 7</b>E – zdarzenia</a>
+</div>
+
+<section class="step" id="sa-k1">
+<div class="shead"><div class="snum">1</div><div><h3>Czym jest SAMPLE i kiedy go zadajesz</h3><small>Wywiad ratunkowy: krótki, ukierunkowany, od opiekuna</small></div></div><div class="blok" data-k="CO"><p class="q" data-k="CO">Rozwinięcie skrótu</p>
+<div class="tw"><table><thead><tr><th>Litera</th><th>Angielski</th><th>Po polsku: pytasz o</th></tr></thead><tbody>
+<tr><td><strong>S</strong></td><td>Signs / Symptoms</td><td>objawy: co dolega, od kiedy</td></tr>
+<tr><td><strong>A</strong></td><td>Allergies</td><td>uczulenia</td></tr>
+<tr><td><strong>M</strong></td><td>Medications</td><td>przyjmowane leki</td></tr>
+<tr><td><strong>P</strong></td><td>Past medical history</td><td>przebyte choroby i przeszłość medyczna</td></tr>
+<tr><td><strong>L</strong></td><td>Last oral intake</td><td>ostatni posiłek lub picie</td></tr>
+<tr><td><strong>E</strong></td><td>Events</td><td>zdarzenia, które do tego doprowadziły</td></tr>
+</tbody></table></div></div>
+<div class="blok" data-k="DLACZEGO"><p class="q" data-k="DLACZEGO">Dlaczego od opiekuna</p>
+<p>Niemowlę i małe dziecko nie opowiedzą, co się stało, a nieprzytomne nie odpowie wcale. Źródłem wywiadu są <strong>rodzice, opiekunowie i świadkowie zdarzenia</strong>. Starsze dziecko pytaj także bezpośrednio.</p>
+<div class="why"><b>Prosto:</b> ABCDE to badanie („jak jest”), a SAMPLE to wywiad („jak do tego doszło”). Najpierw ratujesz życie, potem zbierasz historię. Jeśli jest drugi ratownik, może pytać rodzica w trakcie, gdy ty wykonujesz A–E.</div></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Zasady rozmowy</p>
+<ul>
+<li>przedstaw się, zwracaj się do dziecka po imieniu, mów spokojnie</li>
+<li>pytaj krótko i konkretnie; rodzic w stresie podaje informacje chaotycznie</li>
+<li>zachowaj tajemnicę lekarską i szacunek wobec opiekunów (cele zajęć z sylabusa).</li>
+</ul>
+<div class="chain"><span>ABCDE</span><i>→</i><span class="hot">SAMPLE</span><i>→</i><span>decyzja o leczeniu i transporcie</span></div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 2</b><p>Zaczynamy od litery S, bo skargi i objawy ustalają, czego szukać w dalszych pytaniach.</p></div>
+</section>
+
+<section class="step" id="sa-k2">
+<div class="shead"><div class="snum">2</div><div><h3>S – Signs / Symptoms (objawy)</h3><small>Co dolega, od kiedy i jak szybko narasta</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li><strong>kiedy</strong> się zaczęło i <strong>jak szybko</strong> narasta</li>
+<li>gorączka (ile, od kiedy), wymioty, biegunka, kaszel, duszność, ból, drgawki</li>
+<li>zachowanie w porównaniu z normą: czy dziecko jest senne, pobudliwe, słabo płacze</li>
+<li>apetyt, picie, liczba mokrych pieluch lub oddawanie moczu.</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Co powinno zaalarmować (slajd „Co zaniepokoi rodzica”)</p>
+<ul>
+<li>senność z brakiem zainteresowania otoczeniem</li>
+<li>pobudliwość z niemożnością uspokojenia</li>
+<li>słaby płacz lub jego brak, mimo bolesnych zabiegów</li>
+<li>ból głowy lub światłowstręt</li>
+<li>niedożywienie i brak apetytu</li>
+<li>uporczywe wymioty, niezależne od karmienia.</li>
+</ul>
+<div class="key"><b>Zapamiętaj:</b> rodzic najczęściej mówi „nie jest sobą”. To pełnoprawny objaw alarmowy, podobnie jak senność i brak zainteresowania otoczeniem.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 3</b><p>Znamy objawy, więc sprawdzamy, czy nie są reakcją na coś, na co dziecko jest uczulone.</p></div>
+</section>
+
+<section class="step" id="sa-k3">
+<div class="shead"><div class="snum">3</div><div><h3>A – Allergies (alergie)</h3><small>Na co i jak dziecko reagowało</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li>uczulenia na <strong>leki</strong>, <strong>pokarmy</strong>, <strong>użądlenia</strong> owadów, lateks</li>
+<li><strong>jaka była reakcja</strong>: wysypka, obrzęk, duszność, spadek ciśnienia</li>
+<li>czy rodzina ma <strong>adrenalinę</strong> w autowstrzykiwaczu.</li>
+</ul>
+<div class="why"><b>Prosto:</b> anafilaksję wywołuje zwykle pokarm, lek albo użądlenie pszczoły lub osy (slajd). Jeśli ktoś wie, na co dziecko jest uczulone, wiesz, czego nie podać, i od razu rozpoznajesz, co mogło się stać.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 4</b><p>Alergie mamy, więc pytamy, jakie leki dziecko dostało i dostaje.</p></div>
+</section>
+
+<section class="step" id="sa-k4">
+<div class="shead"><div class="snum">4</div><div><h3>M – Medications (leki)</h3><small>Stałe, doraźne i podane przed Twoim przyjazdem</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li><strong>leki stałe</strong> (np. na astmę, padaczkę, cukrzycę) i suplementy (np. witamina D)</li>
+<li><strong>leki podane w tej chorobie</strong>: nazwa, dawka, godzina; zwłaszcza przeciwgorączkowe (paracetamol, ibuprofen – slajd) i przeciwdrgawkowe</li>
+<li>czy dziecko mogło <strong>połknąć leki</strong> domowe (zatrucie).</li>
+</ul>
+<div class="trap"><b>Pułapka:</b> dziecko po paracetamolu lub ibuprofenie może mieć gorączkę „zbitą” i wyglądać lepiej, niż jest naprawdę. Zawsze zapytaj, o której godzinie podano lek.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 5</b><p>Teraz szerzej: co dziecko przeszło wcześniej.</p></div>
+</section>
+
+<section class="step" id="sa-k5">
+<div class="shead"><div class="snum">5</div><div><h3>P – Past medical history (przeszłość medyczna)</h3><small>Choroby przewlekłe, urodzenie, szczepienia</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li><strong>choroby przewlekłe</strong>: astma, padaczka, wada serca, cukrzyca</li>
+<li><strong>hospitalizacje i operacje</strong>, wcześniejsze podobne epizody</li>
+<li><strong>okres okołoporodowy</strong>: donoszone czy wcześniak, masa urodzeniowa</li>
+<li><strong>szczepienia</strong> zgodnie z kalendarzem</li>
+<li>rozwój psychoruchowy (czy dziecko rozwija się prawidłowo).</li>
+</ul>
+<div class="key"><b>Zapamiętaj:</b> u dzieci do P należą <strong>okres okołoporodowy, szczepienia i rozwój</strong>, czyli rzeczy, których nie pytasz dorosłego.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 6</b><p>Zostały dwie litery, które dotyczą bezpośrednio ostatnich godzin.</p></div>
+</section>
+
+<section class="step" id="sa-k6">
+<div class="shead"><div class="snum">6</div><div><h3>L – Last oral intake (ostatni posiłek lub picie)</h3><small>Ryzyko aspiracji i odwodnienia</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li><strong>kiedy</strong> dziecko ostatnio jadło i piło, i <strong>co</strong> (u niemowlęcia: ostatnie karmienie piersią lub mieszanką)</li>
+<li><strong>czy zwymiotowało</strong> i ile razy, kiedy ostatnio oddało mocz (mokra pielucha).</li>
+</ul>
+<div class="why"><b>Prosto:</b> pełny żołądek zwiększa ryzyko <strong>zachłyśnięcia wymiotami</strong> przy znieczuleniu i intubacji, a brak mokrych pieluch i niechęć do picia to cechy <strong>odwodnienia</strong>.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 7</b><p>Na końcu pytamy o to, co wydarzyło się tuż przed złym stanem dziecka.</p></div>
+</section>
+
+<section class="step" id="sa-k7">
+<div class="shead"><div class="snum">7</div><div><h3>E – Events (zdarzenia poprzedzające)</h3><small>Co się wydarzyło przed pogorszeniem</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">O co pytasz</p>
+<ul>
+<li><strong>uraz</strong>: mechanizm, wysokość upadku, czy dziecko straciło przytomność</li>
+<li><strong>zadławienie</strong>: co jadło lub czym się bawiło (ciało obce to najczęstsza przyczyna niedrożności dróg oddechowych u dzieci – slajd)</li>
+<li><strong>zatrucie</strong>: co, ile i kiedy</li>
+<li><strong>oparzenie</strong> (kawa, herbata, zupa, grill – slajd), użądlenie, ekspozycja na alergen</li>
+<li><strong>kontakt z chorymi</strong>, podróże</li>
+<li>jak długo dziecko jest w tym stanie, czy ktoś udzielał pomocy (np. RKO).</li>
+</ul></div>
+<div class="blok" data-k="DLACZEGO"><p class="q" data-k="DLACZEGO">Dlaczego to ważne</p>
+<p>Przyczyny zewnętrzne to <strong>55%</strong> zgonów dzieci: urazy i wypadki, zatrucia i samobójstwa. Pozostałe 45% to przyczyny wewnętrzne: choroby nowotworowe, niewydolność oddechowa i infekcje, wady serca, wstrząs (slajd).</p>
+<div class="recap"><h3>Cały rozdział w jednym łańcuchu</h3>
+<div class="chain"><span>S: co dolega, od kiedy</span><i>→</i><span>A: na co uczulony</span><i>→</i><span>M: jakie leki i o której</span><i>→</i><span>P: choroby, urodzenie, szczepienia</span><i>→</i><span>L: kiedy jadł i pił</span><i>→</i><span class="hot">E: co się wydarzyło</span></div></div>
+<div class="rec">
+<h3>Sprawdź się</h3>
+<details><summary>Rozwiń skrót SAMPLE.</summary><div>Signs/Symptoms, Allergies, Medications, Past medical history, Last oral intake, Events (6 elementów).</div></details>
+<details><summary>Dlaczego pytasz, o której godzinie podano lek przeciwgorączkowy?</summary><div>Bo gorączka „zbita” lekiem może maskować ciężkość choroby.</div></details>
+<details><summary>Co wchodzi w P u niemowlęcia, czego nie pytasz dorosłego?</summary><div>Okres okołoporodowy (donoszony czy wcześniak, masa urodzeniowa), szczepienia, rozwój psychoruchowy.</div></details>
+<details><summary>Po co pytasz o L (ostatni posiłek)?</summary><div>Ryzyko zachłyśnięcia przy znieczuleniu i intubacji oraz ocena odwodnienia.</div></details>
+</div></div>
+</section>
+</section><section class="chap" id="c-bls"><div class="chead"><span>Rozdział 3</span><h2>BLS u dziecka</h2><p>Podstawowe czynności resuscytacyjne u dziecka różnią się od dorosłych jednym ważnym szczegółem: zatrzymanie krążenia jest tu zwykle skutkiem niedotlenienia, więc zaczynasz od pięciu oddechów ratowniczych, a nie od uciśnięć. Ten rozdział to algorytm ćwiczony na symulacji CSM 1.</p></div>
+<div class="map">
+<a href="#bl-k1"><b>Krok 1</b>Dlaczego inaczej</a>
+<a href="#bl-k2"><b>Krok 2</b>Algorytm</a>
+<a href="#bl-k3"><b>Krok 3</b>Oddechy</a>
+<a href="#bl-k4"><b>Krok 4</b>Uciśnięcia</a>
+<a href="#bl-k5"><b>Krok 5</b>AED</a>
+<a href="#bl-k6"><b>Krok 6</b>Zadławienie</a>
+<a href="#bl-k7"><b>Krok 7</b>Kiedy kończysz</a>
+</div>
+
+<section class="step" id="bl-k1">
+<div class="shead"><div class="snum">1</div><div><h3>Dlaczego BLS u dziecka jest inny</h3><small>Niedotlenienie, 4 minuty, 10 sekund</small></div></div><div class="blok" data-k="DLACZEGO"><p class="q" data-k="DLACZEGO">Przyczyna zatrzymania krążenia (slajd)</p>
+<p>U dzieci, w przeciwieństwie do dorosłych, nagłe zatrzymanie krążenia <strong>rzadko ma przyczynę kardiologiczną</strong>. Najczęstszą przyczyną jest <strong>niedotlenienie</strong>.</p>
+<div class="why"><b>Prosto:</b> serce dziecka jest zdrowe i staje, bo przestaje dostawać tlen. Dlatego trzeba <strong>najpierw dostarczyć tlen</strong> (5 oddechów), a nie tylko uciskać klatkę.</div></div>
+<div class="blok" data-k="ILE"><p class="q" data-k="ILE">Dwie liczby, które trzeba znać (slajd)</p>
+<ul>
+<li><strong>4 minuty</strong> braku oddychania lub krążenia powodują trwałe uszkodzenie OUN</li>
+<li>decyzję o rozpoczęciu RKO podejmujesz w czasie <strong>poniżej 10 sekund</strong>.</li>
+</ul></div>
+<div class="blok" data-k="KTO"><p class="q" data-k="KTO">Kiedy rozpoznajesz zatrzymanie krążenia i oddychania (slajd)</p>
+<p>Gdy jednocześnie występują: <strong>brak reakcji</strong> na zawołanie i poruszanie, <strong>sinica lub bladość</strong>, <strong>bezdech</strong> i <strong>niewyczuwalne tętno</strong> na tętnicy szyjnej lub ramiennej.</p></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Wiek: kogo traktujesz jak niemowlę, a kogo jak dziecko</p>
+<ul>
+<li><strong>niemowlę</strong> – do końca 1. roku życia</li>
+<li><strong>dziecko</strong> – od 12. miesiąca życia do okresu pokwitania (slajd)</li>
+<li>po pokwitaniu stosujesz algorytm dla dorosłych (spoza slajdów).</li>
+</ul></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Cel działania (slajd)</p>
+<p>Po pierwsze <strong>odwrócić stan zagrożenia życia</strong>, po drugie <strong>leczyć chorobę podstawową</strong> (prawdopodobną przyczynę).</p></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 2</b><p>Wiesz, dlaczego zaczynamy od oddechów. Teraz cały algorytm po kolei.</p></div>
+</section>
+
+<section class="step" id="bl-k2">
+<div class="shead"><div class="snum">2</div><div><h3>Algorytm BLS krok po kroku</h3><small>Od bezpieczeństwa do cyklu 15:2</small></div></div><div class="blok" data-k="WSTEP"><div class="tw"><table><thead><tr><th>Krok</th><th>Co robisz</th><th>Uwagi</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>Bezpieczeństwo</strong></td><td>zadbaj o siebie, dziecko i otoczenie; usuń dziecko z miejsca zagrożenia (slajd)</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Sprawdź reakcję</strong></td><td>delikatnie pobudź, zawołaj; przy podejrzeniu urazu nie potrząsaj głową i szyją</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Wołaj o pomoc</strong></td><td>głośno; jeśli ktoś jest obok, niech dzwoni i przyniesie AED</td></tr>
+<tr><td><strong>4</strong></td><td><strong>Udrożnij drogi oddechowe</strong></td><td>niemowlę: głowa neutralnie; dziecko: lekki przeprost; wysunięcie żuchwy przy urazie</td></tr>
+<tr><td><strong>5</strong></td><td><strong>Oceń oddech</strong> (do 10 s)</td><td>patrz – słuchaj – czuj; pojedyncze westchnienia (gasping) to <em>nie</em> prawidłowy oddech</td></tr>
+<tr><td><strong>6</strong></td><td><strong>5 oddechów ratowniczych</strong></td><td>slajd; po usunięciu widocznego ciała obcego</td></tr>
+<tr><td><strong>7</strong></td><td><strong>Oceń oznaki życia</strong> (do 10 s)</td><td>ruch, kaszel, prawidłowy oddech; tętno: niemowlę – ramienna, dziecko – szyjna (slajd)</td></tr>
+<tr><td><strong>8</strong></td><td><strong>15 uciśnięć</strong> klatki piersiowej</td><td>brak oznak życia lub niepewność</td></tr>
+<tr><td><strong>9</strong></td><td><strong>2 oddechy ratownicze</strong>, potem 15 uciśnięć</td><td>cykl <strong>15:2</strong> (slajd)</td></tr>
+<tr><td><strong>10</strong></td><td><strong>Po 1 minucie RKO zadzwoń pod 112</strong> (lub 999)</td><td>slajd; jeśli jesteś sam i nie masz telefonu z głośnikiem</td></tr>
+</tbody></table></div>
+<div class="chain"><span>bezpieczeństwo</span><i>→</i><span>reakcja?</span><i>→</i><span>wołaj o pomoc</span><i>→</i><span>udrożnij</span><i>→</i><span>oddech (10 s)</span><i>→</i><span class="hot">5 oddechów</span><i>→</i><span>oznaki życia (10 s)</span><i>→</i><span class="hot">15 : 2</span><i>→</i><span>112 po 1 min</span></div>
+<div class="trap"><b>Pułapka:</b> u dziecka cykl to <strong>15:2</strong>, nie 30:2 (to u dorosłych), a RKO <strong>zaczyna się od 5 oddechów</strong>, nie od uciśnięć. Zależność od wieku wg slajdu: noworodki 3:1, niemowlęta 15:2, od 12. miesiąca do pokwitania 15:2.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 3</b><p>Rozbijamy algorytm na techniki. Najpierw oddechy, bo od nich zaczyna się RKO.</p></div>
+</section>
+
+<section class="step" id="bl-k3">
+<div class="shead"><div class="snum">3</div><div><h3>Oddechy ratownicze</h3><small>Technika dla niemowlęcia i dziecka</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Jak wykonujesz (spoza slajdów)</p>
+<ul>
+<li><strong>niemowlę</strong>: usta ratownika obejmują <strong>usta i nos</strong> dziecka</li>
+<li><strong>dziecko</strong>: usta do ust, nos zaciśnięty palcami</li>
+<li>każdy oddech trwa około <strong>1 sekundy</strong> i ma unieść klatkę piersiową</li>
+<li>wykonujesz <strong>5 oddechów początkowych</strong> (slajd), potem po 2 na cykl</li>
+<li>jeśli klatka się nie unosi: popraw ułożenie głowy, sprawdź jamę ustną, ponów próbę.</li>
+</ul>
+<div class="key"><b>Zapamiętaj:</b> <strong>5 oddechów na początek, 2 w każdym cyklu</strong>. Pierwsze pięć odtwarza utracony tlen, bo u dziecka przyczyną jest niedotlenienie.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 4</b><p>Gdy brak oznak życia, do oddechów dołączamy uciśnięcia klatki.</p></div>
+</section>
+
+<section class="step" id="bl-k4">
+<div class="shead"><div class="snum">4</div><div><h3>Uciśnięcia klatki piersiowej</h3><small>Miejsce, głębokość, tempo, technika</small></div></div><div class="blok" data-k="ILE"><p class="q" data-k="ILE">Parametry (spoza slajdów, wytyczne ERC 2021)</p>
+<div class="tw"><table><thead><tr><th>Parametr</th><th>Wartość</th></tr></thead><tbody>
+<tr><td>Miejsce</td><td><strong>dolna połowa mostka</strong></td></tr>
+<tr><td>Głębokość</td><td>co najmniej <strong>1/3</strong> wymiaru przednio-tylnego klatki: niemowlę około 4 cm, dziecko około 5 cm</td></tr>
+<tr><td>Tempo</td><td><strong>100–120</strong> uciśnięć na minutę</td></tr>
+<tr><td>Odprężenie</td><td>pełne po każdym uciśnięciu, bez opierania się na klatce</td></tr>
+<tr><td>Stosunek (slajd)</td><td><strong>15 : 2</strong> (noworodek tuż po urodzeniu 3 : 1)</td></tr>
+<tr><td>Przerwy</td><td>jak najkrótsze</td></tr>
+</tbody></table></div></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Technika zależna od wieku</p>
+<ul>
+<li><strong>niemowlę, jeden ratownik</strong>: dwa palce na dolnej połowie mostka</li>
+<li><strong>niemowlę, dwóch ratowników</strong>: <strong>dwa kciuki</strong> z objęciem klatki dłońmi</li>
+<li><strong>dziecko</strong>: nasada jednej dłoni (u większego dziecka obu dłoni), ramiona wyprostowane</li>
+<li>dziecko leży na <strong>twardym podłożu</strong>.</li>
+</ul></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 5</b><p>Jeśli pod ręką jest defibrylator, dołączamy go do akcji.</p></div>
+</section>
+
+<section class="step" id="bl-k5">
+<div class="shead"><div class="snum">5</div><div><h3>AED u dziecka</h3><small>Kiedy i jak (spoza slajdów, wytyczne ERC 2021)</small></div></div><div class="blok" data-k="JAK"><p class="q" data-k="JAK">Zasady</p>
+<ul>
+<li>użyj AED <strong>jak najszybciej</strong>, gdy tylko jest dostępny; nie przerywaj RKO do czasu jego włączenia</li>
+<li>wykonuj <strong>polecenia głosowe</strong> urządzenia</li>
+<li><strong>elektrody dziecięce</strong> (lub tłumik energii) u dzieci od 1 do 8 lat; gdy ich brak, użyj elektrod dla dorosłych</li>
+<li>u niemowląt AED jest dopuszczalny (najlepiej z tłumikiem energii)</li>
+<li>elektrody: pod prawym obojczykiem i w lewej linii pachowej; u małych dzieci gdy się stykają – jedna na przodzie, druga na plecach</li>
+<li>w trakcie analizy i wyładowania <strong>nikt nie dotyka</strong> dziecka, po wyładowaniu natychmiast wracasz do uciśnięć.</li>
+</ul>
+<div class="why"><b>Prosto:</b> wstrząs elektryczny pomaga tylko przy migotaniu komór, które u dzieci zdarza się rzadziej niż u dorosłych. Dlatego u dziecka najpierw tlen i uciśnięcia, a AED dołączasz, gdy jest dostępny.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 6</b><p>Osobny scenariusz: dziecko jest przytomne, ale się dusi.</p></div>
+</section>
+
+<section class="step" id="bl-k6">
+<div class="shead"><div class="snum">6</div><div><h3>Ciało obce w drogach oddechowych</h3><small>Najczęstsza przyczyna niedrożności u dzieci</small></div></div><div class="blok" data-k="CO"><p class="q" data-k="CO">Z slajdów</p>
+<ul>
+<li>ciało obce to <strong>najczęstsza przyczyna niedrożności dróg oddechowych</strong> u dzieci; usuń je jak najszybciej</li>
+<li><strong>niemowlęta</strong>: uderzenia w plecy i uciśnięcia mostka</li>
+<li><strong>dzieci starsze</strong>: rękoczyn Heimlicha</li>
+<li><strong>konikotomia</strong>: przezskórne wprowadzenie kaniuli przez błonę pierścieniowo-tarczową do tchawicy – metoda ostateczna.</li>
+</ul></div>
+<div class="blok" data-k="JAK"><p class="q" data-k="JAK">Algorytm (spoza slajdów, ERC 2021)</p>
+<div class="tw"><table><thead><tr><th>Sytuacja</th><th>Postępowanie</th></tr></thead><tbody>
+<tr><td>Kaszel <strong>skuteczny</strong> (płacze, kaszle głośno)</td><td>zachęcaj do kaszlu, obserwuj, nie przeszkadzaj</td></tr>
+<tr><td>Kaszel <strong>nieskuteczny</strong>, dziecko przytomne</td><td>5 uderzeń w plecy; potem niemowlę: <strong>5 uciśnięć mostka</strong>, dziecko powyżej 1 r.ż.: <strong>5 uciśnięć nadbrzusza</strong>; powtarzaj</td></tr>
+<tr><td>Dziecko <strong>traci przytomność</strong></td><td>rozpocznij BLS: udrożnij, <strong>5 oddechów</strong>, dalej 15 : 2</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Pułapka:</b> u niemowląt <strong>nie wykonuje się uciśnięć nadbrzusza</strong> (ryzyko uszkodzenia narządów), zamiast tego uciśnięcia mostka. Nie wybieraj ciała obcego palcem na ślepo.</div></div>
+<div class="trans"><span class="arr">➜</span><b>PRZEJŚCIE DO KROKU 7</b><p>Zostaje pytanie, kiedy i kto przejmuje akcję.</p></div>
+</section>
+
+<section class="step" id="bl-k7">
+<div class="shead"><div class="snum">7</div><div><h3>Kiedy kończysz i co dalej</h3><small>Etapy pomocy w stanie zagrożenia życia</small></div></div><div class="blok" data-k="KTO"><p class="q" data-k="KTO">Kiedy przerywasz RKO</p>
+<p>Kontynuujesz do <strong>przyjazdu karetki</strong> albo do pojawienia się oznak życia, a w ostateczności do wyczerpania sił (slajd).</p></div>
+<div class="blok" data-k="CO"><p class="q" data-k="CO">Pięć etapów pomocy (slajd)</p>
+<ol>
+<li><strong>pomoc przedmedyczna</strong> (resuscytacja ABC): rodzice, opiekunowie, świadkowie; usunięcie z miejsca zagrożenia, ocena, uciśnięcie krwawienia</li>
+<li><strong>pomoc medyczna niespecjalistyczna</strong>: lekarz bez możliwości pełnego leczenia, SOR</li>
+<li><strong>pomoc specjalistyczna</strong>: karetka „R”, pomoc na miejscu i transport (optymalnie do 50 km)</li>
+<li><strong>oddział szpitalny lub OIT</strong> ze stanowiskiem do kontynuacji leczenia (monitor, tlen, defibrylator, zestaw do intubacji) i stabilizacją</li>
+<li><strong>zasadnicze leczenie w OIT</strong>.</li>
+</ol>
+<div class="recap"><h3>Cały rozdział w jednym łańcuchu</h3>
+<div class="chain"><span>niedotlenienie (przyczyna)</span><i>→</i><span>reakcja? oddech?</span><i>→</i><span class="hot">5 oddechów</span><i>→</i><span>oznaki życia ≤ 10 s</span><i>→</i><span class="hot">15 uciśnięć : 2 oddechy</span><i>→</i><span>112 po 1 min, AED</span><i>→</i><span>do przyjazdu karetki</span></div></div>
+<div class="rec">
+<h3>Sprawdź się</h3>
+<details><summary>Od czego zaczynasz RKO u dziecka?</summary><div>Od 5 oddechów ratowniczych (po udrożnieniu dróg oddechowych), bo przyczyną jest najczęściej niedotlenienie.</div></details>
+<details><summary>Jaki jest stosunek uciśnięć do oddechów u niemowlęcia i dziecka?</summary><div>15 : 2 (u noworodka 3 : 1, według slajdu).</div></details>
+<details><summary>Po jakim czasie od rozpoczęcia RKO dzwonisz pod 112?</summary><div>Po 1 minucie RKO (slajd), jeśli jesteś sam.</div></details>
+<details><summary>Ile czasu masz na decyzję o rozpoczęciu RKO?</summary><div>Mniej niż 10 sekund.</div></details>
+<details><summary>Jak usuwasz ciało obce u niemowlęcia, a jak u starszego dziecka?</summary><div>Niemowlę: uderzenia w plecy i uciśnięcia mostka; starsze dziecko: rękoczyn Heimlicha (slajd).</div></details>
+</div></div>
+</section>
+</section><section class="chap" id="c-pytania"><div class="chead"><span>Rozdział 4</span><h2>Pytania sprawdzające</h2><p>Pytania w stylu wejściówki: jedno pytanie, pięć odpowiedzi, jedna poprawna. Kliknij odpowiedź, a zobaczysz wyjaśnienie. Najpierw odpowiadaj z pamięci, dopiero potem zaglądaj do rozdziałów.</p></div>
+<div class="map">
+<a href="#py-k1"><b>Zestaw 1</b>ABCDE</a>
+<a href="#py-k2"><b>Zestaw 2</b>SAMPLE</a>
+<a href="#py-k3"><b>Zestaw 3</b>BLS</a>
+</div>
+<section class="step" id="py-k1"><div class="shead"><div class="snum">1</div><div><h3>Pytania: ABCDE</h3><small>Rozdział 1</small></div></div><div class="ar"><div class="arh"><b>Ocena ABCDE</b><small>23 pytań, jednokrotny wybór</small></div><div class="arq"><p class="arp">Co oznacza skrót ABCDE w ocenie dziecka w stanie zagrożenia życia?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>Airway, Bleeding, Compression, Defibrillation, Emergency</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>Airway, Blood, Consciousness, Drugs, ECG</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>Alert, Breathing, Circulation, Diagnosis, Examination</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>Airway, Breathing, Circulation, Disability, Exposure</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>Assessment, Breathing, Consciousness, Disability, Exposure</span></button></div><div class="are" hidden><b>Poprawna: Airway, Breathing, Circulation, Disability, Exposure.</b> A – drogi oddechowe, B – oddychanie, C – krążenie, D – stan neurologiczny, E – odsłonięcie i otoczenie.</div></div><div class="arq"><p class="arp">Dlaczego w ocenie zagrożonego dziecka zaczynamy od dróg oddechowych i oddychania?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>bo zatrzymanie krążenia u dzieci ma zwykle przyczynę kardiologiczną</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>bo tak jest w algorytmie dla dorosłych</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>bo drogi oddechowe łatwiej ocenić niż tętno</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>bo tlen jest lekiem pierwszego wyboru we wstrząsie anafilaktycznym</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>bo najczęstszą przyczyną zatrzymania krążenia u dzieci jest niedotlenienie</span></button></div><div class="are" hidden><b>Poprawna: bo najczęstszą przyczyną zatrzymania krążenia u dzieci jest niedotlenienie.</b> U dzieci NZK rzadko ma przyczynę kardiologiczną; najczęściej jest to niedotlenienie (slajd).</div></div><div class="arq"><p class="arp">Po 4 minutach braku oddychania lub krążenia u dziecka dochodzi do:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>wyłącznie niewydolności nerek</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>obrzęku płuc</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>odwracalnego zatrzymania krążenia</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>trwałego uszkodzenia OUN</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>samoistnego powrotu krążenia</span></button></div><div class="are" hidden><b>Poprawna: trwałego uszkodzenia OUN.</b> Brak oddychania lub krążenia po 4 min powoduje trwałe uszkodzenia OUN (slajd).</div></div><div class="arq"><p class="arp">Dziecko płacze głośno podczas badania. Co to najlepiej mówi o ABCDE?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>ma niewydolność krążenia</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>nie wymaga dalszej oceny B i C</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>ma prawidłowe ciśnienie tętnicze</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>nie ma niedrożności, ale wymaga intubacji</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>ma drożne drogi oddechowe, oddycha i ma perfundowany mózg</span></button></div><div class="are" hidden><b>Poprawna: ma drożne drogi oddechowe, oddycha i ma perfundowany mózg.</b> Płacz lub mowa to szybki test A, B i D naraz. Dalsza ocena nadal jest potrzebna, ale A jest drożne.</div></div><div class="arq"><p class="arp">Który objaw najlepiej wskazuje na niedrożność górnych dróg oddechowych?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>wolna akcja serca</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>stridor wdechowy</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>cicha klatka piersiowa bez wysiłku oddechowego</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>rzężenia drobnobańkowe</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>świst wydechowy</span></button></div><div class="are" hidden><b>Poprawna: stridor wdechowy.</b> Stridor wdechowy to objaw niedrożności górnych dróg (np. zapalenie nagłośni, ciało obce).</div></div><div class="arq"><p class="arp">Najczęstsza przyczyna niedrożności dróg oddechowych u dzieci to:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>obrzęk naczynioruchowy</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>ciało obce</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>ropień okołomigdałkowy</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>wada wrodzona krtani</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>zapalenie nagłośni</span></button></div><div class="are" hidden><b>Poprawna: ciało obce.</b> Ciało obce w drogach oddechowych to najczęstsza przyczyna niedrożności u dzieci (slajd).</div></div><div class="arq"><p class="arp">Zapalenie nagłośni u dziecka: który zestaw cech jest typowy?</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>nagły początek, wysoka gorączka, silny ból gardła, duszność wdechowa ze stridorem</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>stopniowy początek, kaszel „szczekający”, brak gorączki</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>kaszel napadowy z jednoczesnym wymiotowaniem</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>przewlekła chrypka bez gorączki</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>wiek 8–12 lat, świsty wydechowe</span></button></div><div class="are" hidden><b>Poprawna: nagły początek, wysoka gorączka, silny ból gardła, duszność wdechowa ze stridorem.</b> Zapalenie nagłośni: &gt;90% bakteryjne (głównie Hib), do 7 r.ż., nagły początek (slajd). Różnicuj z pseudokrupem.</div></div><div class="arq"><p class="arp">Jakie postępowanie jest prawidłowe przy podejrzeniu zapalenia nagłośni?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>podać doustnie antybiotyk i odesłać do domu</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>ułożyć dziecko płasko na plecach</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>obejrzeć gardło szpatułką i pobrać wymaz</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>unikać badania gardła szpatułką i zapewnić pilną hospitalizację, w razie potrzeby intubację</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>wykonać zdjęcie klatki piersiowej przed jakąkolwiek interwencją</span></button></div><div class="are" hidden><b>Poprawna: unikać badania gardła szpatułką i zapewnić pilną hospitalizację, w razie potrzeby intubację.</b> Bezwzględnie hospitalizacja, rozważ pilną intubację i cefalosporynę III generacji parenteralnie (slajd). Badanie gardła może wywołać całkowitą niedrożność.</div></div><div class="arq"><p class="arp">Prawidłowe ułożenie głowy przy udrażnianiu dróg oddechowych u niemowlęcia to:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>podłożenie wałka pod barki i pełny przeprost</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>skręt głowy w bok o 90°</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>zgięcie głowy do klatki piersiowej</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>maksymalny przeprost</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>pozycja neutralna</span></button></div><div class="are" hidden><b>Poprawna: pozycja neutralna.</b> U niemowlęcia duża potylica i krótka szyja: przeprost zamyka drogi oddechowe, więc głowa neutralnie.</div></div><div class="arq"><p class="arp">Co jest objawem późnym niewydolności oddechowej u dziecka?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>wciąganie przestrzeni międzyżebrowych</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>poszerzanie skrzydełek nosa</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>sinica</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>tachypnoe</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>niepokój</span></button></div><div class="are" hidden><b>Poprawna: sinica.</b> Sinica pojawia się późno; wcześniej są tachypnoe i zwiększony wysiłek oddechowy.</div></div><div class="arq"><p class="arp">Bradykardia u dziecka z niewydolnością oddechową oznacza zwykle:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>skutek niedotlenienia i zagrożenie zatrzymaniem krążenia</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>poprawę wymiany gazowej</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>wstrząs hipowolemiczny w początkowej fazie</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>wskazanie do podania atropiny przed tlenem</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>prawidłową reakcję adaptacyjną</span></button></div><div class="are" hidden><b>Poprawna: skutek niedotlenienia i zagrożenie zatrzymaniem krążenia.</b> Najpierw tlen i wentylacja. Bradykardia z hipoksji zapowiada zatrzymanie krążenia.</div></div><div class="arq"><p class="arp">Prawidłowy czas powrotu włośniczkowego u dziecka wynosi:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>do 2 sekund</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>czas nie ma znaczenia diagnostycznego</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>do 1 sekundy</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>do 10 sekund</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>do 5 sekund</span></button></div><div class="are" hidden><b>Poprawna: do 2 sekund.</b> Wydłużony powyżej 2 s sugeruje upośledzoną perfuzję.</div></div><div class="arq"><p class="arp">Które stwierdzenie o ciśnieniu tętniczym w szoku u dziecka jest prawdziwe?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>niedociśnienie jest pierwszym objawem szoku</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>szok u dziecka zawsze przebiega z bradykardią</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>tachykardia świadczy o dobrej perfuzji</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>prawidłowe ciśnienie wyklucza szok</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>niedociśnienie jest objawem późnym; długo utrzymuje się wyrównanie</span></button></div><div class="are" hidden><b>Poprawna: niedociśnienie jest objawem późnym; długo utrzymuje się wyrównanie.</b> Dziecko kompensuje tachykardią i skurczem naczyń; niedociśnienie pojawia się późno.</div></div><div class="arq"><p class="arp">Wstrząs według slajdu to stan, w którym:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>ciśnienie tętnicze jest zawsze poniżej 70 mmHg</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>spada stężenie hemoglobiny poniżej normy</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>dochodzi do zatrzymania krążenia</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>występuje wyłącznie utrata krwi</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>zapotrzebowanie na tlen nie może być pokryte z powodu uogólnionego zmniejszenia przepływu krwi obwodowej</span></button></div><div class="are" hidden><b>Poprawna: zapotrzebowanie na tlen nie może być pokryte z powodu uogólnionego zmniejszenia przepływu krwi obwodowej.</b> Wstrząs: niedobór tlenowy z powodu uogólnionego zmniejszenia przepływu krwi (slajd). Objawy: spadek ciśnienia i przyspieszenie tętna.</div></div><div class="arq"><p class="arp">Który z rodzajów wstrząsu należy do dystrybucyjnych?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>urazowy</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>hipowolemiczny</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>krwotoczny</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>anafilaktyczny</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>kardiogenny</span></button></div><div class="are" hidden><b>Poprawna: anafilaktyczny.</b> Dystrybucyjne: anafilaktyczny i neurogenny (slajd).</div></div><div class="arq"><p class="arp">W skali AVPU litera P oznacza:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>reakcję na głos</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>brak reakcji</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>reakcję na ból</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>pobudzenie</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>przytomność</span></button></div><div class="are" hidden><b>Poprawna: reakcję na ból.</b> A – alert, V – voice, P – pain, U – unresponsive.</div></div><div class="arq"><p class="arp">Maksymalna liczba punktów w skali Glasgow (E + V + M) wynosi:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>12</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>16</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>18</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>15</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>14</span></button></div><div class="are" hidden><b>Poprawna: 15.</b> Oczy 4 + odpowiedź słowna 5 + odpowiedź ruchowa 6 = 15 (slajd).</div></div><div class="arq"><p class="arp">Ile punktów w skali Glasgow dostaje dziecko, które otwiera oczy tylko na ból?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>1</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>3</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>4</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>2</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>0</span></button></div><div class="are" hidden><b>Poprawna: 2.</b> Oczy: 4 spontanicznie, 3 na głos (powyżej 1 r.ż.) lub na krzyk (do 1 r.ż.), 2 na ból, 1 brak reakcji.</div></div><div class="arq"><p class="arp">Postawa odkorowania w skali Glasgow (odpowiedź ruchowa) to:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>1 punkt</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>3 punkty</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>5 punktów</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>4 punkty</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>2 punkty</span></button></div><div class="are" hidden><b>Poprawna: 3 punkty.</b> M: 6 polecenia/spontanicznie, 5 lokalizuje ból, 4 zgięcie na ból, 3 odkorowanie (zgięciowa), 2 odmóżdżenie (wyprostna), 1 brak.</div></div><div class="arq"><p class="arp">Co należy zawsze sprawdzić w literze D u dziecka z zaburzeniami świadomości?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>stężenie CRP</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>kreatyninę</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>hemoglobinę glikowaną</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>glikemię</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>stężenie witaminy D</span></button></div><div class="are" hidden><b>Poprawna: glikemię.</b> Hipoglikemia to szybko odwracalna przyczyna zaburzeń świadomości i drgawek.</div></div><div class="arq"><p class="arp">Stan drgawkowy to według slajdu napad drgawek trwający:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>tylko napad z gorączką</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>60 minut lub dłużej</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>5 minut lub dłużej</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>10 minut lub dłużej</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>30 minut lub dłużej</span></button></div><div class="are" hidden><b>Poprawna: 30 minut lub dłużej.</b> Także nawracające napady, między którymi dziecko nie odzyskuje świadomości (slajd).</div></div><div class="arq"><p class="arp">W literze E należy:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>ocenić skalę Glasgow</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>odsłonić dziecko, zbadać całe ciało i zapobiec utracie ciepła</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>wykonać gazometrię</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>ocenić drożność dróg oddechowych</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>założyć wkłucie dożylne</span></button></div><div class="are" hidden><b>Poprawna: odsłonić dziecko, zbadać całe ciało i zapobiec utracie ciepła.</b> E: odsłoń, obejrzyj (wysypka, urazy, oparzenia), zmierz temperaturę i przykryj.</div></div><div class="arq"><p class="arp">Wybroczyny i plamica nieblednące pod uciskiem u gorączkującego dziecka sugerują:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>ostre zapalenie krtani</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>sepsę meningokokową</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>odwodnienie</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>alergię pokarmową</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>zwykłą infekcję wirusową</span></button></div><div class="are" hidden><b>Poprawna: sepsę meningokokową.</b> To czerwona flaga; wymaga natychmiastowego działania.</div></div></div></section>
+<section class="step" id="py-k2"><div class="shead"><div class="snum">2</div><div><h3>Pytania: SAMPLE</h3><small>Rozdział 2</small></div></div><div class="ar"><div class="arh"><b>Wywiad SAMPLE</b><small>8 pytań, jednokrotny wybór</small></div><div class="arq"><p class="arp">Co oznacza litera S w skrócie SAMPLE?</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>Signs / Symptoms – objawy</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>Saturation – saturacja</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>Surgery – operacje</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>Safety – bezpieczeństwo</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>Shock – wstrząs</span></button></div><div class="are" hidden><b>Poprawna: Signs / Symptoms – objawy.</b> S – objawy: co dolega, od kiedy, jak szybko narasta.</div></div><div class="arq"><p class="arp">Litera L w SAMPLE oznacza:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>ostatnią wizytę lekarską</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>lokalizację bólu</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>ostatni lek</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>ostatni posiłek lub picie (last oral intake)</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>poziom świadomości</span></button></div><div class="are" hidden><b>Poprawna: ostatni posiłek lub picie (last oral intake).</b> L – last oral intake: ryzyko aspiracji i ocena odwodnienia.</div></div><div class="arq"><p class="arp">Litera E w SAMPLE dotyczy:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>badania EKG</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>zdarzeń, które doprowadziły do obecnego stanu</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>ekspozycji ciała</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>wydalania</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>wysiłku fizycznego</span></button></div><div class="are" hidden><b>Poprawna: zdarzeń, które doprowadziły do obecnego stanu.</b> E – events: uraz, zadławienie, zatrucie, oparzenie, kontakt z chorymi.</div></div><div class="arq"><p class="arp">W SAMPLE pytanie „o której godzinie podano paracetamol?” należy do litery:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>P</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>S</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>M</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>L</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>A</span></button></div><div class="are" hidden><b>Poprawna: M.</b> M – leki: nazwa, dawka i godzina, bo lek przeciwgorączkowy może maskować ciężkość choroby.</div></div><div class="arq"><p class="arp">Do litery P u niemowlęcia należą dodatkowo:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>okres okołoporodowy, szczepienia i rozwój psychoruchowy</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>wyłącznie leki stałe</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>uczulenia</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>ostatni posiłek</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>wyłącznie choroby przewlekłe</span></button></div><div class="are" hidden><b>Poprawna: okres okołoporodowy, szczepienia i rozwój psychoruchowy.</b> To elementy, o które nie pytasz dorosłego.</div></div><div class="arq"><p class="arp">Wśród objawów, które zaniepokoją rodzica (slajd), NIE ma:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>bólu brzucha po jedzeniu</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>światłowstrętu z bólem głowy</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>słabego płaczu lub jego braku mimo bolesnych zabiegów</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>uporczywych wymiotów niezależnych od karmienia</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>senności z brakiem zainteresowania otoczeniem</span></button></div><div class="are" hidden><b>Poprawna: bólu brzucha po jedzeniu.</b> Lista ze slajdu: senność, pobudliwość, słaby płacz, ból głowy lub światłowstręt, niedożywienie, uporczywe wymioty.</div></div><div class="arq"><p class="arp">Przyczyny zewnętrzne zgonów dzieci (wg slajdu) to około:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>45% (głównie nowotwory)</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>55% (urazy i wypadki, zatrucia i samobójstwa)</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>75% (głównie infekcje)</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>10% (głównie nowotwory)</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>25% (głównie wady serca)</span></button></div><div class="are" hidden><b>Poprawna: 55% (urazy i wypadki, zatrucia i samobójstwa).</b> Zewnętrzne 55%, wewnętrzne 45% (nowotwory, niewydolność oddechowa i infekcje, wady serca, wstrząs).</div></div><div class="arq"><p class="arp">Kiedy najlepiej zadać wywiad SAMPLE?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>zamiast ABCDE, gdy rodzic jest obecny</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>po ustabilizowaniu A–E lub równolegle, gdy zajmuje się nim drugi ratownik</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>tylko po przyjeździe do szpitala</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>przed jakąkolwiek oceną dziecka</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>tylko u dzieci przytomnych</span></button></div><div class="are" hidden><b>Poprawna: po ustabilizowaniu A–E lub równolegle, gdy zajmuje się nim drugi ratownik.</b> Najpierw ratujesz życie, potem zbierasz historię; wywiad pochodzi od opiekunów i świadków.</div></div></div></section>
+<section class="step" id="py-k3"><div class="shead"><div class="snum">3</div><div><h3>Pytania: BLS</h3><small>Rozdział 3</small></div></div><div class="ar"><div class="arh"><b>BLS u dziecka</b><small>17 pytań, jednokrotny wybór</small></div><div class="arq"><p class="arp">Od czego zaczyna się RKO u dziecka po stwierdzeniu braku prawidłowego oddechu?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>od 2 oddechów</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>od 5 oddechów ratowniczych</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>od defibrylacji</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>od 30 uciśnięć</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>od 15 uciśnięć</span></button></div><div class="are" hidden><b>Poprawna: od 5 oddechów ratowniczych.</b> Przyczyną jest najczęściej niedotlenienie, więc zaczynasz od 5 oddechów (slajd).</div></div><div class="arq"><p class="arp">Stosunek uciśnięć do oddechów u dziecka i niemowlęcia (wg slajdu) wynosi:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>10 : 2</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>15 : 2</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>3 : 1</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>5 : 1</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>30 : 2</span></button></div><div class="are" hidden><b>Poprawna: 15 : 2.</b> Noworodki 3:1, niemowlęta 15:2, od 12. miesiąca do pokwitania 15:2 (slajd).</div></div><div class="arq"><p class="arp">W jakim czasie powinna zapaść decyzja o rozpoczęciu RKO?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>po 2 minutach obserwacji</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>poniżej 5 sekund</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>poniżej 10 sekund</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>po przyjeździe karetki</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>poniżej 1 minuty</span></button></div><div class="are" hidden><b>Poprawna: poniżej 10 sekund.</b> Masz 10 s na poszukiwanie oznak krążenia (slajd). Nie trać czasu.</div></div><div class="arq"><p class="arp">Kiedy ratownik działający samotnie dzwoni pod numer 112 (wg slajdu)?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>przed rozpoczęciem RKO</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>po 1 minucie RKO</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>po 10 minutach RKO</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>po 5 oddechach ratowniczych</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>po pierwszym wyładowaniu AED</span></button></div><div class="are" hidden><b>Poprawna: po 1 minucie RKO.</b> Po 1 min RKO zadzwoń na 112 lub 999. Gdy są dwie osoby, jedna dzwoni od razu.</div></div><div class="arq"><p class="arp">Gdzie szukasz tętna u niemowlęcia?</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>na tętnicy ramiennej</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>na tętnicy szyjnej</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>na tętnicy skroniowej</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>na tętnicy grzbietowej stopy</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>na tętnicy promieniowej</span></button></div><div class="are" hidden><b>Poprawna: na tętnicy ramiennej.</b> Niemowlę: tętnica ramienna (krótka szyja); dziecko: szyjna lub ramienna.</div></div><div class="arq"><p class="arp">W miejscu uciśnięć u niemowlęcia i dziecka uciskasz:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>dolną połowę mostka</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>wyrostek mieczykowaty</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>środek brzucha</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>lewą stronę klatki w okolicy koniuszka serca</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>górną połowę mostka</span></button></div><div class="are" hidden><b>Poprawna: dolną połowę mostka.</b> Dolna połowa mostka, na głębokość co najmniej 1/3 wymiaru przednio-tylnego klatki.</div></div><div class="arq"><p class="arp">Głębokość uciśnięć klatki piersiowej u dziecka wynosi co najmniej:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>1 cm</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>1/4 wymiaru klatki</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>10 cm</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>1/3 wymiaru przednio-tylnego klatki (około 5 cm)</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>1/2 wymiaru klatki (około 8 cm)</span></button></div><div class="are" hidden><b>Poprawna: 1/3 wymiaru przednio-tylnego klatki (około 5 cm).</b> Niemowlę około 4 cm, dziecko około 5 cm.</div></div><div class="arq"><p class="arp">Prawidłowe tempo uciśnięć klatki piersiowej to:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>80–100 na minutę</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>60–80 na minutę</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>100–120 na minutę</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>120–140 na minutę</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>140–160 na minutę</span></button></div><div class="are" hidden><b>Poprawna: 100–120 na minutę.</b> Tempo takie jak u dorosłych: 100–120/min z pełnym odprężeniem klatki.</div></div><div class="arq"><p class="arp">Technika uciśnięć dwoma kciukami z objęciem klatki jest zalecana u:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>dorosłego</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>dziecka 8-letniego</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>noworodka tylko w sali porodowej</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>każdego pacjenta powyżej 1 r.ż.</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>niemowlęcia, gdy RKO prowadzi dwóch ratowników</span></button></div><div class="are" hidden><b>Poprawna: niemowlęcia, gdy RKO prowadzi dwóch ratowników.</b> Przy jednym ratowniku u niemowlęcia stosuje się dwa palce.</div></div><div class="arq"><p class="arp">Jak wykonuje się oddech ratowniczy u niemowlęcia?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>tylko przez usta, z zaciśniętym nosem</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>oddechy nie są wykonywane u niemowląt</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>przez nos z pochyloną głową</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>usta ratownika obejmują usta i nos dziecka</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>tylko przez nos, przy zamkniętych ustach</span></button></div><div class="are" hidden><b>Poprawna: usta ratownika obejmują usta i nos dziecka.</b> U dziecka starszego: usta do ust, nos zaciśnięty palcami.</div></div><div class="arq"><p class="arp">U dziecka przytomnego z nieskuteczną próbą kaszlu i podejrzeniem ciała obcego w drogach oddechowych, powyżej 1 r.ż., zastosujesz:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>podanie wody do picia</span></button><button type="button" class="o" data-ok="1"><b>B</b><span>uderzenia w plecy, a następnie uciśnięcia nadbrzusza (rękoczyn Heimlicha)</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>natychmiastową konikotomię</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>wyłącznie uciśnięcia mostka</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>wyślizgiwanie ciała obcego palcem na ślepo</span></button></div><div class="are" hidden><b>Poprawna: uderzenia w plecy, a następnie uciśnięcia nadbrzusza (rękoczyn Heimlicha).</b> Niemowlę: uderzenia w plecy i uciśnięcia mostka; starsze dziecko: Heimlich (slajd).</div></div><div class="arq"><p class="arp">Którego postępowania NIE wykonuje się u niemowlęcia z zadławieniem?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>RKO po utracie przytomności</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>wezwania pomocy</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>uciśnięć mostka</span></button><button type="button" class="o" data-ok="1"><b>D</b><span>uciśnięć nadbrzusza</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>uderzeń w plecy</span></button></div><div class="are" hidden><b>Poprawna: uciśnięć nadbrzusza.</b> Uciśnięcia nadbrzusza grożą uszkodzeniem narządów jamy brzusznej u niemowląt.</div></div><div class="arq"><p class="arp">Konikotomia w algorytmie zadławienia polega na:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>nacięciu przełyku</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>drenażu opłucnej</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>intubacji nosowo-gardłowej</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>założeniu rurki Guedela</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>przezskórnym wprowadzeniu kaniuli przez błonę pierścieniowo-tarczową do tchawicy</span></button></div><div class="are" hidden><b>Poprawna: przezskórnym wprowadzeniu kaniuli przez błonę pierścieniowo-tarczową do tchawicy.</b> To metoda ostateczna, gdy nie da się udrożnić dróg oddechowych (slajd).</div></div><div class="arq"><p class="arp">Elektrody AED u dziecka w wieku 1–8 lat:</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>dziecięce (lub z tłumikiem energii); gdy ich brak, użyj dorosłych</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>nie stosuje się AED poniżej 8. r.ż.</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>tylko dorosłe</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>tylko na jednej stronie klatki piersiowej</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>zawsze naklejane obie na plecach</span></button></div><div class="are" hidden><b>Poprawna: dziecięce (lub z tłumikiem energii); gdy ich brak, użyj dorosłych.</b> AED stosujemy jak najszybciej; polecenia głosowe, nikt nie dotyka dziecka w czasie analizy.</div></div><div class="arq"><p class="arp">Do kiedy kontynuujesz RKO (slajd)?</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>przez 10 minut niezależnie od okoliczności</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>przez 2 minuty</span></button><button type="button" class="o" data-ok="1"><b>C</b><span>do przyjazdu karetki lub do wyczerpania sił</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>do pierwszego oddechu ratowniczego</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>do wezwania pomocy</span></button></div><div class="are" hidden><b>Poprawna: do przyjazdu karetki lub do wyczerpania sił.</b> RKO prowadzisz do przyjazdu pomocy lub powrotu oznak życia.</div></div><div class="arq"><p class="arp">Wg slajdu nagłe zatrzymanie krążenia u dzieci ma zwykle przyczynę:</p><div class="aro"><button type="button" class="o" data-ok="0"><b>A</b><span>metaboliczną</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>jatrogenną</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>kardiologiczną</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>neurologiczną</span></button><button type="button" class="o" data-ok="1"><b>E</b><span>niedotlenienia</span></button></div><div class="are" hidden><b>Poprawna: niedotlenienia.</b> Przyczyna kardiologiczna jest rzadka u dzieci, w przeciwieństwie do dorosłych.</div></div><div class="arq"><p class="arp">Kogo wg slajdu traktujesz jak niemowlę w kontekście stosunku 15:2?</p><div class="aro"><button type="button" class="o" data-ok="1"><b>A</b><span>dziecko do końca pierwszego roku życia</span></button><button type="button" class="o" data-ok="0"><b>B</b><span>dziecko do 5. roku życia</span></button><button type="button" class="o" data-ok="0"><b>C</b><span>wyłącznie noworodka do 28. doby</span></button><button type="button" class="o" data-ok="0"><b>D</b><span>dziecko do 8. roku życia</span></button><button type="button" class="o" data-ok="0"><b>E</b><span>dziecko do pokwitania</span></button></div><div class="are" hidden><b>Poprawna: dziecko do końca pierwszego roku życia.</b> Niemowlę: pierwszy rok życia; od 12. miesiąca do pokwitania traktujesz jak dziecko (slajd).</div></div></div></section>
+</section></main>
+</div>
+</div>
+<script src="/shared/notatki.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/tresc.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=window.Stetoskop,KEY='stk:pediatria:csm1:';
+const lsget=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsset=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}try{S&&S.scheduleSave()}catch(e){}};
+/* pozycja czytania */
+const heads=[...document.querySelectorAll('#main-nowa .step,#main-nowa .chap')].filter(e=>e.id);
+let tm=null;
+function curHead(){let best=null;for(const h of heads){if(h.getBoundingClientRect().top<=120)best=h;else break}return best}
+function trackPos(){clearTimeout(tm);tm=setTimeout(()=>{const h=curHead();if(h&&scrollY>200)lsset('pozycja',{id:h.id,t:(h.querySelector('h3,h2')||h).textContent.trim().slice(0,70)});
+ const links=document.querySelectorAll('#toc a');links.forEach(a=>a.classList.toggle('on',h&&a.getAttribute('href')==='#'+h.id))},250)}
+addEventListener('scroll',trackPos,{passive:true});
+function showResume(){const p=lsget('pozycja',null);if(!p||location.hash)return;const el=document.getElementById(p.id);if(!el)return;
+ const r=$('#resume');r.innerHTML=`Czytasz: <b>${esc(p.t)}</b> · <a href="#${esc(p.id)}">wróć do miejsca, w którym skończyłeś/aś</a>`;r.classList.add('on')}
+Promise.resolve(S&&S.token?S.pull().catch(()=>0):0).then(showResume,showResume);
+const T=window.StkTresc;T&&T.initNotes&&T.initNotes(['main-nowa']);
+}
+</script>
+</body>
+</html>

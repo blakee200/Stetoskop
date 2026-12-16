@@ -90,6 +90,30 @@ window.STK_PRZEDMIOTY = [
     hist: 'stk:dermatologia:q_hist'
   },
   {
+    id: 'pediatria',
+    nazwa: 'Pediatria',
+    sciezka: '/pediatria/',
+    opis: 'Propedeutyka pediatrii: symulacje CSM, badanie dziecka i stany zagrożenia życia. Teraz: CSM 1 – BLS, ABCDE i SAMPLE.',
+    ikona: '<circle cx="16" cy="9" r="4.5"/><path d="M8 27v-5a8 8 0 0 1 16 0v5"/><path d="M13 9.5h.01M19 9.5h.01"/><path d="M14 12.2c1.2.9 2.8.9 4 0"/>',
+    kolokwia: [
+      {
+        nr: 1,
+        nazwa: 'CSM 1 – BLS u dziecka',
+        zakres: ['Ocena ABCDE dziecka (AVPU, skala Glasgow, normy wg wieku)', 'Wywiad SAMPLE', 'BLS u dziecka: 5 oddechów, 15:2, uciśnięcia, AED, zadławienie', 'Pytania sprawdzające na wejściówkę (48) i fiszki Anki (82)'],
+        sciezka: '/pediatria/csm-1/',
+        linki: [
+          ['Notatka – 4 rozdziały', ''],
+          ['ABCDE', '#c-abcde'],
+          ['SAMPLE', '#c-sample'],
+          ['BLS', '#c-bls'],
+          ['Pytania – 48', '#c-pytania'],
+          ['Fiszki do Anki – 82 (.txt)', 'fiszki-anki.txt']
+        ]
+      },
+      { nr: 2, nazwa: 'CSM 2 – wstrząs anafilaktyczny i hipowolemiczny', zakres: ['Wstrząs anafilaktyczny – zasady postępowania', 'Wstrząs hipowolemiczny – zasady postępowania'] }
+    ]
+  },
+  {
     id: 'choroby-wewnetrzne',
     nazwa: 'Choroby wewnętrzne',
     sciezka: '/choroby-wewnetrzne/',

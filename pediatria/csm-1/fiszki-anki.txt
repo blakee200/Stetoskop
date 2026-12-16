@@ -1,0 +1,86 @@
+#separator:tab
+#html:true
+#deck column:3
+#tags column:4
+Rozwiń skrót ABCDE w ocenie dziecka w stanie zagrożenia życia (5 liter).	Airway (drogi oddechowe), Breathing (oddychanie), Circulation (krążenie), Disability (stan neurologiczny), Exposure (odsłonięcie, otoczenie).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co to jest stan zagrożenia życia (3 układy)?	Czasowa niewydolność lub ustanie czynności podstawowych układów: oddechowego, krążenia i nerwowego.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co jest najczęstszą przyczyną nagłego zatrzymania krążenia u dzieci?	Niedotlenienie (przyczyna kardiologiczna jest rzadka).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Po jakim czasie braku oddychania lub krążenia dochodzi do trwałego uszkodzenia OUN?	Po 4 minutach.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co robisz po każdej interwencji w ABCDE?	Oceniasz ponownie, zaczynając od A.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaki jest szybki test A, B i D naraz u dziecka?	Dziecko płacze lub mówi: ma drożne drogi oddechowe, oddycha i ma perfundowany mózg.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 6 objawów, które zaniepokoją rodzica (slajd).	Senność z brakiem zainteresowania otoczeniem; pobudliwość z niemożnością uspokojenia; słaby płacz lub jego brak; ból głowy lub światłowstręt; niedożywienie i brak apetytu; uporczywe wymioty niezależne od karmienia.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 6 objawów klinicznych stanu zagrożenia życia (slajd).	Drgawki; gorączka lub hipotermia; zimna i marmurkowata skóra; zaburzenia oddychania, duszność; sinica; poważne niedociśnienie (oraz stan po urazie).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak oceniasz drożność dróg oddechowych (3 czynności)?	Patrz (ruchy klatki), słuchaj (szmer oddechowy), czuj (ruch powietrza na policzku) – do 10 s.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Najczęstsza przyczyna niedrożności dróg oddechowych u dzieci?	Ciało obce.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 5 przyczyn zaburzeń oddychania z wykładu.	Utrata przytomności; ciało obce lub zachłyśnięcie; stan zapalny nagłośni, krtani, płuc; wady wrodzone układu oddechowego; uraz.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaki jest najczęstszy sprawca zapalenia nagłośni i do jakiego wieku zwykle występuje?	Haemophilus influenzae typ B (&gt;90% etiologii bakteryjnej); głównie do 7 r.ż.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 3 objawy zapalenia nagłośni (slajd).	Nagły początek z wysoką gorączką; silny ból gardła uniemożliwiający połykanie; duszność wdechowa ze stridorem.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Z czym różnicujesz zapalenie nagłośni?	Z podgłośniowym zapaleniem krtani (pseudokrupem).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak leczysz zapalenie nagłośni (3 elementy)?	Hospitalizacja (rozważ OIT dla dzieci); rozważ pilną intubację; parenteralna cefalosporyna III generacji (pierwsza dawka najlepiej w izbie przyjęć).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Czego nie robisz przy podejrzeniu zapalenia nagłośni?	Nie badasz gardła szpatułką i nie układasz dziecka na siłę na plecach (może dojść do całkowitej niedrożności).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak ułożysz głowę niemowlęcia przy udrażnianiu dróg oddechowych?	W pozycji neutralnej (duża potylica; przeprost zamyka drogi oddechowe).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak udrażniasz drogi oddechowe przy podejrzeniu urazu kręgosłupa szyjnego?	Wysunięciem żuchwy, bez ruchu głową.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 4 cechy zwiększonego wysiłku oddechowego u dziecka.	Wciąganie przestrzeni międzyżebrowych, podżebrowych lub dołu nadmostkowego; poszerzanie skrzydełek nosa; stękanie wydechowe; kiwanie głową (użycie dodatkowych mięśni).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Czy sinica jest objawem wczesnym czy późnym niewydolności oddechowej?	Późnym.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaki jest cel saturacji u dziecka w stanie zagrożenia?	Co najmniej 94% (tlen w wysokim przepływie, maska z rezerwuarem, około 15 l/min).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co oznacza bradykardia u dziecka z niewydolnością oddechową?	Zwykle skutek niedotlenienia i zagrożenie zatrzymaniem krążenia; pierwszym leczeniem jest tlen i wentylacja.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Gdzie badasz tętno u niemowlęcia, a gdzie u dziecka?	Niemowlę: tętnica ramienna; dziecko: tętnica szyjna lub ramienna (także udowa).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaki jest prawidłowy czas powrotu włośniczkowego i jak go mierzysz?	Do 2 s; ucisk 5 s na mostku lub opuszce palca na wysokości serca.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Czy niedociśnienie jest wczesnym czy późnym objawem szoku u dziecka?	Późnym; dziecko długo kompensuje tachykardią i skurczem naczyń.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co to jest wstrząs (definicja ze slajdu)?	Stan zagrożenia życia, w którym zapotrzebowanie na tlen nie może być pokryte z powodu uogólnionego zmniejszonego przepływu krwi obwodowej.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 2 objawy wstrząsu ze slajdu.	Obniżenie ciśnienia tętniczego i przyspieszenie tętna.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 5 rodzajów wstrząsu ze slajdu.	Hipowolemiczny (krwotoczny), kardiogenny, urazowy, septyczny, dystrybucyjny (w tym anafilaktyczny i neurogenny).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaką objętość płynu podajesz w bolusie we wstrząsie hipowolemicznym u dziecka?	10 ml/kg izotonicznego krystaloidu, potem ponowna ocena.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Wymień 4 stopnie skali AVPU.	Alert (przytomny), Voice (reakcja na głos), Pain (reakcja na ból), Unresponsive (brak reakcji).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Z jakich 3 elementów składa się skala Glasgow i ile punktów maksymalnie ma każdy?	Oczy (4), odpowiedź słowna (5), odpowiedź ruchowa (6); razem 15.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaka odpowiedź ruchowa daje 6 punktów w skali Glasgow?	Do 1 r.ż.: porusza się spontanicznie i adekwatnie; powyżej 1 r.ż.: wypełnia polecenia.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak punktuje się odkorowanie i odmóżdżenie w skali Glasgow?	Odkorowanie (zgięciowa) 3 pkt; odmóżdżenie (wyprostna) 2 pkt.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co sprawdzasz zawsze w literze D, żeby wykluczyć szybko odwracalną przyczynę?	Glikemię (oraz źrenice).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co to jest stan drgawkowy (slajd)?	Napad drgawek trwający 30 min lub dłużej albo nawracające napady, między którymi dziecko nie odzyskuje świadomości.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jakie leki objawowe w stanie drgawkowym podano na slajdzie (dawki)?	Diazepam 0,1–0,4 mg/kg i.v.; klonazepam 0,03–0,15 mg/kg.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co zawsze wykluczasz przy pierwszym stanie drgawkowym z gorączką?	Zapalenie opon mózgowo-rdzeniowych.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co robisz w literze E (3 czynności)?	Odsłaniasz i badasz całe ciało; mierzysz temperaturę; przykrywasz dziecko, żeby nie traciło ciepła.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Co sugerują wybroczyny lub plamica nieblednące pod uciskiem u gorączkującego dziecka?	Sepsę meningokokową (czerwona flaga).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Podaj normy częstości oddechów dla niemowlęcia (poniżej 1 r.ż.) i dla dziecka powyżej 12 lat.	Niemowlę 30–40/min; powyżej 12 lat 15–20/min.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Podaj normę tętna dla niemowlęcia (poniżej 1 r.ż.) i dla dziecka powyżej 12 lat.	Niemowlę 110–160/min; powyżej 12 lat 60–100/min.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jaka jest dolna granica skurczowego ciśnienia (hipotensja) u dziecka 1–10 lat?	70 + 2 × wiek w latach mmHg (poniżej 1 r.ż.: 70 mmHg).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Jak orientacyjnie oszacujesz masę ciała dziecka 1–10 lat?	2 × (wiek w latach + 4) kg.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::ABCDE
+Rozwiń skrót SAMPLE (6 liter).	Signs/Symptoms, Allergies, Medications, Past medical history, Last oral intake, Events.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Czym różni się SAMPLE od ABCDE?	ABCDE to badanie (jak jest), SAMPLE to wywiad (co się stało); najpierw ratujesz życie, potem zbierasz wywiad.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Od kogo zbierasz wywiad SAMPLE u niemowlęcia lub dziecka nieprzytomnego?	Od rodziców, opiekunów i świadków zdarzenia.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+O co pytasz w literze S (4 grupy)?	Kiedy się zaczęło i jak szybko narasta; gorączka, wymioty, biegunka, kaszel, duszność, ból, drgawki; zmiana zachowania; apetyt i mokre pieluchy.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+O jakie uczulenia pytasz w literze A (4 grupy)?	Leki, pokarmy, użądlenia owadów, lateks (oraz jaka była reakcja).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Co wywołuje zwykle anafilaksję (3 czynniki ze slajdu)?	Pokarm, lek, użądlenie pszczoły lub osy.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+O co pytasz w literze M (3 grupy)?	Leki stałe i suplementy; leki podane w tej chorobie (nazwa, dawka, godzina); czy dziecko mogło połknąć leki domowe.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Dlaczego pytasz o godzinę podania leku przeciwgorączkowego?	Bo może maskować ciężkość choroby (gorączka „zbita”, dziecko wygląda lepiej niż jest).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Co obejmuje litera P u niemowlęcia (4 elementy)?	Choroby przewlekłe i hospitalizacje; okres okołoporodowy (donoszony czy wcześniak, masa urodzeniowa); szczepienia; rozwój psychoruchowy.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Po co pytasz o L – ostatni posiłek lub picie (2 powody)?	Ryzyko zachłyśnięcia wymiotami przy znieczuleniu i intubacji oraz ocena odwodnienia (mokre pieluchy).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+O co pytasz w literze E (5 grup)?	Uraz (mechanizm); zadławienie; zatrucie (co, ile, kiedy); oparzenie lub użądlenie; kontakt z chorymi lub podróż (oraz czy ktoś udzielał pomocy).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Jaki odsetek zgonów dzieci ma przyczyny zewnętrzne i jakie są główne (slajd)?	55%: urazy i wypadki, zatrucia i samobójstwa. Przyczyny wewnętrzne to 45%.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::SAMPLE
+Dlaczego RKO u dziecka zaczyna się od 5 oddechów, a nie od uciśnięć?	Bo najczęstszą przyczyną zatrzymania krążenia u dziecka jest niedotlenienie, więc najpierw dostarczasz tlen.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+W jakim czasie podejmujesz decyzję o rozpoczęciu RKO?	Poniżej 10 sekund.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Wymień 4 cechy, które łącznie oznaczają zatrzymanie krążenia i oddychania (slajd).	Brak reakcji na zawołanie i poruszanie; sinica lub bladość; bezdech; niewyczuwalne tętno (t. szyjna, ramienna).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Kogo traktujesz jak niemowlę, a kogo jak dziecko w BLS?	Niemowlę: pierwszy rok życia; dziecko: od 12. miesiąca do pokwitania.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Wymień 10 kroków algorytmu BLS u dziecka w kolejności.	1 bezpieczeństwo; 2 reakcja; 3 wołaj o pomoc; 4 udrożnij drogi; 5 oceń oddech (do 10 s); 6 5 oddechów; 7 oznaki życia (do 10 s); 8 15 uciśnięć; 9 2 oddechy, cykl 15:2; 10 po 1 min zadzwoń 112.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Ile oddechów ratowniczych wykonujesz na początku RKO u dziecka?	5.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jaki jest stosunek uciśnięć do oddechów u niemowlęcia i dziecka?	15 : 2.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jaki jest stosunek uciśnięć do oddechów u noworodka (slajd)?	3 : 1.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Kiedy ratownik działający sam dzwoni pod 112 (999)?	Po 1 minucie RKO.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jak długo trwa ocena oddechu i oznak życia?	Do 10 sekund.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jak wykonujesz oddech ratowniczy u niemowlęcia, a jak u dziecka?	Niemowlę: usta ratownika obejmują usta i nos; dziecko: usta do ust z zaciśniętym nosem. Każdy oddech około 1 s, klatka ma się unieść.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+W którym miejscu uciskasz klatkę piersiową u dziecka?	Dolna połowa mostka.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jaka jest głębokość uciśnięć u niemowlęcia i dziecka?	Co najmniej 1/3 wymiaru przednio-tylnego klatki: niemowlę około 4 cm, dziecko około 5 cm.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jakie jest tempo uciśnięć klatki piersiowej?	100–120 na minutę, z pełnym odprężeniem klatki.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jaką techniką uciskasz klatkę niemowlęcia (jeden i dwóch ratowników)?	Jeden ratownik: dwa palce; dwóch ratowników: dwa kciuki z objęciem klatki.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jak uciskasz klatkę dziecka?	Nasadą jednej dłoni (u większego dziecka obu dłoni), na twardym podłożu.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jakich elektrod AED używasz u dziecka 1–8 lat?	Dziecięcych (lub z tłumikiem energii); gdy ich brak, dorosłych.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Czy w trakcie analizy i wyładowania AED można dotykać dziecka?	Nie; po wyładowaniu natychmiast wracasz do uciśnięć.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jaka jest najczęstsza przyczyna niedrożności dróg oddechowych u dziecka?	Ciało obce.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jak usuwasz ciało obce u niemowlęcia (2 techniki)?	Uderzenia w plecy i uciśnięcia mostka.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jak usuwasz ciało obce u dziecka starszego?	Uderzenia w plecy i rękoczyn Heimlicha (uciśnięcia nadbrzusza).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Czego nie wykonuje się u niemowlęcia z zadławieniem?	Uciśnięć nadbrzusza (ryzyko uszkodzenia narządów) oraz wybierania ciała obcego palcem na ślepo.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Co to jest konikotomia?	Przezskórne wprowadzenie kaniuli przez błonę pierścieniowo-tarczową do światła tchawicy; metoda ostateczna.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Co robisz, gdy dziecko z zadławieniem traci przytomność?	Rozpoczynasz BLS: udrożnienie, 5 oddechów, dalej 15 : 2.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Do kiedy prowadzisz RKO?	Do przyjazdu karetki, powrotu oznak życia lub wyczerpania sił.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Wymień 5 etapów pomocy w stanie zagrożenia życia (slajd).	Przedmedyczna (świadkowie); medyczna niespecjalistyczna (lekarz, SOR); specjalistyczna (karetka R, transport do około 50 km); oddział szpitalny lub OIT ze stabilizacją; zasadnicze leczenie w OIT.	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
+Jakie są dwa cele działania w stanie zagrożenia życia (slajd)?	Odwrócić stan zagrożenia życia i leczyć chorobę podstawową (przyczynę).	III Rok::Claude::Stetoskop::Pediatria::CSM1	Pediatria::CSM1::BLS
