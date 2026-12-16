@@ -129,7 +129,7 @@ main figure img{cursor:zoom-in}
 <nav class="bar" id="bar"><div class="in">
 <a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a>
 <button type="button" class="tocb" id="tocb" aria-expanded="false" aria-label="Spis treści"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="tocl">Spis</span></button>
-<div class="mode" role="group" aria-label="Tryb"><button type="button" data-m="full" class="on">Pełne</button><button type="button" data-m="nowa" title="Nowa wersja – pełne">Nowa</button><button type="button" data-m="lite" title="Najważniejsze 20% treści">80/20</button><button type="button" data-m="mapa" title="Mapa guzów wg narządów">Mapa</button><button type="button" data-m="quiz" title="Quiz z puli pytań">Quiz</button></div>
+<div class="mode" role="group" aria-label="Tryb"><button type="button" data-m="full" class="on">Pełne</button><button type="button" data-m="nowa" title="Nowa wersja – pełne">Nowa</button><button type="button" data-m="lite" title="Najważniejsze 20% treści">80/20</button><button type="button" data-m="mapa" title="Mapa guzów wg narządów">Mapa</button><button type="button" data-m="quiz" title="Quiz z puli pytań">Quiz</button><a class="mlink" href="prezentacje/" title="Notatka wyłącznie ze slajdów, z pytaniami kontrolnymi">Prezentacje</a></div>
 <form class="srch" id="sf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Szukaj w notatkach" aria-label="Szukaj w notatkach"><div class="nav"><span id="cnt"></span><button type="button" id="pv" aria-label="Poprzednie">↑</button><button type="submit" aria-label="Następne">↓</button></div></form>
 <button type="button" class="ib sbtn" id="sbtn" aria-label="Szukaj" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 <button type="button" class="thm" data-motyw-btn></button>
@@ -195,6 +195,7 @@ mark.cur{background:var(--eo);color:#fff}
 .mode{display:flex;flex:none;border-radius:11px;padding:3px;background:var(--side);gap:2px}
 .mode button{font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
 .mode button:hover{color:var(--ink)}
+.mode .mlink{display:inline-flex;align-items:center;font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;min-height:34px;padding:0 13px;border-radius:8px;color:var(--ink);text-decoration:none;white-space:nowrap}.mode .mlink:hover{color:var(--he)}
 #v-quiz iframe{display:block;width:100%;height:calc(100dvh - var(--barh,60px));border:0}
 body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -247,7 +248,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
 @media(max-width:520px){.prow{grid-template-columns:minmax(0,1fr)}.mfac li{grid-template-columns:minmax(0,1fr)}.mfac i{display:none}}
 .mode button.on{background:var(--bg);color:var(--he);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}
 .mode button{white-space:nowrap}
-@media(max-width:700px){.mode{flex:1 1 100%}.mode button{padding:0 6px;flex:1 1 0}}
+@media(max-width:700px){.mode{flex:1 1 100%}.mode button,.mode .mlink{padding:0 6px;flex:1 1 0;justify-content:center;font-size:13px}}
 [hidden]{display:none!important}
 .fq{display:inline-block;font:600 13px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;color:#fff;background:var(--eo);border-radius:999px;padding:1px 9px;vertical-align:middle}
 .basics{border-left:4px solid var(--he);background:var(--side);border-radius:0 10px 10px 0;padding:10px 14px 6px;margin:10px 0 16px}
