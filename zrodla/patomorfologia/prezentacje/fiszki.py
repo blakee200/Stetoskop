@@ -2,7 +2,7 @@
 """Fiszki Anki z „Notatki z prezentacji” (wyłącznie dane ze slajdów, jedna informacja na kartę, pytania w stylu active recall).
 Wynik: /mnt/project-files/fiszki/patomorfologia-k2-prezentacje-anki.txt  (import: Plik → Importuj; talia i tagi czytane z kolumn)."""
 import html, os, sys
-D = 'III Rok::Claude::Patomorfologia::Kolokwium 2::'
+DECK = 'III Rok::Claude::Stetoskop::Patomorfologia::Kolos 2::Prezentacje'   # jedna talia; temat jest w tagu
 KARTY = {
 '1. Trzon macicy': [
  ("Który nowotwór złośliwy trzonu macicy jest najczęstszy?", "Carcinoma endometrii."),
@@ -314,7 +314,7 @@ def build(out):
     for temat, karty in KARTY.items():
         tag = 'Patomorfologia::K2::' + temat.split('. ', 1)[1].replace(' ', '_')
         for q, a in karty:
-            lines.append('\t'.join([html.escape(q), html.escape(a), D + temat, tag]))
+            lines.append('\t'.join([html.escape(q), html.escape(a), DECK, tag]))
             n += 1
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
