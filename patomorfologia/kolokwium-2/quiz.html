@@ -150,6 +150,8 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .bi{border-top:1px solid var(--line);padding:16px 0}
 .bi h3{font-size:17px;font-family:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;letter-spacing:0;font-weight:600;margin-bottom:8px}
 .bi ul{margin:0;padding-left:20px}.bi li.c{color:var(--ok);font-weight:600}
+.bi li{margin-bottom:6px}.bi .bw{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.op.ok .why,.op.miss .why,.op.bad .why{color:var(--ink)}
 .bi p{margin:8px 0 0;font-size:14px;color:var(--mut)}
 mark{background:var(--el);color:inherit;border-radius:3px}
 </style>
@@ -238,7 +240,7 @@ function render0(){
     let cls=isP?'sel':'',why='';
     if(done){cls=isC&&isP?'ok':isC?'miss':isP?'bad':'';
       if(isC&&!isP)why='<b>Poprawna – pominięta.</b> ';else if(isP&&!isC)why='<b>Błędna.</b> ';
-      if(q.on[oi])why+=`Notatka: ${esc(q.on[oi])}`;}
+      const W=wOk(q);if(W)why+=esc(W[oi]);else if(q.on[oi])why+=`Notatka: ${esc(q.on[oi])}`;}
     return `<li><label class="op ${cls}"><input type="checkbox" data-o="${oi}" ${isP?'checked':''} ${done?'disabled':''}><span>${esc(q.o[oi])}</span><span class="k">${k+1}</span>${why?`<span class="why">${why}</span>`:''}</label></li>`}).join('');
   let res='';
   if(done){const ok=a.score===1,part=!ok&&a.score>0;
@@ -249,6 +251,7 @@ function render0(){
   startTimer(done);
   $('#sc2').textContent=`Pytanie ${Math.min(pos+1,deck.length)} z ${deck.length}`;
 }
+function wOk(q){return q.w&&q.w.length===q.o.length&&(!q._orig||q._orig.o.join('\u0001')===q.o.join('\u0001'))?q.w:null}
 function xb(q,open){return (q.x||[]).map(k=>D.blocks[k]).filter(Boolean).map((b,i)=>`<details class="xb" ${open&&i===0?'open':''}><summary>Szerzej: ${b.t}</summary><div class="xbody">${b.h}</div></details>`).join('')}
 function check(){
   const d=deck[pos],q=D.qs[d.id],pick=($('#qc')._pick||[]).slice();
@@ -313,7 +316,7 @@ function browse(){
   const k=bq.toLowerCase();
   const list=D.qs.filter(q=>sel.has(q.s)&&(!k||(q.q+' '+q.o.join(' ')+' '+q.e).toLowerCase().includes(k)));
   $('#bcount').textContent=`${list.length} pytań`;
-  $('#blist').innerHTML=list.slice(0,bn).map(q=>`<div class="bi"><h3>${hi(q.q)}</h3><p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}${ADMIN?`<button class="btn" data-ed="${q.id}" style="margin-top:8px">✎ Edytuj</button>`:''}</div>`).join('');
+  $('#blist').innerHTML=list.slice(0,bn).map(q=>`<div class="bi"><h3>${hi(q.q)}</h3><p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}${wOk(q)?`<span class="bw">${hi(q.w[i])}</span>`:''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}${ADMIN?`<button class="btn" data-ed="${q.id}" style="margin-top:8px">✎ Edytuj</button>`:''}</div>`).join('');
   $('#more').hidden=list.length<=bn;
 }
 $('#q').addEventListener('input',e=>{bq=e.target.value.trim();bn=30;browse()});
