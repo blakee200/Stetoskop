@@ -92,7 +92,11 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .op{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
 .op:hover{border-color:var(--h)}
-.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--h)}
+.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--h);appearance:none;-webkit-appearance:none;border:2px solid var(--mut);border-radius:6px;background:var(--card);display:grid;place-content:center;cursor:pointer}
+.op input::before{content:"";width:11px;height:6px;border-left:3px solid var(--hon);border-bottom:3px solid var(--hon);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.op input:checked{background:var(--h);border-color:var(--h)}
+.op input:checked::before{opacity:1}
+.op input:disabled{cursor:default}
 .op .k{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
 .op.sel{border-color:var(--h);background:var(--hl)}
 .op.ok{border-color:var(--ok);background:var(--okl)}
