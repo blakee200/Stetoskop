@@ -27,7 +27,7 @@ window.STK_PRZEDMIOTY = [
         linki: [
           ['Nowa wersja notatek', '#nw-start'],
           ['Notatka z prezentacji', 'prezentacje/'],
-          ['Fiszki ze szkiełek – 11', 'szkielka.html'],
+          ['Szkiełka – fiszki w quizie (11)', '#szkielka'],
           ['Pełne', '#spis'],
           ['80/20', '#lite-start'],
           ['Mapa', '#mapa-start'],

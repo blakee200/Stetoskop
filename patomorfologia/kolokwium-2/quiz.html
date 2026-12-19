@@ -56,13 +56,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 .homeq{display:inline-block;margin-bottom:6px;color:var(--h);font-weight:700;text-decoration:none;padding:6px 0;min-height:32px}
 .homeq:hover{text-decoration:underline}
 .framed .homeq{display:none}
+body.szk .chips,body.szk .opts,body.szk #side,body.szk #quiz{display:none!important}
+body.szk main .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
 </style>
 <script>if(window.top!==window)document.documentElement.classList.add("framed");</script>
 <header class="top band">
  <div class="wrap">
   <div class="hrow">
    <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Patomorfologia – pula pytań</h1><p id="sub">Ładowanie pytań…</p></div>
-   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button></div>
+   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button><button id="tSzk" aria-pressed="false" title="Fiszki ze szkiełek mikroskopowych">Szkiełka</button></div>
   </div>
   <div class="chips" id="chips" aria-label="Działy"></div>
   <div class="opts">
@@ -132,6 +134,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
  <section id="quiz">
   <div class="card" id="qc"><p>Ładowanie…</p></div>
  </section>
+ <section id="szk" hidden><iframe id="szkf" title="Szkiełka mikroskopowe – fiszki" data-src="szkielka.html?embed=1" style="display:block;width:100%;height:70vh;border:0"></iframe></section>
  <section id="browse" hidden>
   <div class="card"><label for="q" class="hint" style="display:block;margin-bottom:8px">Szukaj w pytaniach, odpowiedziach i wyjaśnieniach (wybrane działy)</label>
   <input id="q" type="search" placeholder="np. Call-Exner, HER2, Gleason" style="width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)">
@@ -313,8 +316,18 @@ $('#none').onclick=()=>{sel.clear();chips();newSession();if(!$('#browse').hidden
 $('#tmr').addEventListener('change',()=>{store.set('opt',{...store.get('opt',{}),tmr:$('#tmr').value});render0()});
 $('#start').onclick=newSession;
 
-function mode(b){$('#quiz').hidden=b;$('#browse').hidden=!b;$('#side').hidden=b;$('#tQuiz').setAttribute('aria-pressed',!b);$('#tBrowse').setAttribute('aria-pressed',b);if(b){bn=30;browse()}}
-$('#tQuiz').onclick=()=>mode(false);$('#tBrowse').onclick=()=>mode(true);
+function mode(m){
+  if(m===true)m='browse';if(m===false)m='quiz';
+  const br=m==='browse',sz=m==='szk';
+  $('#quiz').hidden=m!=='quiz';$('#browse').hidden=!br;$('#szk').hidden=!sz;$('#side').hidden=m!=='quiz';
+  document.body.classList.toggle('szk',sz);
+  $('#tQuiz').setAttribute('aria-pressed',m==='quiz');$('#tBrowse').setAttribute('aria-pressed',br);$('#tSzk').setAttribute('aria-pressed',sz);
+  if(br){bn=30;browse()}
+  if(sz){const f=$('#szkf');if(!f.getAttribute('src'))f.src=f.dataset.src}
+  try{history.replaceState(null,'',m==='szk'?'#szkielka':location.pathname+location.search)}catch(e){}
+}
+$('#tQuiz').onclick=()=>mode('quiz');$('#tBrowse').onclick=()=>mode('browse');$('#tSzk').onclick=()=>mode('szk');
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='szk-h'){const f=$('#szkf');if(f)f.style.height=Math.max(300,e.data.h)+'px'}});
 function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
 function browse(){
   const k=bq.toLowerCase();
@@ -336,6 +349,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · wielokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
+  if(location.hash==='#szkielka')mode('szk');
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});
 }
 </script>
