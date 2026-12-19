@@ -60,6 +60,27 @@ thead th{background:var(--he-bg);color:var(--he);font-weight:600}
 .mq button.o:disabled{cursor:default;opacity:1}
 .mq .go{margin-top:6px;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--he);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}
 .mq a{font-weight:700}
+/* schematy do active recall */
+.schp{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.schg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sb{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink);font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.sb:hover{border-color:var(--he)}
+.sch{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;background:var(--side)}
+.schh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.schh b{font:600 17px "Source Serif 4",Georgia,serif;color:var(--he)}
+.schh span{display:flex;gap:6px}.schh .sb{min-height:36px;padding:0 10px;font-size:13px}
+.chn{display:flex;flex-direction:column;align-items:stretch}
+.par{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nd{flex:1 1 150px;max-width:100%;padding:9px 12px;border:1.5px solid var(--he);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.chn>.par:first-child .nd{background:var(--he-bg);font-weight:700}
+.ca{text-align:center;color:var(--eo);font-size:22px;line-height:1.1;padding:2px 0;font-weight:700}
+.hd{cursor:pointer}
+.nd.hd:hover{border-color:var(--eo)}
+.hd.cv{color:transparent!important;-webkit-text-fill-color:transparent;user-select:none;background:repeating-linear-gradient(135deg,var(--he-bg),var(--he-bg) 8px,var(--bg) 8px,var(--bg) 16px);border-style:dashed;position:relative}
+.nd.hd.cv::after,td.hd.cv::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--he);-webkit-text-fill-color:var(--he);font-weight:700;font-size:18px}
+td.hd{position:relative}
+.stbl th[scope=row]{background:var(--he-bg);color:var(--he);font-weight:700;min-width:84px}
+td.hd.cv{min-height:36px}
 @media(max-width:900px){.wrap{display:block}.side{display:none}.side.open{display:block;position:static;max-height:none;background:var(--side);border-radius:12px;padding:10px;margin:10px 0}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}#main-nowa{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -97,6 +118,13 @@ addEventListener('scroll',trackPos,{passive:true});
 function showResume(){const p=lsget('pozycja',null);if(!p||location.hash)return;const el=document.getElementById(p.id);if(!el)return;
  const r=$('#resume');r.innerHTML=`Czytasz: <b>${esc(p.t)}</b> · <a href="#${esc(p.id)}">wróć do miejsca, w którym skończyłeś/aś</a>`;r.classList.add('on')}
 showResume();
+/* active recall: zasłanianie schematów */
+{const sw=(e,on)=>{e.classList.toggle('cv',on);e.setAttribute('aria-pressed',on?'true':'false')};
+ const cells=r=>[...r.querySelectorAll('.hd')];
+ document.addEventListener('click',e=>{const h=e.target.closest('.hd');if(h){sw(h,!h.classList.contains('cv'));return}
+  const b=e.target.closest('.sb');if(!b)return;const a=b.dataset.a,on=a==='cover'||a==='coverall';
+  const root=a.endsWith('all')?b.closest('.step'):b.closest('.sch');cells(root).forEach(x=>sw(x,on))});
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('hd')){e.preventDefault();e.target.click()}})}
 const T=window.StkTresc;T&&T.initNotes&&T.initNotes(['main-nowa']);
 }
 </script>
