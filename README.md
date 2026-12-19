@@ -28,6 +28,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
    kolokwium-1/pula.html     pula 65 pytań z kolokwiów (z Dysku); quizu w formacie data.json jeszcze nie ma
 /choroby-wewnetrzne/         przedmiot: poradnik badania fizykalnego (GENEROWANY z zrodla/choroby-wewnetrzne/)
 /patomorfologia/kolokwium-2/prezentacje/   „Notatka z prezentacji” (GENEROWANA z zrodla/patomorfologia/prezentacje/: python3 build.py; treść wyłącznie ze slajdów eu_06–eu_10, rozdzialy/*.html; pytania kontrolne (10–15 na temat, jednokrotny wybór) w pytania.py)
+/patomorfologia/kolokwium-2/szkielka.html + szkielka.json + img/szk-*.jpg   fiszki ze szkiełek (14 typowych preparatów ze slajdów eu_06–eu_10: co widać / po czym rozpoznajemy / co różnicuje; powtórki jak w dermatologii, klucz stk:patomorfologia:szkielka). Źródło: zrodla/patomorfologia/szkielka/dane.py, `python3 build.py` (zdjęcia z `pdfimages -all -p`, katalog w SZK_IMG). Dodanie fiszki = wpis w dane.py + build; strona szkielka.html jest edytowana ręcznie
 /zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
    build.py                  python3 build.py  ->  nadpisuje /patomorfologia/index.html
    template.html             szkielet strony: CSS wszystkich trybów, przełącznik trybów, wyszukiwarka, logowanie
