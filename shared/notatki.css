@@ -199,7 +199,7 @@ body.nv2{
 .nv2 .arq button.again{margin-top:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--violet);font:600 14px inherit;font-family:inherit;cursor:pointer}
 
 /* ----- wybór tematu (shared/notatki.js) ----- */
-.nv2 #main-nowa .chap.tp-off{display:none}
+.nv2 #main-nowa .chap.tp-off,.nv2 .tp-off{display:none!important}
 .nv2 .side .tc.tp-fold a:not(.tch){display:none}
 .nv2 .tp{max-width:860px;margin:24px 0 80px}
 .nv2 .tp[hidden],.nv2 .tp-nav[hidden],.nv2 .tp-foot[hidden]{display:none}
@@ -222,5 +222,5 @@ body.nv2{
 .nv2 .tp-foot a[hidden]{display:none}
 .nv2 .tp-next{margin-left:auto;text-align:right}
 @media(max-width:600px){.nv2 .tp-grid{grid-template-columns:minmax(0,1fr)}.nv2 .tp-foot{flex-direction:column}.nv2 .tp-next{margin-left:0}.nv2 .tp-prev,.nv2 .tp-next,.nv2 .tp-list{justify-content:center;white-space:normal;padding:8px 14px;text-align:center}}
-@media print{.nv2 .tp,.nv2 .tp-nav,.nv2 .tp-foot{display:none}.nv2 #main-nowa .chap.tp-off{display:block}}
+@media print{.nv2 .tp,.nv2 .tp-nav,.nv2 .tp-foot{display:none}.nv2 #main-nowa .chap.tp-off,.nv2 .tp-off{display:block!important}}
 .nv2 #main-nowa .chap:not(.tp-off){margin-top:20px}
