@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="stk-subject" content="pediatria">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pediatria – CSM 1 – quiz</title>
+<meta name="claude:search" content="Interaktywny quiz z pediatrii, CSM 1 (ocena ABCDE, wywiad SAMPLE, BLS u dziecka). Wybierasz zestawy, losujesz pytania i sprawdzasz odpowiedzi.">
+<script src="/shared/motyw.js"></script><script src="/shared/ostatnio.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm, low-contrast, easy on the eyes
+   IDEA a stained slide box: hematoxylin purple and eosin pink on a white glass slide
+   PICTURE the live question card itself, large, with tick boxes that turn green/pink on check
+   COLOUR soft grey ground, muted lavender-indigo #3f5566 lead, dusty rose for wrong, sage green for correct
+   TYPE Sora 700 display + Inter text
+   LAYOUT purple band with title + section chips; card full width under it; stats strip beside on wide screens, under on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--top:light-dark(#efede8,#1f2124);--ink:light-dark(#2b2d31,#e2e2de);--mut:light-dark(#686c73,#a0a5ab);--h:light-dark(#3f5566,#a7b9c7);--hon:light-dark(#ffffff,#191b1e);--hl:light-dark(#e9edf0,#222a30);--e:light-dark(#9a6450,#cfa28e);--el:light-dark(#f3ebe6,#2b2420);--ok:light-dark(#4f7a63,#9cc2ab);--okl:light-dark(#e9f0eb,#1f2a24);--line:light-dark(#e1ded8,#32353a);--card:light-dark(#ffffff,#222428);--warn:light-dark(#7d6135,#d2b88c);--warnl:light-dark(#f3ede2,#2b2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--e);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;gap:16px}
+.hrow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.top h1{font-size:clamp(28px,4vw,42px);text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.tabs{display:flex;gap:6px;background:var(--hl);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:10px 16px;border-radius:9px;min-height:44px;cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;user-select:none;font-size:15px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip .n{opacity:.75;font-size:13px}
+.chip.on{background:var(--hl);color:var(--ink);border-color:var(--h)}
+.chip.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px}
+.opts label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.opts input[type=checkbox]{width:18px;height:18px;accent-color:var(--h)}
+.opts select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
+.lnk{background:none;border:0;color:var(--h);text-decoration:underline;cursor:pointer;padding:6px 2px;font-size:15px}
+.go{background:var(--h);color:var(--hon);border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.homeq{display:inline-block;margin-bottom:6px;color:var(--h);font-weight:700;text-decoration:none;padding:6px 0;min-height:32px}
+.homeq:hover{text-decoration:underline}
+.framed .homeq{display:none}
+</style>
+<script>if(window.top!==window)document.documentElement.classList.add("framed");</script>
+<header class="top band">
+ <div class="wrap">
+  <div class="hrow">
+   <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Pediatria – CSM 1: pytania</h1><p id="sub">Ładowanie pytań…</p></div>
+   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button></div>
+  </div>
+  <div class="chips" id="chips" aria-label="Działy"></div>
+  <div class="opts">
+   <button class="lnk" id="all">Zaznacz wszystkie</button><button class="lnk" id="none">Odznacz</button>
+   <label>Liczba pytań <select id="cnt"><option value="0">wszystkie</option><option>10</option><option>20</option><option>40</option><option>80</option></select></label>
+   <label>Czas na pytanie <select id="tmr"><option value="0">bez limitu</option><option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option><option value="90">1,5 min</option><option value="120">2 min</option><option value="180">3 min</option></select></label>
+   <label><input type="checkbox" id="ord"> po kolei (bez losowania)</label>
+   <label><input type="checkbox" id="shuf" checked> mieszaj odpowiedzi</label>
+   <label><input type="checkbox" id="onlyWrong"> tylko moje błędne</label>
+   <button class="go" id="start">Nowa sesja</button>
+  </div>
+ </div>
+</header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:12px}
+.tag{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:var(--hl);color:var(--ink)}
+.tag.w{background:var(--warnl);color:var(--warn)}
+.tag.f{background:var(--el);color:var(--e)}
+.tag.mc{background:var(--h);color:var(--hon)}
+.tag.sc{background:var(--okl);color:var(--ok)}
+.qt{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px;text-wrap:pretty}
+.hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+.ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.op{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--h)}
+.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--h);appearance:none;-webkit-appearance:none;border:2px solid var(--mut);border-radius:6px;background:var(--card);display:grid;place-content:center;cursor:pointer}
+.op input::before{content:"";width:11px;height:6px;border-left:3px solid var(--hon);border-bottom:3px solid var(--hon);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.op input:checked{background:var(--h);border-color:var(--h)}
+.op input:checked::before{opacity:1}
+.op input:disabled{cursor:default}
+.op .k{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
+.op.sel{border-color:var(--h);background:var(--hl)}
+.op.ok{border-color:var(--ok);background:var(--okl)}
+.op.miss{border-color:var(--ok);border-style:dashed}
+.op.bad{border-color:var(--e);background:var(--el)}
+.op .why{grid-column:2/4;font-size:14px;color:var(--mut)}
+.op .why b{color:var(--ink)}
+.done .op{cursor:default}
+.res{margin-top:18px;border-radius:14px;padding:16px 18px;display:none}
+.res.on{display:block}
+.res.good{background:var(--okl)}.res.part,.res.bad{background:var(--el)}
+.xb{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.xb summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--h);list-style-position:inside}
+.xbody{padding:0 14px 12px;font-size:14.5px;overflow-x:auto}
+.xbody table{border-collapse:collapse;width:100%;min-width:480px;margin:6px 0}
+.xbody th,.xbody td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.xbody th{background:var(--hl)}
+.xbody p,.xbody ul{margin:8px 0}
+.res h3{font-size:20px;margin-bottom:6px}
+.res p{margin:6px 0}
+.src{margin-top:10px;font-size:14px;border-left:3px solid var(--h);padding-left:12px;white-space:pre-line;color:var(--mut)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--h);border-color:var(--h);color:var(--hon)}
+.btn:disabled{opacity:.45;cursor:default}
+.tm{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--h);border:1.5px solid var(--h);border-radius:999px;padding:2px 12px;font-size:14px}
+.tm.low{color:var(--e);border-color:var(--e)}
+.tmb{height:6px;border-radius:99px;background:var(--hl);overflow:hidden;margin:-4px 0 14px}.tmb i{display:block;height:100%;background:var(--h);transition:width .25s linear}.tmb.low i{background:var(--e)}
+.keys{margin-left:auto;color:var(--mut);font-size:13px}
+@media(max-width:600px){.keys{display:none}.nav .btn{flex:1}}
+</style>
+<main class="band"><div class="wrap">
+ <section id="quiz">
+  <div class="card" id="qc"><p>Ładowanie…</p></div>
+ </section>
+ <section id="browse" hidden>
+  <div class="card"><label for="q" class="hint" style="display:block;margin-bottom:8px">Szukaj w pytaniach, odpowiedziach i wyjaśnieniach (wybrane działy)</label>
+  <input id="q" type="search" placeholder="np. Call-Exner, HER2, Gleason" style="width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)">
+  <p class="hint" id="bcount" style="margin-top:10px"></p><div id="blist"></div>
+  <div class="nav"><button class="btn" id="more">Pokaż więcej</button></div></div>
+ </section>
+
+<style>
+.side{display:grid;gap:16px;position:sticky;top:16px}
+@media(max-width:900px){.side{position:static;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--h)}
+.bar{height:10px;border-radius:99px;background:var(--hl);overflow:hidden;margin:12px 0 6px;display:flex}
+.bar i{display:block;height:100%}
+.small{font-size:14px;color:var(--mut)}
+.rows{display:grid;gap:8px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px}
+.row .t{height:6px;border-radius:9px;background:var(--hl);grid-column:1/3;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ok)}
+.bi{border-top:1px solid var(--line);padding:16px 0}
+.bi h3{font-size:17px;font-family:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;letter-spacing:0;font-weight:600;margin-bottom:8px}
+.bi ul{margin:0;padding-left:20px}.bi li.c{color:var(--ok);font-weight:600}
+.bi li{margin-bottom:6px}.bi .bw{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.op.ok .why,.op.miss .why,.op.bad .why{color:var(--ink)}
+.bi p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+mark{background:var(--el);color:inherit;border-radius:3px}
+</style>
+ <aside class="side" id="side">
+  <div class="panel"><div class="small">Wynik sesji</div><div class="big" id="sc">0 / 0</div>
+   <div class="bar" aria-hidden="true"><i id="bOk" style="background:var(--ok)"></i><i id="bPart" style="background:var(--warn)"></i><i id="bBad" style="background:var(--e)"></i></div>
+   <div class="small" id="sc2">Pytanie 1 z 0</div></div>
+  <div class="panel"><div class="small">Łącznie (zapisane na koncie)</div><div id="tot" class="small" style="margin-top:6px"></div></div>
+  <div class="panel"><div class="small">Wyniki wg działów (ta sesja)</div><div class="rows" id="secs"></div></div>
+  <div class="panel small">Pełny punkt tylko za dokładnie ten sam zestaw odpowiedzi co w kluczu. <span class="tag w">niepewne</span> – odpowiedź zakreślona w źródle jako wątpliwa. <span class="tag f">klucz uzupełniony</span> – w źródle nie zaznaczono odpowiedzi.</div>
+ </aside>
+</div></main>
+
+<script src="/shared/konto.js"></script>
+<script src="/shared/tresc.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='abcdefgh';
+let ADMIN=false,hist={},D=null,sel=new Set(),deck=[],pos=0,ans={},wrong=new Set(),bq='',bn=30;
+const store={get(k,d){try{const v=localStorage.getItem('stk:pediatria:csm1:q_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('stk:pediatria:csm1:q_'+k,JSON.stringify(v))}catch(e){}try{window.Stetoskop&&Stetoskop.scheduleSave()}catch(e){}}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function chips(){
+  $('#chips').innerHTML=D.sections.map((s,i)=>{const n=D.qs.filter(q=>q.s===i).length;return `<label class="chip ${sel.has(i)?'on':''}"><input type="checkbox" data-i="${i}" ${sel.has(i)?'checked':''}>${esc(s)} <span class="n">${n}</span></label>`}).join('');
+}
+function pool(){
+  let p=D.qs.filter(q=>sel.has(q.s));
+  if($('#onlyWrong').checked)p=p.filter(q=>wrong.has(q.id));
+  return p;
+}
+function newSession(){
+  let p=pool().map(q=>q.id);
+  if(!$('#ord').checked)shuffle(p);
+  const n=+$('#cnt').value; if(n)p=p.slice(0,n);
+  deck=p.map(id=>({id,perm:$('#shuf').checked?shuffle(D.qs[id].o.map((_,i)=>i)):D.qs[id].o.map((_,i)=>i)}));
+  pos=0;ans={};store.set('opt',{sel:[...sel],cnt:$('#cnt').value,ord:$('#ord').checked,shuf:$('#shuf').checked,tmr:$('#tmr').value});
+  render();stats();
+}
+let lastSess='';
+function saveSess(){
+  if(!D||!deck.length)return;
+  const j=JSON.stringify({d:deck.map(x=>[x.id,x.perm]),p:pos,a:ans});
+  if(j!==lastSess){lastSess=j;store.set('sess',JSON.parse(j))}
+}
+function loadSess(){
+  const s=store.get('sess',null);
+  if(!s||!Array.isArray(s.d)||!s.d.length||!(s.p>=0&&s.p<=s.d.length))return false;
+  if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])&&x[1].length===D.qs[x[0]].o.length))return false;
+  deck=s.d.map(x=>({id:x[0],perm:x[1]}));pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
+  return true;
+}
+let tmId=0,tmEnd=0,tmKey=null;
+function startTimer(done){
+  const lim=+$('#tmr').value;
+  if(done||!lim||pos>=deck.length){clearInterval(tmId);tmId=0;tmKey=null;return}
+  const key=deck[pos].id+':'+pos;
+  if(key!==tmKey){tmKey=key;tmEnd=Date.now()+lim*1000}
+  const tick=()=>{
+    const left=Math.max(0,tmEnd-Date.now()),el=$('#tm'),bar=$('#tmb');
+    if(!el){clearInterval(tmId);tmId=0;return}
+    const s=Math.ceil(left/1000),low=left<=Math.min(10000,lim*1000/3);
+    el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',low);
+    bar.classList.toggle('low',low);bar.firstChild.style.width=(left/(lim*1000)*100)+'%';
+    if(left<=0){clearInterval(tmId);tmId=0;if($('#chk'))check()}
+  };
+  clearInterval(tmId);tmId=setInterval(tick,250);tick();
+}
+function render(){render0();saveSess()}
+function render0(){
+  const c=$('#qc');
+  if(!deck.length){c.innerHTML=`<h2 class="qt">Brak pytań</h2><p class="hint">${$('#onlyWrong').checked?'Nie masz jeszcze zapisanych błędnych odpowiedzi w wybranych działach.':'Zaznacz przynajmniej jeden dział powyżej.'}</p>`;return}
+  if(pos>=deck.length){summary();return}
+  const d=deck[pos],q=D.qs[d.id],a=ans[d.id],done=!!a;
+  const picked=a?a.pick:(c._pick||[]);
+  const tags=[`<span class="tag">${esc(D.sections[q.s])}</span>`,`${q.p?`<span>str. ${q.p}</span>`:''}`];
+  const multi=q.c.length>1;
+  tags.unshift(multi?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>');
+  if(q.u)tags.push('<span class="tag w">niepewne w źródle</span>');
+  if(q.f)tags.push('<span class="tag f">klucz uzupełniony</span>');
+  if(q._ed)tags.push('<span class="tag sc">poprawione</span>');
+  const ops=d.perm.map((oi,k)=>{
+    const isC=q.c.includes(oi),isP=picked.includes(oi);
+    let cls=isP?'sel':'',why='';
+    if(done){cls=isC&&isP?'ok':isC?'miss':isP?'bad':'';
+      if(isC&&!isP)why='<b>Poprawna – pominięta.</b> ';else if(isP&&!isC)why='<b>Błędna.</b> ';
+      const W=wOk(q);if(W)why+=esc(W[oi]);else if(q.on[oi])why+=`Notatka: ${esc(q.on[oi])}`;}
+    return `<li><label class="op ${cls}"><input type="checkbox" data-o="${oi}" ${isP?'checked':''} ${done?'disabled':''}><span>${esc(q.o[oi])}</span><span class="k">${k+1}</span>${why?`<span class="why">${why}</span>`:''}</label></li>`}).join('');
+  let res='';
+  if(done){const ok=a.score===1,part=!ok&&a.score>0;
+    res=`<div class="res on ${ok?'good':part?'part':'bad'}"><h3>${ok?'Dobrze!':part?'Częściowo dobrze':'Niestety źle'}</h3><p>Poprawne: <b>${q.c.map(oi=>L[d.perm.indexOf(oi)]).sort().join(', ').toUpperCase()}</b></p><p>${esc(q.e)}</p>${q.n?`<div class="src">Z opracowania: ${esc(q.n)}</div>`:''}${xb(q,true)}</div>`}
+  c.className='card'+(done?' done':'');
+  c.innerHTML=`<div class="meta">${tags.join('')}<span style="margin-left:auto">${pos+1} / ${deck.length}</span>${!done&&+$('#tmr').value?'<span class="tm" id="tm"></span>':''}</div>${!done&&+$('#tmr').value?'<div class="tmb" id="tmb"><i></i></div>':''}<h2 class="qt">${esc(q.q)}</h2><p class="hint">${multi?'Pytanie wielokrotnego wyboru – zaznacz wszystkie poprawne odpowiedzi.':'Pytanie jednokrotnego wyboru – zaznacz jedną odpowiedź.'}</p><ol class="ol">${ops.replace(/<span class="k">(\d+)<\/span>/g,(m,n)=>`<span class="k">${L[n-1].toUpperCase()}</span>`)}</ol>${res}<div class="nav"><button class="btn" id="prev" ${pos?'':'disabled'}>← Poprzednie</button>${done?`<button class="btn pri" id="next">${pos+1<deck.length?'Następne →':'Podsumowanie'}</button>`:`<button class="btn pri" id="chk">Sprawdź</button><button class="btn" id="skip">Pomiń</button>`}${ADMIN?'<button class="btn" id="edq" style="flex-basis:100%">✎ Edytuj pytanie</button>':''}<span class="keys">1–8 zaznacz · Enter sprawdź/dalej · ←/→</span></div>`;
+  c._pick=picked.slice();
+  startTimer(done);
+  $('#sc2').textContent=`Pytanie ${Math.min(pos+1,deck.length)} z ${deck.length}`;
+}
+function xb(q,open){return (q.x||[]).map(k=>D.blocks[k]).filter(Boolean).map((b,i)=>`<details class="xb" ${open&&i===0?'open':''}><summary>Szerzej: ${b.t}</summary><div class="xbody">${b.h}</div></details>`).join('')}
+function check(){
+  const d=deck[pos],q=D.qs[d.id],pick=($('#qc')._pick||[]).slice();
+  const tp=pick.filter(x=>q.c.includes(x)).length,fp=pick.length-tp;
+  const exact=tp===q.c.length&&fp===0;
+  const score=exact?1:Math.max(0,(tp-fp)/q.c.length)*0.5;
+  ans[d.id]={pick,score};
+  if(exact)wrong.delete(d.id);else wrong.add(d.id);
+  store.set('wrong',[...wrong]);
+  const h=hist[d.id]||[0,0];h[0]++;if(exact)h[1]++;hist[d.id]=h;store.set('hist',hist);
+  render();stats();
+}
+function stats(){
+  {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${D.qs.length}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
+  const vals=Object.values(ans),ok=vals.filter(a=>a.score===1).length,part=vals.filter(a=>a.score>0&&a.score<1).length,bad=vals.length-ok-part;
+  $('#sc').textContent=`${ok} / ${vals.length}`;
+  const t=Math.max(deck.length,1);
+  $('#bOk').style.width=ok/t*100+'%';$('#bPart').style.width=part/t*100+'%';$('#bBad').style.width=bad/t*100+'%';
+  const per={};deck.forEach(d=>{const s=D.qs[d.id].s;per[s]=per[s]||{n:0,a:0,ok:0};per[s].n++;if(ans[d.id]){per[s].a++;if(ans[d.id].score===1)per[s].ok++}});
+  $('#secs').innerHTML=Object.keys(per).map(s=>{const p=per[s];return `<div class="row"><span>${esc(D.sections[s])}</span><span>${p.ok}/${p.a} <span class="small">(${p.n})</span></span><span class="t"><i style="width:${p.a?p.ok/p.a*100:0}%"></i></span></div>`}).join('')||'<span class="small">Brak odpowiedzi.</span>';
+}
+function summary(){
+  const vals=Object.values(ans),ok=vals.filter(a=>a.score===1).length;
+  const bad=deck.filter(d=>ans[d.id]&&ans[d.id].score<1).length;
+  $('#qc').className='card';
+  $('#qc').innerHTML=`<h2 class="qt">Koniec sesji</h2><p>Bezbłędnie: <b>${ok}</b> z ${deck.length} (${deck.length?Math.round(ok/deck.length*100):0}%). Pominięte: ${deck.length-vals.length}.</p><div class="nav"><button class="btn pri" id="redo" ${bad?'':'disabled'}>Powtórz błędne (${bad})</button><button class="btn" id="again">Nowa sesja</button><button class="btn" id="back">← Wróć do pytań</button></div>`;
+  $('#sc2').textContent='Podsumowanie';
+}
+function editQ(host,id,done){const ex=host.querySelector('.stk-q');if(ex){ex.remove();return}host.appendChild(StkTresc.quizForm(D.qs[id],id,()=>{done();stats()}));host.querySelector('.stk-q textarea').focus()}
+function toggle(oi){const c=$('#qc');if(ans[deck[pos]?.id])return;const p=c._pick||[];const i=p.indexOf(oi);if(i<0)p.push(oi);else p.splice(i,1);c._pick=p;render()}
+
+$('#qc').addEventListener('change',e=>{const o=e.target.dataset.o;if(o!==undefined)toggle(+o)});
+$('#qc').addEventListener('click',e=>{const id=e.target.id;
+  if(id==='chk')check();else if(id==='next'||id==='skip'){pos++;$('#qc')._pick=[];render()}
+  else if(id==='prev'){pos--;$('#qc')._pick=[];render()}
+  else if(id==='again')newSession();else if(id==='back'){pos=deck.length-1;render()}
+  else if(id==='edq')editQ($('#qc'),deck[pos].id,render);
+  else if(id==='redo'){deck=deck.filter(d=>ans[d.id]&&ans[d.id].score<1);shuffle(deck);pos=0;ans={};render();stats()}});
+document.addEventListener('keydown',e=>{
+  if($('#quiz').hidden||e.target.matches('input[type=search],select,textarea,input[type=checkbox]:not([data-o])'))return;
+  if(/^[1-8]$/.test(e.key)&&deck[pos]){const oi=deck[pos].perm[+e.key-1];if(oi!==undefined){e.preventDefault();toggle(oi)}}
+  else if(e.key==='Enter'){const b=$('#chk')||$('#next');if(b){e.preventDefault();b.click()}}
+  else if(e.key==='ArrowRight'){const b=$('#next')||$('#skip');if(b)b.click()}
+  else if(e.key==='ArrowLeft'){const b=$('#prev');if(b&&!b.disabled)b.click()}});
+$('#chips').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked)sel.add(i);else sel.delete(i);chips();newSession();if(!$('#browse').hidden)browse()});
+$('#all').onclick=()=>{D.sections.forEach((_,i)=>sel.add(i));chips();newSession();if(!$('#browse').hidden)browse()};
+$('#none').onclick=()=>{sel.clear();chips();newSession();if(!$('#browse').hidden)browse()};
+['#cnt','#ord','#shuf','#onlyWrong'].forEach(s=>$(s).addEventListener('change',newSession));
+$('#tmr').addEventListener('change',()=>{store.set('opt',{...store.get('opt',{}),tmr:$('#tmr').value});render0()});
+$('#start').onclick=newSession;
+
+function wOk(q){return q.w&&q.w.length===q.o.length&&(!q._orig||q._orig.o.join('\u0001')===q.o.join('\u0001'))?q.w:null}
+function standalone(){
+  const S=window.Stetoskop;if(!S)return;const el=$('#tot');
+  const note=document.createElement('div');note.className='small';note.style.marginTop='8px';
+  const show=st=>{note.innerHTML=!S.token?'Nie jesteś zalogowany – postęp zapisuje się tylko w tej przeglądarce. <a href="/">Zaloguj się</a>':st==='err'?'Nie udało się zapisać na koncie.':st==='pending'||st==='saving'?'Zapisywanie na koncie…':'✓ Zapisane na koncie '+S.user};
+  show('ok');el.after(note);S.on(e=>{if(e.type==='sync')show(e.state)});
+}
+function mode(b){$('#quiz').hidden=b;$('#browse').hidden=!b;$('#side').hidden=b;$('#tQuiz').setAttribute('aria-pressed',!b);$('#tBrowse').setAttribute('aria-pressed',b);if(b){bn=30;browse()}}
+$('#tQuiz').onclick=()=>mode(false);$('#tBrowse').onclick=()=>mode(true);
+function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
+function browse(){
+  const k=bq.toLowerCase();
+  const list=D.qs.filter(q=>sel.has(q.s)&&(!k||(q.q+' '+q.o.join(' ')+' '+q.e).toLowerCase().includes(k)));
+  $('#bcount').textContent=`${list.length} pytań`;
+  $('#blist').innerHTML=list.slice(0,bn).map(q=>`<div class="bi"><h3>${hi(q.q)}</h3><p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}${ADMIN?`<button class="btn" data-ed="${q.id}" style="margin-top:8px">✎ Edytuj</button>`:''}</div>`).join('');
+  $('#more').hidden=list.length<=bn;
+}
+$('#q').addEventListener('input',e=>{bq=e.target.value.trim();bn=30;browse()});
+$('#blist').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)editQ(b.parentElement,+b.dataset.ed,browse)});
+$('#more').onclick=()=>{bn+=30;browse()};
+
+const T=window.StkTresc;
+Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false,window.Stetoskop&&Stetoskop.token?Stetoskop.pull().catch(()=>0):0]).then(([d,edits,adm])=>{
+  D=d;standalone();if(T)T.applyQuiz(D,edits);
+  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
+  const o=store.get('opt',null);
+  if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}
+  if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
+  $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · jednokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
+  chips();if(loadSess()){render();stats()}else newSession();
+}).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});
+}
+</script>
+</body>
+</html>
