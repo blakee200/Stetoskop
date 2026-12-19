@@ -157,3 +157,93 @@ document.addEventListener('click', function (e) {
   addEventListener('hashchange', function () { fromHash(true); });
   fromHash(true);
 })();
+
+/* Wybór tematu w hubie patomorfologii K2 (tryby Pełne i Nowa wersja): zamiast całości lista notatek (06–10, pula),
+   wybrana notatka pokazuje się sama. Adresy: #spis / #nw-start = lista, #wszystko-full / #nw-wszystko = całość, #n06 / #nw06 = notatka. */
+(function () {
+  'use strict';
+  if (!document.getElementById('v-full') || !document.getElementById('v-nowa')) return;
+  function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var cfgs = [
+    { view: 'v-full', main: 'main', cls: 'note', intro: 'spis', pick: 'spis', all: 'wszystko-full' },
+    { view: 'v-nowa', main: 'main-nowa', cls: 'nnote', intro: 'nw-start', pick: 'nw-start', all: 'nw-wszystko' }
+  ];
+  var ctl = [];
+  cfgs.forEach(function (c) {
+    var main = document.getElementById(c.main), view = document.getElementById(c.view);
+    if (!main || !view) return;
+    var units = [].filter.call(main.children, function (e) { return e.classList.contains(c.cls) && e.id && e.id !== c.intro; });
+    if (units.length < 2) return;
+    var info = units.map(function (u) {
+      var dt = (u.getAttribute('data-title') || u.id).trim(), m = /^(\d{2})\s+(.*)$/.exec(dt), p = u.querySelector('p');
+      return { el: u, id: u.id, num: m ? 'Notatka ' + m[1] : '', title: m ? m[2] : dt, desc: p ? p.textContent.trim() : '' };
+    });
+    var pick = mk('section', 'tp'); pick.appendChild(mk('h2', '', 'Wybierz temat'));
+    pick.appendChild(mk('p', 'tp-lead', 'Otwórz jedną notatkę zamiast całości (' + info.length + ' pozycji). Spis treści z boku też przełącza notatki.'));
+    var grid = mk('div', 'tp-grid');
+    info.forEach(function (i) {
+      var a = mk('a', 'tp-card', (i.num ? '<span class="tp-n">' + esc(i.num) + '</span>' : '<span class="tp-n">Pytania</span>') + '<b>' + esc(i.title) + '</b>' + (i.desc ? '<small>' + esc(i.desc) + '</small>' : ''));
+      a.href = '#' + i.id; grid.appendChild(a);
+    });
+    pick.appendChild(grid);
+    var all = mk('a', 'tp-all', 'Pokaż wszystko naraz (jedna długa notatka)'); all.href = '#' + c.all; pick.appendChild(all);
+    var nav = mk('nav', 'tp-nav'), back = mk('a', 'tp-back', '← Wszystkie tematy'), cur = mk('span', 'tp-cur');
+    back.href = '#' + c.pick; nav.appendChild(back); nav.appendChild(cur);
+    var foot = mk('nav', 'tp-foot'), prev = mk('a', 'tp-prev'), next = mk('a', 'tp-next'), list = mk('a', 'tp-list', 'Wszystkie tematy');
+    list.href = '#' + c.pick; foot.appendChild(prev); foot.appendChild(list); foot.appendChild(next);
+    main.insertBefore(nav, main.firstChild); main.insertBefore(pick, main.firstChild); main.appendChild(foot);
+    var o = { c: c, main: main, view: view, units: info, intro: document.getElementById(c.intro), pick: pick, nav: nav, foot: foot, cur: cur, prev: prev, next: next, state: 'pick' };
+    ctl.push(o); setState(o, 'pick');
+  });
+  if (!ctl.length) return;
+  function setState(o, s) {
+    o.state = s;
+    var idx = -1;
+    o.units.forEach(function (u, i) { var on = s === 'all' || u.id === s; u.el.classList.toggle('tp-off', !on); if (u.id === s) idx = i; });
+    if (o.intro) o.intro.classList.toggle('tp-off', s !== 'pick' && s !== 'all');
+    o.pick.hidden = s !== 'pick'; o.nav.hidden = s === 'pick'; o.foot.hidden = s !== 'pick' && s !== 'all' ? false : true;
+    o.cur.textContent = s === 'all' ? 'Całość' : (idx >= 0 ? (o.units[idx].num ? o.units[idx].num + ': ' : '') + o.units[idx].title : '');
+    if (idx >= 0) {
+      var p = o.units[idx - 1], n = o.units[idx + 1];
+      o.prev.hidden = !p; o.next.hidden = !n;
+      if (p) { o.prev.href = '#' + p.id; o.prev.textContent = '← ' + p.title; }
+      if (n) { o.next.href = '#' + n.id; o.next.textContent = n.title + ' →'; }
+    }
+  }
+  function find(el) {
+    for (var i = 0; i < ctl.length; i++) if (ctl[i].main.contains(el)) {
+      for (var e = el; e && e !== ctl[i].main; e = e.parentNode) if (e.parentNode === ctl[i].main) return { o: ctl[i], top: e };
+    }
+    return null;
+  }
+  function reveal(el, push) {
+    var f = el && find(el); if (!f) return el;
+    var u = f.o.units.filter(function (x) { return x.el === f.top; })[0], s = u ? u.id : (f.top === f.o.intro ? 'pick' : null);
+    if (!s || f.o.state === 'all' || f.o.state === s) return el;
+    setState(f.o, s);
+    if (push) { try { history.pushState(null, '', '#' + (u ? u.id : f.o.c.pick)); } catch (e) {} }
+    return el;
+  }
+  function sync(scroll) {
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var act = ctl.filter(function (o) { return !o.view.hidden; })[0]; if (!act) return;
+    var el = id && document.getElementById(id);
+    if (!id || id === act.c.pick) { setState(act, 'pick'); if (scroll) scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (id === act.c.all) { setState(act, 'all'); if (scroll) scrollTo({ top: 0, behavior: 'instant' }); return; }
+    var f = el && find(el);
+    if (f && f.o === act) {
+      reveal(el);
+      if (scroll) { if (f.top === el) scrollTo({ top: 0, behavior: 'instant' }); else el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    }
+  }
+  window.stkTopic = { reveal: reveal };
+  addEventListener('hashchange', function () { sync(true); });
+  /* kliknięcie w spis treści (ten sam adres → brak hashchange): pokaż notatkę, potem przewiń */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.side a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (el) { var was = location.hash; reveal(el, true); if (was === a.getAttribute('href')) el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+  });
+  sync(true);
+})();

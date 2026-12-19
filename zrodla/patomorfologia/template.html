@@ -359,7 +359,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
     if (!marks.length) return;
     if (cur >= 0) marks[cur].classList.remove('cur');
     cur = (cur + d + marks.length) % marks.length;
-    marks[cur].classList.add('cur'); marks[cur].scrollIntoView({ block: 'center' });
+    marks[cur].classList.add('cur'); if (window.stkTopic) window.stkTopic.reveal(marks[cur]); marks[cur].scrollIntoView({ block: 'center' });
     cnt.textContent = `${cur + 1} / ${marks.length}`;
   }
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 250); });
@@ -477,6 +477,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
   addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(store,1200);},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')store();});
   function jump(m,p){const el=p&&p.id&&document.getElementById(p.id);if(!el)return false;
+    if(window.stkTopic)window.stkTopic.reveal(el);
     const go=()=>{const y=el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8+(p.y||0);window.scrollTo({top:Math.max(0,y),behavior:'instant'});};
     /* obrazki i czcionki mogą jeszcze przesuwać treść – poprawiaj, dopóki użytkownik sam nie przewinie */
     let moved=false;const stop=()=>{moved=true};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,stop,{once:true,passive:true}));
