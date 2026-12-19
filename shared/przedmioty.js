@@ -113,12 +113,19 @@ window.STK_PRZEDMIOTY = [
           ['ABCDE', '#c-abcde'],
           ['SAMPLE', '#c-sample'],
           ['BLS', '#c-bls'],
+          ['Quiz – 48 pytań', 'quiz.html'],
           ['Pytania – 48', '#c-pytania'],
           ['Fiszki do Anki – 82 (.txt)', 'fiszki-anki.txt']
-        ]
+        ],
+        quiz: '/pediatria/csm-1/quiz.html',
+        pytania: 48,
+        hist: 'stk:pediatria:csm1:q_hist'
       },
       { nr: 2, nazwa: 'CSM 2 – wstrząs anafilaktyczny i hipowolemiczny', zakres: ['Wstrząs anafilaktyczny – zasady postępowania', 'Wstrząs hipowolemiczny – zasady postępowania'] }
-    ]
+    ],
+    quiz: '/pediatria/csm-1/quiz.html',
+    pytania: 48,
+    hist: 'stk:pediatria:csm1:q_hist'
   },
   {
     id: 'choroby-wewnetrzne',

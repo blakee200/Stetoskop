@@ -92,7 +92,11 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .op{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
 .op:hover{border-color:var(--h)}
-.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--h)}
+.op input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--h);appearance:none;-webkit-appearance:none;border:2px solid var(--mut);border-radius:6px;background:var(--card);display:grid;place-content:center;cursor:pointer}
+.op input::before{content:"";width:11px;height:6px;border-left:3px solid var(--hon);border-bottom:3px solid var(--hon);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.op input:checked{background:var(--h);border-color:var(--h)}
+.op input:checked::before{opacity:1}
+.op input:disabled{cursor:default}
 .op .k{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
 .op.sel{border-color:var(--h);background:var(--hl)}
 .op.ok{border-color:var(--ok);background:var(--okl)}
@@ -150,6 +154,8 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
 .bi{border-top:1px solid var(--line);padding:16px 0}
 .bi h3{font-size:17px;font-family:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;letter-spacing:0;font-weight:600;margin-bottom:8px}
 .bi ul{margin:0;padding-left:20px}.bi li.c{color:var(--ok);font-weight:600}
+.bi li{margin-bottom:6px}.bi .bw{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.op.ok .why,.op.miss .why,.op.bad .why{color:var(--ink)}
 .bi p{margin:8px 0 0;font-size:14px;color:var(--mut)}
 mark{background:var(--el);color:inherit;border-radius:3px}
 </style>
@@ -237,7 +243,7 @@ function render0(){
     let cls=isP?'sel':'',why='';
     if(done){cls=isC&&isP?'ok':isC?'miss':isP?'bad':'';
       if(isC&&!isP)why='<b>Poprawna – pominięta.</b> ';else if(isP&&!isC)why='<b>Błędna.</b> ';
-      if(q.on[oi])why+=`Notatka: ${esc(q.on[oi])}`;}
+      const W=wOk(q);if(W)why+=esc(W[oi]);else if(q.on[oi])why+=`Notatka: ${esc(q.on[oi])}`;}
     return `<li><label class="op ${cls}"><input type="checkbox" data-o="${oi}" ${isP?'checked':''} ${done?'disabled':''}><span>${esc(q.o[oi])}</span><span class="k">${k+1}</span>${why?`<span class="why">${why}</span>`:''}</label></li>`}).join('');
   let res='';
   if(done){const ok=a.score===1,part=!ok&&a.score>0;
@@ -299,6 +305,13 @@ $('#none').onclick=()=>{sel.clear();chips();newSession();if(!$('#browse').hidden
 $('#tmr').addEventListener('change',()=>{store.set('opt',{...store.get('opt',{}),tmr:$('#tmr').value});render0()});
 $('#start').onclick=newSession;
 
+function wOk(q){return q.w&&q.w.length===q.o.length&&(!q._orig||q._orig.o.join('\u0001')===q.o.join('\u0001'))?q.w:null}
+function standalone(){
+  const S=window.Stetoskop;if(!S)return;const el=$('#tot');
+  const note=document.createElement('div');note.className='small';note.style.marginTop='8px';
+  const show=st=>{note.innerHTML=!S.token?'Nie jesteś zalogowany – postęp zapisuje się tylko w tej przeglądarce. <a href="/">Zaloguj się</a>':st==='err'?'Nie udało się zapisać na koncie.':st==='pending'||st==='saving'?'Zapisywanie na koncie…':'✓ Zapisane na koncie '+S.user};
+  show('ok');el.after(note);S.on(e=>{if(e.type==='sync')show(e.state)});
+}
 function mode(b){$('#quiz').hidden=b;$('#browse').hidden=!b;$('#side').hidden=b;$('#tQuiz').setAttribute('aria-pressed',!b);$('#tBrowse').setAttribute('aria-pressed',b);if(b){bn=30;browse()}}
 $('#tQuiz').onclick=()=>mode(false);$('#tBrowse').onclick=()=>mode(true);
 function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
@@ -315,7 +328,7 @@ $('#more').onclick=()=>{bn+=30;browse()};
 
 const T=window.StkTresc;
 Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false,window.Stetoskop&&Stetoskop.token?Stetoskop.pull().catch(()=>0):0]).then(([d,edits,adm])=>{
-  D=d;if(T)T.applyQuiz(D,edits);
+  D=d;standalone();if(T)T.applyQuiz(D,edits);
   if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
   const o=store.get('opt',null);
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}

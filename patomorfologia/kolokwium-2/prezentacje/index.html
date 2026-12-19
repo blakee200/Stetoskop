@@ -1145,7 +1145,7 @@ const lsset=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}
 /* pozycja czytania */
 const heads=[...document.querySelectorAll('#main-nowa .step,#main-nowa .chap')].filter(e=>e.id);
 let tm=null;
-function curHead(){let best=null;for(const h of heads){if(h.getBoundingClientRect().top<=120)best=h;else break}return best}
+function curHead(){let best=null;for(const h of heads){if(h.offsetParent===null)continue;if(h.getBoundingClientRect().top<=120)best=h;else break}return best}
 function trackPos(){clearTimeout(tm);tm=setTimeout(()=>{const h=curHead();if(h&&scrollY>200)lsset('pozycja',{id:h.id,t:(h.querySelector('h3,h2')||h).textContent.trim().slice(0,70)});
  const links=document.querySelectorAll('#toc a');links.forEach(a=>a.classList.toggle('on',h&&a.getAttribute('href')==='#'+h.id))},250)}
 addEventListener('scroll',trackPos,{passive:true});
