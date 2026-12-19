@@ -25,7 +25,8 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
 /patofizjologia/             przedmiot: 3 kolokwia
    index.html                strona przedmiotu
    kolokwium-1/prezentacje/  notatka z prezentacji (patrz niżej); starsze notatki (14 tematów) usunięte 2026-12-19 na prośbę użytkownika
-   kolokwium-1/pula.html     pula 65 pytań z kolokwiów (z Dysku); quizu w formacie data.json jeszcze nie ma
+   kolokwium-1/quiz.html + data.json  quiz (88 pytań: 63 ze starej puli + 25 z „Kolokwium1_termin2” z Dysku), styl jak patomorfologia, klucze stk:patofizjologia:k1:q_*. Źródło pytań: zrodla/patofizjologia/quiz/ (dane_a/b/c.py, `python3 build.py` → data.json; quiz.html edytuje się bezpośrednio)
+   kolokwium-1/pula.html     stara pula 65 pytań (widok tabelaryczny; zastąpiona quizem, nie jest już linkowana)
 /choroby-wewnetrzne/         przedmiot: poradnik badania fizykalnego (GENEROWANY z zrodla/choroby-wewnetrzne/)
 /patomorfologia/kolokwium-2/prezentacje/   „Notatka z prezentacji” (GENEROWANA z zrodla/patomorfologia/prezentacje/: python3 build.py; treść wyłącznie ze slajdów eu_06–eu_10, rozdzialy/*.html; pytania kontrolne (10–15 na temat, jednokrotny wybór) w pytania.py)
 /patomorfologia/kolokwium-2/szkielka.html + szkielka.json + img/szk-*.jpg   fiszki ze szkiełek (11 typowych preparatów: 8 z kolokwiów z atlasu preparatów + 3 ze slajdów eu_07–eu_09; co widać / po czym rozpoznajemy / co różnicuje; powtórki jak w dermatologii, klucz stk:patomorfologia:szkielka). Źródło: zrodla/patomorfologia/szkielka/dane.py, `python3 build.py` (zdjęcia z `pdfimages -all -p`, katalog w SZK_IMG). Dodanie fiszki = wpis w dane.py + build; strona szkielka.html jest edytowana ręcznie. W quizie (quiz.html) jest trzecia zakładka „Szkiełka” (iframe szkielka.html?embed=1, wysokość przez postMessage `szk-h`); link `/patomorfologia/kolokwium-2/#szkielka` otwiera ją od razu (template.html przekazuje hash do iframe quizu)
