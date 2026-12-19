@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="stk-subject" content="patofizjologia-k1-prezentacje">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patofizjologia – Kolokwium 1 – notatka z prezentacji – Stetoskop</title>
+<meta name="claude:search" content="Notatka z prezentacji z patofizjologii (kolokwium 1): aminokwasy i dna, lipidy, węglowodany i cukrzyca, OGTT, zespół metaboliczny, nadciśnienie, miażdżyca, niewydolność serca. Wyłącznie treść slajdów, na końcu każdego tematu 10–15 pytań jednokrotnego wyboru.">
+<script src="/shared/motyw.js"></script><script src="/shared/ostatnio.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191b1e);--ink:light-dark(#2b2d31,#e2e2de);--mute:light-dark(#686c73,#a0a5ab);--he:light-dark(#3f5566,#a7b9c7);--eo:light-dark(#9a6450,#cfa28e);--eo-bg:light-dark(#f3ebe6,#2b2420);--he-bg:light-dark(#e9edf0,#222a30);--line:light-dark(#e1ded8,#32353a);--side:light-dark(#efede8,#1f2124);--ok:light-dark(#4f7a63,#9cc2ab);--ok-bg:light-dark(#e9f0eb,#1f2a24);--bad:light-dark(#a24a4a,#d99);--bad-bg:light-dark(#f6e8e8,#2c2121)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--he)}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:10px;align-items:center;padding:8px max(3vw,12px);max-width:1200px;margin:auto}
+.homeb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink);font:700 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.homeb:hover{background:var(--bg)}
+.homeb svg{flex:none;width:18px;height:18px}
+@media(max-width:700px){.homeb{padding:0;width:40px;justify-content:center}.homeb span{display:none}}
+@media(max-width:480px){.bar .t{display:none}.bar .in{justify-content:space-between}}
+.bar a.back{font-weight:700;text-decoration:none;white-space:nowrap}
+.bar .t{flex:1;font:600 17px "Source Serif 4",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:12px 0;font-size:14px}
+.side .tc{margin-bottom:10px}.side a{display:block;text-decoration:none;color:var(--mute);padding:3px 8px;border-radius:6px}
+.side a:hover,.side a.on{background:var(--side);color:var(--ink)}.side a.tch{font-weight:700;color:var(--he);margin-top:6px}
+.hero{background:light-dark(#3f5566,#263039);color:#fff}
+.hero .in{padding:clamp(20px,4vw,36px) max(5vw,16px);max-width:1200px;margin:auto}
+.hero h1{font:600 clamp(28px,4.4vw,42px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:#fff}
+.hero p{margin:0;max-width:62ch;color:#dfe6eb}
+#resume{display:none;margin:14px 0 0;background:var(--he-bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+#resume.on{display:block}
+#main-nowa{min-width:0}
+figure{margin:16px 0 4px}
+figure img{display:block;max-width:100%;max-height:520px;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+td+td,th+th{border-left:1px solid var(--line)}
+thead th{background:var(--he-bg);color:var(--he);font-weight:600}
+#main-nowa h4{font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--eo);margin:20px 0 6px}
+.rec{margin:20px 0;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:6px 16px 12px}
+.rec h3{font:600 20px "Source Serif 4",Georgia,serif;margin:10px 0 6px;color:var(--he)}
+.rec details{border-top:1px solid var(--line);padding:8px 0}.rec details:first-of-type{border-top:0}
+.rec summary{cursor:pointer;font-weight:700;color:var(--ink)}.rec details>div{margin-top:6px;color:var(--ink)}
+.uz{color:var(--eo);font-size:.82em;font-weight:700}
+.mq{margin:24px 0;border:1px solid var(--line);border-left:4px solid var(--he);border-radius:12px;padding:12px 16px;background:var(--he-bg)}
+.mq h3{font:600 20px "Source Serif 4",Georgia,serif;margin:0 0 4px;color:var(--he)}.mq small{color:var(--mute)}
+.mq .q1{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}.mq .q1 p{margin:0 0 8px;font-weight:700}
+.mq button.o{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.mq button.o:hover:not(:disabled){border-color:var(--he)}
+.mq button.o.ok{background:var(--ok-bg);border-color:var(--ok)}.mq button.o.bad{background:var(--bad-bg);border-color:var(--bad)}
+.mq button.o:disabled{cursor:default;opacity:1}
+.mq .go{margin-top:6px;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--he);color:var(--bg);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.mq a{font-weight:700}
+@media(max-width:900px){.wrap{display:block}.side{display:none}.side.open{display:block;position:static;max-height:none;background:var(--side);border-radius:12px;padding:10px;margin:10px 0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}#main-nowa{font-size:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>{{NOWACSS}}</style>
+<link rel="stylesheet" href="/shared/notatki.css">
+</head>
+<body class="nv2">
+<div class="bar"><div class="in"><a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a><a class="back" href="/patofizjologia/kolokwium-1/">← Patofizjologia</a><span class="t">Notatka z prezentacji</span><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
+<header class="hero"><div class="in"><h1>Notatka z prezentacji</h1><p>Patofizjologia, kolokwium 1 (seminaria i ćwiczenia, bez wykładów); kolejność tematów jak w programie 26/27. Treść wyłącznie ze slajdów (bez zmian i dopisków), na końcu każdego tematu pytania kontrolne w stylu puli.</p></div></header>
+<div class="wrap">
+<aside class="side" id="toc" aria-label="Spis treści">{{TOC}}</aside>
+<div>
+<div id="resume"></div>
+<main id="main-nowa">{{BODY}}</main>
+</div>
+</div>
+<script src="/shared/notatki.js"></script>
+<script src="/shared/konto.js"></script>
+<script src="/shared/tresc.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=window.Stetoskop,KEY='stk:patofizjologia:k1-prezentacje:';
+const lsget=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsset=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}try{S&&S.scheduleSave()}catch(e){}};
+/* pozycja czytania */
+const heads=[...document.querySelectorAll('#main-nowa .step,#main-nowa .chap')].filter(e=>e.id);
+let tm=null;
+function curHead(){let best=null;for(const h of heads){if(h.getBoundingClientRect().top<=120)best=h;else break}return best}
+function trackPos(){clearTimeout(tm);tm=setTimeout(()=>{const h=curHead();if(h&&scrollY>200)lsset('pozycja',{id:h.id,t:(h.querySelector('h3,h2')||h).textContent.trim().slice(0,70)});
+ const links=document.querySelectorAll('#toc a');links.forEach(a=>a.classList.toggle('on',h&&a.getAttribute('href')==='#'+h.id))},250)}
+addEventListener('scroll',trackPos,{passive:true});
+function showResume(){const p=lsget('pozycja',null);if(!p||location.hash)return;const el=document.getElementById(p.id);if(!el)return;
+ const r=$('#resume');r.innerHTML=`Czytasz: <b>${esc(p.t)}</b> · <a href="#${esc(p.id)}">wróć do miejsca, w którym skończyłeś/aś</a>`;r.classList.add('on')}
+showResume();
+const T=window.StkTresc;T&&T.initNotes&&T.initNotes(['main-nowa']);
+}
+</script>
+</body>
+</html>
