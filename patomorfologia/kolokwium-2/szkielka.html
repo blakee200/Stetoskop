@@ -55,7 +55,7 @@ main{max-width:860px;margin:auto;padding:14px max(4vw,14px) 60px}
 <div class="opts" id="groups" role="group" aria-label="Temat"></div>
 <div class="stat" id="stat"></div>
 <div class="card" id="card"></div>
-<p class="small">Zdjęcia i cechy rozpoznawcze pochodzą ze slajdów (eu_06 – eu_10). „Co widać” opisuje zdjęcie, a „Co różnicuje” to krótkie porównanie z podobnymi zmianami. Tarczyca i nadnercza oraz trzon macicy nie mają w prezentacjach zdjęć preparatów. Postęp zapisuje się na koncie. <button id="reset">Wyzeruj postęp</button></p>
+<p class="small">Tylko typowe, trudne do pomylenia preparaty: te z kolokwiów (atlas preparatów) i kilka najbardziej charakterystycznych ze slajdów eu_07–eu_09. „Co widać” opisuje zdjęcie, a „Co różnicuje” to krótkie porównanie z podobnymi zmianami. Postęp zapisuje się na koncie. <button id="reset">Wyzeruj postęp</button></p>
 </main>
 <script src="/shared/konto.js"></script>
 <script>
@@ -103,7 +103,7 @@ function render0(){
   if(pos>=deck.length){c.innerHTML=`<div class="empty"><b>Koniec talii (${deck.length}).</b><br>Fiszki „nie umiem” wrócą szybciej.<br><br><button class="btn" id="again">Zacznij od nowa</button></div>`;$('#again').onclick=newDeck;return}
   const d=deck[pos];
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
-  const ans=shown?`<div class="ans"><h2>${esc(d.d)}</h2><h3>Co widać</h3><ul>${li(d.co)}</ul><h3>Po czym rozpoznajemy</h3><ul>${li(d.po)}</ul><h3>Co różnicuje</h3><ul>${li(d.r)}</ul><p class="src">Slajd: ${esc(d.sl)}</p><a class="lnk" href="prezentacje/#c-${esc(d.ch)}">Notatka z prezentacji: ${esc(D.groups[d.ch])} →</a><div class="row"><button class="btn no" id="no">Nie umiem <small>(1)</small></button><button class="btn yes" id="yes">Umiem <small>(2)</small></button></div></div>`:`<p class="hint">Co to za zmiana? Opisz, co widzisz, potem odkryj odpowiedź.</p><button class="btn" id="show">Pokaż odpowiedź <small>(spacja)</small></button>`;
+  const ans=shown?`<div class="ans"><h2>${esc(d.d)}</h2><h3>Co widać</h3><ul>${li(d.co)}</ul><h3>Po czym rozpoznajemy</h3><ul>${li(d.po)}</ul><h3>Co różnicuje</h3><ul>${li(d.r)}</ul><p class="src">Źródło zdjęcia: ${esc(d.sl)}${d.kol?' · <b>był na kolokwium</b>':''}</p>${D.notes&&D.notes[d.ch]?`<a class="lnk" href="prezentacje/#c-${esc(D.notes[d.ch])}">Notatka z prezentacji: ${esc(D.groups[d.ch])} →</a>`:''}<div class="row"><button class="btn no" id="no">Nie umiem <small>(1)</small></button><button class="btn yes" id="yes">Umiem <small>(2)</small></button></div></div>`:`<p class="hint">Co to za zmiana? Opisz, co widzisz, potem odkryj odpowiedź.</p><button class="btn" id="show">Pokaż odpowiedź <small>(spacja)</small></button>`;
   const imgs=d.img.slice(0,shown?d.img.length:d.pre).map(i=>`<figure><img src="${esc(i.s)}" alt="Preparat mikroskopowy do rozpoznania">${shown?`<figcaption>${esc(i.c)}</figcaption>`:''}</figure>`).join('');
   c.innerHTML=`<div class="ph">${imgs}</div><div class="bd"><p class="hint" style="margin-bottom:6px">${pos+1} / ${deck.length}</p>${ans}</div>`;
   if(shown){$('#no').onclick=()=>rate(false);$('#yes').onclick=()=>rate(true)}else $('#show').onclick=reveal;
