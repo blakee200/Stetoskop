@@ -57,12 +57,18 @@ window.STK_PRZEDMIOTY = [
         sciezka: '/patofizjologia/kolokwium-1/prezentacje/',
         linki: [
           ['Notatka z prezentacji – 18 tematów + 253 pytania kontrolne', ''],
-          ['Pula pytań – 65 (zweryfikowana ze slajdami)', '../pula.html']
-        ]
+          ['Quiz – 88 pytań z puli (wyjaśnienie każdej opcji)', '../quiz.html']
+        ],
+        quiz: '/patofizjologia/kolokwium-1/quiz.html',
+        pytania: 88,
+        hist: 'stk:patofizjologia:k1:q_hist'
       },
       { nr: 2 },
       { nr: 3 }
-    ]
+    ],
+    quiz: '/patofizjologia/kolokwium-1/quiz.html',
+    pytania: 88,
+    hist: 'stk:patofizjologia:k1:q_hist'
   },
   {
     id: 'dermatologia',
