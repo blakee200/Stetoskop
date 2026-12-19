@@ -51,6 +51,7 @@ Strona jest w 100% statyczna (HTML/CSS/JS, bez frameworka, bez kroku budowania n
 ### Przedmioty i kolokwia
 Każdy przedmiot ma stronę `/<przedmiot>/` z kartami kolokwiów, a materiały kolokwium leżą w `/<przedmiot>/kolokwium-N/`. Wszystko opisuje `shared/przedmioty.js` (pole `kolokwia`: `nr`, `zakres`, a gdy są materiały: `sciezka`, `linki`, opcjonalnie `quiz`/`pytania`/`hist`). Kolokwium bez `sciezka` wyświetla się jako „w przygotowaniu”.
 - Zakres kolokwiów patomorfologii (1, 3, 4) jest odtworzony z `Zagadnienia.pdf` (Dysk: Studia/Patomorfologia) – kolejność tematów, kolokwium 2 potwierdzone treścią notatek. Do poprawy, jeśli zakład poda inny podział.
+- Wzorzec stylu quizu: `patomorfologia/kolokwium-2/quiz.html` (checkboxy, wyjaśnienie każdej opcji `w`, zapis na konto). `dermatologia/egzamin/quiz.html` jest z nim zsynchronizowany (2026-12-19); nowa pula = kopia wzorca + `data.json` (sections, qs).
 - Nowe kolokwium z quizem: skopiować `quiz.html` z kolokwium 2 i zmienić prefiks kluczy `patq_` (np. na `stk:<przedmiot>:kN:q_`, żeby szło na konto), inaczej statystyki pomieszają się z kolokwium 2.
 - Poprawki admina (`app_content.subject`): `tresc.js` bierze `<meta name="stk-subject">`, a bez niej ścieżkę: `/<przedmiot>/kolokwium-N/` -> `<przedmiot>-kN`. Kolokwium 2 patomorfologii ma meta `patomorfologia`, żeby działały poprawki sprzed podziału.
 - Kalendarz: termin z numerem w opisie („Kolokwium 3”, „kol. 2”) liczy plan quizu tylko dla tego kolokwium.
