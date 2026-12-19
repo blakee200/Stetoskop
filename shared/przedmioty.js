@@ -53,11 +53,12 @@ window.STK_PRZEDMIOTY = [
     kolokwia: [
       {
         nr: 1,
-        zakres: ['Wrodzone wady metabolizmu aminokwasów', 'Dna moczanowa', 'Węglowodany, insulina i cukrzyca (typy, powikłania, diagnostyka)', 'Lipidy i dyslipidemie', 'Leptyna i otyłość, zespół metaboliczny', 'Wysiłek fizyczny', 'Nadciśnienie tętnicze', 'Miażdżyca i ryzyko sercowo-naczyniowe', 'Niewydolność serca'],
+        zakres: ['Wrodzone wady metabolizmu aminokwasów', 'Dna moczanowa', 'Węglowodany, insulina i cukrzyca (typy, powikłania, diagnostyka)', 'Lipidy i dyslipidemie', 'Leptyna i otyłość, zespół metaboliczny', 'Wysiłek fizyczny', 'Nadciśnienie tętnicze', 'Miażdżyca i ryzyko sercowo-naczyniowe', 'Niewydolność serca', 'Wybrane wady serca'],
         sciezka: '/patofizjologia/kolokwium-1/',
         linki: [
-          ['Notatki – 14 tematów', ''],
-          ['Pula pytań – 65', 'pula.html']
+          ['Notatka z prezentacji – 18 tematów + 253 pytania kontrolne', 'prezentacje/'],
+          ['Notatki – 14 tematów (starsze)', ''],
+          ['Pula pytań – 65 (zweryfikowana ze slajdami)', 'pula.html']
         ]
       },
       { nr: 2 },

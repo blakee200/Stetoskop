@@ -57,6 +57,10 @@ Każdy przedmiot ma stronę `/<przedmiot>/` z kartami kolokwiów, a materiały k
 
 Wszystkie ścieżki w podstronie są **względne** (`img/…`, `quiz.html`, `data.json`), dlatego przedmiot musi być pod adresem z ukośnikiem na końcu (`/patomorfologia/`) – stąd przekierowanie w `vercel.json`.
 
+### Patofizjologia K1 – „Notatka z prezentacji” (`/patofizjologia/kolokwium-1/prezentacje/`, 2026-12-19)
+Zakres: tylko seminaria i ćwiczenia (bez wykładów), kolejność tematów jak w programie 26/27 (zajęcia 2–11). Treść wyłącznie ze slajdów z Drive (Studia/Patofizjologia/Prezki); bez obrazków (PDF-ów nie da się stąd rozpakować); brak slajdów do „chorób naczyniowych mózgu” (zajęcia 9).
+Źródła: `zrodla/patofizjologia/prezentacje/` (`rozdzialy/*.html` – 18 tematów, `cz/p_*.py` – 253 pytania kontrolne, `pytania.py` je scala, `python3 build.py` składa stronę). Pula 65 pytań (`pula.html`) jest poprawiana skryptem `zrodla/patofizjologia/pula_popraw.py` (idempotentny; baner „Weryfikacja” + poprawione klucze 21 i 24).
+
 ### Jak przebudować patomorfologię
 ```
 cd zrodla/patomorfologia && python3 build.py
