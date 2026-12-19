@@ -10,6 +10,26 @@
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
   var wrap = document.querySelector('.wrap'), toc = document.getElementById('toc'), btn = document.getElementById('tocbtn');
+  /* Spis treści: obrazki ładowane leniwie zmieniają wysokość strony podczas przewijania, więc cel „uciekał”.
+     Ładujemy obrazki od razu, skaczemy do celu i korygujemy pozycję po każdym doładowaniu obrazka (do ręcznego przewinięcia). */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.side a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var imgs = [].slice.call(document.images);
+    imgs.forEach(function (im) { if (im.loading === 'lazy') im.loading = 'eager'; });
+    function go() { el.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    var stop = false, t;
+    function end() { stop = true; clearTimeout(t); imgs.forEach(function (im) { im.removeEventListener('load', go); }); ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { removeEventListener(ev, end, true); }); }
+    function arm() { ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { addEventListener(ev, end, { capture: true, once: true, passive: true }); }); }
+    imgs.forEach(function (im) { if (!im.complete) im.addEventListener('load', go); });
+    go();
+    try { history.replaceState(null, '', '#' + id); } catch (x) {}
+    setTimeout(arm, 50);
+    t = setTimeout(end, 4000);
+  });
   if (!wrap || !toc || !btn) return;
   var desk = matchMedia('(min-width:901px)');
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
