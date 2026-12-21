@@ -224,3 +224,23 @@ body.nv2{
 @media(max-width:600px){.nv2 .tp-grid{grid-template-columns:minmax(0,1fr)}.nv2 .tp-foot{flex-direction:column}.nv2 .tp-next{margin-left:0}.nv2 .tp-prev,.nv2 .tp-next,.nv2 .tp-list{justify-content:center;white-space:normal;padding:8px 14px;text-align:center}}
 @media print{.nv2 .tp,.nv2 .tp-nav,.nv2 .tp-foot{display:none}.nv2 #main-nowa .chap.tp-off,.nv2 .tp-off{display:block!important}}
 .nv2 #main-nowa .chap:not(.tp-off){margin-top:20px}
+
+/* ----- odchudzony pasek (2026-12-21): niższy, „Menu” jako sama ikona, na telefonie/tablecie chowa się przy przewijaniu w dół ----- */
+.nv2 .bar .in{padding:4px max(3vw,12px);gap:6px}
+.nv2 .bar .homeb{width:36px;min-height:36px;padding:0;justify-content:center}
+.nv2 .bar .homeb span{display:none}
+.nv2 .bar .ib,.nv2 .bar .thm{width:36px;height:36px}
+.nv2 .bar .tocb,.nv2 .bar .srch input{min-height:36px;height:36px}
+.nv2 .bar .tocb{padding:0 10px 0 8px}
+.nv2 .bar .mode{padding:2px;border-radius:10px}
+.nv2 .bar .mode button,.nv2 .bar .mode .mlink{min-height:30px;padding:0 10px;font-size:13.5px}
+.nv2 .bar .av{width:32px;height:32px;font-size:15px}
+.nv2 .bar #acctg button{min-height:36px;padding:0 10px}
+.nv2 .bar{transition:transform .22s ease}
+.nv2 .bar.gone{transform:translateY(-100%)}
+@media(min-width:901px){.nv2 .bar.gone{transform:none}}
+@media(max-width:700px){
+  .nv2 .bar .in{padding:4px 8px;row-gap:4px}
+  .nv2 .bar .mode button,.nv2 .bar .mode .mlink{min-height:30px;padding:0 4px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.nv2 .bar{transition:none}}

@@ -247,3 +247,26 @@ document.addEventListener('click', function (e) {
   });
   sync(true);
 })();
+
+/* pasek chowa się przy przewijaniu w dół (telefon/tablet), wraca przy ruchu w górę; zostaje, gdy jest otwarte wyszukiwanie, menu konta lub pole w fokusie */
+(function () {
+  'use strict';
+  var bar = document.querySelector('.nv2 .bar') || document.querySelector('.bar');
+  if (!bar || !document.body.classList.contains('nv2')) return;
+  var last = window.scrollY, tick = false;
+  function sticky() {
+    var a = document.activeElement;
+    return document.body.classList.contains('so') || (a && bar.contains(a) && /INPUT|TEXTAREA/.test(a.tagName)) ||
+      !!document.querySelector('.amenu:not([hidden])');
+  }
+  function upd() {
+    tick = false;
+    var y = window.scrollY, d = y - last;
+    if (y < 80 || sticky()) bar.classList.remove('gone');
+    else if (d > 8) bar.classList.add('gone');
+    else if (d < -8) bar.classList.remove('gone');
+    if (Math.abs(d) > 8) last = y;
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  bar.addEventListener('focusin', function () { bar.classList.remove('gone'); });
+})();
