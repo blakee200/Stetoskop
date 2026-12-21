@@ -40,6 +40,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 .top p{margin:6px 0 0;color:var(--mut);max-width:62ch}
 .tabs{display:flex;gap:6px;background:var(--hl);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .tabs button{border:0;background:transparent;color:var(--mut);padding:10px 16px;border-radius:9px;min-height:44px;cursor:pointer;font-weight:600}
+.tabs button b{display:block;font-weight:700}.tabs button small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.mdesc{margin:10px 0 0;color:var(--mut);font-size:15px;max-width:70ch}
+.subt{display:inline-flex;gap:4px;margin:10px 0 2px;padding:3px;border-radius:10px;background:var(--hl);border:1px solid var(--line)}
+.subt button{border:0;background:transparent;color:var(--mut);padding:6px 14px;border-radius:8px;min-height:36px;cursor:pointer;font-weight:600}
+.subt button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+body.szk .subt{display:none}
 .tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;user-select:none;font-size:15px}
@@ -63,9 +69,11 @@ body.szk main .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
 <header class="top band">
  <div class="wrap">
   <div class="hrow">
-   <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Patomorfologia – pula pytań</h1><p id="sub">Ładowanie pytań…</p></div>
-   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button><button id="tSzk" aria-pressed="false" title="Fiszki ze szkiełek mikroskopowych">Szkiełka</button></div>
+   <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Patomorfologia – quiz</h1><p id="sub">Ładowanie pytań…</p></div>
+   <div class="tabs" role="group" aria-label="Część quizu"><button id="tPula" aria-pressed="true"><b>Pula pytań</b><small id="nPula">pytania</small></button><button id="tSzk" aria-pressed="false" title="Fiszki ze szkiełek mikroskopowych"><b>Szkiełka</b><small>11 fiszek</small></button></div>
   </div>
+  <p class="mdesc" id="mdesc">Losowe pytania z puli kolokwiów (wielokrotny wybór). Wybierz działy, liczbę pytań i czas.</p>
+  <div class="subt" id="subt" role="group" aria-label="Sposób pracy z pulą"><button id="tQuiz" aria-pressed="true">Ćwicz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button></div>
   <div class="chips" id="chips" aria-label="Działy"></div>
   <div class="opts">
    <button class="lnk" id="all">Zaznacz wszystkie</button><button class="lnk" id="none">Odznacz</button>
@@ -321,12 +329,14 @@ function mode(m){
   const br=m==='browse',sz=m==='szk';
   $('#quiz').hidden=m!=='quiz';$('#browse').hidden=!br;$('#szk').hidden=!sz;$('#side').hidden=m!=='quiz';
   document.body.classList.toggle('szk',sz);
+  window._lp=sz?window._lp:m;$('#tPula').setAttribute('aria-pressed',!sz);
+  $('#mdesc').textContent=sz?'11 typowych preparatów z kolokwiów i slajdów: co widać, po czym rozpoznajemy, co różnicuje. Oceniasz się sam i wracasz do trudnych.':(br?'Wszystkie pytania z wyjaśnieniem każdej opcji – do czytania i wyszukiwania.':'Losowe pytania z puli kolokwiów (wielokrotny wybór). Wybierz działy, liczbę pytań i czas.');
   $('#tQuiz').setAttribute('aria-pressed',m==='quiz');$('#tBrowse').setAttribute('aria-pressed',br);$('#tSzk').setAttribute('aria-pressed',sz);
   if(br){bn=30;browse()}
   if(sz){const f=$('#szkf');if(!f.getAttribute('src'))f.src=f.dataset.src}
   try{history.replaceState(null,'',m==='szk'?'#szkielka':location.pathname+location.search)}catch(e){}
 }
-$('#tQuiz').onclick=()=>mode('quiz');$('#tBrowse').onclick=()=>mode('browse');$('#tSzk').onclick=()=>mode('szk');
+$('#tPula').onclick=()=>mode(window._lp||'quiz');$('#tQuiz').onclick=()=>mode('quiz');$('#tBrowse').onclick=()=>mode('browse');$('#tSzk').onclick=()=>mode('szk');
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='szk-h'){const f=$('#szkf');if(f)f.style.height=Math.max(300,e.data.h)+'px'}});
 function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
 function browse(){
@@ -347,6 +357,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   const o=store.get('opt',null);
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
+  $('#nPula').textContent=D.qs.length+' pytań';
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · wielokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
   if(location.hash==='#szkielka')mode('szk');

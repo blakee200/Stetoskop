@@ -129,7 +129,7 @@ main figure img{cursor:zoom-in}
 <nav class="bar" id="bar"><div class="in">
 <a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a>
 <button type="button" class="tocb" id="tocb" aria-expanded="false" aria-label="Spis treści"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="tocl">Spis</span></button>
-<div class="mode" role="group" aria-label="Tryb"><button type="button" data-m="full" class="on">Pełne</button><button type="button" data-m="nowa" title="Nowa wersja – pełne">Nowa</button><button type="button" data-m="lite" title="Najważniejsze 20% treści">80/20</button><button type="button" data-m="mapa" title="Mapa guzów wg narządów">Mapa</button><button type="button" data-m="quiz" title="Quiz z puli pytań">Quiz</button><a class="mlink" href="prezentacje/" title="Notatka wyłącznie ze slajdów, z pytaniami kontrolnymi">Prezentacje</a></div>
+<div class="mode" role="group" aria-label="Dział"><a class="mlink on" id="mnot" href="notatki.html" title="Wybierz wersję notatek">Notatki<small id="mcur"></small></a><button type="button" data-m="quiz" title="Pula pytań i szkiełka">Quiz</button><span class="mh" hidden><button type="button" data-m="full">Pełne</button><button type="button" data-m="nowa">Nowa</button><button type="button" data-m="lite">80/20</button><button type="button" data-m="mapa">Mapa</button></span></div>
 <form class="srch" id="sf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Szukaj w notatkach" aria-label="Szukaj w notatkach"><div class="nav"><span id="cnt"></span><button type="button" id="pv" aria-label="Poprzednie">↑</button><button type="submit" aria-label="Następne">↓</button></div></form>
 <button type="button" class="ib sbtn" id="sbtn" aria-label="Szukaj" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 <button type="button" class="thm" data-motyw-btn></button>
@@ -195,7 +195,7 @@ mark.cur{background:var(--eo);color:#fff}
 .mode{display:flex;flex:none;border-radius:11px;padding:3px;background:var(--side);gap:2px}
 .mode button{font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;min-height:34px;padding:0 13px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
 .mode button:hover{color:var(--ink)}
-.mode .mlink{display:inline-flex;align-items:center;font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;min-height:34px;padding:0 13px;border-radius:8px;color:var(--ink);text-decoration:none;white-space:nowrap}.mode .mlink:hover{color:var(--he)}
+.mode .mlink small{margin-left:.35em;font-size:inherit;font-weight:600;color:var(--mute)}.mode .mlink.on{background:var(--bg);color:var(--he);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 1px var(--line)}.mode .mh{display:none}.mode .mlink{display:inline-flex;align-items:center;font:600 14px "Atkinson Hyperlegible",Inter,system-ui,sans-serif;min-height:34px;padding:0 13px;border-radius:8px;color:var(--ink);text-decoration:none;white-space:nowrap}.mode .mlink:hover{color:var(--he)}
 #v-quiz iframe{display:block;width:100%;height:calc(100dvh - var(--barh,60px));border:0}
 body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -307,6 +307,7 @@ body.qm .srch,body.qm .sbtn,body.qm .hero{display:none}
   function setMode(m,keep){mode=m;main=mains[m];for(const k in views){views[k].hidden=k!==m;}document.body.classList.remove('to');
     document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
     document.body.classList.toggle('qm',m==='quiz');
+    {const N={full:'Pełne',nowa:'Nowa wersja',lite:'80/20',mapa:'Mapa'},c=document.getElementById('mcur'),a=document.getElementById('mnot');if(c)c.textContent=m==='quiz'?'':'· '+N[m];if(a)a.classList.toggle('on',m!=='quiz');}
     if(m==='quiz'){const f=document.getElementById('qframe');if(!f.src)f.src=f.dataset.src+(location.hash==='#szkielka'?'#szkielka':'');}
     try{localStorage.setItem('pato-mode',m)}catch(e){} if(window.patoSave)window.patoSave();
     try{clear()}catch(e){} const c=document.getElementById('cnt'); if(c)c.textContent='';
