@@ -25,13 +25,9 @@ window.STK_PRZEDMIOTY = [
         zakres: ['Układ płciowy żeński', 'Pierś', 'Układ płciowy męski', 'Skóra', 'Tarczyca i nadnercza'],
         sciezka: '/patomorfologia/kolokwium-2/',
         linki: [
-          ['Nowa wersja notatek', '#nw-start'],
-          ['Notatka z prezentacji', 'prezentacje/'],
-          ['Szkiełka – fiszki w quizie (11)', '#szkielka'],
-          ['Pełne', '#spis'],
-          ['80/20', '#lite-start'],
-          ['Mapa', '#mapa-start'],
-          ['Quiz – 603 pytania', '#quiz']
+          ['Notatki – wybierz wersję', 'notatki.html'],
+          ['Quiz – pula pytań (603)', '#quiz'],
+          ['Szkiełka – fiszki (11)', '#szkielka']
         ],
         quiz: '/patomorfologia/kolokwium-2/#quiz',
         pytania: 603,
