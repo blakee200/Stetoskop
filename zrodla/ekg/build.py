@@ -98,6 +98,13 @@ const store = { n: k => 'stk:ekg:' + k.replace(/^ekg-/, ''), get(k){ try { retur
   set(k,v){ try { const s = store.get(k); if (s === String(v) || (s === null && v === '0')) return; localStorage.setItem(store.n(k), v); window.Stetoskop && Stetoskop.scheduleSave(); } catch(e){} } };""")
     # dymek skrótu: strona bywa przeskalowana (zoom na laptopach), a position:fixed liczy się w pikselach po skalowaniu
     js = raz(js, "const r = a.getBoundingClientRect(), tw = Math.min(320, innerWidth - 24);", "const Z = +getComputedStyle(document.documentElement).zoom || 1, R = a.getBoundingClientRect(), r = {left: R.left/Z, top: R.top/Z, bottom: R.bottom/Z, width: R.width/Z}, innerWidth = window.innerWidth/Z, innerHeight = window.innerHeight/Z, tw = Math.min(320, innerWidth - 24);")
+    # losowanie: za każdym razem nowy wariant patologii (warianty.js) zamiast stałego zapisu
+    js = raz(js, "s *= gn;", "s *= gn*(ev.spec.gain || 1);")
+    js = raz(js, "function initDraw(el){", (ROOT / 'warianty.js').read_text(encoding='utf-8') + "function initDraw(el){")
+    js = raz(js, "st.cur = k; st.sel = new Set();", "st.cur = k; st.w = WAR.losuj(k); st.sel = new Set();")
+    js = raz(js, "mountFig($('.dfig', el), st.cur, '12'", "mountFig($('.dfig', el), st.w.spec, '12'")
+    js = raz(js, "${cor.map(j => cfg.o[j]).join(joiner())}. ${c.d}", "${cor.map(j => cfg.o[j]).join(joiner())}. ${st.w.d}", 2)
+    js = raz(js, "Losujesz zapis z puli tego rozdziału (czasem trafi się zapis prawidłowy).", "Za każdym razem powstaje nowy zapis: ta sama patologia ma inną częstość, oś i nasilenie zmian (czasem trafi się zapis prawidłowy).")
     # pełny ekran prawdziwego zapisu: tytułem jest podpis „co widać”, nie źródło
     js = raz(js, "const cap = ($('.cap > span', fig) || {}).textContent || 'EKG';", "const cap = ($('.rt', fig) || $('.cap > span', fig) || {}).textContent || 'EKG';")
     js += '\n' + (ROOT / 'stetoskop.js').read_text(encoding='utf-8')
