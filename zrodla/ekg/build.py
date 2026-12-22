@@ -60,13 +60,11 @@ def grupa(gid, tytul, zapisy):
 
 def main():
     h = notatka()
-    # --- treść: bez nazwisk prowadzących, bez odwołań do prywatnej talii Anki ---
-    h = re.sub(r' \((?:M\. Lewandowski|R\. Kiedrowicz)\)', '', h)
-    h = raz(h, '(J. Kaźmierczak, po angielsku)', '(po angielsku)')
+    # --- treść: bez odwołań do prywatnej talii Anki ---
     h = raz(h, 'Z „K” widziałem tylko tekst slajdów, bez obrazków.', 'Z „K” wykorzystano tylko tekst slajdów, bez obrazków.')
     h = raz(h, ' Te same hasła są w Anki w podtalii „08 Pamięciówka”.', '')
     h = raz(h, ' Te same karty są w Anki w podtalii „08 Pamięciówka → EKG proste”.', '')
-    for x in ('Lewandowski', 'Kiedrowicz', 'Kaźmierczak', 'Anki'): assert x not in h, x
+    assert 'Anki' not in h
     h = raz(h, 'Zapisy w tej notatce są <b>wygenerowane z modelu wektorowego</b>', 'Zapisy w tej notatce, poza ramkami „Prawdziwe zapisy”, są <b>wygenerowane z modelu wektorowego</b>')
     bazy = '; '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a> ({a}, <a href="{lu}" target="_blank" rel="noopener">{l}</a>)' for n, u, l, lu, a in BAZY.values())
     h = raz(h, 'Zapisy w tej notatce są generowane z modelu (25 mm/s, 10 mm/mV).', 'Zapisy w tej notatce są generowane z modelu (25 mm/s, 10 mm/mV), poza ramkami „Prawdziwe zapisy”: to EKG pacjentów z otwartych baz ' + bazy + ' oraz z publikacji podanych pod ilustracjami. Zapisy z baz przefiltrowano i narysowano od nowa, podpisy są nasze.')
