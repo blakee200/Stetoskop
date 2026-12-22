@@ -160,6 +160,7 @@ window.STK_PRZEDMIOTY = [
           ['Trening podstaw', '#trening'],
           ['Symulator zaliczenia', '#zaliczenie'],
           ['Symulator: tryb trudny', '#trudne'],
+          ['Moje błędy', '#bledy'],
           ['Ściąga: normy i kryteria', '#sciaga']
         ]
       }

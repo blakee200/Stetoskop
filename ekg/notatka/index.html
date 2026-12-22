@@ -462,6 +462,25 @@ body.nv2{
 @media(max-width:480px){.nv2 .bar .in{gap:6px}.nv2 .bar .sw{padding:0 7px;gap:5px}.nv2 .bar .sw b{font-size:13px}.nv2 .bar .sw .trk{width:34px}.nv2 .bar .sw input:checked+.trk::after{transform:translateX(12px)}.nv2 .bar #tocbtn{padding:0 9px;font-size:13px}}
 @media(max-width:600px){.nv2 .card,.nv2 .q,.nv2 .cat{padding:13px 14px}.real{margin-left:-4px;margin-right:-4px}}
 .nv2 .cd-nd{fill:var(--mute)}
+/* moje błędy */
+.bl-f{display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.bl-f input{width:18px;height:18px;flex:none;accent-color:var(--he)}
+.bl-akcje{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.bl-lista{list-style:none;margin:8px 0 18px;padding:0}
+.bl-lista>li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px 10px;padding:16px 0;border-top:1px solid var(--line)}
+.bl-lista>li:first-child{border-top:0}
+.bl-nr{font:600 19px/1.4 var(--f-display);color:var(--mute);font-variant-numeric:tabular-nums}
+.bl-t{font-weight:700;line-height:1.45}
+.bl-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 4px}
+.bl-n,.bl-ok{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--eo-bg);color:var(--eo);white-space:nowrap}
+.bl-ok{background:var(--ok-soft);color:var(--ok)}
+.bl-kat{flex-basis:100%}
+.bl-lista details>summary{cursor:pointer;padding:8px 0;color:var(--he);font-weight:700;font-size:15px}
+.bl-lista li>div>button{margin-top:6px}
+.bl-kl{margin:8px 0;padding-left:20px;font-size:15.5px}
+.bl-q>h3,.bl-q .qt{display:none}
+.nv2 .bl-q .q{padding:0;border:0;background:none;box-shadow:none}
+@media(max-width:600px){.bl-lista>li{grid-template-columns:minmax(0,1fr)}.bl-nr{font-size:15px}.bl-akcje button{flex:1 1 100%}}
 </style>
 </head>
 <body class="nv2">
@@ -485,6 +504,7 @@ body.nv2{
   <div class="navgrp">Ćwiczenia</div>
   <a href="#zaliczenie">Symulator zaliczenia<small>10 EKG, pseudojednokrotny wybór</small></a>
   <a href="#trudne">Zaliczenie: tryb trudny<small>10 EKG jak na zaliczeniu: współistniejące zmiany, 25/50 mm/s</small></a>
+  <a href="#bledy">Moje błędy<small>co najczęściej mylisz, z powtórką</small></a>
   <a href="#kryteria">Kryteria z prezentacji<small>tylko to, co na slajdach, ze źródłem</small></a>
   <a href="#sciaga">Ściąga: normy i kryteria</a>
   <a href="#pamieciowka">Pamięciówka<small>wszystkie definicje i normy</small></a>
@@ -2382,6 +2402,13 @@ body.nv2{
 </section>
 
 <!-- ================= KRYTERIA Z PREZENTACJI ================= -->
+<section class="view" data-view="bledy" hidden>
+  <div class="eyebrow">Ćwiczenia</div>
+  <h2>Moje błędy</h2>
+  <p class="lead">To, na co najczęściej odpowiadasz błędnie, od największej liczby pomyłek. W symulatorze błędem jest zapis z wynikiem poniżej 7/7.</p>
+  <div id="bledy-w"></div>
+</section>
+
 <section class="view" data-view="kryteria" hidden>
   <div class="eyebrow">Powtórka</div>
   <h2>Kryteria z prezentacji</h2>
@@ -3946,7 +3973,7 @@ function trNext(){
     const s = Q.anat, y = s.row === 0 ? 3 : 2; svg = svg.replace('</svg>', `<rect x="${x(s.t0)}" y="${y}" width="${x(s.t1) - x(s.t0)}" height="29" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width=".15"/>` + (s.row ? `<path d="M${x(s.t0)} 30v1.5H${x(s.t1)}v-1.5" stroke="var(--accent)" stroke-width=".25" fill="none"/>` : '') + '</svg>');
     f.innerHTML = `<div class="scroll">${svg}</div>`; const sv = $('svg', f); sv.style.minWidth = '0'; sv.style.maxWidth = '520px'; sv.style.margin = '0 auto'; f.classList.add('anat'); }
   let done = false;
-  $$('.opt', el).forEach(b => b.onclick = () => { if (done) return; done = true; const j = +b.dataset.j, ok = j === Q.a; TR.n++; if (ok){ TR.ok++; TR.streak++; } else TR.streak = 0; trScore();
+  $$('.opt', el).forEach(b => b.onclick = () => { if (done) return; done = true; const j = +b.dataset.j, ok = BL.zapisz('t:' + k, j === Q.a); TR.n++; if (ok){ TR.ok++; TR.streak++; } else TR.streak = 0; trScore();
     $$('.opt', el).forEach(x => { if (+x.dataset.j === Q.a) x.classList.add('right'); }); if (!ok) b.classList.add('wrong');
     const fb = $('.fb', el); fb.hidden = false; fb.innerHTML = (ok ? '<b class="ok">Dobrze.</b> ' : `<b class="no">Nie. Poprawnie: ${'ABCD'[Q.a]}.</b> `) + Q.e; });
   $('#tr-next').onclick = trNext;
@@ -4126,13 +4153,14 @@ function initEvo(){ const r = $('#mievo-r'); if (!r) return; const upd = () => {
 
 /* --- quizy --- */
 function renderQuiz(el){
-  const qs = QUIZ[el.dataset.quiz] || [];
+  const qs = el._qs || QUIZ[el.dataset.quiz] || [];
   el.innerHTML = `<h3>Sprawdź się</h3>` + qs.map((q, i) => `<div class="q" data-i="${i}"><div class="qt">${i+1}. ${q.q}</div>${q.fig ? '<div class="fig qfig"></div>' : ''}<div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
   $$('.q', el).forEach(qe => {
     const q = qs[+qe.dataset.i];
     if (q.fig) mountFig($('.qfig', qe), q.fig.k, q.fig.l, {leads:q.fig.leads, secs:q.fig.secs});
     $$('.opt', qe).forEach(b => b.onclick = () => {
       const j = +b.dataset.j, ok = j === q.a;
+      if (!qe.dataset.ok){ qe.dataset.ok = 1; BL.zapisz(BL.kq(el.dataset.quiz, q), ok); }
       $$('.opt', qe).forEach(x => { x.classList.remove('right','wrong'); if (+x.dataset.j === q.a) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
       const fb = $('.fb', qe); fb.hidden = false; fb.innerHTML = (ok ? '<b class="ok">Dobrze.</b> ' : `<b class="no">Nie. Poprawna odpowiedź: ${'ABCD'[q.a]}.</b> `) + q.e;
@@ -4145,7 +4173,7 @@ const EX = { mode:'learn', set:[], ans:[], checked:[], cur:0, done:false };
 function caseAnswer(c){ const a = Object.assign({}, c.a); a.ax = axisCat(ECG.axisOf(SPECS[c.k])); return a; }
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function newExam(){
-  EX.set = shuffle(CASES.filter(c => !c.nx)).slice(0, 10); EX.ans = EX.set.map(() => ({})); EX.checked = EX.set.map(() => false); EX.cur = 0; EX.done = false; drawExam();
+  EX.set = BL.zestaw('s', CASES.filter(c => !c.nx), c => c.k); EX.ans = EX.set.map(() => ({})); EX.checked = EX.set.map(() => false); EX.cur = 0; EX.done = false; drawExam();
 }
 function isRight(c, cat, v){ const a = caseAnswer(c)[cat]; return Array.isArray(a) ? a.includes(v) : a === v; }
 function caseScore(i){ const c = EX.set[i]; return CATS.reduce((s, k) => s + (isRight(c, k.id, EX.ans[i][k.id]) ? 1 : 0), 0); }
@@ -4181,8 +4209,8 @@ function drawExam(){
   const go = j => { EX.cur = j; drawExam(); $('#exam').scrollIntoView({block:'start'}); };
   if ($('#ex-prev')) $('#ex-prev').onclick = () => go(i - 1);
   if ($('#ex-next')) $('#ex-next').onclick = () => go(i + 1);
-  if ($('#ex-check')) $('#ex-check').onclick = () => { EX.checked[i] = true; drawExam(); };
-  if ($('#ex-end')) $('#ex-end').onclick = () => { EX.checked = EX.checked.map(() => true); EX.done = true; drawExam(); $('#exam').scrollIntoView({block:'start'}); };
+  if ($('#ex-check')) $('#ex-check').onclick = () => { BL.symul(i); EX.checked[i] = true; drawExam(); };
+  if ($('#ex-end')) $('#ex-end').onclick = () => { BL.koniecSymul(); EX.checked = EX.checked.map(() => true); EX.done = true; drawExam(); $('#exam').scrollIntoView({block:'start'}); };
 }
 function drawResults(){
   const el = $('#exam'), tot = EX.set.reduce((s, _, i) => s + caseScore(i), 0), pct = Math.round(tot/70*100);
@@ -4392,13 +4420,13 @@ const HX = (() => {
   return {CASES, mkSpec, hrOf, rnd, ri, pick};
 })();
 const HARD = {mode:'learn', set:[], ans:[], chk:[], cur:0, done:false};
+const hardWhy = (c, spec) => c.why.replace(/\{hr\}/g, HX.hrOf(spec)).replace(/\{atr\}/g, spec.rate || '').replace(/\{pr\}/g, spec.pr || '');
 function hardNew(){
-  HARD.set = shuffle(HX.CASES.slice()).slice(0, 10).map(c => {
+  HARD.set = BL.zestaw('h', HX.CASES, c => c.id).map(c => {
     const spec = HX.mkSpec(c), mm = c.mm || (Math.random() < .3 ? 50 : 25);
     const nc = c.cor.length, dis = shuffle(c.dis.slice()).slice(0, 5 - nc);
     const opts = shuffle(c.cor.map(t => ({t, ok:true})).concat(dis.map(t => ({t, ok:false}))));
-    const hr = HX.hrOf(spec);
-    const why = c.why.replace(/\{hr\}/g, hr).replace(/\{atr\}/g, spec.rate || '').replace(/\{pr\}/g, spec.pr || '');
+    const why = hardWhy(c, spec);
     return {c, spec, mm, opts, why};
   });
   HARD.ans = HARD.set.map(() => new Set()); HARD.chk = HARD.set.map(() => false); HARD.cur = 0; HARD.done = false; hardDraw();
@@ -4426,8 +4454,8 @@ function hardDraw(){
   const go = j => { HARD.cur = j; hardDraw(); el.scrollIntoView({block:'start'}); };
   if ($('#hd-prev')) $('#hd-prev').onclick = () => go(i - 1);
   if ($('#hd-next')) $('#hd-next').onclick = () => go(i + 1);
-  if ($('#hd-check')) $('#hd-check').onclick = () => { HARD.chk[i] = true; hardDraw(); };
-  if ($('#hd-end')) $('#hd-end').onclick = () => { HARD.chk = HARD.chk.map(() => true); HARD.done = true; hardDraw(); el.scrollIntoView({block:'start'}); };
+  if ($('#hd-check')) $('#hd-check').onclick = () => { BL.trudny(i); HARD.chk[i] = true; hardDraw(); };
+  if ($('#hd-end')) $('#hd-end').onclick = () => { BL.koniecTrudny(); HARD.chk = HARD.chk.map(() => true); HARD.done = true; hardDraw(); el.scrollIntoView({block:'start'}); };
 }
 function hardResults(){
   const el = $('#hard'), n = HARD.set.filter((_, i) => hardOk(i)).length;
@@ -4458,8 +4486,8 @@ function hardQP(){
       const go = j => { HARD.cur = j; hardDraw(); swap($('#hd-fig', el)); me.render(box, close, swap); box.scrollTop = 0; };
       if ($('.qprev', box)) $('.qprev', box).onclick = () => go(i - 1);
       if ($('.qnext', box)) $('.qnext', box).onclick = () => go(i + 1);
-      if ($('.qchk', box)) $('.qchk', box).onclick = () => { HARD.chk[i] = true; hardDraw(); me.render(box, close, swap); };
-      if ($('.qend', box)) $('.qend', box).onclick = () => { HARD.chk = HARD.chk.map(() => true); HARD.done = true; close(); };
+      if ($('.qchk', box)) $('.qchk', box).onclick = () => { BL.trudny(i); HARD.chk[i] = true; hardDraw(); me.render(box, close, swap); };
+      if ($('.qend', box)) $('.qend', box).onclick = () => { BL.koniecTrudny(); HARD.chk = HARD.chk.map(() => true); HARD.done = true; close(); };
     }
   };
 }
@@ -5738,7 +5766,7 @@ function initDraw(el){
   const draw = () => {
     if (dyn && !pool.length){ el.innerHTML = '<h3 style="margin-top:0">Losuj EKG z wybranych działów</h3>' + cfgUI() + '<p class="hint">Zaznacz co najmniej jedną patologię.</p>'; bindCfg(); return; }
     const c = CASES.find(x => x.k === st.cur), cor = cfg.m[st.cur];
-    let h = `<h3 style="margin-top:0">${dyn ? 'Losuj EKG z wybranych działów' : 'Losuj EKG z tego tematu'}</h3>${dyn ? cfgUI() : ''}<p class="hint">Za każdym razem powstaje nowy zapis: ta sama patologia ma inną częstość, oś i nasilenie zmian (czasem trafi się zapis prawidłowy). Spośród 5 podanych opcji zaznacz <b>wszystko, co na nim widać</b> (poprawna jest 1 lub 2), i sprawdź. Zapis możesz mierzyć cyrklem.</p><div class="fig dfig"></div><div class="cat" style="margin-top:12px"><h4>Co jest na tym EKG?</h4>`;
+    let h = `<h3 style="margin-top:0">${dyn ? 'Losuj EKG z wybranych działów' : key === 'bledy' ? 'Losuj EKG z moich błędów' : 'Losuj EKG z tego tematu'}</h3>${dyn ? cfgUI() : ''}<p class="hint">Za każdym razem powstaje nowy zapis: ta sama patologia ma inną częstość, oś i nasilenie zmian (czasem trafi się zapis prawidłowy). Spośród 5 podanych opcji zaznacz <b>wszystko, co na nim widać</b> (poprawna jest 1 lub 2), i sprawdź. Zapis możesz mierzyć cyrklem.</p><div class="fig dfig"></div><div class="cat" style="margin-top:12px"><h4>Co jest na tym EKG?</h4>`;
     (st.show || cfg.o.map((_, i) => i)).forEach(j => { const o = cfg.o[j];
       let cls = ''; if (st.chk){ if (cor.includes(j)) cls = 'right'; else if (st.sel.has(j)) cls = 'wrong'; }
       h += `<label class="${cls}"><input type="checkbox" value="${j}" ${st.sel.has(j) ? 'checked' : ''} ${st.chk ? 'disabled' : ''}><span>${o}</span></label>`;
@@ -5751,7 +5779,7 @@ function initDraw(el){
     el.innerHTML = h;
     mountFig($('.dfig', el), st.w.spec, '12', {cap:'Zapis do rozpoznania · 25 mm/s · 10 mm/mV'});
     $$('.cat input', el).forEach(i => i.onchange = () => { i.checked ? st.sel.add(+i.value) : st.sel.delete(+i.value); });
-    if ($('.dchk', el)) $('.dchk', el).onclick = () => { st.chk = true; st.n++; if (same(cfg.m[st.cur], st.sel)) st.ok++; draw(); };
+    if ($('.dchk', el)) $('.dchk', el).onclick = () => { st.chk = true; st.n++; if (BL.zapisz('p:' + st.cur, same(cfg.m[st.cur], st.sel))) st.ok++; draw(); };
     $('.dnext', el).onclick = next;
     if (dyn) bindCfg();
   };
@@ -5769,7 +5797,7 @@ function initDraw(el){
       q += `<div class="row" style="align-items:center">${st.chk ? '' : '<button class="primary qchk">Sprawdź</button>'}<button class="qnext ${st.chk ? 'primary' : ''}">Losuj następne EKG</button><span class="hint">Wynik: ${st.ok} z ${st.n}</span></div>`;
       box.innerHTML = q;
       $$('input', box).forEach(i => i.onchange = () => { i.checked ? st.sel.add(+i.value) : st.sel.delete(+i.value); });
-      if ($('.qchk', box)) $('.qchk', box).onclick = () => { st.chk = true; st.n++; if (same(cor, st.sel)) st.ok++; this.render(box, close, swap); };
+      if ($('.qchk', box)) $('.qchk', box).onclick = () => { st.chk = true; st.n++; if (BL.zapisz('p:' + st.cur, same(cor, st.sel))) st.ok++; this.render(box, close, swap); };
       $('.qnext', box).onclick = () => { next(); swap($('.dfig', el)); this.render(box, close, swap); box.scrollTop = 0; };
     }
   };
@@ -5782,6 +5810,106 @@ function initDraw(el){
   if (dyn) rebuild();
   next();
 }
+/* ===== Moje błędy =====
+   Zapis: jeden klucz stk:ekg:bledy = {pozycja: [podejścia, trafienia, ostatnio dobrze 0/1, {kategoria: ile razy źle}]}.
+   Pozycje: p:<k> rozpoznanie w losowaniu (liczone na patologię, nie na zapis, bo zapis jest za każdym razem inny),
+   s:<k> zapis w symulatorze (błąd = mniej niż 7/7), h:<id> zapis w trybie trudnym,
+   q:<rozdział>:<skrót treści> pytanie „Sprawdź się” (liczy się pierwsze kliknięcie), t:<typ> rodzaj zadania w treningu. */
+const BL = {
+  RODZ: {p:'Losowanie EKG', s:'Symulator', h:'Tryb trudny', q:'Pytania z rozdziałów', t:'Trening podstaw'},
+  rodz: '', tylkoZle: false, ile: 30, kolejka: null,
+  dane(){ try { const d = JSON.parse(store.get('ekg-bledy') || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; } },
+  kq(dzial, q){ let h = 5381; for (const c of q.q) h = (h*33 ^ c.codePointAt(0)) >>> 0; return `q:${dzial}:${h.toString(36)}`; },
+  zapisz(key, ok, kat){
+    const d = BL.dane(), r = Array.isArray(d[key]) ? d[key] : [0, 0, 0];
+    r[0]++; if (ok) r[1]++; r[2] = ok ? 1 : 0;
+    if (kat && kat.length){ r[3] = r[3] || {}; kat.forEach(k => { r[3][k] = (r[3][k] || 0) + 1; }); }
+    d[key] = r; store.set('ekg-bledy', JSON.stringify(d));
+    const m = $(`#bledy-w [data-bk="${key}"] .bl-meta`); if (m) m.innerHTML = BL.meta(BL.poz(key, r));
+    return ok;
+  },
+  /* symulatory: po „Sprawdź” zawsze, przy zakończeniu serii tylko zapisy, w których coś zaznaczono */
+  symul(i){ const c = EX.set[i], zle = CATS.filter(k => !isRight(c, k.id, EX.ans[i][k.id])).map(k => k.id); BL.zapisz('s:' + c.k, !zle.length, zle); },
+  koniecSymul(){ EX.set.forEach((_, i) => { if (!EX.checked[i] && Object.keys(EX.ans[i]).length) BL.symul(i); }); },
+  trudny(i){ BL.zapisz('h:' + HARD.set[i].c.id, hardOk(i)); },
+  koniecTrudny(){ HARD.set.forEach((_, i) => { if (!HARD.chk[i] && HARD.ans[i].size) BL.trudny(i); }); },
+  /* 10 zapisów do symulatora; po „Ćwicz” z tej zakładki najpierw te najczęściej mylone, reszta losowo */
+  zestaw(typ, pula, id){
+    const chce = BL.kolejka && BL.kolejka.typ === typ ? BL.kolejka.id : []; if (chce.length) BL.kolejka = null;
+    const a = chce.map(k => pula.find(c => id(c) === k)).filter(Boolean).slice(0, 10);
+    return shuffle(a.concat(shuffle(pula.filter(c => !a.includes(c))).slice(0, 10 - a.length)));
+  },
+
+  rozdzial(v){ const a = $(`#toc a[href="#${v}"]`); return a ? a.childNodes[0].textContent.trim() : v; },
+  dzialy(k){ return Object.keys(DRAW_NAMES).filter(c => DRAW[c].m[k]); },
+  poz(key, r){
+    const typ = key[0], id = key.slice(2), x = {key, typ, id, proby:r[0], bledy:r[0] - r[1], dobrze:!!r[2], kat:r[3]};
+    if (typ === 'p' || typ === 's'){ x.c = CASES.find(c => c.k === id); x.t = x.c && (id === 'afl' && typ === 'p' ? 'Trzepotanie przedsionków' : x.c.t); }
+    else if (typ === 'h'){ x.c = HX.CASES.find(c => c.id === id); x.t = x.c && x.c.t; }
+    else if (typ === 't') x.t = TTYPES[id] && TTYPES[id].n;
+    else if (typ === 'q'){ x.dzial = id.split(':')[0]; x.q = (QUIZ[x.dzial] || []).find(q => BL.kq(x.dzial, q) === key); x.t = x.q && x.q.q; }
+    return x;
+  },
+  /* od najczęściej mylonych: liczba błędów, potem odsetek; pozycje usunięte z notatki pomijamy */
+  ranking(){
+    const d = BL.dane();
+    return Object.keys(d).filter(k => Array.isArray(d[k]) && d[k][0] > d[k][1]).map(k => BL.poz(k, d[k])).filter(x => x.t)
+      .sort((a, b) => b.bledy - a.bledy || b.bledy/b.proby - a.bledy/a.proby || a.dobrze - b.dobrze || (a.key < b.key ? -1 : 1));
+  },
+  odm(n, a, b, c){ return n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? b : c; },
+  meta(x){
+    const kat = x.kat ? CATS.filter(c => x.kat[c.id]).sort((a, b) => x.kat[b.id] - x.kat[a.id]).slice(0, 3).map(c => `${c.name.toLowerCase().replace(/^(qrs|st-t)/, s => s.toUpperCase())} (${x.kat[c.id]}×)`).join(', ') : '';
+    return `<span class="bl-n">${x.bledy} ${BL.odm(x.bledy, 'błąd', 'błędy', 'błędów')} na ${x.proby} ${x.proby === 1 ? 'próbę' : BL.odm(x.proby, '', 'próby', 'prób')}</span>${x.dobrze ? '<span class="bl-ok">ostatnio dobrze</span>' : ''}<span class="pill">${x.typ === 'q' ? BL.rozdzial(x.dzial) : BL.RODZ[x.typ]}</span>${kat ? `<span class="hint bl-kat">Najczęściej źle: ${kat}</span>` : ''}`;
+  },
+
+  pokaz(){
+    const el = $('#bledy-w'), wsz = BL.ranking(), typy = Object.keys(BL.RODZ).filter(t => wsz.some(x => x.typ === t));
+    if (!wsz.length){ el.innerHTML = `<div class="card"><p>Lista jest jeszcze pusta. Błędy zapisują się od teraz: w <a href="#zaliczenie">symulatorze</a>, <a href="#trudne">trybie trudnym</a>, <a href="#trening">treningu podstaw</a>, losowaniu EKG i pytaniach na końcu rozdziałów.</p></div>`; return; }
+    if (!typy.includes(BL.rodz)) BL.rodz = '';
+    const lista = wsz.filter(x => (!BL.rodz || x.typ === BL.rodz) && (!BL.tylkoZle || !x.dobrze)), ma = t => lista.some(x => x.typ === t);
+    const akcje = [['p', 'Losuj EKG z moich błędów'], ['s', 'Symulator z moich błędów'], ['h', 'Tryb trudny z moich błędów']].filter(a => ma(a[0]));
+    el.innerHTML = `<div class="card"><div class="seg" role="group" aria-label="Rodzaj ćwiczenia"><button data-r="" class="${BL.rodz ? '' : 'on'}">Wszystkie (${wsz.length})</button>${typy.map(t => `<button data-r="${t}" class="${BL.rodz === t ? 'on' : ''}">${BL.RODZ[t]} (${wsz.filter(x => x.typ === t).length})</button>`).join('')}</div>
+      <label class="bl-f"><input type="checkbox" id="bl-zle" ${BL.tylkoZle ? 'checked' : ''}> ukryj te, na które ostatnio odpowiadam dobrze</label>
+      ${akcje.length ? `<div class="bl-akcje">${akcje.map((a, i) => `<button class="${i ? '' : 'primary'}" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>` : ''}</div>
+      ${lista.length ? '' : '<p class="hint">Brak pozycji przy tych ustawieniach. Na wszystkie odpowiadasz ostatnio dobrze.</p>'}
+      <ol class="bl-lista">${lista.slice(0, BL.ile).map((x, i) => `<li data-bk="${x.key}"><span class="bl-nr">${i + 1}.</span><div><div class="bl-t">${x.t}</div><div class="bl-meta">${BL.meta(x)}</div>${x.typ === 't' ? `<button data-t="${x.id}">Ćwicz te zadania</button>` : `<details><summary>${x.typ === 'q' ? 'Odpowiedz jeszcze raz' : 'Pokaż zapis i opis'}</summary><div class="bl-d"></div></details>`}</div></li>`).join('')}</ol>
+      ${lista.length > BL.ile ? '<div class="row"><button id="bl-wiecej">Pokaż więcej</button></div>' : ''}`;
+    $$('.seg button', el).forEach(b => b.onclick = () => { BL.rodz = b.dataset.r; BL.ile = 30; BL.pokaz(); $(`.seg [data-r="${BL.rodz}"]`, el).focus(); });
+    $('#bl-zle').onchange = e => { BL.tylkoZle = e.target.checked; BL.pokaz(); $('#bl-zle').focus(); };
+    if ($('#bl-wiecej')) $('#bl-wiecej').onclick = () => { BL.ile += 30; BL.pokaz(); };
+    $$('details', el).forEach(d => d.ontoggle = () => { if (d.open && !d.dataset.ok){ d.dataset.ok = 1; BL.szczegoly($('.bl-d', d), lista.find(x => x.key === d.closest('li').dataset.bk)); } });
+    $$('[data-a]', el).forEach(b => b.onclick = () => BL.cwicz(b.dataset.a, lista.filter(x => x.typ === b.dataset.a).map(x => x.id)));
+    $$('[data-t]', el).forEach(b => b.onclick = () => BL.idz('trening', () => $(`#tr-types [data-t="${b.dataset.t}"]`).click(), '#tr-q'));
+  },
+  szczegoly(el, x){
+    if (x.typ === 'q'){ el.innerHTML = `<div class="quiz bl-q" data-quiz="${x.dzial}"></div>`; el.firstChild._qs = [x.q]; renderQuiz(el.firstChild); return; }
+    let spec, o = {cap:'25 mm/s · 10 mm/mV'}, opis;
+    if (x.typ === 'p'){ const w = WAR.losuj(x.id), v = BL.dzialy(x.id).find(c => x.id !== 'normal' || c === 'arytmie'); spec = w.spec; opis = `<p>${w.d}</p>` + (v && x.id !== 'normal' ? `<p>Rozdział: <a href="#${v}">${BL.rozdzial(v)}</a></p>` : ''); }
+    else if (x.typ === 's'){ const A = caseAnswer(x.c); spec = x.id;
+      opis = `<p>${x.c.d}</p><ul class="bl-kl">${CATS.map(c => { const n = x.kat && x.kat[c.id]; return `<li><b>${c.name}:</b> ${c.o[Array.isArray(A[c.id]) ? A[c.id][0] : A[c.id]]}${n ? ` <span class="bl-n">${n}× źle</span>` : ''}</li>`; }).join('')}</ul>`; }
+    else { spec = HX.mkSpec(x.c); const mm = x.c.mm || 25; o = {mm, cap:`${mm} mm/s · 10 mm/mV`}; opis = `<p><b>Poprawne:</b> ${x.c.cor.join(' + ')}.</p><p>${hardWhy(x.c, spec)}</p>`; }
+    el.innerHTML = '<div class="fig"></div>' + opis; mountFig($('.fig', el), spec, '12', o);
+  },
+  /* przejście do innego widoku i dopiero wtedy akcja (route() działa po zmianie adresu) */
+  idz(v, fn, cel){ addEventListener('hashchange', () => { fn(); $(cel).scrollIntoView({block:'start'}); }, {once:true}); location.hash = v; },
+  cwicz(typ, id){
+    if (typ === 's' || typ === 'h'){
+      const v = typ === 's' ? 'zaliczenie' : 'trudne'; BL.kolejka = {typ, id};
+      BL.idz(v, () => { if (BL.kolejka) (typ === 's' ? newExam : hardNew)(); }, typ === 's' ? '#exam' : '#hard'); return;
+    }
+    /* losowanie: mylone patologie + 2 inne z tych samych działów, żeby sam skład puli nie podpowiadał */
+    const chap = Object.keys(DRAW_NAMES), inc = chap.filter(c => id.some(k => k !== 'normal' && DRAW[c].m[k])), use = inc.length ? inc : chap;
+    const inne = [...new Set(use.flatMap(c => Object.keys(DRAW[c].m)))].filter(k => !id.includes(k));
+    const o = [...new Set(use.flatMap(c => DRAW[c].o))], m = {};
+    id.concat(shuffle(inne).slice(0, 2)).forEach(k => {
+      m[k] = k === 'normal' ? o.map((l, i) => /^(Zapis prawidłowy|Rytm zatokowy)$/.test(l) ? i : -1).filter(i => i >= 0)
+        : [...new Set(use.filter(c => DRAW[c].m[k]).flatMap(c => DRAW[c].m[k].map(j => o.indexOf(DRAW[c].o[j]))))]; });
+    DRAW.bledy = {o, m, any:new Set(['normal'])};
+    const el = $('#bledy-w'); el.innerHTML = '<div class="row"><button id="bl-wroc">← Wróć do listy błędów</button></div><p class="hint">W puli są patologie z Twojej listy i dwie inne, żeby odpowiedź nie była oczywista.</p><div class="draw card" data-draw="bledy"></div>';
+    $('#bl-wroc').onclick = () => { BL.pokaz(); scrollTo(0, 0); };
+    initDraw($('.draw', el)); scrollTo(0, 0);
+  }
+};
 const inited = new Set();
 function initView(v){
   if (inited.has(v)) return; inited.add(v);
@@ -5800,6 +5928,7 @@ function route(){
   $$('#toc a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
   $('#mnav').value = v;
   initView(v);
+  if (v === 'bledy') BL.pokaz();
   window.scrollTo(0, 0);
 }
 function initNav(){
@@ -5853,6 +5982,7 @@ REAL.start();
   if (S && S.token) S.pull().then(() => {
     const p = store.get('ekg-simple') === '1'; if (p !== document.body.classList.contains('simple')) setSimple(p);
     const c = $('#pam-hide'), h = store.get('ekg-pam-hide') === '1'; if (c && c.checked !== h){ c.checked = h; c.onchange(); }
+    if (location.hash === '#bledy' && !$('#bledy-w .draw')) BL.pokaz();
   }).catch(() => {});
 }
 </script>
