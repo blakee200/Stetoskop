@@ -41,5 +41,6 @@ REAL.start();
   if (S && S.token) S.pull().then(() => {
     const p = store.get('ekg-simple') === '1'; if (p !== document.body.classList.contains('simple')) setSimple(p);
     const c = $('#pam-hide'), h = store.get('ekg-pam-hide') === '1'; if (c && c.checked !== h){ c.checked = h; c.onchange(); }
+    if (location.hash === '#bledy' && !$('#bledy-w .draw')) BL.pokaz();
   }).catch(() => {});
 }

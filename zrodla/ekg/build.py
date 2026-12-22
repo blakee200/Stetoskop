@@ -105,6 +105,35 @@ const store = { n: k => 'stk:ekg:' + k.replace(/^ekg-/, ''), get(k){ try { retur
     js = raz(js, "mountFig($('.dfig', el), st.cur, '12'", "mountFig($('.dfig', el), st.w.spec, '12'")
     js = raz(js, "${cor.map(j => cfg.o[j]).join(joiner())}. ${c.d}", "${cor.map(j => cfg.o[j]).join(joiner())}. ${st.w.d}", 2)
     js = raz(js, "Losujesz zapis z puli tego rozdziału (czasem trafi się zapis prawidłowy).", "Za każdym razem powstaje nowy zapis: ta sama patologia ma inną częstość, oś i nasilenie zmian (czasem trafi się zapis prawidłowy).")
+    # „Moje błędy”: zapisywanie wyników ćwiczeń (bledy.js) i zakładka #bledy
+    js = raz(js, "const inited = new Set();", (ROOT / 'bledy.js').read_text(encoding='utf-8') + "const inited = new Set();")
+    js = raz(js, "  initView(v);\n", "  initView(v);\n  if (v === 'bledy') BL.pokaz();\n")
+    js = raz(js, "if (same(cfg.m[st.cur], st.sel)) st.ok++;", "if (BL.zapisz('p:' + st.cur, same(cfg.m[st.cur], st.sel))) st.ok++;")
+    js = raz(js, "if (same(cor, st.sel)) st.ok++;", "if (BL.zapisz('p:' + st.cur, same(cor, st.sel))) st.ok++;")
+    js = raz(js, "${dyn ? 'Losuj EKG z wybranych działów' : 'Losuj EKG z tego tematu'}", "${dyn ? 'Losuj EKG z wybranych działów' : key === 'bledy' ? 'Losuj EKG z moich błędów' : 'Losuj EKG z tego tematu'}")
+    js = raz(js, "const qs = QUIZ[el.dataset.quiz] || [];", "const qs = el._qs || QUIZ[el.dataset.quiz] || [];")
+    js = raz(js, "const j = +b.dataset.j, ok = j === q.a;", "const j = +b.dataset.j, ok = j === q.a;\n      if (!qe.dataset.ok){ qe.dataset.ok = 1; BL.zapisz(BL.kq(el.dataset.quiz, q), ok); }")
+    js = raz(js, "ok = j === Q.a; TR.n++;", "ok = BL.zapisz('t:' + k, j === Q.a); TR.n++;")
+    js = raz(js, "EX.set = shuffle(CASES.filter(c => !c.nx)).slice(0, 10);", "EX.set = BL.zestaw('s', CASES.filter(c => !c.nx), c => c.k);")
+    js = raz(js, "EX.checked[i] = true;", "BL.symul(i); EX.checked[i] = true;")
+    js = raz(js, "EX.checked = EX.checked.map(() => true);", "BL.koniecSymul(); EX.checked = EX.checked.map(() => true);")
+    js = raz(js, "HARD.set = shuffle(HX.CASES.slice()).slice(0, 10).map(", "HARD.set = BL.zestaw('h', HX.CASES, c => c.id).map(")
+    js = raz(js, "HARD.chk[i] = true;", "BL.trudny(i); HARD.chk[i] = true;", 2)
+    js = raz(js, "HARD.chk = HARD.chk.map(() => true);", "BL.koniecTrudny(); HARD.chk = HARD.chk.map(() => true);", 2)
+    opis = """    const hr = HX.hrOf(spec);
+    const why = c.why.replace(/\\{hr\\}/g, hr).replace(/\\{atr\\}/g, spec.rate || '').replace(/\\{pr\\}/g, spec.pr || '');
+"""
+    js = raz(js, opis, "    const why = hardWhy(c, spec);\n")
+    js = raz(js, "function hardNew(){", "const hardWhy = (c, spec) => c.why.replace(/\\{hr\\}/g, HX.hrOf(spec)).replace(/\\{atr\\}/g, spec.rate || '').replace(/\\{pr\\}/g, spec.pr || '');\nfunction hardNew(){")
+    nav = raz(nav, '  <a href="#kryteria">', '  <a href="#bledy">Moje błędy<small>co najczęściej mylisz, z powtórką</small></a>\n  <a href="#kryteria">')
+    tresc = raz(tresc, '<section class="view" data-view="kryteria"', """<section class="view" data-view="bledy" hidden>
+  <div class="eyebrow">Ćwiczenia</div>
+  <h2>Moje błędy</h2>
+  <p class="lead">To, na co najczęściej odpowiadasz błędnie, od największej liczby pomyłek. W symulatorze błędem jest zapis z wynikiem poniżej 7/7.</p>
+  <div id="bledy-w"></div>
+</section>
+
+<section class="view" data-view="kryteria\"""")
     # pełny ekran prawdziwego zapisu: tytułem jest podpis „co widać”, nie źródło
     js = raz(js, "const cap = ($('.cap > span', fig) || {}).textContent || 'EKG';", "const cap = ($('.rt', fig) || $('.cap > span', fig) || {}).textContent || 'EKG';")
     js += '\n' + (ROOT / 'stetoskop.js').read_text(encoding='utf-8')
