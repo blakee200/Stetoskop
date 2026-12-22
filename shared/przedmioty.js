@@ -142,6 +142,28 @@ window.STK_PRZEDMIOTY = [
         ]
       }
     ]
+  },
+  {
+    id: 'ekg',
+    nazwa: 'EKG',
+    sciezka: '/ekg/',
+    opis: 'EKG od A do Z: podstawy, analiza krok po kroku i patologie z zajęć, prawdziwe zapisy do każdej patologii, trening pomiarów i symulator zaliczenia.',
+    ikona: '<path d="M3 17h6l2-4 3 9 4-17 4 20 2-8h5"/>',
+    kolokwia: [
+      {
+        nr: 1,
+        nazwa: 'Zaliczenie z EKG',
+        zakres: ['Podstawy: elektrofizjologia, krzywa EKG, odprowadzenia, analiza krok po kroku', 'Zaburzenia jonowe: potas, wapń, magnez', 'Bloki AV, stymulacja serca, ICD', 'Choroba niedokrwienna i zawał', 'Arytmie: AF, AFL, SVT, WPW, VT, VF, niemiarowości', 'Bloki odnóg, hemibloki, przerosty komór'],
+        sciezka: '/ekg/notatka/',
+        linki: [
+          ['Notatka – od podstaw', '#start'],
+          ['Trening podstaw', '#trening'],
+          ['Symulator zaliczenia', '#zaliczenie'],
+          ['Symulator: tryb trudny', '#trudne'],
+          ['Ściąga: normy i kryteria', '#sciaga']
+        ]
+      }
+    ]
   }
 ];
 window.STK_PRZEDMIOTY.przerobione = function (p) {
