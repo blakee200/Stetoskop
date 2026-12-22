@@ -1,0 +1,101 @@
+/* Szata Stetoskopu dla notatki EKG: kolory notatki to aliasy palety z shared/notatki.css i shared/motyw.js. */
+body.nv2{
+  --surface:var(--card);--fg:var(--ink);--muted:var(--mute);
+  --accent:var(--he);--accent-soft:var(--he-bg);--info:var(--eo);--info-soft:var(--eo-bg);
+  --ok-soft:var(--ok-bg);--bad-soft:var(--bad-bg);
+  --warn:light-dark(#8a5a00,#f2c46b);--warn-soft:light-dark(#f8eed9,#352c17);
+  --grid-s:light-dark(#f3c4c6,#3a2326);--grid-l:light-dark(#e49297,#5e3036);--paper:light-dark(#fffdfd,#15171b);
+  --f-serif:"Source Serif 4",Georgia,serif;   /* tylko tytuły rozdziałów i podrozdziałów, jak w innych notatkach */
+  --f-display:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
+  --f-mono:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
+  font-family:var(--f-body);font-size:17px;line-height:1.65}
+/* Na rysunkach czerwony i niebieski coś znaczą (opisy mówią „czerwona strzałka”), więc tam zostają na stałe. */
+.nv2 .fig,.nv2 .sch,.nv2 .cond,.nv2 .lad,.nv2 .full-pics,.nv2 .fsm,.nv2 .hex,.nv2 .anat,.nv2 .leadpol,.nv2 #ap,.nv2 #loop{
+  --accent:light-dark(#c42f3a,#ff6b74);--accent-soft:light-dark(#fbe9ea,#3a1d21);
+  --info:light-dark(#24508f,#8fb6ff);--info-soft:light-dark(#e6eef9,#1a2740)}
+.nv2 #main{min-width:0;padding:20px 0 90px}
+.nv2 .view{max-width:940px;margin:0 auto}
+/* :where = bez podbijania wagi selektora, żeby klasy notatki (np. .cd-h) dalej wygrywały */
+:where(.nv2) h1,:where(.nv2) h2,:where(.nv2) h3{font-family:var(--f-serif);font-weight:600;letter-spacing:0;color:var(--ink)}
+:where(.nv2) h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12}:where(.nv2) h3{font-size:clamp(22px,2.8vw,28px);line-height:1.18;margin-top:52px}
+:where(.nv2) h4{font:700 18px/1.35 var(--f-body);margin-top:26px}
+:where(.nv2 .card,.nv2 .q,.nv2 .draw,.nv2 .cat,.nv2 .fs) h3{font:700 20px/1.35 var(--f-body);margin-top:0}
+/* pas tytułowy na stronie startowej i karta tytułu rozdziału */
+.nv2 .hero{display:none}
+.nv2:has(.view[data-view=start]:not([hidden])) .hero{display:block}
+.nv2 .chead{margin:4px 0 26px;padding:22px clamp(18px,3vw,28px);border-radius:18px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.nv2 .chead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--he),var(--eo))}
+.nv2 .chead h2{margin:2px 0 0}
+.nv2 .chead .lead{margin:8px 0 0;font-size:16px;line-height:1.7}
+.nv2.simple .view[data-has-simple] .full-only{display:none}
+.nv2 .lead{font-size:17px}
+/* akapity, listy i wyróżnienia */
+.nv2 .prose p,.nv2 .prose li,.nv2 .simple-only>p,.nv2 .simple-only>ul>li,.nv2 .simple-only>ol>li{line-height:1.7}
+.nv2 .prose>p b,.nv2 .prose>ul>li>b,.nv2 .prose>ol>li>b,.nv2 .simple-only>p:not(.lead) b,.nv2 .simple-only>ul>li>b,.nv2 .simple-only>ol>li>b{background:linear-gradient(transparent 66%,var(--hl) 66%);border-radius:2px;padding:0 1px}
+.nv2 .view :where(ul:not([class]),ul.kr):not(.chain ul),.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol){list-style:none;padding-left:0}
+.nv2 .view :where(ul:not([class]),ul.kr)>li{position:relative;padding-left:24px;margin:8px 0}
+.nv2 .view :where(ul:not([class]),ul.kr)>li::before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--he)}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol){counter-reset:o}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol)>li{position:relative;padding-left:34px;margin:10px 0;counter-increment:o}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol)>li::before{content:counter(o);position:absolute;left:0;top:.15em;width:24px;height:24px;border-radius:50%;background:var(--he-bg);color:var(--he);font:700 13px/24px var(--f-body);text-align:center}
+.nv2 .et{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:var(--k,var(--he))}
+.nv2 .mono,.nv2 .num,.nv2 .out{font-variant-numeric:tabular-nums}
+.nv2 .eyebrow{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--eo);margin:0}
+.nv2 .card,.nv2 .q,.nv2 .cat,.nv2 .sch,.nv2 .solved,.nv2 .draw{border-radius:16px;box-shadow:var(--shadow)}
+.nv2 .fig,.nv2 .tbl,.nv2 dl.defs,.nv2 .ifthen{border-radius:14px}
+.nv2 .note,.nv2 .warnbox,.nv2 .key,.nv2 .key2,.nv2 .cd-cap{border-left:0;border-radius:14px;padding:13px 18px 13px 20px;box-shadow:inset 4px 0 0 var(--k,var(--info))}
+.nv2 .warnbox{--k:var(--warn)}.nv2 .key,.nv2 .key2{--k:var(--accent)}
+.nv2 .chain{border-radius:14px}
+.nv2 th{background:var(--he-bg);color:var(--he);font:700 13.5px var(--f-body)}
+.nv2 button,.nv2 .btn{border-radius:10px;min-height:40px}
+.nv2 .q .opt,.nv2 button.primary{border-radius:10px}
+.nv2 button.primary,.nv2 .cd-pick button[aria-pressed=true]{color:light-dark(#fff,#10171a)}
+.nv2 .fsbtn{min-height:34px}
+.nv2 footer{margin-top:50px}
+.nv2 .gl-search{top:58px}
+/* spis */
+.nv2 .side{top:64px;padding:14px 6px 20px 0}
+.nv2 .side .navgrp{color:var(--mute);font-size:11.5px;letter-spacing:.08em;margin:16px 10px 4px}
+.nv2 .side a{font-size:14px;font-weight:700;color:var(--ink);padding:5px 10px}
+.nv2 .side a small{display:block;color:var(--mute);font-size:12px;font-weight:400;line-height:1.3}
+/* przełącznik trybu prostego w pasku */
+.nv2 .bar .sw{margin:0;padding:0 12px;min-height:40px;border-radius:10px;background:var(--card);flex:none;white-space:nowrap}
+.nv2 .bar .sw b{font-size:14px}
+/* prawdziwe zapisy */
+.real{margin:26px 0 10px;padding:14px clamp(12px,2.2vw,22px) 16px;border:1px solid var(--line);border-radius:16px;background:var(--side)}
+.real>h4{margin:0 0 2px;font:700 18px/1.35 var(--f-body)}
+.real>p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.real .fig{margin:14px 0 0;background:var(--paper)}
+.real .rs{min-height:200px;overflow-x:auto}
+.real .fig .rt{padding:10px 14px 4px;background:var(--card);border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.real .fig .cap{border-top:0;padding-top:2px;font-size:12.5px;color:var(--mute)}
+.real .fig .cap a{color:inherit}
+.real a.im{display:block;background:#fff}
+.real a.im img{display:block;width:100%;height:auto}
+.real .err{padding:20px;color:var(--mute)}
+.nv2 #tocbtn{white-space:nowrap}
+.nv2 .fsm button.primary,.nv2 .cond button.primary{background:var(--he);border-color:var(--he)}
+@media(max-width:480px){.nv2 .bar .in{gap:6px}.nv2 .bar .sw{padding:0 7px;gap:5px}.nv2 .bar .sw b{font-size:13px}.nv2 .bar .sw .trk{width:34px}.nv2 .bar .sw input:checked+.trk::after{transform:translateX(12px)}.nv2 .bar #tocbtn{padding:0 9px;font-size:13px}}
+@media(max-width:600px){.nv2 .card,.nv2 .q,.nv2 .cat{padding:13px 14px}.real{margin-left:-4px;margin-right:-4px}}
+.nv2 .cd-nd{fill:var(--mute)}
+/* moje błędy */
+.bl-f{display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.bl-f input{width:18px;height:18px;flex:none;accent-color:var(--he)}
+.bl-akcje{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.bl-lista{list-style:none;margin:8px 0 18px;padding:0}
+.bl-lista>li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:2px 10px;padding:16px 0;border-top:1px solid var(--line)}
+.bl-lista>li:first-child{border-top:0}
+.bl-nr{font:600 19px/1.4 var(--f-display);color:var(--mute);font-variant-numeric:tabular-nums}
+.bl-t{font-weight:700;line-height:1.45}
+.bl-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 4px}
+.bl-n,.bl-ok{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--eo-bg);color:var(--eo);white-space:nowrap}
+.bl-ok{background:var(--ok-soft);color:var(--ok)}
+.bl-kat{flex-basis:100%}
+.bl-lista details>summary{cursor:pointer;padding:8px 0;color:var(--he);font-weight:700;font-size:15px}
+.bl-lista li>div>button{margin-top:6px}
+.bl-kl{margin:8px 0;padding-left:20px;font-size:15.5px}
+.bl-q>h3,.bl-q .qt{display:none}
+.nv2 .bl-q .q{padding:0;border:0;background:none;box-shadow:none}
+@media(max-width:600px){.bl-lista>li{grid-template-columns:minmax(0,1fr)}.bl-nr{font-size:15px}.bl-akcje button{flex:1 1 100%}}
+.nv2 .bar #tocbtn,.nv2 .bar .sw b{font-weight:600}

@@ -93,7 +93,7 @@
        na telefonie, tablecie i dużym monitorze zostaje 100%. W ramce (quiz w zakładce) nie mnożymy drugi raz. */
     const w = window.innerWidth, auto = (window.self === window.top && w >= 1100 && w < 1920) ? 0.86 : 1;
     const z = Math.round(sz * auto) / 100;
-    dyn.textContent = palCSS(pal) + (z !== 1 ? 'html{zoom:' + z + '}' : '');
+    dyn.textContent = palCSS(pal) + (z !== 1 ? 'html{zoom:' + z + ';--zoom:' + z + '}' : '');
     if (pal) root.dataset.paleta = pal; else delete root.dataset.paleta;
   }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(paintLook, 150); });
