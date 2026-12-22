@@ -40,6 +40,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 .top p{margin:6px 0 0;color:var(--mut);max-width:62ch}
 .tabs{display:flex;gap:6px;background:var(--hl);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .tabs button{border:0;background:transparent;color:var(--mut);padding:10px 16px;border-radius:9px;min-height:44px;cursor:pointer;font-weight:600}
+#nBledy{margin-left:6px;font-size:13px;opacity:.75}#nBledy:empty{display:none}
+body.bledy .chips,body.bledy .opts{display:none}
+body.bledy main .wrap{grid-template-columns:minmax(0,1fr);max-width:860px}
+@media(max-width:600px){.tabs button,.subt button{padding-inline:12px}}
 .tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;user-select:none;font-size:15px}
@@ -62,7 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
  <div class="wrap">
   <div class="hrow">
    <div><a class="homeq" href="/" aria-label="Powrót do menu głównego">⌂ Menu główne</a><h1>Pediatria – CSM 1: pytania</h1><p id="sub">Ładowanie pytań…</p></div>
-   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button></div>
+   <div class="tabs" role="group" aria-label="Tryb"><button id="tQuiz" aria-pressed="true">Quiz</button><button id="tBrowse" aria-pressed="false">Przeglądaj</button><button id="tBledy" aria-pressed="false">Moje błędy<span id="nBledy"></span></button></div>
   </div>
   <div class="chips" id="chips" aria-label="Działy"></div>
   <div class="opts">
@@ -132,6 +136,7 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align
  <section id="quiz">
   <div class="card" id="qc"><p>Ładowanie…</p></div>
  </section>
+ <section id="bledy" hidden></section>
  <section id="browse" hidden>
   <div class="card"><label for="q" class="hint" style="display:block;margin-bottom:8px">Szukaj w pytaniach, odpowiedziach i wyjaśnieniach (wybrane działy)</label>
   <input id="q" type="search" placeholder="np. Call-Exner, HER2, Gleason" style="width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)">
@@ -171,6 +176,7 @@ mark{background:var(--el);color:inherit;border-radius:3px}
 
 <script src="/shared/konto.js"></script>
 <script src="/shared/tresc.js"></script>
+<script src="/shared/bledy.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -188,11 +194,12 @@ function pool(){
   if($('#onlyWrong').checked)p=p.filter(q=>wrong.has(q.id));
   return p;
 }
+function mkDeck(ids){return ids.map(id=>({id,perm:$('#shuf').checked?shuffle(D.qs[id].o.map((_,i)=>i)):D.qs[id].o.map((_,i)=>i)}))}
 function newSession(){
   let p=pool().map(q=>q.id);
   if(!$('#ord').checked)shuffle(p);
   const n=+$('#cnt').value; if(n)p=p.slice(0,n);
-  deck=p.map(id=>({id,perm:$('#shuf').checked?shuffle(D.qs[id].o.map((_,i)=>i)):D.qs[id].o.map((_,i)=>i)}));
+  deck=mkDeck(p);
   pos=0;ans={};store.set('opt',{sel:[...sel],cnt:$('#cnt').value,ord:$('#ord').checked,shuf:$('#shuf').checked,tmr:$('#tmr').value});
   render();stats();
 }
@@ -267,6 +274,7 @@ function check(){
   render();stats();
 }
 function stats(){
+  $('#nBledy').textContent=B.ile()||'';
   {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${D.qs.length}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
   const vals=Object.values(ans),ok=vals.filter(a=>a.score===1).length,part=vals.filter(a=>a.score>0&&a.score<1).length,bad=vals.length-ok-part;
   $('#sc').textContent=`${ok} / ${vals.length}`;
@@ -312,14 +320,27 @@ function standalone(){
   const show=st=>{note.innerHTML=!S.token?'Nie jesteś zalogowany – postęp zapisuje się tylko w tej przeglądarce. <a href="/">Zaloguj się</a>':st==='err'?'Nie udało się zapisać na koncie.':st==='pending'||st==='saving'?'Zapisywanie na koncie…':'✓ Zapisane na koncie '+S.user};
   show('ok');el.after(note);S.on(e=>{if(e.type==='sync')show(e.state)});
 }
-function mode(b){$('#quiz').hidden=b;$('#browse').hidden=!b;$('#side').hidden=b;$('#tQuiz').setAttribute('aria-pressed',!b);$('#tBrowse').setAttribute('aria-pressed',b);if(b){bn=30;browse()}}
-$('#tQuiz').onclick=()=>mode(false);$('#tBrowse').onclick=()=>mode(true);
+function mode(m){
+  const br=m==='browse',bl=m==='bledy';
+  $('#quiz').hidden=m!=='quiz';$('#browse').hidden=!br;$('#bledy').hidden=!bl;$('#side').hidden=m!=='quiz';
+  document.body.classList.toggle('bledy',bl);
+  $('#tQuiz').setAttribute('aria-pressed',m==='quiz');$('#tBrowse').setAttribute('aria-pressed',br);$('#tBledy').setAttribute('aria-pressed',bl);
+  if(br){bn=30;browse()}
+  if(bl)B.pokaz();
+  try{history.replaceState(null,'',bl?'#bledy':location.pathname+location.search)}catch(e){}
+}
+$('#tQuiz').onclick=()=>mode('quiz');$('#tBrowse').onclick=()=>mode('browse');$('#tBledy').onclick=()=>mode('bledy');
+const B=StkBledy.init({host:$('#bledy'),stan:()=>({D,hist,wrong}),
+  tresc:q=>{const s=bq;bq='';const h=qbody(q);bq=s;return h},
+  sesja:()=>{const n=Object.keys(ans).length;return n&&pos<deck.length&&n<deck.length?n+' z '+deck.length:''},
+  cwicz:ids=>{deck=mkDeck(ids);pos=0;ans={};$('#qc')._pick=[];mode('quiz');render();stats();scrollTo({top:0})}});
 function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
+function qbody(q){return `<p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}`}
 function browse(){
   const k=bq.toLowerCase();
   const list=D.qs.filter(q=>sel.has(q.s)&&(!k||(q.q+' '+q.o.join(' ')+' '+q.e).toLowerCase().includes(k)));
   $('#bcount').textContent=`${list.length} pytań`;
-  $('#blist').innerHTML=list.slice(0,bn).map(q=>`<div class="bi"><h3>${hi(q.q)}</h3><p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}${ADMIN?`<button class="btn" data-ed="${q.id}" style="margin-top:8px">✎ Edytuj</button>`:''}</div>`).join('');
+  $('#blist').innerHTML=list.slice(0,bn).map(q=>`<div class="bi"><h3>${hi(q.q)}</h3>${qbody(q)}${ADMIN?`<button class="btn" data-ed="${q.id}" style="margin-top:8px">✎ Edytuj</button>`:''}</div>`).join('');
   $('#more').hidden=list.length<=bn;
 }
 $('#q').addEventListener('input',e=>{bq=e.target.value.trim();bn=30;browse()});
@@ -335,6 +356,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · jednokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
+  if(location.hash==='#bledy')mode('bledy');
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});
 }
 </script>
