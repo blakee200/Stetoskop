@@ -1,0 +1,678 @@
+## 180
+? Które zdanie o wirusie HIV jest fałszywe?
+A= jego materiałem genetycznym jest jednoniciowe DNA
+B= zawiera w środku enzymy
+C= ma odwrotną transkryptazę
+D= ma dwa typy: HIV-1 i HIV-2
+E= ma dwuwarstwową otoczkę z białkiem przezbłonowym gp41 i zewnętrznym gp120
+- Fałsz: HIV to retrowirus, jego genomem jest RNA (dwie kopie jednoniciowego RNA).
+- Prawda: odwrotną transkryptazę, integrazę i proteazę.
+- Prawda: przepisuje ona RNA wirusa na DNA.
+- Prawda: na świecie dominuje HIV-1.
+- Prawda: gp120 łączy się z CD4, a gp41 umożliwia fuzję.
+## 181
+? Co wykrywa się w teście przesiewowym w kierunku HIV?
+A= przeciwciała antyfosfolipidowe
+B= antygen HLA-B27
+C= antygen p24
+D= antygen CA-125
+E= przeciwciała antykardiolipinowe
+- Dotyczą zespołu antyfosfolipidowego.
+- Wiąże się m.in. z łuszczycowym zapaleniem stawów.
+- Testy IV generacji wykrywają p24 razem z przeciwciałami anty-HIV.
+- To marker raka jajnika.
+- Dotyczą zespołu antyfosfolipidowego.
+## 182
+? Które zdanie o okienku serologicznym w zakażeniu HIV jest prawdziwe?
+A= w tym czasie nie można zarażać
+B= trwa dwa lata
+C= to czas od zakażenia do pojawienia się przeciwciał wykrywalnych w badaniach
+D= wynik testu przesiewowego jest wtedy zawsze dodatni
+E= nie istnieje, dlatego nie ma wyników fałszywie ujemnych
+- Fałsz: wirusa we krwi jest wtedy bardzo dużo, więc zakaźność jest wysoka.
+- Fałsz: trwa tygodnie, do ok. 3 miesięcy.
+- Prawda: to definicja okienka.
+- Fałsz: wynik może być fałszywie ujemny.
+- Fałsz: istnieje i jest przyczyną wyników fałszywie ujemnych.
+## 183
+? Po ilu tygodniach od ryzykownej sytuacji ujemny test pozwala wykluczyć zakażenie HIV?
+- Za wcześnie, to środek okienka serologicznego.
+- Za wcześnie wg klucza puli.
+- Za wcześnie wg klucza puli.
+- Za wcześnie wg klucza puli.
+- Po 12 tygodniach przeciwciała są obecne praktycznie u każdego zakażonego.
+## 184 u
+? Które białko HIV umożliwia wirusowi wniknięcie do komórki i rozpoczęcie replikacji?
+A= gp20
+B= gp120
+C= gp45
+D= gp180
+E= gp230
+e W oryginale: „Replikacja HIV zachodzi za pomocą”. Samą replikację prowadzi odwrotna transkryptaza, a gp120 odpowiada za przyłączenie wirusa do komórki, dlatego pytanie doprecyzowano.
+- Nie ma takiego białka otoczki HIV.
+- gp120 łączy się z receptorem CD4 i koreceptorem CCR5 lub CXCR4.
+- Nie ma takiego białka. Drugie białko otoczki to gp41.
+- Nie ma takiego białka otoczki HIV.
+- Nie ma takiego białka otoczki HIV.
+## 185
+? O AIDS mówimy, gdy liczba limfocytów T CD4+ spada poniżej:
+A= 200/mm³
+B= 300/mm³
+C= 400/mm³
+D= 500/mm³
+E= 1000/mm³
+- To próg, przy którym pojawiają się zakażenia oportunistyczne.
+- To już niedobór, ale nie próg AIDS.
+- To już niedobór, ale nie próg AIDS.
+- To dolna granica normy.
+- To wartość prawidłowa.
+## 186
+? Na czym polega AIDS?
+A= HIV zwiększa liczbę limfocytów Th
+B= HIV zmniejsza liczbę limfocytów Th
+C= HPV zmniejsza liczbę limfocytów Th
+D= HIV zmniejsza liczbę limfocytów B
+E= HIV zwiększa liczbę limfocytów T
+- Limfocyty Th są niszczone, a nie namnażane.
+- HIV atakuje komórki z receptorem CD4, czyli limfocyty pomocnicze.
+- HPV powoduje brodawki i kłykciny.
+- Głównym celem HIV są limfocyty Th, nie B.
+- Liczba limfocytów T spada.
+## 187
+? AIDS to zespół niedoboru odporności, w którym:
+A= zmniejsza się liczba limfocytów Th
+B= zwiększa się liczba limfocytów T
+C= zwiększa się liczba limfocytów B
+- HIV niszczy limfocyty CD4+, czyli pomocnicze.
+- Liczba limfocytów T spada.
+- Wzrost liczby limfocytów B nie jest istotą AIDS.
+## 188
+? Które zdanie o wirusie HIV jest fałszywe?
+A= w igle, zakrwawionej strzykawce i w środowisku wilgotnym może przetrwać kilka godzin
+B= ginie w temperaturze wrzenia oraz po 30 minutach w temperaturze 56°C
+C= jest bardzo wrażliwy na typowe metody sterylizacji oraz na chlor, aldehyd glutarowy i formalinę
+D= 70% etanol lub 6% woda utleniona inaktywują go na skórze po 1–4 minutach
+E= bezpośrednio po zakłuciu igłą lub skaleczeniu nie należy płukać rany wodą
+- Prawda wg puli: dlatego używane igły są niebezpieczne.
+- Prawda: jest wrażliwy na temperaturę.
+- Prawda.
+- Prawda.
+- Fałsz: ranę trzeba od razu umyć wodą z mydłem, a potem zgłosić się po profilaktykę poekspozycyjną.
+## 189
+? Co nie należy do objawów ostrej choroby retrowirusowej?
+- To objaw kiły II okresu.
+- Należą do objawów.
+- Należy do objawów.
+- Należą do objawów.
+- Może wystąpić.
+## 190
+? Co należy do kategorii klinicznej A zakażenia HIV?
+e Kategoria A: zakażenie bezobjawowe, ostra choroba retrowirusowa, przetrwałe uogólnione powiększenie węzłów. B: objawy związane z HIV. C: choroby wskaźnikowe AIDS.
+- To obraz ostrej choroby retrowirusowej, czyli kategoria A.
+- To kategoria B. Inwazyjny rak szyjki to kategoria C.
+- To kategoria B.
+- Półpasiec nawracający lub rozległy to kategoria B.
+## 191
+? Które zakażenie skóry towarzyszące AIDS nie jest grzybicze?
+- To grzybica.
+- To grzybica.
+- To zakażenie grzybami Cryptococcus.
+- To grzybica.
+- Demodekozę wywołuje nużeniec (Demodex), czyli roztocz.
+## 192
+? Która choroba jest wskaźnikowa dla AIDS?
+E= żadna z wymienionych
+- To kategoria B, nie choroba wskaźnikowa.
+- To choroba wskaźnikowa (kategoria C), wywołana przez HHV-8.
+- To kategoria B. Wskaźnikowy jest dopiero rak inwazyjny.
+- To kategoria A.
+- Mięsak Kaposiego jest na liście.
+## 193
+? Który nowotwór jest wskaźnikowy dla AIDS?
+- Nie jest wskaźnikowy.
+- Jest wskaźnikowy obok mięsaka Kaposiego i chłoniaków.
+- Nie jest wskaźnikowy.
+- Nie jest wskaźnikowy.
+- Nie jest wskaźnikowy.
+## 194
+? Najczęstsza droga zakażenia HIV na świecie to:
+E= kontakt z moczem chorego
+- Dziś rzadko, bo krew jest badana.
+- W skali świata większość zakażeń szerzy się przez kontakty heteroseksualne.
+- Dominują w niektórych krajach, ale nie w skali świata.
+- Możliwa, ale rzadsza droga.
+- Mocz nie przenosi zakażenia.
+## 195 s=13
+? Jak wygląda mięczak zakaźny?
+A= jako pęcherzyki na podłożu rumieniowym
+B= jako błyszczące grudki z centralnym zagłębieniem, wypełnione kaszowatą treścią
+C= jako niewielkie nadżerki na podłożu rumieniowym
+D= jako pęcherzyki na skórze pozornie niezmienionej
+E= jako krosty wypełnione jałową treścią ropną
+- To opryszczka lub półpasiec.
+- Treść kaszowata zawiera ciałka mięczakowate.
+- Nadżerki nie są typowe.
+- W mięczaku są grudki, nie pęcherzyki.
+- Jałowe krosty są w łuszczycy krostkowej.
+## 196 s=13
+? Który opis pasuje do mięczaka zakaźnego (u chorego na AIDS)?
+B= bardzo duże, perłowe grudki i guzki z zagłębieniem w środku
+D= białe, podłużne grudki wzdłuż brzegu języka
+- To przewlekła opryszczka w AIDS.
+- W AIDS mięczaki bywają olbrzymie, ale nadal mają zagłębienie.
+- To mięsak Kaposiego.
+- To leukoplakia włochata.
+- Owrzodzenia nie są typowe dla mięczaka.
+## 197 s=13
+? Które zdanie o mięczaku zakaźnym jest prawdziwe?
+A= jest zakażeniem wirusowym
+B= przenosi się przez kontakt bezpośredni
+C= może przenosić się drogą płciową
+D= wszystkie wymienione zdania są prawdziwe
+- To prawda, ale pozostałe zdania też są prawdziwe.
+- To prawda, ale pozostałe zdania też są prawdziwe.
+- To prawda, ale pozostałe zdania też są prawdziwe.
+- Wywołuje go pokswirus. U dzieci szerzy się przez kontakt, u dorosłych często płciowo.
+## 198 s=13
+? Wykwitem pierwotnym mięczaka zakaźnego jest (wybierz najbliższą odpowiedź):
+B= grudka lub guzek
+e W oryginale opcja brzmiała „guzek”. Wykład opisuje zmianę jako grudkę z zagłębieniem, dlatego opcję uzupełniono.
+- Zmiana jest lita, nie zawiera płynu.
+- To mała, lita zmiana z pępkowatym zagłębieniem.
+- Nadżerka to wykwit wtórny.
+- Krosta zawiera ropę.
+- Plama jest płaska.
+## 199 s=13
+? Która okolica nie jest typowa dla mięczaka zakaźnego?
+E= żadna, wszystkie wymienione są typowe
+- Jest typowa.
+- Jest typowa, zwłaszcza u dzieci.
+- Na stopach mięczak jest rzadki, tam częste są brodawki.
+- Jest typowa u dorosłych.
+- Stopy nie są typową okolicą.
+## 200
+? Co powoduje wirus EBV u chorych z HIV?
+D= brodawki typu myrmecia
+E= żadną z wymienionych zmian
+- To białe, niedające się zetrzeć smugi na bokach języka.
+- Liszaj płaski nie jest wywołany przez EBV.
+- Mięsaka Kaposiego wywołuje HHV-8.
+- Myrmecia wywołuje HPV 1.
+- Leukoplakia włochata jest na liście.
+## 201
+? Zespół mononukleozopodobny:
+C= to inna nazwa reakcji Łukasiewicza-Jarischa-Herxheimera
+D= nie pasuje do żadnego z wymienionych opisów
+- To ostra choroba retrowirusowa: gorączka, zapalenie gardła, powiększone węzły i wysypka.
+- W kile są objawy grypopodobne, ale zespół ten opisuje się w HIV.
+- Reakcja ta to skutek rozpadu krętków po penicylinie.
+- Pasuje do wczesnego zakażenia HIV.
+## 202
+? Co nie jest rakiem in situ (przedinwazyjnym)?
+A= rogowacenie słoneczne
+B= choroba Bowena
+C= erytroplazja Queyrata
+D= plama soczewicowata złośliwa
+E= ziarniniak grzybiasty
+- Wg aktualnej klasyfikacji to rak kolczystokomórkowy in situ.
+- To rak kolczystokomórkowy in situ skóry.
+- To rak in situ błon śluzowych.
+- To zmiana in situ, ale melanocytowa (czerniak in situ).
+- To chłoniak z limfocytów T, a nie rak.
+## 203
+? Która cecha przemawia za łagodnym znamieniem barwnikowym?
+A= powiększanie się zmiany
+B= obwódka zapalna wokół zmiany
+C= jednorodna pigmentacja
+D= wiele kolorów w obrębie zmiany
+- Ewolucja zmiany to cecha podejrzana (E w ABCDE).
+- Odczyn zapalny budzi podejrzenie czerniaka.
+- Jeden kolor i regularny kształt to cechy łagodne.
+- Wielobarwność to cecha podejrzana (C w ABCDE).
+## 204
+? Znamię Suttona to:
+C= stan przedrakowy skóry
+e Znamię Suttona (halo naevus) otacza jasna obwódka odbarwionej skóry.
+- To znamię otoczone odbarwioną obwódką, często samo zanika.
+- Tak dawniej nazywano znamię Spitz.
+- Nie jest stanem przedrakowym.
+- To znamię melanocytowe, nie naskórkowe.
+## 205
+? Znamię Spitz to:
+B= „czerniak młodzieńczy” (dawna nazwa zmiany łagodnej)
+C= znamię melanocytowe odbarwione na obwodzie
+D= czerniak in situ
+- Nie zalicza się go do stanów przedrakowych.
+- Nazwa myli: zmiana jest łagodna, choć pod mikroskopem przypomina czerniaka.
+- To znamię Suttona.
+- To nie jest czerniak.
+## 206
+? Czego nie zaliczamy do stanów przedrakowych skóry?
+- To łagodne zmiany, nie usuwa się ich profilaktycznie.
+- To klasyczny stan przedrakowy.
+- To odmiana rogowacenia słonecznego.
+- Arsen powoduje stany przedrakowe skóry.
+## 207
+? Czego nie zaliczamy do zmian przedrakowych?
+A= blizn pogruźliczych
+B= rumienia wielopostaciowego
+C= rogowacenia białego (leukoplakii)
+D= rogowacenia arsenowego
+E= skóry pergaminowatej (xeroderma pigmentosum)
+- W bliznach może rozwinąć się rak kolczystokomórkowy.
+- To ostra reakcja na zakażenie HSV lub lek.
+- Może być punktem wyjścia raka.
+- Jest stanem przedrakowym.
+- Defekt naprawy DNA prowadzi do mnogich raków skóry.
+## 208
+? Która cecha nie wskazuje na rozwój czerniaka?
+A= powiększanie się zmiany
+B= odczyn zapalny wokół pieprzyka
+C= regularne i jednolite zabarwienie
+E= wyraźna asymetria
+- Wskazuje (E, ewolucja).
+- Wskazuje.
+- Nie wskazuje: jeden, równy kolor to cecha łagodna.
+- Wskazuje (D, średnica).
+- Wskazuje (A, asymetria).
+## 209
+? Najważniejszy czynnik rokowniczy w czerniaku to:
+A= poziom naciekania wg Clarka
+B= grubość wg Breslowa
+C= owrzodzenie
+D= liczba mitoz na mm²
+E= płeć chorego
+- Ma dziś najmniejsze znaczenie.
+- Im grubszy naciek w milimetrach, tym gorsze rokowanie. Decyduje też o marginesie.
+- Pogarsza rokowanie, ale jest drugorzędne wobec grubości.
+- Ważna, ale mniej niż grubość.
+- Mężczyźni rokują gorzej, ale to słabszy czynnik.
+## 210
+? Najczęstsza mutacja w sporadycznym czerniaku to mutacja genu:
+A= KIT
+E= CDKN2A
+- Występuje w czerniaku akralnym i śluzówkowym.
+- Jest druga co do częstości.
+- Stwierdza się ją w ok. połowie czerniaków, zwykle V600E.
+- Występuje, ale rzadziej.
+- Wiąże się z czerniakiem rodzinnym.
+## 211
+? Co nie jest czynnikiem ryzyka czerniaka skóry?
+A= fototyp I i II wg Fitzpatricka
+- Jest: jasna skóra łatwo się oparza.
+- Są, zwłaszcza w dzieciństwie.
+- Jest.
+- Jest: zwiększa ryzyko ok. 3-krotnie.
+- HPV wiąże się z rakiem kolczystokomórkowym i rakiem szyjki macicy.
+## 212
+? Co nie jest czynnikiem ryzyka czerniaka?
+A= liczne znamiona (ponad 50)
+C= przebyty czerniak
+E= niski fototyp skóry (I–II)
+- Jest: ryzyko rośnie ok. 5-krotnie.
+- Jest.
+- Jest: ryzyko drugiego czerniaka jest wyraźnie większe.
+- Ryzyko zwiększają oczy jasne: niebieskie i zielone.
+- Jest: jasna skóra jest słabiej chroniona.
+## 213
+? Co nie jest czynnikiem ryzyka rozwoju czerniaka?
+C= obecność znamion atypowych
+D= zakażenie HPV
+E= fototyp I i II wg Fitzpatricka
+- Są.
+- Jest.
+- Jest.
+- HPV wiąże się z rakiem kolczystokomórkowym, nie z czerniakiem.
+- Jest.
+## 214
+? Najczęstsza postać czerniaka skóry u rasy białej to:
+B= czerniak z plamy soczewicowatej złośliwej
+- Jest drugi co do częstości i rokuje gorzej.
+- Rzadszy, na twarzy osób starszych.
+- Rzadka odmiana bez barwnika.
+- U rasy białej rzadki, częsty u osób o ciemnej skórze.
+- Stanowi największy odsetek czerniaków.
+## 215
+? Który objaw jest charakterystyczny dla czerniaka aparatu paznokciowego?
+A= objaw heliotropowy
+C= objaw plamy olejowej
+e Objaw Hutchinsona to przejście barwnika na skórę wokół paznokcia. Nie pomyl z triadą Hutchinsona w kile.
+- To fioletowe powieki w zapaleniu skórno-mięśniowym.
+- To pokrzywkowa reakcja na potarcie zmian w mastocytozie.
+- To łuszczyca paznokci.
+- To bolesność wałów w zapaleniu skórno-mięśniowym.
+- Barwnik widać także na wale paznokciowym.
+## 216 A
+? Najlepszą metodą leczenia czerniaka jest:
+D= wszystkie wymienione metody są równorzędne
+E= żadna z wymienionych
+- Wycina się zmianę z marginesem zależnym od grubości wg Breslowa.
+- Laser niszczy tkankę, więc nie można ocenić grubości nacieku.
+- Krioterapia nie daje pewności usunięcia i uniemożliwia badanie histologiczne.
+- Laser i krioterapia nie są leczeniem czerniaka.
+- Wycięcie chirurgiczne jest na liście.
+## 217
+? Które zdanie o czerniaku jest prawdziwe?
+A= większość czerniaków rozwija się ze zmian prekursorowych
+B= najczęstszym miejscem ogniska pierwotnego są gałka oczna i węzły chłonne
+C= większość czerniaków rozwija się ze znamion wrodzonych
+D= najgorzej rokuje czerniak z plamy soczewicowatej złośliwej
+E= większość czerniaków rozwija się w skórze niezmienionej (de novo)
+- Fałsz: ze znamion powstaje ok. 30%.
+- Fałsz: najczęstszym miejscem jest skóra.
+- Fałsz: to mniejszość przypadków.
+- Fałsz: ta postać rokuje najlepiej, a gorzej guzkowa i akralna.
+- Prawda: ok. 70% powstaje de novo.
+## 218
+? Które zdanie o nowotworach skóry jest prawdziwe?
+C= HPV 13, 18 i 33 są znanymi czynnikami ryzyka raka podstawnokomórkowego
+- Prawda: to ok. 80% raków skóry.
+- Fałsz: większość powstaje de novo.
+- Fałsz: onkogenne HPV wiążą się z rakiem kolczystokomórkowym.
+- Fałsz: przekształca się w raka KOLCZYSTOkomórkowego.
+## 219
+? Który pieprzyk trzeba usunąć jak najszybciej?
+A= większy niż 6 mm, jednobarwny, o wyraźnych granicach, uniesiony
+B= mniejszy niż 6 mm, o regularnych granicach
+C= większy niż 6 mm, zmieniający kolor i asymetryczny
+D= położony na owłosionej skórze głowy
+E= wrodzony, położony przy linii włosów
+- Sama wielkość przy regularnych cechach nie wystarcza.
+- To cechy łagodne.
+- Spełnia kilka kryteriów ABCDE naraz.
+- Sama lokalizacja nie jest wskazaniem.
+- Samo wrodzone pochodzenie nie jest pilnym wskazaniem.
+## 220
+? Najczęstszy nowotwór złośliwy skóry to:
+D= rak łojowy
+e W oryginale opcja D brzmiała „rak płaskonabłonkowy”, a to inna nazwa raka kolczystokomórkowego (opcja A). Powtórzenie zastąpiono.
+- Jest drugi co do częstości.
+- Jest rzadki i bardzo złośliwy.
+- Stanowi ok. 80% raków skóry.
+- Jest rzadki.
+- Jest rzadszy, ale odpowiada za większość zgonów.
+## 221
+? Jaka zmiana pojawia się pierwotnie w raku podstawnokomórkowym (BCC)?
+- Owrzodzenie powstaje później, z rozpadu guzka.
+- Pęcherzyk zawiera płyn, a BCC to zmiana lita.
+- Pęcherz zawiera płyn, a BCC to zmiana lita.
+- Najpierw jest perłowy guzek z teleangiektazjami.
+## 222
+? Które zdanie o raku podstawnokomórkowym (BCC) jest fałszywe?
+B= na obwodzie zmiany widać „perłowy” wał
+D= zazwyczaj rośnie szybko (od kilku tygodni do kilku miesięcy)
+- Prawda: przerzuty są u mniej niż 1% chorych.
+- Prawda: to jego cecha rozpoznawcza.
+- Prawda.
+- Fałsz: BCC rośnie latami. Szybko rosną SCC i rogowiak kolczystokomórkowy.
+- Prawda.
+## 223
+? Który typ nie należy do podziału raka podstawnokomórkowego (BCC)?
+- Bezbarwnikowy bywa czerniak (amelanotyczny).
+- Należy.
+- Należy.
+- Należy.
+- Należy.
+## 224
+? Które zdanie o barwnikowej odmianie raka podstawnokomórkowego (BCC) jest prawdziwe?
+A= występuje wyłącznie u rasy czarnej
+B= jest znacznie bardziej złośliwa niż odmiana guzkowa
+C= jest nowotworem płaskonabłonkowym i melanocytarnym
+D= jej barwa wynika z nagromadzenia melaniny
+e Pytanie odtworzono: w oryginale brakowało informacji, że chodzi o odmianę barwnikową, a opcje A i B po uzupełnieniu byłyby prawdziwe.
+- Fałsz: częściej u osób ciemnoskórych, ale nie wyłącznie.
+- Fałsz: zachowuje się podobnie jak guzkowa.
+- Fałsz: wywodzi się z komórek podstawnych.
+- Prawda: dlatego łatwo ją pomylić z czerniakiem.
+## 225
+? Które zdanie o raku podstawnokomórkowym (BCC) jest fałszywe?
+C= często daje przerzuty do narządów wewnętrznych
+D= występuje głównie u osób starszych
+E= ma perłowy, wałowaty brzeg
+- Prawda.
+- Prawda.
+- Fałsz: przerzuty są wyjątkowo rzadkie (mniej niż 1%).
+- Prawda: częstość rośnie z wiekiem.
+- Prawda.
+## 226 u
+? Które zdanie o raku podstawnokomórkowym (BCC) jest prawdziwe (wg klucza puli)?
+A= jest najczęstszym nowotworem skóry i rozwija się ze stanów przednowotworowych
+B= jest złośliwy miejscowo, ale w wyjątkowych przypadkach daje przerzuty
+C= może mieć postać guza lub owrzodzenia, a czasem zawiera barwnik
+D= występuje głównie u starszych, ale może pojawić się w każdym wieku, także u dzieci
+E= wszystkie wymienione zdania są prawdziwe
+e Uwaga: wg wykładu BCC rozwija się de novo, bez zmiany prekursorowej, więc druga część zdania o stanach przednowotworowych jest wątpliwa. Klucz mimo to wskazuje „wszystkie”.
+- Najczęstszy – tak. Ze stanów przednowotworowych – wg wykładu nie.
+- To prawda, ale wg klucza prawdziwe są wszystkie zdania.
+- To prawda, ale wg klucza prawdziwe są wszystkie zdania.
+- To prawda, ale wg klucza prawdziwe są wszystkie zdania (u dzieci np. w zespole Gorlina-Goltza).
+- To odpowiedź wg klucza.
+## 227
+? Który podtyp raka podstawnokomórkowego (BCC) jest najbardziej oporny na leczenie?
+- Dobrze odgraniczony, łatwo go wyciąć.
+- Niszczy tkanki, ale ma lepiej widoczne granice.
+- Wygląda jak blizna, ma niewyraźne brzegi i nacieka głęboko, stąd nawroty.
+- Leczy się najłatwiej, nawet miejscowo.
+- Jest łagodniejszy i dobrze odgraniczony.
+## 228
+? Leczenie pierwszego wyboru wrzodziejącego raka podstawnokomórkowego (BCC) w przyśrodkowym kącie oka to:
+A= chirurgia mikrograficzna Mohsa
+D= imikwimod
+- Pozwala usunąć cały guz i oszczędzić zdrową tkankę w trudnej okolicy.
+- Wymagałoby szerokiego marginesu, a przy oku nie ma na to miejsca.
+- Nie daje kontroli marginesów.
+- Stosuje się go w postaci powierzchownej, nie przy oku.
+- Działa zbyt płytko na postać wrzodziejącą.
+## 229
+? Leczenie pierwszego wyboru wrzodziejącego raka podstawnokomórkowego (BCC) to:
+A= laser CO₂
+D= imikwimod
+- Nie pozwala ocenić marginesów.
+- Działa zbyt płytko.
+- Usuwa guz i pozwala zbadać marginesy.
+- Stosuje się go w postaci powierzchownej.
+- Nadaje się do małych, powierzchownych zmian.
+## 230 u
+? Które zdanie o raku podstawnokomórkowym (BCC) jest prawdziwe (wg klucza puli)?
+A= typ wrzodziejący rośnie powoli
+B= typ barwnikowy występuje najczęściej u osób pochodzenia szkockiego
+C= kolor typu barwnikowego wynika z nagromadzenia melanocytów
+D= wszystkie wymienione zdania są prawdziwe
+E= żadne z wymienionych
+e Pytanie dyskusyjne: BCC jako całość rośnie wolno, więc zdanie o typie wrzodziejącym można by uznać za prawdziwe. Klucz wskazuje „żadne”.
+- Wg klucza fałsz: ten typ nacieka i niszczy tkanki.
+- Fałsz: częściej u osób o ciemnej skórze.
+- Fałsz: gromadzi się melanina, a nie melanocyty.
+- Zdania o typie barwnikowym są fałszywe.
+- To odpowiedź wg klucza.
+## 231
+? Najczęstsza postać raka podstawnokomórkowego (BCC) to postać:
+A= guzkowa
+B= wrzodziejąca
+C= twardzinopodobna
+D= powierzchowna
+E= torbielowata
+- To perłowy guzek z teleangiektazjami, zwykle na twarzy.
+- Powstaje z rozpadu postaci guzkowej.
+- Jest rzadsza i trudniejsza w leczeniu.
+- Jest częsta, ale nie najczęstsza.
+- Jest rzadka, zwykle na powiekach.
+## 232
+? 67-letnia kobieta od 6 miesięcy ma na owłosionej skórze głowy guzek z perłowym brzegiem, rozszerzonymi naczyniami i owrzodzeniem w środku. Najbardziej prawdopodobne rozpoznanie to:
+A= czerniak in situ
+C= gruźlica skóry
+- Czerniak in situ to płaska, nieregularna, wielobarwna plama.
+- Perłowy wał, teleangiektazje i owrzodzenie to typowy BCC.
+- W gruźlicy nie ma perłowego brzegu.
+- W sarkoidozie są brunatne grudki i blaszki bez owrzodzenia.
+- To szorstka, łuszcząca się plama.
+## 233
+? Które zdanie o rogowiaku kolczystokomórkowym (keratoacanthoma) jest prawdziwe?
+A= jest zmianą przedrakową
+B= jest rakiem podstawnokomórkowym in situ
+C= może samoistnie ustąpić
+D= nie ma zalecanego leczenia
+- Fałsz: nie jest typowym stanem przedrakowym.
+- Fałsz: wywodzi się z mieszków włosowych i przypomina SCC.
+- Prawda: rośnie szybko, a po kilku miesiącach często znika.
+- Fałsz: usuwa się go chirurgicznie lub krioterapią.
+## 234
+? Choroba Bowena to:
+E= rak kolczystokomórkowy in situ
+D= rak podstawnokomórkowy in situ
+- Nie wywodzi się z komórek podstawnych i nie jest inwazyjna.
+- Nie nacieka: nie przekracza błony podstawnej.
+- To osobna jednostka.
+- Dotyczy raka kolczystokomórkowego.
+- Atypowe keratynocyty zajmują całą grubość naskórka bez naciekania.
+## 235
+? Co wskazuje, że przedinwazyjna postać raka kolczystokomórkowego (SCC) przechodzi w inwazyjną?
+A= szybki wzrost i owrzodzenie
+D= impetiginizacja i lichenifikacja
+- Oznaczają naciekanie w głąb. Podobnie krwawienie.
+- Bąble są w pokrzywce.
+- Pęcherze nie są objawem naciekania.
+- To nadkażenie i pogrubienie skóry od drapania.
+## 236 u
+? Która para zmian może prowadzić do raka kolczystokomórkowego (SCC) (wg klucza puli)?
+A= rogowiak kolczystokomórkowy i choroba Bowena
+B= róg skórny i leukoplakia włochata
+C= xeroderma pigmentosum i znamiona dysplastyczne (atypowe)
+e Klucz jest wątpliwy. Stanem przedrakowym jest leukoplakia (rogowacenie białe), a leukoplakia WŁOCHATA (EBV w AIDS) nie złośliwieje. Choroba Bowena to rak in situ, który może przejść w SCC. Zapamiętaj pewne: róg skórny, leukoplakia, choroba Bowena, xeroderma pigmentosum.
+- Wg klucza źle, choć choroba Bowena rzeczywiście może przejść w inwazyjnego SCC.
+- To odpowiedź wg klucza. Pewny jest róg skórny.
+- Xeroderma prowadzi do SCC, ale znamiona atypowe wiążą się z czerniakiem.
+## 237
+? Które zdanie o raku kolczystokomórkowym (SCC) jest prawdziwe?
+A= występuje w odmianie wrzodziejącej i brodawkującej
+B= ma postać owrzodzenia z perełkowatym wałem
+C= jest rzadszy i mniej złośliwy niż BCC
+D= najczęściej powstaje w skórze niezmienionej
+E= powstaje z komórek naskórka i jest mniej złośliwy niż BCC
+- Prawda: wrzodziejąca rośnie szybciej, brodawkująca wolniej.
+- Fałsz: perełkowaty wał jest w BCC.
+- Fałsz: jest rzadszy, ale BARDZIEJ złośliwy, bo daje przerzuty.
+- Fałsz: zwykle powstaje na podłożu stanów przedrakowych.
+- Fałsz: jest bardziej złośliwy niż BCC.
+## 238
+? Czerniak szerzący się powierzchownie ma grubość 1,2 mm, nie ma mikroowrzodzeń, a węzły chłonne w USG są prawidłowe. Jakie postępowanie jest właściwe?
+A= tylko poszerzenie marginesu resekcji ogniska pierwotnego
+B= tylko biopsja węzła wartowniczego
+D= biopsja cienkoigłowa węzła w obszarze spływu chłonki
+E= tylko regularna kontrola onkologiczna
+- Trzeba też sprawdzić węzeł wartowniczy.
+- Trzeba też poszerzyć margines (tu do 1 cm).
+- Przy grubości 1,2 mm potrzebne są oba kroki.
+- Biopsję cienkoigłową robi się z węzła podejrzanego, a tu węzły są prawidłowe.
+- Sama obserwacja nie wystarcza.
+## 239
+? Pierwotnie skórny chłoniak T-komórkowy CD4+ o łagodnym przebiegu to:
+- To rozrost CD30+, który sam ustępuje i nawraca.
+- Jest CD8+ i agresywny.
+- To najczęstszy chłoniak skóry, przez lata rośnie powoli.
+- Jest CD30+, to inna jednostka.
+- Ma przebieg agresywny, z zajęciem krwi.
+## 240
+? Ziarniniak grzybiasty to:
+C= pierwotny chłoniak skóry z ośrodków rozmnażania
+- Mimo nazwy nie ma nic wspólnego z grzybami: to chłoniak z limfocytów T.
+- Nie jest wtórny ani B-komórkowy.
+- To chłoniak B-komórkowy.
+- Wywodzi się z limfocytów T.
+- Powstaje pierwotnie w skórze.
+## 241 B
+? Ziarniniak grzybiasty to najczęstszy skórny chłoniak T-komórkowy. Kogo dotyczy głównie?
+B= mężczyzn w wieku około 40 lat
+C= mężczyzn w wieku około 70 lat
+E= wszystkich trzech grup: dzieci, mężczyzn ok. 40. r.ż. i mężczyzn ok. 70. r.ż.
+e Wykład podaje: „dorośli ok. 40. r.ż., M > K”. Inne źródła podają medianę wieku ok. 55–60 lat.
+- U dzieci jest rzadki.
+- Zgodnie z wykładem: dorośli ok. 40. r.ż., częściej mężczyźni.
+- W wykładzie podano ok. 40. r.ż. W 6.–7. dekadzie częstszy jest zespół Sézary’ego.
+- Częściej chorują mężczyźni.
+- Dzieci chorują rzadko.
+## 242
+? Facies leontina (twarz lwia), czyli zlewne zmiany guzowate na twarzy, jest charakterystyczna dla:
+- Tu bywa guzowatość nosa.
+- Tu są tłuste łuski i rumień.
+- Tu jest rumień w kształcie motyla.
+- Nacieki w okresie guzowatym pogrubiają rysy twarzy.
+- Tu są głębokie nacieki i krosty, bez obrazu twarzy lwiej.
+## 243
+? Dla której choroby charakterystyczne są w histologii mikroropnie Pautriera?
+B= dla chłoniaków B-komórkowych
+A= dla łuszczycy
+C= dla wyprysku
+D= dla ziarniniaka grzybiastego
+E= dla rumienia wielopostaciowego
+e W oryginale opcja B brzmiała „chłoniaki”, a ziarniniak grzybiasty też jest chłoniakiem. Doprecyzowano ją, żeby odpowiedź była jedna.
+- W łuszczycy są mikroropnie Munro (neutrofile).
+- Chłoniaki B-komórkowe omijają naskórek.
+- W wyprysku jest stan gąbczasty.
+- To skupiska atypowych limfocytów T w naskórku.
+- Tu dominuje martwica keratynocytów.
+## 244
+? Co może występować w obrazie klinicznym ziarniniaka grzybiastego?
+E= wszystkie wymienione zmiany
+- To prawda (okres guzowaty), ale pozostałe zmiany też występują.
+- To prawda (okres naciekowy), ale pozostałe zmiany też występują.
+- To prawda, ale pozostałe zmiany też występują.
+- To prawda, ale pozostałe zmiany też występują.
+- Choroba przechodzi od plam przez nacieki do guzów, a czasem daje erytrodermię.
+## 245 D
+? Jak leczy się ziarniniaka grzybiastego w stadium I/IIA?
+B= radioterapią całej skóry
+D= miejscowymi steroidami i fototerapią (UVA z psoralenem)
+- Chemioterapię zostawia się na stadia zaawansowane, na początku szkodzi bardziej, niż pomaga.
+- Stosuje się ją w guzach i postaciach opornych.
+- To metoda dla wybranych chorych w stadium zaawansowanym.
+- We wczesnym stadium wystarcza leczenie działające na skórę.
+## 246
+? Który lek stosuje się miejscowo w ziarniniaku grzybiastym?
+B= imikwimod
+- Podaje się go ogólnie.
+- Klucz puli go nie wskazuje; stosowany jest wyjątkowo.
+- Podaje się go w zastrzykach.
+- To silny steroid miejscowy, podstawowy we wczesnym stadium.
+- To lek przeciwbólowy, a w żelu na rogowacenie słoneczne.
+## 247
+? Pacjent ma erytrodermię, powiększone węzły chłonne i ponad 1000 monoklonalnych komórek atypowych w 1 µl krwi. Najbardziej prawdopodobne rozpoznanie to:
+e W oryginale podano „w ml krwi”. Kryterium wynosi co najmniej 1000 komórek w 1 µl (mm³), więc jednostkę poprawiono.
+- To nawracające, samoistnie gojące się grudki.
+- W tym stadium nie ma komórek nowotworowych we krwi w takiej liczbie.
+- To pojedyncze ognisko na kończynie.
+- W tym stadium są guzy, a nie białaczkowy obraz krwi.
+- Triada: erytrodermia, limfadenopatia i komórki Sézary’ego we krwi.
+## 248 BD
+? Komórki nowotworowe w zespole Sézary’ego pochodzą z limfocytów T. Które fenotypy są dla nich typowe? Zaznacz dwie odpowiedzi.
+A= CD4+ CD7+
+B= CD3+ CD8−
+C= CD3− CD8+
+D= CD4+ CD7−
+E= fenotyp limfocytów B
+e Typowy fenotyp to CD3+ CD4+ CD8−, z utratą CD7 (i CD26). Źródło wskazywało tylko „CD3+ CD8−”, ale „CD4+ CD7−” też jest prawidłowe, dlatego pytanie ma dwie odpowiedzi.
+- Typowa jest UTRATA CD7.
+- To dojrzałe limfocyty pomocnicze: mają CD3, nie mają CD8.
+- Odwrotnie: CD3 jest obecne, a CD8 nie.
+- Utrata CD7 pomaga odróżnić komórki nowotworowe.
+- To chłoniak T-komórkowy.
+## 249
+? We krwi obwodowej są komórki, których jądra przypominają zwoje mózgu. Które rozpoznanie to potwierdza?
+A= siatkowicę pagetoidalną
+B= ziarniniaka grzybiastego
+C= łuszczycę
+D= zespół Sézary’ego
+E= przyłuszczycę wieloogniskową
+- To miejscowa zmiana skórna, bez zajęcia krwi.
+- Takie komórki są, ale w skórze, zwykle nie we krwi.
+- W łuszczycy nie ma komórek nowotworowych.
+- To komórki Sézary’ego, czyli białaczkowa postać chłoniaka T.
+- Nie daje takich komórek we krwi.
+## 250
+? Leczenie pierwszego wyboru we wczesnym okresie zespołu Sézary’ego to:
+C= fotochemioterapia (w tym fotofereza)
+- Steroid jest leczeniem dodatkowym.
+- Stosuje się go później, łącznie ze steroidem.
+- Psoralen + UVA niszczy krążące i skórne limfocyty nowotworowe.
+- Stosuje się go w leczeniu skojarzonym.
+- Azatiopryna nie leczy chłoniaka.

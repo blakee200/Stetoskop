@@ -1,0 +1,671 @@
+## 0
+? Który zestaw zawiera wyłącznie wykwity pierwotne?
+e Pierwotne: plama, grudka, guzek/guz, pęcherzyk/pęcherz, krosta, bąbel. Wtórne: łuska, strup, nadżerka, owrzodzenie, przeczos, rozpadlina, blizna, blaszka.
+- Wszystkie trzy to wykwity pierwotne.
+- Łuska jest wykwitem wtórnym.
+- Nadżerka jest wykwitem wtórnym.
+- Szczelina (pęknięcie) jest wykwitem wtórnym.
+- Łuska i nadżerka są wykwitami wtórnymi.
+## 1
+? Który z wykwitów jest wtórny?
+E= pęcherz podrogowy
+- Guzek to wykwit pierwotny.
+- Rozpadlina to linijny ubytek, czyli wykwit wtórny.
+- Plama to wykwit pierwotny.
+- Bąbel to pierwotny wykwit pokrzywki.
+- Każdy pęcherz, także podrogowy, jest wykwitem pierwotnym.
+## 2
+? Który z wykwitów zaliczamy do wtórnych?
+- Plama to wykwit pierwotny.
+- Krosta to wykwit pierwotny.
+- Bąbel to wykwit pierwotny.
+- Blaszka powstaje ze zlewania się grudek, dlatego jest wykwitem wtórnym.
+- Pęcherz to wykwit pierwotny.
+## 3
+? Wskaż wykwit wtórny:
+- Plama to wykwit pierwotny.
+- Krosta to wykwit pierwotny.
+- Guzek to wykwit pierwotny.
+- Blaszka powstaje ze zlewania się grudek, dlatego jest wykwitem wtórnym.
+- Pęcherz to wykwit pierwotny.
+## 4
+? Wskaż wtórny wykwit skórny:
+E= żaden z wymienionych
+- Owrzodzenie to ubytek sięgający skóry właściwej, powstaje m.in. z rozpadu guzków.
+- Grudka to wykwit pierwotny.
+- Bąbel to wykwit pierwotny.
+- Krosta to wykwit pierwotny.
+- Owrzodzenie jest wykwitem wtórnym, więc poprawna odpowiedź jest na liście.
+## 5
+? Grudka to zmiana:
+- Dla pokrzywki typowy jest bąbel, nie grudka.
+- Grudka różni się od otoczenia spoistością, można ją wyczuć palcem.
+- To definicja grudki: pierwotna, wyniosła, o innej spoistości niż skóra wokół.
+- Grudka jest wykwitem pierwotnym.
+- Grudka jest pierwotna i zawsze wyniosła.
+## 6
+? Która cecha opisuje grudkę?
+A= jest wypełniona treścią surowiczą
+B= jest wyniosła ponad powierzchnię skóry i ma średnicę poniżej 1 cm
+C= jest wyniosła ponad powierzchnię skóry i ma średnicę powyżej 1 cm
+D= jest pierwotnym wykwitem w półpaścu
+E= jest zmianą wtórną wypełnioną tkanką włóknistą
+- Treść surowiczą zawiera pęcherzyk lub pęcherz.
+- Grudka to mała (poniżej 1 cm), wyniosła zmiana lita.
+- Większe zmiany to blaszka albo guz.
+- W półpaścu wykwitem pierwotnym jest pęcherzyk.
+- To opis blizny.
+## 7
+? Wskaż nieprawidłowe połączenie rodzaju grudek z chorobą:
+A= grudki naskórkowe – brodawki wirusowe
+B= grudki skórne – liszaj płaski
+C= grudki skórne – kiła
+D= grudki mieszane – łuszczyca
+E= grudki mieszane – liszaj płaski
+- Połączenie prawidłowe: brodawki to przerost samego naskórka.
+- Połączenie błędne: w liszaju płaskim grudki są mieszane (skórno-naskórkowe).
+- Połączenie prawidłowe: grudki kiłowe leżą w skórze właściwej.
+- Połączenie prawidłowe: w łuszczycy zajęte są naskórek i skóra właściwa.
+- Połączenie prawidłowe: liszaj płaski daje grudki mieszane.
+## 8
+? Wykwitem pierwotnym, który leży w poziomie skóry i jest niewyczuwalny dotykiem, jest:
+- Plama różni się od otoczenia tylko barwą.
+- Przeczos to ubytek po drapaniu, wykwit wtórny.
+- Blizna to wykwit wtórny.
+- Blaszka jest wyniosła i wtórna.
+- Bąbel jest pierwotny, ale wyniosły.
+## 9
+? Blizna to:
+- Ubytek skóry właściwej goi się tkanką łączną włóknistą, więc blizna jest wtórna.
+- Ropę zawiera krosta (i jest ona wykwitem pierwotnym).
+- Tkanka włóknista się zgadza, ale blizna jest wykwitem wtórnym.
+- Przejrzysty płyn zawiera pęcherzyk.
+- Blizna jest wtórna i może być płaska lub zanikowa.
+## 10
+? Na czym polega papilomatoza?
+A= na nagromadzeniu komórek zapalnych w naskórku
+B= na przeroście (wydłużeniu) brodawek skóry właściwej
+C= na obrzęku przestrzeni międzykomórkowych naskórka
+D= na obrzęku śródkomórkowym naskórka
+E= na obecności neutrofili w górnych warstwach naskórka
+- To egzocytoza.
+- Papilomatoza to wydłużenie i zgrubienie warstwy brodawkowatej, np. w łuszczycy i brodawkach.
+- To stan gąbczasty (spongioza).
+- To zwyrodnienie balonowate.
+- To mikroropnie Munro lub krosta Kogoja.
+## 11
+? Parakeratoza to:
+A= przerost warstwy rogowej naskórka
+B= obecność jąder w komórkach warstwy rogowej naskórka
+C= przerost warstwy ziarnistej naskórka
+D= zanik warstwy ziarnistej naskórka
+- To hiperkeratoza.
+- Rogowacenie jest niepełne, dlatego komórki rogowe zachowują jądra (np. w łuszczycy).
+- To hipergranuloza, typowa dla liszaja płaskiego.
+- To agranuloza, która towarzyszy parakeratozie w łuszczycy, ale nie jest jej definicją.
+## 12
+? O dodatnim objawie diaskopii mówimy, gdy:
+A= zmiana uciśnięta szkiełkiem staje się sinoczerwona
+B= po zadrapaniu zmiany występuje punkcikowate krwawienie
+C= zmiana uciśnięta szkiełkiem przestaje być widoczna
+D= zmiana uciśnięta szkiełkiem staje się jasnobrunatna
+E= po zadrapaniu zmiany występuje zasinienie
+e Jasnobrunatna barwa pod uciskiem („galaretka jabłkowa”) wskazuje na naciek ziarniniakowy, np. w gruźlicy toczniowej lub sarkoidozie.
+- Ucisk wypycha krew z naczyń, więc zmiana blednie, a nie sinieje.
+- To objaw Auspitza w łuszczycy.
+- Tak zachowuje się zwykły rumień i teleangiektazje.
+- Po wyciśnięciu krwi widać brunatny kolor nacieku ziarniniakowego.
+- Zasinienie po drapaniu nie jest częścią diaskopii.
+## 13
+? Która zmiana nie znika pod uciskiem szkiełka (w diaskopii)?
+D= wszystkie wymienione
+E= żadna z wymienionych
+- Rumień zapalny blednie, bo krew jest w naczyniach.
+- Krew z rozszerzonych naczyń daje się wycisnąć.
+- Krew jest poza naczyniem, więc ucisk jej nie przesunie.
+- Rumień i teleangiektazje znikają.
+- Wynaczyniona krew nie znika.
+## 14 s=13
+? Które zdanie o brodawkach mozaikowych stóp jest prawdziwe?
+A= wywołują je wirusy HPV 3 i 4
+B= są bolesne i głęboko wnikają
+C= łatwo je wyleczyć
+D= są płaskie, niebolesne i mają skłonność do zlewania się
+E= rzadko nawracają
+- Fałsz: brodawki mozaikowe wywołuje HPV 2.
+- Fałsz: to opis brodawek typu myrmecia (HPV 1).
+- Fałsz: są oporne na leczenie.
+- Prawda: tworzą powierzchowną „mozaikę” z wielu małych brodawek.
+- Fałsz: nawroty są częste.
+## 15 s=13
+? Które zdanie o brodawkach mozaikowych jest fałszywe?
+A= są liczne, małe i zlewają się ze sobą
+B= zwykle są niebolesne
+C= mają postać czarnych plam związanych z zakrzepicą w naczyniach włosowatych
+D= często nawracają
+- Prawda: stąd nazwa „mozaikowe”.
+- Prawda: bolesne są brodawki typu myrmecia.
+- Fałsz: ciemne punkty z zakrzepów w kapilarach opisuje się w brodawkach typu myrmecia.
+- Prawda: nawroty są częste.
+## 16 s=9
+? Która pokrzywka nie należy do pokrzywek fizykalnych?
+A= pokrzywka wibracyjna
+B= pokrzywka z ucisku
+C= pokrzywka naczyniowa
+D= pokrzywka z zimna
+E= pokrzywka świetlna
+- Wywołują ją wibracje, czyli czynnik fizyczny.
+- Wywołuje ją ucisk, czyli czynnik fizyczny.
+- To zapalenie małych naczyń z kompleksami immunologicznymi (typ III), a nie reakcja na bodziec fizyczny.
+- Wywołuje ją zimno, czyli czynnik fizyczny.
+- Wywołuje ją światło, czyli czynnik fizyczny.
+## 17
+? Na czym polega stan gąbczasty (spongioza) w wyprysku?
+A= na gromadzeniu się płynu w przestrzeniach międzykomórkowych naskórka
+B= na gromadzeniu się płynu wewnątrz komórek naskórka
+C= na gromadzeniu się płynu pod warstwą rogową
+D= na akantolizie warstwy kolczystej naskórka
+E= na żadnym z wymienionych
+- Obrzęk jest MIĘDZY komórkami, dlatego naskórek wygląda jak gąbka.
+- Obrzęk WEWNĄTRZ komórek to zwyrodnienie balonowate (opryszczka, półpasiec).
+- Tak powstaje pęcherz podrogowy.
+- Akantoliza to utrata połączeń między komórkami, typowa dla pęcherzycy.
+- Poprawna definicja jest na liście.
+## 18
+? W której chorobie występuje stan gąbczasty naskórka?
+- Brodawki to przerost naskórka i papilomatoza.
+- To łagodny rozrost naskórka bez spongiozy.
+- W opryszczce obrzęk jest śródkomórkowy (zwyrodnienie balonowate).
+- W półpaścu obrzęk jest śródkomórkowy (zwyrodnienie balonowate).
+- Obrzęk międzykomórkowy to podstawowa cecha ostrego wyprysku.
+## 19
+? Które zdanie o pęcherzykach i pęcherzach jest prawdziwe?
+A= w zakażeniach wirusowych (opryszczka, półpasiec) pęcherzyki powstają przez obrzęk śródkomórkowy, czyli zwyrodnienie balonowate
+B= pęcherze podrogowe są charakterystyczne dla pęcherzycy zwykłej
+C= pęcherzyk to zmiana wypełniona treścią ropną, która ustępuje bez śladu
+D= pęcherze w pemfigoidzie są wiotkie i bardzo nietrwałe
+E= pęcherze dermolityczne powstają powyżej błony podstawnej naskórka
+- Prawda: wirus uszkadza keratynocyty od środka, dlatego pęcznieją.
+- Fałsz: podrogowe są w pęcherzycy liściastej i liszajcu, a w zwykłej – śródnaskórkowe.
+- Fałsz: treść ropną ma krosta, pęcherzyk zawiera płyn surowiczy.
+- Fałsz: w pemfigoidzie pęcherze są napięte i trwałe, bo pokrywą jest cały naskórek.
+- Fałsz: powstają poniżej błony podstawnej, w skórze właściwej.
+## 20
+? Na czym polega objaw naparstka (naparstkowanie)?
+A= na symetrycznym zajęciu stawów nadgarstkowych
+B= na odsłonięciu gładkiej, błyszczącej powierzchni po zdrapaniu grudki
+C= na powstaniu zmian łuszczycowych w miejscu zadrapania
+D= na równoczesnym zajęciu stawów i paznokci
+E= na punkcikowatych zagłębieniach w płytce paznokciowej wskutek zajęcia macierzy
+- Naparstkowanie dotyczy paznokci, nie stawów.
+- To objaw ostatniego kawałka skóry (błonki).
+- To objaw Koebnera.
+- Paznokcie i stawy bywają zajęte razem, ale to nie definicja objawu.
+- Parakeratoza w macierzy zostawia dołki jak na naparstku.
+## 21
+? Na czym polega objaw Koebnera w łuszczycy?
+A= zdrapywane łuski odpadają w cienkich płatkach jak zeskrobiny ze świecy
+B= po usunięciu łuski odsłania się wilgotna, cienka, prześwitująca warstwa skóry
+C= po odsłonięciu brodawek skórnych pojawiają się krwawiące punkty
+D= kilka lub kilkanaście dni po zadrapaniu naskórka powstają w tym miejscu zmiany łuszczycowe
+E= po potarciu zmienionego miejsca spełzają warstwy naskórka
+- To objaw świecy stearynowej.
+- To objaw ostatniego kawałka skóry.
+- To objaw Auspitza.
+- Uraz wyzwala nowe wykwity wzdłuż linii zadrapania (odczyn izomorficzny).
+- To objaw Nikolskiego.
+## 22
+? Objaw Koebnera to:
+A= pojawienie się wykwitów typowych dla danej choroby w miejscu drażnienia mechanicznego
+B= brunatne przebarwienia pozapalne
+C= ustępowanie zmian z pozostawieniem blizn
+D= punkcikowate krwawienie po mechanicznym podrażnieniu zmian
+- To definicja objawu; występuje m.in. w łuszczycy i liszaju płaskim.
+- Przebarwienia pozapalne to skutek gojenia, nie objaw Koebnera.
+- Bliznowacenie nie ma związku z tym objawem.
+- To objaw Auspitza.
+## 23
+? Punktowe krwawienie po zdrapaniu łusek w łuszczycy to:
+- Koebner to nowe wykwity w miejscu urazu.
+- Nikolski to spełzanie naskórka po potarciu.
+- Zdrapanie odsłania brodawki skórne z naczyniami, stąd punktowe krwawienie.
+- Świeca stearynowa to cienkie płatki zdrapywanych łusek.
+- Naparstkowanie to dołki w płytce paznokciowej.
+## 24
+? Na czym polega objaw Auspitza?
+A= zdrapywane łuski odpadają w cienkich płatkach jak zeskrobiny ze świecy
+B= po usunięciu łuski odsłania się wilgotna, cienka, prześwitująca warstwa skóry
+C= po mechanicznym zdrapaniu zmian pojawia się punkcikowate krwawienie
+D= kilka lub kilkanaście dni po zadrapaniu naskórka powstają zmiany łuszczycowe
+E= po potarciu zmienionego miejsca spełzają warstwy naskórka
+- To objaw świecy stearynowej.
+- To objaw ostatniego kawałka skóry, poprzedza on objaw Auspitza.
+- Krwawią naczynia odsłoniętych brodawek skórnych.
+- To objaw Koebnera.
+- To objaw Nikolskiego.
+## 25
+? Dyskeratoza to:
+A= inna nazwa objawu Koebnera
+B= cecha liszaja płaskiego
+C= objaw łuszczycy
+D= zwyrodnienie balonowate keratynocytów
+E= rogowacenie pojedynczych komórek w obrębie żywych warstw naskórka
+- Objaw Koebnera to nowe wykwity w miejscu urazu.
+- Dla liszaja płaskiego typowa jest hipergranuloza.
+- Dla łuszczycy typowa jest parakeratoza.
+- To obrzęk śródkomórkowy w zakażeniach wirusowych.
+- Komórki rogowacieją za wcześnie, np. w chorobie Dariera.
+## 26
+? Siateczka Wickhama to objaw widoczny na powierzchni grudek w:
+A= kłykcinach kończystych
+B= łuszczycy
+C= brodawkach płaskich
+D= osutce grudkowej
+E= liszaju płaskim
+- Kłykciny są brodawkowate, kalafiorowate.
+- Grudki łuszczycowe pokrywa srebrzysta łuska.
+- Brodawki płaskie mają gładką powierzchnię.
+- Osutka grudkowa nie ma takiej siateczki.
+- To biała, delikatna siatka na fioletowych grudkach liszaja płaskiego.
+## 27
+? Siateczka Wickhama wynika z pogrubienia warstwy:
+A= brodawkowatej
+B= rogowej
+C= siateczkowatej
+D= kolczystej
+E= ziarnistej
+- To warstwa skóry właściwej, nie odpowiada za siateczkę.
+- Hiperkeratoza występuje w liszaju płaskim, ale siateczkę daje inna warstwa.
+- To głęboka warstwa skóry właściwej, niewidoczna z zewnątrz.
+- Akantoza też występuje, ale nie tworzy siateczki.
+- Ogniskowa hipergranuloza prześwituje jako biała siatka.
+## 28
+? Objaw kolumny korynckiej na paznokciach jest charakterystyczny dla:
+A= onycholizy
+B= liszaja płaskiego
+C= dermatofitozy
+D= zakażenia pałeczką ropy błękitnej
+E= pęcherzycy zwykłej
+e Podłużne bruzdowanie płytki przypomina żłobienia kolumny.
+- Onycholiza to oddzielenie płytki od łożyska.
+- Podłużne prążkowanie i ścieńczenie płytki to typowy obraz liszaja płaskiego paznokci.
+- Grzybica daje kruchą, pogrubiałą płytkę z rogowaceniem podpaznokciowym.
+- Pseudomonas daje zielone zabarwienie paznokcia.
+- Nie jest to objaw pęcherzycy.
+## 29 s=15
+? Na jaki objaw najczęściej skarżą się chorzy na liszaj płaski?
+E= na żaden z wymienionych
+- Ból dotyczy głównie nadżerkowych zmian na śluzówkach.
+- Napadowy rumień to cecha trądziku różowatego.
+- Świąd jest silny i uporczywy.
+- Obfite złuszczanie pasuje do łuszczycy.
+- Najbardziej dokuczliwy jest świąd, który jest na liście.
+## 30
+? Świąd jest charakterystyczny dla:
+D= tylko świerzbu i wszawicy
+E= wszystkich trzech: atopowego zapalenia skóry, świerzbu i wszawicy
+- To prawda, ale niepełna: świąd jest też w świerzbie i wszawicy.
+- To prawda, ale niepełna: świąd jest też w AZS i wszawicy.
+- To prawda, ale niepełna: świąd jest też w AZS i świerzbie.
+- Pominięto AZS, w którym świąd jest kryterium większym.
+- Świąd jest głównym objawem każdej z tych chorób.
+## 31
+? Określenie „impetiginizacja” (zliszajcowacenie) oznacza:
+A= pogrubienie, szorstkość i wzmożone poletkowanie skóry w przewlekłym stanie zapalnym
+B= pierwotne zakażenie bakteryjne dermatozy zapalnej
+C= wtórne zakażenie bakteryjne dermatozy zapalnej
+D= obszary pogrubiałej skóry w przebiegu genodermatoz
+E= żadne z wymienionych
+- To lichenifikacja (zliszajowacenie). Nazwy są podobne, znaczenia różne.
+- Zakażenie jest wtórne, bo dołącza się do istniejącej choroby skóry.
+- Bakterie zakażają np. zadrapane AZS i pojawiają się miodowe strupy.
+- To opis rogowca lub rybiej łuski.
+- Poprawna definicja jest na liście.
+## 32 A
+? Zliszajowacenie (lichenifikacja) – wskaż definicję:
+A= pogrubienie i nadmierne poletkowanie skóry
+B= nadmierne rogowacenie podpłytkowe
+C= wtórne zakażenie bakteryjne wyprysku
+D= obecność jąder w warstwie rogowej naskórka
+E= żadna z wymienionych
+e Lichenifikacja powstaje przez długie drapanie i pocieranie, np. w AZS i wyprysku przewlekłym.
+- Skóra jest gruba, szorstka, z wyraźnymi bruzdami.
+- To zmiana paznokciowa, np. w łuszczycy i grzybicy.
+- To impetiginizacja (zliszajcowacenie).
+- To parakeratoza.
+- Definicja lichenifikacji jest na liście.
+## 33
+? Które zdanie o chorobach bakteryjnych skóry jest prawdziwe?
+A= czyrak gromadny jest postacią przewlekłego zapalenia mieszków włosowych
+B= liszajec zakaźny występuje zazwyczaj u dorosłych
+C= figówka gronkowcowa jest typowa dla młodych kobiet
+D= w czyraku powstaje czop martwiczy
+E= zapalenie mieszków włosowych najczęściej wywołuje Candida albicans
+- Fałsz: czyrak gromadny to ostre, zlewające się czyraki. Przewlekłą postacią zapalenia mieszków jest figówka.
+- Fałsz: chorują głównie dzieci.
+- Fałsz: dotyczy brody, czyli mężczyzn.
+- Prawda: czyrak to głęboki guz zapalny z martwicą w środku.
+- Fałsz: najczęściej wywołuje je Staphylococcus aureus.
+## 34
+? Słoniowatość kończyn może być powikłaniem:
+- Kolejne rzuty róży zamykają naczynia chłonne i powstaje trwały obrzęk.
+- Niesztowica goi się blizną, ale nie niszczy naczyń chłonnych.
+- Czyraczność to nawracające czyraki bez obrzęku limfatycznego.
+- Grzybica może być wrotami dla róży, ale sama słoniowatości nie powoduje.
+- Pęcherzyca zwykła nie uszkadza naczyń chłonnych.
+## 35
+? Jakie leczenie antybiotykiem zastosujesz u chorego na różę? Wskaż najpełniejszą odpowiedź.
+A= penicylina G + klindamycyna
+B= cefalosporyna II–III generacji
+C= amoksycylina + kwas klawulanowy
+D= amoksycylina + klindamycyna
+E= penicylina G + klindamycyna albo cefalosporyna II–III generacji (oba schematy są właściwe)
+e Wg wykładu: penicylina dożylnie z klindamycyną, a przy uczuleniu cefalosporyny II i III generacji, ewentualnie makrolidy.
+- To właściwy schemat, ale nie jedyny na liście, więc odpowiedź jest niepełna.
+- To właściwy wybór (np. przy uczuleniu na penicylinę), ale odpowiedź jest niepełna.
+- Tego połączenia nie ma w schemacie z wykładu.
+- Klindamycynę łączy się z penicyliną G, a nie z amoksycyliną.
+- Najpełniejsza odpowiedź: oba schematy działają na paciorkowce grupy A.
+## 36
+? Dla której choroby charakterystyczny jest trójkąt Fiłatowa?
+B= liszajec pęcherzowy
+e Trójkąt Fiłatowa to blada skóra wokół ust i nosa przy zaczerwienionych policzkach.
+- Dla odry typowe są plamki Koplika.
+- W liszajcu są pęcherze i strupy.
+- W liszajcu zakaźnym są miodowe strupy.
+- W płonicy wysypka oszczędza okolicę ust.
+- Czyrak to miejscowy guz zapalny.
+## 37
+? W której chorobie zmianom skórnym typowo towarzyszą objawy grypopodobne (gorączka, dreszcze)?
+A= w kandydozie skóry
+B= w róży
+C= w łuszczycy zwykłej
+D= w liszajcu zakaźnym
+E= w atopowym zapaleniu skóry
+- Kandydoza skóry przebiega zwykle bez objawów ogólnych.
+- Róża zaczyna się nagle: wysoka gorączka i dreszcze wyprzedzają rumień.
+- Łuszczyca zwykła nie daje gorączki.
+- Liszajec to powierzchowne zakażenie bez objawów ogólnych.
+- AZS to choroba przewlekła bez gorączki.
+## 38
+? Który zestaw zawiera wyłącznie odmiany kliniczne róży?
+- Nie ma odmiany guzowatej.
+- Określenia „obrzękowa” nie ma wśród odmian z wykładu.
+- Odmiany róży: pęcherzowa, krwotoczna, zgorzelinowa i ropowicza.
+- Nie ma odmiany guzowatej.
+- Nie ma odmiany guzowatej.
+## 39
+? Czego nie obserwuje się w róży?
+A= gorączki
+B= zmian zanikowych
+C= pęcherzy
+D= zmian krwotocznych
+E= zajęcia naczyń chłonnych
+- Występuje: gorączka sięga 40°C.
+- Nie występuje: róża to ostry rumień i obrzęk. Zanik skóry jest w późnej boreliozie.
+- Występują w odmianie pęcherzowej.
+- Występują w odmianie krwotocznej.
+- Występuje: dlatego powikłaniem jest słoniowacizna.
+## 40
+? Które zdanie o róży jest fałszywe?
+A= wywołuje ją Streptococcus pyogenes
+B= może nawracać po usunięciu węzłów chłonnych z powodu raka piersi
+C= można ją leczyć doustną cefalosporyną
+D= można ją leczyć metotreksatem
+E= może prowadzić do słoniowacizny
+- Prawda: to paciorkowiec grupy A.
+- Prawda: obrzęk limfatyczny po mastektomii sprzyja nawrotom.
+- Prawda: cefalosporyny działają na paciorkowce.
+- Fałsz: metotreksat tłumi odporność i nie działa na bakterie.
+- Prawda: nawroty niszczą naczynia chłonne.
+## 41
+? Które zdanie nie pasuje do róży?
+A= początek jest nagły, z wysoką gorączką
+B= najczęstszą przyczyną jest paciorkowiec grupy A
+C= zakaźność jest niewielka i czasem wystarcza leczenie miejscowe
+D= konieczna jest antybiotykoterapia ogólna
+E= występuje obrzęk i ostry stan zapalny skóry i tkanki podskórnej
+- Pasuje: gorączka wyprzedza rumień.
+- Pasuje: to Streptococcus pyogenes.
+- Nie pasuje: róża zawsze wymaga antybiotyku ogólnie.
+- Pasuje: zakażenie jest głębokie, leki miejscowe nie wystarczą.
+- Pasuje: to definicja róży.
+## 42
+? 4-letni pacjent ma na twarzy pęcherzyki, krosty i nadżerki pokryte miodowożółtymi strupami. Najbardziej prawdopodobne rozpoznanie to:
+C= impetiginizacja
+D= lichenifikacja
+- Opryszczka to zgrupowane pęcherzyki bez miodowych strupów.
+- Miodowe strupy na twarzy małego dziecka to klasyczny obraz liszajca.
+- Impetiginizacja to nadkażenie innej, istniejącej dermatozy, a tu jej nie ma.
+- Lichenifikacja to pogrubienie skóry od drapania.
+- Odra daje plamistą wysypkę, gorączkę i plamki Koplika.
+## 43
+? Dziecko ma na twarzy pęcherzyki, krosty i nadżerki pokryte miodowożółtymi strupami. Najbardziej prawdopodobne rozpoznanie to:
+- Opryszczka to zgrupowane pęcherzyki bez miodowych strupów.
+- Miodowe strupy na twarzy dziecka to klasyczny obraz liszajca.
+- W ospie zmiany są rozsiane na głowie i tułowiu, w różnych stadiach.
+- Mięczak to grudki z zagłębieniem w środku.
+- Ziarniniak grzybiasty to chłoniak dorosłych.
+## 44
+? Liszajec zakaźny to zakażenie:
+- Paciorkowce biorą udział, ale zwykle razem z gronkowcem.
+- Gronkowiec bierze udział, ale pula wymaga odpowiedzi „mieszane”.
+- Liszajec i niesztowica to zakażenia mieszane.
+- Wirusy nie powodują liszajca (mimo podobnych nazw z półpaścem).
+- Grzyby nie powodują liszajca.
+## 45
+? Mieszane zakażenie gronkowcowo-paciorkowcowe powoduje:
+- Boreliozę wywołuje krętek Borrelia.
+- Czyrak gromadny wywołuje gronkowiec złocisty.
+- Liszajec i niesztowica to typowe zakażenia mieszane.
+- Różę wywołuje paciorkowiec grupy A.
+- Różycę wywołuje włoskowiec różycy (Erysipelothrix rhusiopathiae).
+## 46
+? Które zdanie o liszajcu zakaźnym jest prawdziwe?
+A= trwa wiele tygodni mimo leczenia
+B= wykwitem pierwotnym jest pęcherz (pęcherzyk)
+C= typowo lokalizuje się na kończynach dolnych
+D= jest częstszy u osób dorosłych
+E= charakteryzuje się czarnymi strupami
+- Fałsz: leczony ustępuje szybko.
+- Prawda: nietrwały pęcherz podrogowy pęka i zasycha w strup.
+- Fałsz: typowa jest twarz wokół ust i nosa.
+- Fałsz: chorują głównie dzieci.
+- Fałsz: strupy są miodowożółte.
+## 47
+? Główny lek (miejscowy) w leczeniu liszajca zakaźnego to:
+- To miejscowy antybiotyk działający na gronkowce i paciorkowce.
+- To lek przeciwgrzybiczy.
+- To lek przeciwgrzybiczy.
+- To lek przeciw wirusom herpes.
+- To lek przeciw HIV.
+## 48
+? 65-letni mężczyzna z cukrzycą ma na plecach twarde, tkliwe guzki: część z krostą na szczycie, część z martwicą w środku. Rozpoznanie:
+- Róża to rozlany rumień i obrzęk, bez guzków.
+- Rumień guzowaty daje guzy na podudziach, bez krost i martwicy.
+- Mnogie czyraki to czyraczność, a cukrzyca jej sprzyja.
+- Łupież pstry to płaskie, łuszczące się plamy.
+- Choroba Duhringa to swędzące, wielopostaciowe zmiany na wyprostnych częściach kończyn.
+## 49
+? Czyrak gromadny to:
+A= zakażenie gronkowcowe
+B= zakażenie paciorkowcowe
+C= zakażenie Pseudomonas aeruginosa
+D= zakażenie gronkowcowo-paciorkowcowe
+E= odmiana trądziku skupionego
+- To zlewające się czyraki wywołane przez S. aureus.
+- Paciorkowce wywołują różę.
+- Pseudomonas daje m.in. zielone zabarwienie paznokci.
+- Mieszane są liszajec i niesztowica.
+- Trądzik skupiony to osobna, niezakaźna choroba.
+## 50 s=15
+? Jak wygląda liszaj płaski na błonie śluzowej jamy ustnej?
+A= jako owrzodzenia
+B= jako linijne, drzewkowate zbielenie nabłonka, głównie na policzkach, rzadziej na języku i dnie jamy ustnej
+C= jako wieloboczne grudki na powierzchni języka
+D= jako pęcherzyki
+- Owrzodzenia i nadżerki to rzadsza, ciężka postać, nie obraz typowy.
+- To odpowiednik siateczki Wickhama na śluzówce.
+- Wieloboczne grudki są na skórze.
+- Pęcherzyki sugerują opryszczkę.
+## 51 s=15
+? Który objaw jest typowy dla liszaja płaskiego?
+- Drapanie wywołuje nowe grudki ułożone linijnie.
+- To objaw pęcherzycy, zespołu Lyella i SSSS.
+- To objaw łuszczycy paznokci.
+- To objaw łuszczycy.
+- To objaw opisywany w innych chorobach, nie w liszaju płaskim.
+## 52 s=15
+? Co charakteryzuje liszaj płaski?
+B= małe, wieloboczne grudki na wewnętrznej stronie nadgarstków i przedramion
+E= wszystkie wymienione cechy
+- To prawda, ale pozostałe cechy też się zgadzają.
+- To prawda, ale pozostałe cechy też się zgadzają.
+- To prawda, ale pozostałe cechy też się zgadzają.
+- To prawda, ale pozostałe cechy też się zgadzają.
+- Komplet: swędzące, wieloboczne grudki z siateczką Wickhama i objawem Koebnera.
+## 53 s=15
+? Gdzie typowo lokalizuje się liszaj płaski?
+A= na wewnętrznych powierzchniach nadgarstków
+B= na płytkach paznokciowych
+C= na błonie śluzowej policzków
+D= we wszystkich wymienionych miejscach
+E= w żadnym z wymienionych miejsc
+- To prawda, ale nie jedyna lokalizacja na liście.
+- To prawda, ale nie jedyna lokalizacja na liście.
+- To prawda, ale nie jedyna lokalizacja na liście.
+- Liszaj płaski zajmuje skórę, śluzówki, paznokcie i owłosioną skórę głowy.
+- Wszystkie trzy miejsca są typowe.
+## 54 s=15
+? Co mogą zajmować zmiany w liszaju płaskim?
+- Zajęte bywają też śluzówki, paznokcie i skóra głowy.
+- Zajęta jest też skóra i jej przydatki.
+- Pominięto błony śluzowe.
+- To pełna lista miejsc zajmowanych przez liszaj płaski.
+- Liszaj płaski nie zajmuje narządów wewnętrznych.
+## 55 s=15
+? Które zdanie o liszaju płaskim jest fałszywe?
+A= siateczka Wickhama może być widoczna na błonie śluzowej jamy ustnej
+B= charakterystyczne są swędzące grudki
+C= w patogenezie bierze udział wirus brodawczaka ludzkiego
+D= może powodować łysienie bliznowaciejące
+- Prawda: śluzówka policzków to typowe miejsce.
+- Prawda: świąd jest głównym objawem.
+- Fałsz: to choroba z udziałem limfocytów T. Z wirusów wiąże się ją z HCV, nie z HPV.
+- Prawda: odmiana mieszkowa niszczy mieszki włosowe.
+## 56
+? Figówka gronkowcowa to:
+A= zakażenie skóry palca ręki u rzeźników i rybaków
+B= ropne zapalenie mieszków włosowych brody u mężczyzn
+C= mnogie czyraki u osób z cukrzycą
+D= zapalenie skóry i tkanki podskórnej podudzi
+E= rozległe zakażenie skóry u niemowląt
+- To różyca.
+- Figówka to przewlekłe zapalenie mieszków zarostu.
+- To czyraczność.
+- To róża.
+- To gronkowcowy zespół oparzonej skóry (SSSS).
+## 57
+? Najczęstsza przyczyna zapalenia mieszków włosowych to:
+- Ten drożdżak wywołuje łupież pstry, zapalenie mieszków rzadziej.
+- Gronkowiec złocisty to najczęstszy sprawca zakażeń mieszków.
+- Powoduje zapalenie mieszków po kąpieli w jacuzzi, ale rzadko.
+- To zwykle nieszkodliwa bakteria skóry.
+## 58
+? Które zdanie o zanokcicy jest prawdziwe?
+A= to stan zapalny tkanek wokół paznokcia
+B= może ją wywołać zakażenie grzybami z rodzaju Candida
+C= może ją wywołać zakażenie gronkowcowe
+D= wszystkie wymienione zdania są prawdziwe
+E= żadne z wymienionych zdań nie jest prawdziwe
+- To prawda, ale pozostałe dwa zdania też są prawdziwe.
+- To prawda (postać przewlekła), ale pozostałe dwa też są prawdziwe.
+- To prawda (postać ostra), ale pozostałe dwa też są prawdziwe.
+- Zanokcica to zapalenie wałów paznokciowych: ostra zwykle gronkowcowa, przewlekła często drożdżakowa.
+- Wszystkie trzy zdania są prawdziwe.
+## 59
+? Która choroba nie jest wskazaniem do ogólnej antybiotykoterapii?
+B= gronkowcowy zespół oparzonej skóry (SSSS)
+E= róża
+- Czyrak leczy się m.in. antybiotykiem doustnym.
+- SSSS wymaga antybiotyku dożylnie.
+- Nadkażenie bakteryjne wyprysku może wymagać antybiotyku ogólnie.
+- Mięczak wywołuje wirus (pokswirus), antybiotyk nie działa.
+- Róża zawsze wymaga antybiotyku ogólnie.
+## 60
+? Głęboki guz zapalny z czopem martwiczym to:
+A= ropień
+B= figówka
+C= pęcherz
+D= pemfigoid
+E= czyrak
+- Ropień to jama wypełniona ropą, bez czopa.
+- Figówka to krosty w obrębie zarostu.
+- Pęcherz zawiera płyn i jest powierzchowny.
+- Pemfigoid to choroba pęcherzowa.
+- Czop martwiczy w głębokim guzie to definicja czyraka.
+## 61
+? Które zdanie o łupieżu rumieniowym jest fałszywe?
+A= zmiany świecą w lampie Wooda na koralowoczerwono
+B= wywołuje go Malassezia
+C= wywołuje go Corynebacterium minutissimum
+D= częściej występuje u mężczyzn
+E= sprzyjają mu otyłość, cukrzyca i nadmierna potliwość
+- Prawda: świecą porfiryny wytwarzane przez bakterie.
+- Fałsz: Malassezia wywołuje łupież pstry.
+- Prawda: łupież rumieniowy to zakażenie bakteryjne, mimo nazwy „łupież”.
+- Prawda: typowe miejsce to pachwiny.
+- Prawda: ciepło i wilgoć w fałdach sprzyjają bakteriom.
+## 62
+? Deskowata, twarda skóra szyi, która pojawia się w trakcie gojenia, jest powikłaniem:
+E= żadnej z wymienionych chorób
+- Po płonicy skóra się złuszcza, nie twardnieje.
+- Po półpaścu zostaje neuralgia.
+- W promienicy szyjno-twarzowej twardy naciek i włóknienie dają „deskowatą” szyję.
+- Po nawrotach róży może powstać obrzęk limfatyczny.
+- Odpowiedź jest na liście.
+## 63
+? Która postać nie występuje w klasyfikacji gruźlicy skóry?
+A= gruźlica nekrotyczna
+B= gruźlica toczniowa
+C= gruźlica rozpływna
+D= gruźlica wrzodziejąca
+E= gruźlica węzłowa
+- Takiej postaci nie ma w klasyfikacji.
+- To najczęstsza postać gruźlicy skóry.
+- Powstaje przez przejście procesu z węzłów lub kości na skórę.
+- Dotyczy okolic naturalnych otworów ciała.
+- Wg puli należy do klasyfikacji.
+## 64
+? 42-letni chory ma zmiany rumieniowe w pachwinach. W lampie Wooda widać pomarańczowoczerwoną fluorescencję. Podejrzewasz:
+- Koralowoczerwone świecenie w pachwinach to Corynebacterium minutissimum.
+- Łupież pstry świeci żółtawo i zajmuje tułów.
+- To choroba rogowacenia mieszkowego, bez fluorescencji.
+- To jaśniejsze plamy na twarzy dzieci z AZS.
+- Ma blaszkę macierzystą i układ „choinki” na tułowiu.
+## 65
+? Corynebacterium minutissimum wywołuje:
+- Różycę wywołuje Erysipelothrix rhusiopathiae.
+- Różę wywołuje Streptococcus pyogenes.
+- Chorobę kociego pazura wywołuje Bartonella henselae.
+- To bakteryjne zakażenie fałdów, które świeci koralowoczerwono.
+- Promienicę wywołuje Actinomyces.
+## 66
+? Które zdanie o różycy jest prawdziwe?
+A= wywołują ją paciorkowce
+B= występuje na kończynach dolnych
+C= jest zakażeniem odzwierzęcym
+D= objawia się złotożółtymi strupami
+E= leczy się ją antybiotykami miejscowymi
+- Fałsz: paciorkowce wywołują różę (łatwo pomylić nazwy).
+- Fałsz: zajmuje palce i dłonie w miejscu skaleczenia.
+- Prawda: zakażają się rzeźnicy, rybacy i weterynarze.
+- Fałsz: miodowe strupy ma liszajec.
+- Fałsz: leczy się ogólnie, penicyliną.
+## 67
+? Zielone zabarwienie paznokcia najpewniej powoduje:
+- Gronkowiec daje ropną zanokcicę, bez zielonego koloru.
+- Paciorkowce nie barwią paznokci.
+- Ta bakteria wywołuje łupież rumieniowy.
+- To świerzbowiec, pasożyt.
+- Pałeczka ropy błękitnej wytwarza zielony barwnik piocyjaninę.
