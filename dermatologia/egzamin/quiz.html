@@ -182,7 +182,7 @@ mark{background:var(--el);color:inherit;border-radius:3px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L='abcdefgh';
-let ADMIN=false,hist={},D=null,sel=new Set(),deck=[],pos=0,ans={},wrong=new Set(),bq='',bn=30;
+let ADMIN=false,hist={},D=null,NQ=0,sel=new Set(),deck=[],pos=0,ans={},wrong=new Set(),bq='',bn=30;
 const store={get(k,d){try{const v=localStorage.getItem('stk:dermatologia:q_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('stk:dermatologia:q_'+k,JSON.stringify(v))}catch(e){}try{window.Stetoskop&&Stetoskop.scheduleSave()}catch(e){}}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -209,8 +209,23 @@ function saveSess(){
   const j=JSON.stringify({d:deck.map(x=>[x.id,x.perm]),p:pos,a:ans});
   if(j!==lastSess){lastSess=j;store.set('sess',JSON.parse(j))}
 }
+/* odpowiedzi na usunięte duplikaty (D.dup: stare id -> id, które zostaje) dolicza do pytania, które zostało */
+function przeniesDuplikaty(){
+  let h=0,w=0;
+  for(const [a,b] of Object.entries(D.dup||{})){
+    if(Array.isArray(hist[a])){const x=hist[b]||[0,0];hist[b]=[x[0]+hist[a][0],x[1]+hist[a][1]];delete hist[a];h=1}
+    if(wrong.delete(+a)){wrong.add(b);w=1}
+  }
+  if(h)store.set('hist',hist);
+  if(w)store.set('wrong',[...wrong]);
+}
 function loadSess(){
   const s=store.get('sess',null);
+  if(s&&Array.isArray(s.d)&&D.dup){
+    const usun=x=>Array.isArray(x)&&x[0] in D.dup;
+    s.p-=s.d.slice(0,s.p).filter(usun).length;s.d=s.d.filter(x=>!usun(x));
+    if(s.a)for(const a in D.dup)delete s.a[a];
+  }
   if(!s||!Array.isArray(s.d)||!s.d.length||!(s.p>=0&&s.p<=s.d.length))return false;
   if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])))return false;
   pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
@@ -278,7 +293,7 @@ function check(){
 }
 function stats(){
   $('#nBledy').textContent=B.ile()||'';
-  {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${D.qs.length}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
+  {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${NQ}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
   const vals=Object.values(ans),ok=vals.filter(a=>a.score===1).length,part=vals.filter(a=>a.score>0&&a.score<1).length,bad=vals.length-ok-part;
   $('#sc').textContent=`${ok} / ${vals.length}`;
   const t=Math.max(deck.length,1);
@@ -352,12 +367,14 @@ $('#more').onclick=()=>{bn+=30;browse()};
 
 const T=window.StkTresc;
 Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false,window.Stetoskop&&Stetoskop.token?Stetoskop.pull().catch(()=>0):0]).then(([d,edits,adm])=>{
+  /* id pytań są stałe: po usuniętych duplikatach zostają luki, więc D.qs indeksujemy po id (filter/map pomijają luki) */
+  NQ=d.qs.length;d.qs=d.qs.reduce((t,q)=>(t[q.id]=q,t),[]);
   D=d;standalone();if(T)T.applyQuiz(D,edits);
-  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
+  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});przeniesDuplikaty();
   const o=store.get('opt',null);
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
-  $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · klucz i wyjaśnienie po sprawdzeniu`;
+  $('#sub').textContent=`${NQ} pytań z ${D.sections.length} działów · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
   if(location.hash==='#bledy')mode('bledy');
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});

@@ -315,26 +315,8 @@ E= wszystkie wymienione leczy się fototerapią
 - Promieniowanie UV zaostrza zmiany.
 - Łuszczycę leczy się fototerapią.
 - Chorobę Dariera UV zaostrza.
-## 445 s=9
-? Co obejmuje postępowanie w kontaktowym zapaleniu skóry?
-D= oznaczenie całkowitego IgE w surowicy
-- Pozwalają znaleźć alergen, którego trzeba unikać.
-- Służą do wykrywania alergii typu I.
-- Antybiotyk jest potrzebny tylko przy nadkażeniu.
-- IgE dotyczy alergii typu I.
-## 446 s=9
-? Jaki mechanizm przeważa w alergicznym wyprysku kontaktowym?
-A= reakcja opóźniona zależna od limfocytów T (typ IV)
-B= reakcja cytotoksyczna (typ II)
-C= reakcja kompleksów immunologicznych (typ III)
-D= reakcja zależna od przeciwciał IgG
-E= reakcja natychmiastowa (typ I)
-e W oryginale „reakcja typu I” i „mediowana przez IgE” to ta sama odpowiedź, dlatego jedną zmieniono.
-- Uczulone limfocyty T wywołują wyprysk po ok. 48 godzinach.
-- Typ II niszczy komórki krwi, np. w niedokrwistości hemolitycznej.
-- Typ III to np. leukocytoklastyczne zapalenie naczyń.
-- W wyprysku kontaktowym działają komórki, a nie przeciwciała.
-- Typ I daje bąble w ciągu minut.
+## 445 =295
+## 446 =254
 ## 447 s=9
 ? Co nie należy do alergenów powietrznopochodnych?
 A= roztocza kurzu domowego
@@ -561,13 +543,7 @@ E= żadne, wszystkie wymienione są działaniami niepożądanymi
 - Jest działaniem niepożądanym.
 - Jest działaniem niepożądanym (trądzik posteroidowy).
 - Wszystkie cztery mogą wystąpić po steroidach.
-## 468
-? Wskaż najsilniejszy glikokortykosteroid miejscowy:
-- Klobetazol należy do najsilniejszej grupy, a maść dodatkowo wzmacnia działanie.
-- Jest średnio silny.
-- Jest słaby lub średnio silny.
-- Maść działa mocniej niż krem, ale nadal słabiej niż klobetazol.
-- Jest średnio silny lub słaby.
+## 468 =449
 ## 469
 ? Przeciwwskazaniem do miejscowego stosowania glikokortykosteroidów jest:
 A= toczeń rumieniowaty ogniskowy (DLE)
