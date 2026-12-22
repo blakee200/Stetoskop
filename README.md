@@ -1,7 +1,7 @@
 # Stetoskop – hub do nauki medycyny
 
 Strona: **https://stetoskop.vercel.app** (stary adres patomorfa.vercel.app też działa).
-Repo: `blakee200/Stetoskop`. Vercel: projekt `stetoskop` w zespole `kluski`, auto-deploy przy każdym pushu na `main`.
+Repo: `blakee200/Stetoskop`. Vercel: projekt `stetoskop` w zespole `kluski`, auto-deploy przy każdym pushu na `main` (publiczna, stetoskop.vercel.app) i na `test` (testowa, stetoskoptest.vercel.app; ta sama baza Supabase).
 
 Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbudowany, jakie zasady pisania notatek się sprawdziły i co warto dodać dalej.
 
