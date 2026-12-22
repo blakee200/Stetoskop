@@ -21,8 +21,13 @@
    "permanent": true
   },
   {
-   "source": "/:p(patomorfologia|patofizjologia)",
+   "source": "/:p(patomorfologia|patofizjologia|ekg)",
    "destination": "/:p/",
+   "permanent": true
+  },
+  {
+   "source": "/ekg/notatka",
+   "destination": "/ekg/notatka/",
    "permanent": true
   },
   {

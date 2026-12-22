@@ -28,6 +28,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
    kolokwium-1/quiz.html + data.json  quiz (88 pytań: 63 ze starej puli + 25 z „Kolokwium1_termin2” z Dysku), styl jak patomorfologia, klucze stk:patofizjologia:k1:q_*. Źródło pytań: zrodla/patofizjologia/quiz/ (dane_a/b/c.py, `python3 build.py` → data.json; quiz.html edytuje się bezpośrednio)
    kolokwium-1/pula.html     stara pula 65 pytań (widok tabelaryczny; zastąpiona quizem, nie jest już linkowana)
 /choroby-wewnetrzne/         przedmiot: poradnik badania fizykalnego (GENEROWANY z zrodla/choroby-wewnetrzne/)
+/ekg/                        przedmiot: EKG; notatka/ GENEROWANA z zrodla/ekg/ (patrz niżej)
 /patomorfologia/kolokwium-2/prezentacje/   „Notatka z prezentacji” (GENEROWANA z zrodla/patomorfologia/prezentacje/: python3 build.py; treść wyłącznie ze slajdów eu_06–eu_10, rozdzialy/*.html; pytania kontrolne (10–15 na temat, jednokrotny wybór) w pytania.py)
 /patomorfologia/kolokwium-2/szkielka.html + szkielka.json + img/szk-*.jpg   fiszki ze szkiełek (11 typowych preparatów: 8 z kolokwiów z atlasu preparatów + 3 ze slajdów eu_07–eu_09; co widać / po czym rozpoznajemy / co różnicuje; powtórki jak w dermatologii, klucz stk:patomorfologia:szkielka). Źródło: zrodla/patomorfologia/szkielka/dane.py, `python3 build.py` (zdjęcia z `pdfimages -all -p`, katalog w SZK_IMG). Dodanie fiszki = wpis w dane.py + build; strona szkielka.html jest edytowana ręcznie. W quizie (quiz.html) jest trzecia zakładka „Szkiełka” (iframe szkielka.html?embed=1, wysokość przez postMessage `szk-h`); link `/patomorfologia/kolokwium-2/#szkielka` otwiera ją od razu (template.html przekazuje hash do iframe quizu)
 /zrodla/patomorfologia/      ŹRÓDŁA i build patomorfologii
@@ -103,6 +104,13 @@ Poradnik podstawowego badania fizykalnego (6 rozdziałów: ogólne, serce, płuc
 - `rozdzialy/*.html` – rozdziały (styl jak dermatologia; makra `[[svg nazwa|podpis]]` i `[[audio id|podpis]]`), `schematy.py` → `svg/schemat-*.svg` – schematy generowane skryptem (kolory przez zmienne CSS strony, więc działają w trybie ciemnym; po zmianie uruchom `python3 schematy.py`, potem `build.py`),
 - `dzwieki.py` – generuje SYNTETYCZNE nagrania (tony serca, szmery, dźwięki płucne, perystaltyka; numpy + ffmpeg) do `badanie-fizykalne/audio/*.mp3` oraz wykresy fal `svg/fala-*.svg`. To modele, nie nagrania pacjentów (sandbox nie ma dostępu do Wikimedia Commons),
 - `build.py` – składa `badanie-fizykalne/index.html` (`python3 dzwieki.py` raz, potem `python3 build.py`). Na stronie jest znacznik postępu odtwarzania na wykresie fali.
+
+### EKG (`/ekg/notatka/`, 2026-12-22)
+Kopia strony z repo `blakee200/EKG` (17 rozdziałów, tryb prosty, trening, dwa symulatory zaliczenia) w szacie Stetoskopu, uzupełniona o prawdziwe zapisy. `index.html` jest GENEROWANY: `cd zrodla/ekg && python3 build.py` (potrzebny Pillow). Źródła w `zrodla/ekg/`:
+- `notatka-src/` – źródła skopiowane z repo EKG (bez zmian; opis w `HANDOFF.md` tamtego repo). Zmiany treści tylko dla Stetoskopu robi `build.py` podmianami z asercją: usunięte nazwiska prowadzących i odwołania do talii Anki.
+- `szablon.html`, `stetoskop.css`, `stetoskop.js` – pasek, spis, kolory (aliasy palety nv2; na rysunkach czerwony/niebieski zostają stałe, bo opisy się do nich odwołują), rysowanie prawdziwych zapisów, synchronizacja z kontem (klucze `stk:ekg:*`).
+- `przyklady.py` – lista prawdziwych zapisów: grupa, miejsce w notatce, źródło, podpis. `pobierz_przyklady.py` pobiera sygnały (PTB-XL, ECG-arrhythmia, MIT-BIH, CUDB, VFDB) i ilustracje z publikacji CC BY do `ekg/notatka/przyklady/`. Nowy zapis = wpis w `przyklady.py`, `python3 pobierz_przyklady.py`, `python3 build.py`, a potem obejrzenie zapisu i sprawdzenie, czy podpis się zgadza. Autor, licencja i link do źródła muszą zostać pod każdym zapisem.
+- Rozdziały to `section.view` przełączane adresem (`#bloki`), a nie `.chap`, więc wybór tematu z `notatki.js` i poprawki admina tu nie działają.
 
 ### Artefakt w claude.ai
 Ta sama strona istnieje też jako artefakt claude.ai (slug `6a214ad4-2857-4b04-863a-56433760236b`). Wersja artefaktu nie ma przycisku do huba i ma tytuł „Patomorfologia – Kolokwium 2 – notatki”. Przy publikacji: wziąć wynik builda, cofnąć te dwie zmiany, `publish_files` (najpierw `list_files`).
