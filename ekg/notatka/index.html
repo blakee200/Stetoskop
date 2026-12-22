@@ -27,6 +27,9 @@ a{color:var(--he)}
 .bar a.back{font-weight:700;text-decoration:none;white-space:nowrap}
 .bar .t{flex:1;font:600 17px "Source Serif 4",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.hero .in{padding:clamp(20px,4vw,36px) max(5vw,16px);max-width:1200px;margin:auto}
+.hero h1{font:600 clamp(28px,4.4vw,42px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:#fff}
+.hero p{margin:0;max-width:62ch}
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
 .side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:12px 0;font-size:14px}
 .side .tc{margin-bottom:10px}.side a{display:block;text-decoration:none;color:var(--mute);padding:3px 8px;border-radius:6px}
@@ -408,7 +411,8 @@ body.nv2{
   --ok-soft:var(--ok-bg);--bad-soft:var(--bad-bg);
   --warn:light-dark(#8a5a00,#f2c46b);--warn-soft:light-dark(#f8eed9,#352c17);
   --grid-s:light-dark(#f3c4c6,#3a2326);--grid-l:light-dark(#e49297,#5e3036);--paper:light-dark(#fffdfd,#15171b);
-  --f-display:"Source Serif 4",Georgia,serif;
+  --f-serif:"Source Serif 4",Georgia,serif;   /* tylko tytuły rozdziałów i podrozdziałów, jak w innych notatkach */
+  --f-display:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
   --f-mono:"Atkinson Hyperlegible",Inter,system-ui,sans-serif;
   font-family:var(--f-body);font-size:17px;line-height:1.65}
@@ -419,11 +423,31 @@ body.nv2{
 .nv2 #main{min-width:0;padding:20px 0 90px}
 .nv2 .view{max-width:940px;margin:0 auto}
 /* :where = bez podbijania wagi selektora, żeby klasy notatki (np. .cd-h) dalej wygrywały */
-:where(.nv2) h1,:where(.nv2) h2,:where(.nv2) h3{font-weight:600;letter-spacing:0}
-:where(.nv2) h1{font-size:clamp(28px,4vw,40px)}:where(.nv2) h2{font-size:clamp(25px,3.2vw,33px)}:where(.nv2) h3{font-size:clamp(20px,2.4vw,24px);margin-top:38px}
-:where(.nv2) h4{font:700 17px/1.35 var(--f-body);margin-top:22px}
+:where(.nv2) h1,:where(.nv2) h2,:where(.nv2) h3{font-family:var(--f-serif);font-weight:600;letter-spacing:0;color:var(--ink)}
+:where(.nv2) h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12}:where(.nv2) h3{font-size:clamp(22px,2.8vw,28px);line-height:1.18;margin-top:52px}
+:where(.nv2) h4{font:700 18px/1.35 var(--f-body);margin-top:26px}
+:where(.nv2 .card,.nv2 .q,.nv2 .draw,.nv2 .cat,.nv2 .fs) h3{font:700 20px/1.35 var(--f-body);margin-top:0}
+/* pas tytułowy na stronie startowej i karta tytułu rozdziału */
+.nv2 .hero{display:none}
+.nv2:has(.view[data-view=start]:not([hidden])) .hero{display:block}
+.nv2 .chead{margin:4px 0 26px;padding:22px clamp(18px,3vw,28px);border-radius:18px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.nv2 .chead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--he),var(--eo))}
+.nv2 .chead h2{margin:2px 0 0}
+.nv2 .chead .lead{margin:8px 0 0;font-size:16px;line-height:1.7}
+.nv2.simple .view[data-has-simple] .full-only{display:none}
+.nv2 .lead{font-size:17px}
+/* akapity, listy i wyróżnienia */
+.nv2 .prose p,.nv2 .prose li,.nv2 .simple-only>p,.nv2 .simple-only>ul>li,.nv2 .simple-only>ol>li{line-height:1.7}
+.nv2 .prose>p b,.nv2 .prose>ul>li>b,.nv2 .prose>ol>li>b,.nv2 .simple-only>p:not(.lead) b,.nv2 .simple-only>ul>li>b,.nv2 .simple-only>ol>li>b{background:linear-gradient(transparent 66%,var(--hl) 66%);border-radius:2px;padding:0 1px}
+.nv2 .view :where(ul:not([class]),ul.kr):not(.chain ul),.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol){list-style:none;padding-left:0}
+.nv2 .view :where(ul:not([class]),ul.kr)>li{position:relative;padding-left:24px;margin:8px 0}
+.nv2 .view :where(ul:not([class]),ul.kr)>li::before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--he)}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol){counter-reset:o}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol)>li{position:relative;padding-left:34px;margin:10px 0;counter-increment:o}
+.nv2 .view :where(ol:not([class]),ol.kr):not(.chain ol)>li::before{content:counter(o);position:absolute;left:0;top:.15em;width:24px;height:24px;border-radius:50%;background:var(--he-bg);color:var(--he);font:700 13px/24px var(--f-body);text-align:center}
+.nv2 .et{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:var(--k,var(--he))}
 .nv2 .mono,.nv2 .num,.nv2 .out{font-variant-numeric:tabular-nums}
-.nv2 .eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.08em}
+.nv2 .eyebrow{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--eo);margin:0}
 .nv2 .card,.nv2 .q,.nv2 .cat,.nv2 .sch,.nv2 .solved,.nv2 .draw{border-radius:16px;box-shadow:var(--shadow)}
 .nv2 .fig,.nv2 .tbl,.nv2 dl.defs,.nv2 .ifthen{border-radius:14px}
 .nv2 .note,.nv2 .warnbox,.nv2 .key,.nv2 .key2,.nv2 .cd-cap{border-left:0;border-radius:14px;padding:13px 18px 13px 20px;box-shadow:inset 4px 0 0 var(--k,var(--info))}
@@ -436,18 +460,17 @@ body.nv2{
 .nv2 .fsbtn{min-height:34px}
 .nv2 footer{margin-top:50px}
 .nv2 .gl-search{top:58px}
-.nv2 .homeb,.nv2 .bar a.back{color:var(--ink)}
 /* spis */
 .nv2 .side{top:64px;padding:14px 6px 20px 0}
 .nv2 .side .navgrp{color:var(--mute);font-size:11.5px;letter-spacing:.08em;margin:16px 10px 4px}
-.nv2 .side a{font-size:14.5px;color:var(--ink);padding:5px 10px}
+.nv2 .side a{font-size:14px;font-weight:700;color:var(--ink);padding:5px 10px}
 .nv2 .side a small{display:block;color:var(--mute);font-size:12px;font-weight:400;line-height:1.3}
 /* przełącznik trybu prostego w pasku */
 .nv2 .bar .sw{margin:0;padding:0 12px;min-height:40px;border-radius:10px;background:var(--card);flex:none;white-space:nowrap}
 .nv2 .bar .sw b{font-size:14px}
 /* prawdziwe zapisy */
 .real{margin:26px 0 10px;padding:14px clamp(12px,2.2vw,22px) 16px;border:1px solid var(--line);border-radius:16px;background:var(--side)}
-.real>h4{margin:0 0 2px;font:600 20px/1.3 var(--f-display)}
+.real>h4{margin:0 0 2px;font:700 18px/1.35 var(--f-body)}
 .real>p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
 .real .fig{margin:14px 0 0;background:var(--paper)}
 .real .rs{min-height:200px;overflow-x:auto}
@@ -458,7 +481,7 @@ body.nv2{
 .real a.im img{display:block;width:100%;height:auto}
 .real .err{padding:20px;color:var(--mute)}
 .nv2 #tocbtn{white-space:nowrap}
-.nv2 .fsm button.primary{background:var(--he);border-color:var(--he)}
+.nv2 .fsm button.primary,.nv2 .cond button.primary{background:var(--he);border-color:var(--he)}
 @media(max-width:480px){.nv2 .bar .in{gap:6px}.nv2 .bar .sw{padding:0 7px;gap:5px}.nv2 .bar .sw b{font-size:13px}.nv2 .bar .sw .trk{width:34px}.nv2 .bar .sw input:checked+.trk::after{transform:translateX(12px)}.nv2 .bar #tocbtn{padding:0 9px;font-size:13px}}
 @media(max-width:600px){.nv2 .card,.nv2 .q,.nv2 .cat{padding:13px 14px}.real{margin-left:-4px;margin-right:-4px}}
 .nv2 .cd-nd{fill:var(--mute)}
@@ -481,10 +504,12 @@ body.nv2{
 .bl-q>h3,.bl-q .qt{display:none}
 .nv2 .bl-q .q{padding:0;border:0;background:none;box-shadow:none}
 @media(max-width:600px){.bl-lista>li{grid-template-columns:minmax(0,1fr)}.bl-nr{font-size:15px}.bl-akcje button{flex:1 1 100%}}
+.nv2 .bar #tocbtn,.nv2 .bar .sw b{font-weight:600}
 </style>
 </head>
 <body class="nv2">
 <div class="bar"><div class="in"><a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a><a class="back" href="/ekg/">← EKG</a><span class="t">EKG od A do Z</span><select id="mnav" aria-label="Rozdział" hidden></select><label class="sw" title="Tylko podstawy, po ludzku"><input type="checkbox" class="simpleT"><span class="trk" aria-hidden="true"></span><b>Tryb prosty</b></label><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
+<header class="hero"><div class="in"><h1>EKG od A do Z</h1><p>Wszystko, czego potrzebujesz, żeby samodzielnie opisać zapis: od papieru i załamków, przez systematyczną analizę, po patologie z pięciu zajęć. Na końcu symulator zaliczenia: 10 zapisów, w każdym zaznaczasz, co widzisz.</p></div></header>
 <div class="wrap">
 <aside class="side" id="toc" aria-label="Rozdziały">
 <div class="navgrp">Start</div>
@@ -514,8 +539,6 @@ body.nv2{
 
 <!-- ================= START ================= -->
 <section class="view" data-view="start">
-  <div class="eyebrow">Notatka do zaliczenia z EKG</div>
-  <h1>EKG od A do Z</h1>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">To jest cała notatka, tylko opowiedziana prościej. Zostają definicje, normy i to, <b>dlaczego</b> coś wygląda tak, a nie inaczej (łańcuchy „przyczyna → co się dzieje w sercu → co widać w EKG”). Znikają tylko szczegóły, których nie potrzebujesz do zrozumienia i rozpoznania zapisu.</p>
 <figure class="sch" data-sch="cykl"><figcaption>Jedno uderzenie serca na EKG. Każdy kawałek krzywej to inny etap pracy serca.</figcaption></figure>
@@ -532,10 +555,9 @@ body.nv2{
 <li><div><b>QT i fala U:</b> QT krótszy niż połowa RR = OK.</div></li>
 <li><div><b>Synteza:</b> poskładaj cechy w rozpoznanie.</div></li>
 </ol>
-<div class="key"><p><b>Zaliczenie:</b> 10 zapisów, przy każdym w kilku kategoriach (rytm, częstość, oś, przewodzenie AV, QRS, ST-T, inne) wybierasz, co widzisz. Dlatego zawsze idź tym samym schematem, a nie „na oko”. Potem przećwicz w <a href="#zaliczenie">symulatorze</a>.</p></div>
+<div class="key"><p><b class="et">Zaliczenie:</b> 10 zapisów, przy każdym w kilku kategoriach (rytm, częstość, oś, przewodzenie AV, QRS, ST-T, inne) wybierasz, co widzisz. Dlatego zawsze idź tym samym schematem, a nie „na oko”. Potem przećwicz w <a href="#zaliczenie">symulatorze</a>.</p></div>
 <div class="fig" data-k="normal" data-l="12" data-cap="Prawidłowe EKG: rytm zatokowy ok. 72/min, oś prawidłowa, PQ 0,16 s, QRS 0,09 s. Porównuj z nim każdy inny zapis."></div></div>
 
-  <p class="lead">Wszystko, czego potrzebujesz, żeby samodzielnie opisać zapis: od papieru i załamków, przez systematyczną analizę, po patologie z pięciu zajęć. Na końcu symulator zaliczenia: 10 zapisów, w każdym zaznaczasz, co widzisz.</p>
   <div class="fig" data-k="normal" data-l="12" data-cap="Prawidłowy zapis: rytm zatokowy ok. 72/min, oś ok. +40°, PQ 160 ms, QRS 90 ms, QTc w normie."></div>
   <p class="hint">Każdy zapis w notatce możesz mierzyć jak cyrklem: kliknij dwa punkty na krzywej, a pod rysunkiem pojawi się odległość w ms, częstość i różnica napięcia w mV. Trzecie kliknięcie zaczyna nowy pomiar.</p>
 
@@ -550,7 +572,7 @@ body.nv2{
   </table></div>
 
   <h3>Jak wygląda zaliczenie i jak się do niego przygotować</h3>
-  <div class="key"><p><b>Format:</b> 10 zapisów EKG; przy każdym zaznaczasz, co się na nim znajduje (pseudojednokrotny wybór). W praktyce oznacza to, że dla każdej cechy zapisu (rytm, częstość, oś, przewodzenie AV, QRS, ST-T, inne) wybierasz jedną właściwą odpowiedź. Dlatego najlepszą strategią jest <b>zawsze ta sama kolejność opisu</b>, bez przeskakiwania do „diagnozy na oko”.</p></div>
+  <div class="key"><p><b class="et">Format:</b> 10 zapisów EKG; przy każdym zaznaczasz, co się na nim znajduje (pseudojednokrotny wybór). W praktyce oznacza to, że dla każdej cechy zapisu (rytm, częstość, oś, przewodzenie AV, QRS, ST-T, inne) wybierasz jedną właściwą odpowiedź. Dlatego najlepszą strategią jest <b>zawsze ta sama kolejność opisu</b>, bez przeskakiwania do „diagnozy na oko”.</p></div>
   <ol class="steps">
     <li><div><a href="#analiza">Rytm</a>: zatokowy czy nie? Miarowy czy niemiarowy? Czy przed każdym QRS jest P i czy po każdym P jest QRS?</div></li>
     <li><div><a href="#analiza">Częstość</a>: 300 / liczba dużych kratek albo liczba QRS w 10 s × 6.</div></li>
@@ -568,8 +590,7 @@ body.nv2{
 
 <!-- ================= PODSTAWY ================= -->
 <section class="view" data-view="podstawy" hidden>
-  <div class="eyebrow">Podstawy · część 2</div>
-  <h2>Krzywa EKG, papier i odprowadzenia</h2>
+<header class="chead keepsimple"><div class="eyebrow">Podstawy · część 2</div><h2>Krzywa EKG, papier i odprowadzenia</h2></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <h3>Droga impulsu</h3>
 <figure class="sch" data-sch="przewodzenie"><figcaption>Węzeł SA startuje → przedsionki (P) → węzeł AV przytrzymuje (PQ) → pęczek Hisa i odnogi → komory (QRS).</figcaption></figure>
@@ -587,7 +608,7 @@ body.nv2{
 <h3>Odprowadzenia: 12 „oczu”</h3>
 <dl class="defs"><dt>Kończynowe I, II, III</dt><dd>różnica napięć między dwiema kończynami (I: lewa ręka − prawa ręka, II: lewa noga − prawa ręka, III: lewa noga − lewa ręka). Zawsze II = I + III.</dd><dt>aVR, aVL, aVF</dt><dd>jedna kończyna względem reszty. aVR patrzy z prawego barku, więc normalnie wszystko ma w dół.</dd><dt>Przedsercowe V1–V6</dt><dd>elektrody na klatce, patrzą z bliska w poziomie: V1–V2 przy mostku (przegroda), V3–V4 z przodu, V5–V6 z boku po lewej.</dd></dl><figure class="sch" data-sch="sciany"><figcaption>Grupy odprowadzeń patrzą na różne ściany serca. To podstawa lokalizacji zawału.</figcaption></figure>
 <p><b>Progresja R:</b> od V1 do V6 załamek R rośnie, a S maleje (V1 to rS, V6 to qR, „pół na pół” w V3–V4). Gdy R w V1–V3 prawie nie rośnie, myśl o przebytym zawale przednim, przeroście LK, LBBB albo źle przyklejonych elektrodach.</p>
-<div class="warnbox"><p><b>Zamiana elektrod rąk:</b> I całe do góry nogami (ujemne P, QRS, T), aVR dodatnie, ale V1–V6 normalne. Zawsze sprawdź, czy zapis „ma sens”, zanim rozpoznasz chorobę.</p></div></div>
+<div class="warnbox"><p><b class="et">Zamiana elektrod rąk:</b> I całe do góry nogami (ujemne P, QRS, T), aVR dodatnie, ale V1–V6 normalne. Zawsze sprawdź, czy zapis „ma sens”, zanim rozpoznasz chorobę.</p></div></div>
 
   <div class="prose">
   <h3>Skąd bierze się krzywa</h3>
@@ -654,8 +675,7 @@ body.nv2{
 
 <!-- ================= FIZJOLOGIA ================= -->
 <section class="view" data-view="fizjologia" hidden>
-  <div class="eyebrow">Podstawy · część 1</div>
-  <h2>Elektrofizjologia serca: skąd bierze się EKG</h2>
+<header class="chead keepsimple"><div class="eyebrow">Podstawy · część 1</div><h2>Elektrofizjologia serca: skąd bierze się EKG</h2><p class="lead full-only">Ten rozdział wyjaśnia mechanizmy. Jeśli rozumiesz, co dzieje się w komórce i w jakiej kolejności pobudza się serce, większość patologii przestaje być listą do zapamiętania, a zaczyna wynikać z logiki.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">Ten rozdział tłumaczy, skąd w ogóle bierze się krzywa EKG. Jak to zrozumiesz, większość patologii przestanie być listą do wkucia, bo będzie wynikać z logiki.</p>
 <h3>1. Komórka w spoczynku i w akcji</h3>
@@ -695,12 +715,11 @@ body.nv2{
 <div class="chain"><div class="chh">Zamknięta tętnica (STEMI)</div><ol><li>Cała grubość ściany niedokrwiona</li><li>Prąd uszkodzenia w stronę elektrody nad tą ścianą</li><li>Uniesienie ST nad zawałem</li><li>Obniżenie ST po przeciwnej stronie (lustro)</li></ol></div><div class="chain"><div class="chh">Niedokrwienie od środka (NSTE-ACS, wysiłek)</div><ol><li>Niedokrwiona tylko wewnętrzna warstwa</li><li>Prąd uszkodzenia „do środka” komory</li><li>Obniżenie ST w wielu odprowadzeniach</li><li>Uniesienie ST w aVR (patrzy do środka)</li></ol></div><figure class="sch" data-sch="lustro"><figcaption>Ten sam zawał widziany z dwóch stron: uniesienie tam, gdzie zawał, obniżenie naprzeciwko.</figcaption></figure>
 <p>Obniżenie ST nie mówi, <i>gdzie</i> jest niedokrwienie; uniesienie mówi.</p></div>
 
-  <p class="lead">Ten rozdział wyjaśnia mechanizmy. Jeśli rozumiesz, co dzieje się w komórce i w jakiej kolejności pobudza się serce, większość patologii przestaje być listą do zapamiętania, a zaczyna wynikać z logiki.</p>
 
   <h3>1. Potencjał spoczynkowy</h3>
   <div class="prose">
   <p>Wnętrze kardiomiocytu roboczego w spoczynku ma potencjał ok. <b>−90 mV</b>. Wynika to głównie z tego, że błona w spoczynku jest przepuszczalna prawie wyłącznie dla <b>K⁺</b> (kanały I<sub>K1</sub>), a stężenie K⁺ w komórce (~140 mmol/l) jest dużo wyższe niż na zewnątrz (~4 mmol/l). Potas wypływa, aż ładunek ujemny wewnątrz go zatrzyma. Pompa Na⁺/K⁺-ATPaza utrzymuje gradienty.</p>
-  <div class="key"><p><b>Most do patologii:</b> potencjał spoczynkowy zależy od <b>stężenia K⁺ na zewnątrz komórki</b>. W <b>hiperkaliemii</b> gradient K⁺ maleje, potencjał spoczynkowy robi się mniej ujemny (np. −75 mV), część szybkich kanałów Na⁺ zostaje zinaktywowana → wolniejsza faza 0 → <b>wolniejsze przewodzenie: szerszy QRS, dłuższy PQ, zanik P</b>. Jednocześnie rośnie przewodność kanałów potasowych repolaryzacji → szybsza faza 3 → <b>wąski, szpiczasty T</b>.</p></div>
+  <div class="key"><p><b class="et">Most do patologii:</b> potencjał spoczynkowy zależy od <b>stężenia K⁺ na zewnątrz komórki</b>. W <b>hiperkaliemii</b> gradient K⁺ maleje, potencjał spoczynkowy robi się mniej ujemny (np. −75 mV), część szybkich kanałów Na⁺ zostaje zinaktywowana → wolniejsza faza 0 → <b>wolniejsze przewodzenie: szerszy QRS, dłuższy PQ, zanik P</b>. Jednocześnie rośnie przewodność kanałów potasowych repolaryzacji → szybsza faza 3 → <b>wąski, szpiczasty T</b>.</p></div>
   </div>
 
   <h3>2. Potencjał czynnościowy a krzywa EKG</h3>
@@ -728,7 +747,7 @@ body.nv2{
 
   <h3>4. Okres refrakcji</h3>
   <p>Podczas fazy 0–2 i początku fazy 3 komórka jest w <b>refrakcji bezwzględnej</b> (kanały Na⁺ zinaktywowane, nowy bodziec nie wywoła pobudzenia). Od drugiej połowy fazy 3 trwa <b>refrakcja względna</b>: silny bodziec wywoła pobudzenie, ale wolniej przewodzone. W EKG refrakcja bezwzględna sięga mniej więcej do szczytu T, względna do końca T.</p>
-  <div class="key"><p><b>Most do patologii:</b> okres na ramieniu zstępującym T to <b>okres podatności</b>. Pobudzenie komorowe w tym miejscu („R na T”) może wywołać VT lub VF. Dlatego kardiowersja musi być <b>zsynchronizowana z QRS</b>, a wydłużony QT (dłuższe i niejednorodne okno refrakcji) sprzyja torsade de pointes.</p></div>
+  <div class="key"><p><b class="et">Most do patologii:</b> okres na ramieniu zstępującym T to <b>okres podatności</b>. Pobudzenie komorowe w tym miejscu („R na T”) może wywołać VT lub VF. Dlatego kardiowersja musi być <b>zsynchronizowana z QRS</b>, a wydłużony QT (dłuższe i niejednorodne okno refrakcji) sprzyja torsade de pointes.</p></div>
 
   <h3>5. Droga i czas przewodzenia impulsu</h3>
   </div>
@@ -803,9 +822,7 @@ body.nv2{
 
 <!-- ================= TRENING ================= -->
 <section class="view" data-view="trening" hidden>
-  <div class="eyebrow">Podstawy · sprawdzian</div>
-  <h2>Trening podstaw</h2>
-  <p class="lead">Nieskończony zestaw zadań na losowo generowanych zapisach. Każde zadanie sprawdza jedną umiejętność: pomiar, obliczenie albo rozpoznanie elementu krzywej. Do mierzenia używaj cyrkla (kliknij dwa punkty na zapisie).</p>
+<header class="chead keepsimple"><div class="eyebrow">Podstawy · sprawdzian</div><h2>Trening podstaw</h2><p class="lead">Nieskończony zestaw zadań na losowo generowanych zapisach. Każde zadanie sprawdza jedną umiejętność: pomiar, obliczenie albo rozpoznanie elementu krzywej. Do mierzenia używaj cyrkla (kliknij dwa punkty na zapisie).</p></header>
   <div class="card">
     <div class="hint">Rodzaj zadań</div>
     <div class="seg" id="tr-types"></div>
@@ -819,8 +836,7 @@ body.nv2{
 
 <!-- ================= ANALIZA ================= -->
 <section class="view" data-view="analiza" hidden>
-  <div class="eyebrow">Zajęcia 04.11 · część 2</div>
-  <h2>Analiza EKG krok po kroku</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 04.11 · część 2</div><h2>Analiza EKG krok po kroku</h2><p class="lead full-only">Ten sam schemat przy każdym zapisie. Przy każdym kroku: definicja, norma i najczęstsze odchylenia, które pojawiają się na zaliczeniu.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <h3>0. Najpierw jakość zapisu</h3>
 <p>Sprawdź przesuw (25 mm/s), cechę (10 mm/mV), zakłócenia i czy elektrody nie są zamienione (I do góry nogami = zamienione ręce).</p>
@@ -885,7 +901,6 @@ body.nv2{
 <div class="fig" data-k="avb1" data-l="12" data-cap="Spróbuj sam: zmierz PQ cyrklem."></div>
 <div class="card"><p><b>Wzorcowy opis:</b> rytm zatokowy miarowy ok. 66/min, oś prawidłowa, P prawidłowe, <b>PQ ok. 0,30 s</b> stały, każdy P ma QRS, QRS wąskie, ST na linii, T zgodne z QRS, QT w normie. <b>Wniosek: blok AV I°.</b></p></div></div>
 
-  <p class="lead">Ten sam schemat przy każdym zapisie. Przy każdym kroku: definicja, norma i najczęstsze odchylenia, które pojawiają się na zaliczeniu.</p>
 
   <h3 id="k-rytm">Krok 0. Kalibracja i jakość zapisu</h3>
   <div class="prose"><p>Sprawdź przesuw (25 mm/s) i cechę (10 mm/mV). Oceń artefakty i zamianę elektrod. Klasyczna zamiana rąk daje <b>ujemny P, QRS i T w odprowadzeniu I</b> oraz dodatni zapis w aVR (przy prawidłowym obrazie w V1–V6); od dekstrokardii odróżnia ją prawidłowa progresja R w odprowadzeniach przedsercowych.</p>
@@ -1019,8 +1034,7 @@ body.nv2{
 
 <!-- ================= ELEKTROLITY ================= -->
 <section class="view" data-view="elektrolity" hidden>
-  <div class="eyebrow">Zajęcia 04.11 · część 3</div>
-  <h2>Zaburzenia jonowe: potas, wapń, magnez</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 04.11 · część 3</div><h2>Zaburzenia jonowe: potas, wapń, magnez</h2><p class="lead full-only">Potas zmienia głównie załamek T, QRS i P; wapń zmienia długość odcinka ST (a więc QT); magnez działa podobnie do potasu i sprzyja torsade de pointes. Korelacja EKG ze stężeniem jest tylko orientacyjna: prawidłowe EKG nie wyklucza groźnej hiperkaliemii.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">Potas zmienia głównie <b>T</b> (a w dużych ilościach też P i QRS), wapń zmienia długość <b>ST</b>, a magnez zachowuje się jak potas. Uwaga: prawidłowe EKG <b>nie wyklucza</b> groźnej hiperkaliemii.</p>
 <figure class="sch" data-sch="jony"><figcaption>Wszystkie zaburzenia jonowe obok siebie.</figcaption></figure>
@@ -1031,7 +1045,7 @@ body.nv2{
 <li><b>Szeroki QRS</b>, wolny rytm, bloki.</li>
 <li><b>„Sinusoida”</b> (QRS zlewa się z T) → migotanie komór albo asystolia.</li></ol>
 <div class="fig" data-k="hyperk" data-l="12" data-cap="Hiperkaliemia: szpiczaste T, spłaszczony P, poszerzony QRS."></div>
-<div class="key"><p><b>Jak odróżnić od zawału:</b> w hiperkaliemii T ma <b>wąską podstawę</b> i jest symetryczny, a ST nie jest uniesione i nie ma lustra. W pierwszych minutach zawału T jest wysoki, ale <b>szeroki</b>.</p></div>
+<div class="key"><p><b class="et">Jak odróżnić od zawału:</b> w hiperkaliemii T ma <b>wąską podstawę</b> i jest symetryczny, a ST nie jest uniesione i nie ma lustra. W pierwszych minutach zawału T jest wysoki, ale <b>szeroki</b>.</p></div>
 <h3>Hipokaliemia (K⁺ &lt; 3,5 mmol/l)</h3>
 <div class="chain"><div class="chh">Dlaczego tak wygląda</div><ol><li>Za mało potasu</li><li>Wolniejszy, „rozlany” powrót komórek do spoczynku</li><li>T płaski, ST lekko obniżony</li><li>Pojawia się duża fala U (często wyższa niż T)</li><li>T zlewa się z U → wygląda jak długi QT (to tak naprawdę QU)</li></ol></div><div class="fig" data-k="hypok" data-l="strip" data-cap="Hipokaliemia: płaskie T, wyraźna fala U." data-leads="II,V2" data-secs="6"></div>
 <p>Grozi pobudzeniami dodatkowymi i <b>torsade de pointes</b> (szczególnie z niskim magnezem i digoksyną).</p>
@@ -1045,7 +1059,6 @@ body.nv2{
 <li><b>Hipermagnezemia</b> (rzadka, np. leczenie stanu przedrzucawkowego, niewydolność nerek): zwalnia przewodzenie – długi PQ, szeroki QRS, bloki.</li></ul>
 <div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">T wysokie, wąskie, szpiczaste</div><div class="ir">hiperkaliemia</div><div class="iw">T płaskie + fala U</div><div class="ir">hipokaliemia (albo hipomagnezemia)</div><div class="iw">Długi ST, T normalny</div><div class="ir">hipokalcemia</div><div class="iw">Brak ST, krótki QT</div><div class="ir">hiperkalcemia</div></div></div>
 
-  <p class="lead">Potas zmienia głównie załamek T, QRS i P; wapń zmienia długość odcinka ST (a więc QT); magnez działa podobnie do potasu i sprzyja torsade de pointes. Korelacja EKG ze stężeniem jest tylko orientacyjna: prawidłowe EKG nie wyklucza groźnej hiperkaliemii.</p>
 
   <h3>Hiperkaliemia (K⁺ &gt; 5,5 mmol/l)</h3>
   <div class="prose"><p>Zmiany narastają w przybliżonej kolejności:</p>
@@ -1060,7 +1073,7 @@ body.nv2{
     <input type="range" id="hk-r" min="0" max="3" value="1" step="1">
     <div id="hk-fig"></div>
   </div>
-  <div class="key"><p><b>Na zaliczeniu:</b> T szpiczaste z wąską podstawą + ewentualnie szerokie QRS i płaskie P = hiperkaliemia. Od hiperostrych T w zawale odróżnia je wąska podstawa i symetria oraz brak uniesienia ST i zmian przeciwstawnych.</p></div>
+  <div class="key"><p><b class="et">Na zaliczeniu:</b> T szpiczaste z wąską podstawą + ewentualnie szerokie QRS i płaskie P = hiperkaliemia. Od hiperostrych T w zawale odróżnia je wąska podstawa i symetria oraz brak uniesienia ST i zmian przeciwstawnych.</p></div>
 
 <div class="real keepsimple" id="rz-hiperk">
 <h4>Prawdziwe zapisy: Hiperkaliemia</h4>
@@ -1144,8 +1157,7 @@ body.nv2{
 
 <!-- ================= BLOKI ================= -->
 <section class="view" data-view="bloki" hidden>
-  <div class="eyebrow">Zajęcia 18.11</div>
-  <h2>Bloki AV, stymulacja serca, ICD</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 18.11</div><h2>Bloki AV, stymulacja serca, ICD</h2><p class="lead full-only">Klucz do bloków AV: zaznacz cyrklem wszystkie załamki P (także te ukryte w T) i sprawdź, który z nich „przechodzi” do komór i z jakim PQ.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">Blok AV = problem z „bramką” między przedsionkami a komorami (węzeł AV, pęczek Hisa). Klucz: <b>znajdź wszystkie P</b> (także schowane w T) i sprawdź, które przechodzą do komór i z jakim PQ.</p>
 <figure class="sch" data-sch="bloki"><figcaption>Cztery bloki AV. Niebieskie klamry to PQ.</figcaption></figure>
@@ -1164,7 +1176,7 @@ body.nv2{
 <div class="tbl"><table><tr><th>Rytm zastępczy</th><th>QRS</th><th>Częstość</th><th>Znaczenie</th></tr>
 <tr><td>z łącza AV</td><td>wąskie</td><td class="num">40–60/min</td><td>blok w węźle, lepiej</td></tr>
 <tr><td>z komory</td><td>szerokie</td><td class="num">20–40/min</td><td>blok niżej, gorzej</td></tr></table></div>
-<div class="key"><p><b>AF + blok III°:</b> w AF R–R są zupełnie nierówne. Jeśli przy braku P i „drżącej” linii komory nagle biją <b>równo i wolno</b> (30–50/min), żaden impuls z przedsionków już nie przechodzi, a komory pracują rytmem zastępczym → <b>migotanie przedsionków + blok AV III°</b>. Częsta przyczyna: digoksyna. W pytaniu z zaliczenia poprawne były obie odpowiedzi.</p></div>
+<div class="key"><p><b class="et">AF + blok III°:</b> w AF R–R są zupełnie nierówne. Jeśli przy braku P i „drżącej” linii komory nagle biją <b>równo i wolno</b> (30–50/min), żaden impuls z przedsionków już nie przechodzi, a komory pracują rytmem zastępczym → <b>migotanie przedsionków + blok AV III°</b>. Częsta przyczyna: digoksyna. W pytaniu z zaliczenia poprawne były obie odpowiedzi.</p></div>
 <p>Objawy: omdlenia (zespół Morgagniego-Adamsa-Stokesa). Leczenie: atropina (nie działa, gdy blok jest poniżej węzła), stymulacja przez skórę / czasowa, docelowo stały stymulator.</p>
 <div class="fig" data-k="avb3" data-l="strip" data-cap="Blok III°: P ok. 80/min, szerokie QRS ok. 36/min, bez związku." data-leads="II,V1" data-secs="10"></div><div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">PQ długi, nic nie wypada</div><div class="ir">blok AV I°</div><div class="iw">PQ coraz dłuższy, aż P bez QRS</div><div class="ir">Mobitz I (Wenckebach)</div><div class="iw">PQ stały, nagle P bez QRS</div><div class="ir">Mobitz II</div><div class="iw">P i QRS niezależne, komory wolno</div><div class="ir">blok III°</div></div>
 <h3>Stymulator serca</h3>
@@ -1180,7 +1192,6 @@ body.nv2{
 <li>Niepotrzebne wyładowania najczęściej przez szybkie AF. Magnes nad ICD wyłącza wyładowania; nad stymulatorem włącza stałą stymulację.</li></ul></div>
 
   <div class="card cond keepsimple" data-cset="bloki"></div>
-  <p class="lead">Klucz do bloków AV: zaznacz cyrklem wszystkie załamki P (także te ukryte w T) i sprawdź, który z nich „przechodzi” do komór i z jakim PQ.</p>
 
   <h3>Blok AV I stopnia</h3>
   <div class="prose"><p><b>PQ &gt; 200 ms</b>, stały; <b>każdy P jest przewiedziony</b>. Zwykle łagodny (wagotonia, sportowcy, leki: β-blokery, werapamil, diltiazem, digoksyna, amiodaron; choroba zwyrodnieniowa układu przewodzącego, zawał ściany dolnej).</p></div>
@@ -1323,8 +1334,7 @@ body.nv2{
 
 <!-- ================= ZAWAŁ ================= -->
 <section class="view" data-view="zawal" hidden>
-  <div class="eyebrow">Zajęcia 25.11</div>
-  <h2>Choroba niedokrwienna serca i zawał</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 25.11</div><h2>Choroba niedokrwienna serca i zawał</h2><p class="lead full-only">W EKG szukasz trzech rzeczy: uniesienia ST z lokalizacją w obszarze jednej tętnicy, zmian przeciwstawnych (lustrzanych) i cech czasu trwania (załamki Q, odwrócone T).</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">W EKG zawału szukasz trzech rzeczy: <b>uniesienia ST w jednej ścianie</b>, <b>lustra po drugiej stronie</b> i <b>śladów czasu</b> (Q, odwrócone T).</p>
 <div class="chain"><div class="chh">Od zatoru do EKG</div><ol><li>Skrzeplina zamyka tętnicę wieńcową</li><li>Ściana za nią nie dostaje krwi (cała grubość)</li><li>Prąd uszkodzenia w stronę tej ściany</li><li>Uniesienie ST w odprowadzeniach, które na nią patrzą</li><li>Obniżenie ST naprzeciwko (lustro)</li></ol></div>
@@ -1364,7 +1374,6 @@ body.nv2{
 <figure class="sch" data-sch="st"><figcaption>Zawał = wypukłe i w jednej ścianie z lustrem. Zapalenie osierdzia = wklęsłe, prawie wszędzie, z obniżonym PQ.</figcaption></figure><div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">Wklęsłe uniesienie ST prawie wszędzie + obniżony PQ, brak lustra</div><div class="ir">zapalenie osierdzia (zapalenie „otula” całe serce, więc zmiany są wszędzie)</div><div class="iw">Uniesienie z „haczykiem” w punkcie J u młodego, nie zmienia się w czasie</div><div class="ir">wczesna repolaryzacja (norma)</div><div class="iw">Kopulaste uniesienie ST ≥ 2 mm + ujemne T w V1–V2</div><div class="ir">zespół Brugadów (wrodzony, grozi nagłą śmiercią)</div><div class="iw">Uniesienie ST w V1–V3 przy szerokim QRS jak LBBB</div><div class="ir">zmiany wtórne w LBBB – zawał oceniasz kryteriami Sgarbossy</div><div class="iw">Uniesienie ST tygodniami po zawale</div><div class="ir">tętniak lewej komory</div></div>
 <p><b>Kryteria Sgarbossy</b> (zawał przy LBBB/stymulatorze): ST uniesione ≥ 1 mm w tę samą stronę co QRS; obniżenie ST ≥ 1 mm w V1–V3; uniesienie przeciwne do QRS ≥ 1/4 głębokości S.</p></div>
 
-  <p class="lead">W EKG szukasz trzech rzeczy: uniesienia ST z lokalizacją w obszarze jednej tętnicy, zmian przeciwstawnych (lustrzanych) i cech czasu trwania (załamki Q, odwrócone T).</p>
 
   <div class="prose">
   <h3>Kryteria uniesienia ST (4. uniwersalna definicja zawału)</h3>
@@ -1474,8 +1483,7 @@ body.nv2{
 
 <!-- ================= ARYTMIE ================= -->
 <section class="view" data-view="arytmie" hidden>
-  <div class="eyebrow">Zajęcia 02.12</div>
-  <h2>AF, AFL, SVT, WPW, VT</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 02.12</div><h2>AF, AFL, SVT, WPW, VT</h2><p class="lead full-only">Najpierw dwa pytania: czy QRS są wąskie (&lt; 120 ms) czy szerokie, i czy rytm jest miarowy. To od razu zawęża rozpoznanie.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <h3>Zacznij od dwóch pytań</h3>
 <figure class="sch" data-sch="drzewo"><figcaption>Każdy częstoskurcz trafia do jednego z czterech pudełek.</figcaption></figure><figure class="sch" data-sch="afafl"><figcaption>Schematy najważniejszych arytmii. Patrz na linię między QRS-ami i na odstępy.</figcaption></figure>
@@ -1497,7 +1505,7 @@ body.nv2{
 <p class="hint">W pytaniach bywa skracany do „zespołu Parkinsona”; chodzi o WPW.</p>
 <figure class="sch" data-sch="wpw"><figcaption>Impuls ma „skrót” (pęczek Kenta), który omija bramkę AV.</figcaption></figure><div class="chain"><div class="chh">Skąd trzy cechy WPW</div><ol><li>Dodatkowa droga omija węzeł AV, nie czeka</li><li>Komory zaczynają się pobudzać wcześniej → krótki PQ (&lt; 0,12 s)</li><li>Kawałek komory pobudza się wolno przez mięsień → pochyły start QRS (fala delta)</li><li>Reszta dochodzi normalnie, QRS jest sumą → szerszy QRS + wtórne zmiany ST-T</li></ol></div>
 <p>„Obraz WPW” = tylko te cechy w EKG; „zespół WPW” = te cechy + napady arytmii. Ujemna delta w II, III, aVF może udawać Q po zawale dolnym.</p>
-<div class="warnbox"><p><b>AF u chorego z WPW:</b> bardzo szybki (często &gt; 250/min), nieregularny, szerokie QRS o różnej szerokości. <b>Nie podawaj leków blokujących węzeł AV</b> (adenozyna, werapamil, diltiazem, β-bloker, digoksyna, amiodaron i.v.): zablokujesz „bramkę”, więc wszystkie impulsy pójdą skrótem → VF. Leczenie: kardiowersja elektryczna (lub prokainamid), docelowo ablacja.</p></div>
+<div class="warnbox"><p><b class="et">AF u chorego z WPW:</b> bardzo szybki (często &gt; 250/min), nieregularny, szerokie QRS o różnej szerokości. <b>Nie podawaj leków blokujących węzeł AV</b> (adenozyna, werapamil, diltiazem, β-bloker, digoksyna, amiodaron i.v.): zablokujesz „bramkę”, więc wszystkie impulsy pójdą skrótem → VF. Leczenie: kardiowersja elektryczna (lub prokainamid), docelowo ablacja.</p></div>
 <div class="fig" data-k="wpw" data-l="12" data-cap="WPW: PQ ok. 0,10 s, fala delta, QRS ok. 0,12 s."></div>
 <h3>Częstoskurcz komorowy (VT)</h3>
 <dl class="defs"><dt>VT</dt><dd>≥ 3 pobudzenia z komory z rzędu, ≥ 100/min. Utrwalony: &gt; 30 s albo powoduje niestabilność.</dd></dl><div class="chain"><div class="chh">Dlaczego tak wygląda</div><ol><li>Impuls startuje w komorze (najczęściej z blizny po zawale)</li><li>Idzie przez mięsień, nie „autostradą”</li><li>QRS szeroki (zwykle &gt; 0,14 s) i dziwny</li><li>Przedsionki dalej biją po swojemu → P „przechodzą” niezależnie (dysocjacja AV)</li></ol></div>
@@ -1509,7 +1517,6 @@ body.nv2{
 <div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">Brak P + RR zupełnie nieregularne</div><div class="ir">AF</div><div class="iw">Piła w II, III, aVF; komory 150 lub 75/min</div><div class="ir">AFL</div><div class="iw">Wąski, równy, 150–250/min, bez P</div><div class="ir">AVNRT / AVRT</div><div class="iw">Krótki PQ + delta</div><div class="ir">WPW</div><div class="iw">Szeroki, równy, szybki, P niezależne</div><div class="ir">VT</div><div class="iw">QRS „skręcają się”, tło długi QT</div><div class="ir">torsade de pointes</div><div class="iw">Chaos bez QRS</div><div class="ir">VF</div></div></div>
 
   <div class="card cond keepsimple" data-cset="aryt"></div>
-  <p class="lead">Najpierw dwa pytania: czy QRS są wąskie (&lt; 120 ms) czy szerokie, i czy rytm jest miarowy. To od razu zawęża rozpoznanie.</p>
   <div class="tbl"><table>
     <tr><th></th><th>Miarowy</th><th>Niemiarowy</th></tr>
     <tr><td><b>Wąskie QRS</b></td><td>tachykardia zatokowa, AVNRT, AVRT ortodromowy, AFL ze stałym przewodzeniem, częstoskurcz przedsionkowy</td><td>AF, AFL ze zmiennym przewodzeniem, wieloogniskowy częstoskurcz przedsionkowy</td></tr>
@@ -1639,8 +1646,7 @@ body.nv2{
 
 <!-- ================= NIEMIAROWOŚCI ================= -->
 <section class="view" data-view="niemiarowosci" hidden>
-  <div class="eyebrow">Uzupełnienie do zajęć 02.12</div>
-  <h2>Niemiarowości: ekstrasystoliczna, oddechowa i jak je odróżnić</h2>
+<header class="chead keepsimple"><div class="eyebrow">Uzupełnienie do zajęć 02.12</div><h2>Niemiarowości: ekstrasystoliczna, oddechowa i jak je odróżnić</h2><p class="lead full-only"><b>Niemiarowość</b> to po prostu nierówne odstępy R–R. Samo „niemiarowo” nie jest rozpoznaniem: pytanie brzmi, <b>dlaczego</b> są nierówne. Są cztery główne odpowiedzi: (1) coś przychodzi <b>za wcześnie</b> (pobudzenie przedwczesne → niemiarowość ekstrasystoliczna), (2) coś <b>wypada</b> (blok SA, blok AV II°, zablokowany SVES), (3) rozrusznik płynnie <b>zmienia tempo lub miejsce</b> (niemiarowość zatokowa oddechowa, wędrujący rozrusznik), (4) w przedsionkach jest <b>chaos</b> (AF). Ten rozdział uczy, jak to rozdzielić na zapisie.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead"><b>Niemiarowość</b> = odstępy R–R są nierówne. To nie jest jeszcze rozpoznanie. Zawsze pytasz: <b>dlaczego</b>? Albo coś przychodzi <b>za wcześnie</b>, albo coś <b>wypada</b>, albo rozrusznik <b>płynnie zmienia tempo</b>, albo w przedsionkach jest <b>chaos</b>.</p>
 <figure class="sch" data-sch="rralgo"><figcaption>Cztery pytania po kolei. Zwykle odpowiedź masz po pierwszym albo drugim.</figcaption></figure>
@@ -1685,7 +1691,6 @@ body.nv2{
 <div class="solved"><h4>Przykład 1. Szeroki „intruz”</h4><div class="fig" data-k="pvc1" data-l="12" data-cap="Pasek rytmu w II."></div><details><summary>Pokaż rozwiązanie krok po kroku</summary><ol><li>Między szerokimi QRS: P przed każdym QRS, równe R–R → rytm zatokowy.</li><li>Szerokie QRS przychodzą za wcześnie, bez P, T w drugą stronę → VES.</li><li>Przerwa wokół VES = 2 × RR → pauza pełna.</li></ol><div class="ans">Rytm zatokowy z VES: niemiarowość ekstrasystoliczna komorowa.</div><div class="trap">To nie AF: są P i równy rytm między VES.</div></details></div><div class="solved"><h4>Przykład 2. R–R „falują”</h4><div class="fig" data-k="rsa" data-l="strip" data-cap="II, zdrowy 20-latek." data-leads="II" data-secs="10"></div><details><summary>Pokaż rozwiązanie krok po kroku</summary><ol><li>P zawsze taki sam, PQ stały → rytm zatokowy.</li><li>Odstępy kolejno coraz krótsze, potem coraz dłuższe.</li><li>Nic nie przychodzi „za wcześnie”, nic nie wypada.</li></ol><div class="ans">Niemiarowość zatokowa oddechowa (norma).</div></details></div><div class="solved"><h4>Przykład 3. Pauza z garbem na T</h4><div class="fig" data-k="pacbl" data-l="strip" data-cap="II i V1." data-leads="II,V1" data-secs="10"></div><details><summary>Pokaż rozwiązanie krok po kroku</summary><ol><li>Rytm zatokowy i nagła przerwa bez QRS.</li><li>T tuż przed przerwą ma dodatkowy garb → schowany P′.</li><li>P′ przyszedł za wcześnie, więc to nie blok AV.</li></ol><div class="ans">Zablokowane pobudzenie przedwczesne nadkomorowe.</div><div class="trap">Częsty błąd: Mobitz II. W Mobitz II P–P są równe.</div></details></div><div class="solved"><h4>Przykład 4. Pauza bez P</h4><div class="fig" data-k="sab2" data-l="strip" data-cap="II." data-leads="II" data-secs="10"></div><details><summary>Pokaż rozwiązanie krok po kroku</summary><ol><li>P–P równe aż do przerwy.</li><li>W przerwie nie ma ani P, ani QRS.</li><li>Przerwa = 2 × P–P.</li></ol><div class="ans">Blok zatokowo-przedsionkowy II°.</div></details></div><div class="solved"><h4>Przykład 5 (z zaliczenia). Prawy „M”, oś w prawo, przedwczesne</h4><div class="fig" data-k="rlp_pac" data-l="12" data-cap="Pasek rytmu w V1." data-rl="V1"></div><details><summary>Pokaż rozwiązanie krok po kroku</summary><ol><li>Dwa pobudzenia przychodzą za wcześnie, mają P′ i taki sam kształt jak reszta → SVES.</li><li>Szeroki QRS z rsR′ w V1 → RBBB.</li><li>Oś w prawo (I w dół, aVF w górę) → LPFB.</li></ol><div class="ans">RBBB + LPFB + niemiarowość ekstrasystoliczna (nadkomorowa).</div><div class="trap">Przy bloku odnogi wszystkie QRS są szerokie: pochodzenie ekstrasystolii oceniasz po kształcie (taki sam = nadkomorowa) i po P′.</div></details></div></div>
 
   <div class="card cond keepsimple" data-cset="niem"></div>
-  <p class="lead"><b>Niemiarowość</b> to po prostu nierówne odstępy R–R. Samo „niemiarowo” nie jest rozpoznaniem: pytanie brzmi, <b>dlaczego</b> są nierówne. Są cztery główne odpowiedzi: (1) coś przychodzi <b>za wcześnie</b> (pobudzenie przedwczesne → niemiarowość ekstrasystoliczna), (2) coś <b>wypada</b> (blok SA, blok AV II°, zablokowany SVES), (3) rozrusznik płynnie <b>zmienia tempo lub miejsce</b> (niemiarowość zatokowa oddechowa, wędrujący rozrusznik), (4) w przedsionkach jest <b>chaos</b> (AF). Ten rozdział uczy, jak to rozdzielić na zapisie.</p>
   <figure class="sch" data-sch="rralgo"><figcaption>Algorytm: nierówne R–R → skąd się to bierze. Idź od góry; zwykle rozstrzyga krok 1 lub 2.</figcaption></figure>
 
   <h3>Pojęcia, których potrzebujesz</h3>
@@ -1988,14 +1993,13 @@ body.nv2{
 
 <!-- ================= BBB, LVH, RVH ================= -->
 <section class="view" data-view="przewodzenie" hidden>
-  <div class="eyebrow">Zajęcia 09.12</div>
-  <h2>Bloki odnóg (BBB), przerost lewej i prawej komory</h2>
+<header class="chead keepsimple"><div class="eyebrow">Zajęcia 09.12</div><h2>Bloki odnóg (BBB), przerost lewej i prawej komory</h2><p class="lead full-only">Blok odnogi to sytuacja, w której jedna komora dostaje impuls „autostradą” (układ przewodzący), a druga musi poczekać i pobudza się wolno, „polną drogą” przez sam mięsień. Stąd szeroki QRS (≥ 120 ms). Który blok? Patrzysz na <b>V1 i V6</b> (oraz I): V1 kończy się w górę (rsR′) = prawa odnoga; V1 w dół (QS/rS) z szerokim R w V6 = lewa odnoga. Hemibloki (bloki wiązek) nie poszerzają QRS, tylko przestawiają oś.</p></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <p class="lead">Szeroki QRS przy rytmie zatokowym → patrz na <b>V1 i V6</b>. Blok odnogi to sytuacja, w której jedna komora dostaje impuls „autostradą” (układ przewodzący), a druga musi poczekać i pobudza się „polną drogą”, przez sam mięsień. To trwa dłużej, więc QRS jest szeroki (≥ 0,12 s). <b>Koniec</b> QRS pokazuje, która komora się spóźnia.</p>
 <figure class="sch" data-sch="wiazki"><figcaption>Trzy „kable” pod pęczkiem Hisa: prawa odnoga i dwie wiązki lewej. Gdzie przerwiesz kabel, taki obraz zobaczysz.</figcaption></figure>
 <h3>Krok 1: algorytm</h3>
 <figure class="sch" data-sch="bbbalg"><figcaption>Idź po kolei. Na zaliczeniu zwykle wystarczą kroki 2–4.</figcaption></figure>
-<div class="key2"><b>Trzy rzeczy do zapamiętania:</b> (1) szeroki QRS = blok odnogi albo stymulacja/WPW/VT; (2) <b>V1 w górę (rsR′) = RBBB, V1 w dół = LBBB</b>; (3) QRS wąski + oś odchylona = hemiblok.</div>
+<div class="key2"><b class="et">Trzy rzeczy do zapamiętania:</b> (1) szeroki QRS = blok odnogi albo stymulacja/WPW/VT; (2) <b>V1 w górę (rsR′) = RBBB, V1 w dół = LBBB</b>; (3) QRS wąski + oś odchylona = hemiblok.</div>
 <h3>Blok prawej odnogi (RBBB)</h3>
 <div class="chain"><div class="chh">Skąd taki obraz</div><ol><li>Prawa odnoga nie przewodzi</li><li>Przegroda i lewa komora pobudzają się <b>normalnie</b> (lewą odnogą): początek QRS i oś bez zmian</li><li>Prawa komora pobudza się <b>na końcu, wolno</b>, przez mięsień</li><li>Późny prąd w prawo i do przodu</li><li>V1: dodatkowa górka R′ („uszy królika”, rSR′); I i V6: szeroki S</li></ol></div><figure class="sch" data-sch="rbbbfazy"><figcaption>RBBB to trzy fazy: dwie normalne i jedna „doklejona” na końcu.</figcaption></figure><dl class="defs"><dt>RBBB: definicja i kryteria</dt><dd>QRS ≥ 120 ms (niepełny: 110–119 ms, ten sam kształt) + rsR′/rSR′ w V1–V2 + szeroki S w I, aVL, V5–V6 (S dłuższy niż R albo &gt; 40 ms). Wtórnie: obniżone ST i ujemne T w V1–V3.</dd><dt>Oś w RBBB</dt><dd>bez zmian, bo początek QRS jest prawidłowy. Jeśli oś jest odchylona, to dołożony jest hemiblok (LAFB lewogram, LPFB prawogram). Zawał w RBBB widać jak zwykle.</dd><dt>Przyczyny RBBB</dt><dd>bywa u zdrowych (zwłaszcza niepełny); ubytek przegrody międzyprzedsionkowej, zatorowość płucna, choroba wieńcowa, kardiomiopatie, zwyrodnienie układu przewodzącego.</dd></dl><div class="fig" data-k="rbbb" data-l="12" data-cap="RBBB: rsR′ w V1, szeroki S w I i V6." data-rl="V1"></div>
 <h3>Blok lewej odnogi (LBBB)</h3>
@@ -2048,7 +2052,6 @@ body.nv2{
 <div class="chain"><div class="chh">Skąd taki obraz</div><ol><li>Nadciśnienie płucne, POChP, zator, wady wrodzone</li><li>Prawa komora grubieje</li><li>Prąd przesuwa się w prawo i do przodu</li><li>Prawogram (≥ +110°), wysoki R w V1 (R &gt; S), głęboki S w V6</li><li>Strain w V1–V3, często P pulmonale</li></ol></div><div class="fig" data-k="rvh" data-l="12" data-cap="RVH: prawogram, wysoki R w V1, ujemne T w V1–V3." data-rl="V1"></div><div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">Wysoki R w V1 + wąski QRS + prawogram</div><div class="ir">przerost prawej komory</div><div class="iw">Wysoki R w V1 + wąski QRS + obniżenie ST w V1–V3</div><div class="ir">zawał ściany tylnej</div><div class="iw">Wysoki R w V1 + szeroki QRS (rSR′)</div><div class="ir">RBBB</div><div class="iw">Wysoki R w V1 + krótki PQ i delta</div><div class="ir">WPW (droga lewostronna)</div></div></div>
 
   <div class="card cond keepsimple" data-cset="bbb"></div>
-  <p class="lead">Blok odnogi to sytuacja, w której jedna komora dostaje impuls „autostradą” (układ przewodzący), a druga musi poczekać i pobudza się wolno, „polną drogą” przez sam mięsień. Stąd szeroki QRS (≥ 120 ms). Który blok? Patrzysz na <b>V1 i V6</b> (oraz I): V1 kończy się w górę (rsR′) = prawa odnoga; V1 w dół (QS/rS) z szerokim R w V6 = lewa odnoga. Hemibloki (bloki wiązek) nie poszerzają QRS, tylko przestawiają oś.</p>
   <figure class="sch" data-sch="wiazki"><figcaption>Trzy „kable” poniżej pęczka Hisa: prawa odnoga oraz dwie wiązki lewej odnogi. Gdzie przerwiesz kabel, taki obraz zobaczysz.</figcaption></figure>
 
   <h3>Najpierw norma: co ma się zmienić, żeby był blok</h3>
@@ -2374,8 +2377,7 @@ body.nv2{
 
 <!-- ================= ZALICZENIE ================= -->
 <section class="view" data-view="zaliczenie" hidden>
-  <div class="eyebrow">Symulator</div>
-  <h2>Symulator zaliczenia: 10 EKG</h2>
+<header class="chead keepsimple"><div class="eyebrow">Symulator</div><h2>Symulator zaliczenia: 10 EKG</h2></header>
   <div class="draw card" data-draw="wlasny"></div>
   <p class="lead">Każde losowanie to 10 zapisów z puli 29 wzorców obejmujących wszystkie zajęcia. Dla każdego zapisu zaznacz jedną odpowiedź w każdej z 7 kategorii. Za każdą poprawną kategorię dostajesz punkt (maks. 70).</p>
   <div class="card">
@@ -2389,9 +2391,7 @@ body.nv2{
 
 <!-- ================= ZALICZENIE: TRYB TRUDNY ================= -->
 <section class="view" data-view="trudne" hidden>
-  <div class="eyebrow">Symulator</div>
-  <h2>Zaliczenie: tryb trudny</h2>
-  <p class="lead">Dodatkowy zestaw obok zwykłego symulatora. 10 zapisów w stylu prawdziwego zaliczenia: <b>współistniejące zmiany</b> (np. AF + blok, RBBB + LPFB + ekstrasystolia, przebyty zawał + inne zaburzenie), przypadki łatwe do pomylenia (AFL 2:1 czy blok AV II°, LBBB czy stymulacja), zakłócenia, nietypowa oś oraz różne prędkości papieru (<b>25 i 50 mm/s</b>: sprawdź napis w rogu zapisu). Do każdego zapisu 5 opcji, poprawna jest 1 lub 2; punkt dostajesz tylko za pełną, trafną odpowiedź. Zapisy generują się za każdym razem inaczej (częstość, miejsce ekstrasystoli, szum).</p>
+<header class="chead keepsimple"><div class="eyebrow">Symulator</div><h2>Zaliczenie: tryb trudny</h2><p class="lead">Dodatkowy zestaw obok zwykłego symulatora. 10 zapisów w stylu prawdziwego zaliczenia: <b>współistniejące zmiany</b> (np. AF + blok, RBBB + LPFB + ekstrasystolia, przebyty zawał + inne zaburzenie), przypadki łatwe do pomylenia (AFL 2:1 czy blok AV II°, LBBB czy stymulacja), zakłócenia, nietypowa oś oraz różne prędkości papieru (<b>25 i 50 mm/s</b>: sprawdź napis w rogu zapisu). Do każdego zapisu 5 opcji, poprawna jest 1 lub 2; punkt dostajesz tylko za pełną, trafną odpowiedź. Zapisy generują się za każdym razem inaczej (częstość, miejsce ekstrasystoli, szum).</p></header>
   <div class="card">
     <div class="row" style="align-items:center">
       <div class="seg" id="hd-mode" style="margin:0"><button data-m="learn" class="on">Tryb nauki: wynik po każdym EKG</button><button data-m="exam">Tryb egzaminu: wynik na końcu</button></div>
@@ -2403,16 +2403,12 @@ body.nv2{
 
 <!-- ================= KRYTERIA Z PREZENTACJI ================= -->
 <section class="view" data-view="bledy" hidden>
-  <div class="eyebrow">Ćwiczenia</div>
-  <h2>Moje błędy</h2>
-  <p class="lead">To, na co najczęściej odpowiadasz błędnie, od największej liczby pomyłek. W symulatorze błędem jest zapis z wynikiem poniżej 7/7.</p>
+<header class="chead keepsimple"><div class="eyebrow">Ćwiczenia</div><h2>Moje błędy</h2><p class="lead">To, na co najczęściej odpowiadasz błędnie, od największej liczby pomyłek. W symulatorze błędem jest zapis z wynikiem poniżej 7/7.</p></header>
   <div id="bledy-w"></div>
 </section>
 
 <section class="view" data-view="kryteria" hidden>
-  <div class="eyebrow">Powtórka</div>
-  <h2>Kryteria z prezentacji</h2>
-  <p class="lead">Tylko główne kryteria i wytyczne, które są w prezentacjach z zajęć. Nic tu nie jest dopisane z innych źródeł: czego nie ma na slajdach, tego tu nie ma. Przy każdym punkcie źródło w nawiasie.</p>
+<header class="chead keepsimple"><div class="eyebrow">Powtórka</div><h2>Kryteria z prezentacji</h2><p class="lead">Tylko główne kryteria i wytyczne, które są w prezentacjach z zajęć. Nic tu nie jest dopisane z innych źródeł: czego nie ma na slajdach, tego tu nie ma. Przy każdym punkcie źródło w nawiasie.</p></header>
   <div class="kr-src">
     <b>Źródła:</b>
     <span><b>P</b> 1. EKG podstawy</span>
@@ -2633,13 +2629,12 @@ body.nv2{
     <li>Zmiany T to najwcześniejszy objaw; pojawiają się przy K⁺ &gt; <b>5,5 mmol/l</b>. Klasyczne wysokie, spiczaste, wąskie T tylko w 22% przypadków. <i>K135–137</i></li>
   </ul>
 
-  <div class="key"><p><b>Czego tu nie ma:</b> slajdy z samymi zapisami EKG (bez opisanych kryteriów) pominąłem. Z prezentacji „5. EKG wykład KP” większość slajdów to obrazki, a mam z niej tylko tekst, więc kryteria z jej obrazków (np. AF, stymulacja, inne zaburzenia jonowe) nie weszły.</p></div>
+  <div class="key"><p><b class="et">Czego tu nie ma:</b> slajdy z samymi zapisami EKG (bez opisanych kryteriów) pominąłem. Z prezentacji „5. EKG wykład KP” większość slajdów to obrazki, a mam z niej tylko tekst, więc kryteria z jej obrazków (np. AF, stymulacja, inne zaburzenia jonowe) nie weszły.</p></div>
 </section>
 
 <!-- ================= ŚCIĄGA ================= -->
 <section class="view" data-view="sciaga" hidden>
-  <div class="eyebrow">Powtórka</div>
-  <h2>Ściąga: normy i kryteria</h2>
+<header class="chead keepsimple"><div class="eyebrow">Powtórka</div><h2>Ściąga: normy i kryteria</h2></header>
 <div class="simple-only"><div class="sbadge">Tryb prosty · to samo zrozumienie, prostszymi słowami</div>
 <div class="tbl"><table>
 <tr><th>Co</th><th>Norma</th><th>Poza normą znaczy</th></tr>
@@ -2655,7 +2650,7 @@ body.nv2{
 <tr><td>LVH (Sokolow)</td><td class="num">≤ 35 mm</td><td>S V1 + R V5/V6 &gt; 35 mm</td></tr>
 </table></div>
 <div class="ifthen"><div class="ih">Widzisz…</div><div class="ih">…to jest</div><div class="iw">Każdy P ma QRS, 60–100/min</div><div class="ir">rytm zatokowy</div><div class="iw">Brak P, nieregularnie</div><div class="ir">AF</div><div class="iw">Piła, 150 albo 75/min</div><div class="ir">AFL</div><div class="iw">Wąski, równy, 150–250, bez P</div><div class="ir">AVNRT/AVRT</div><div class="iw">Krótki PQ + delta</div><div class="ir">WPW</div><div class="iw">Szeroki, równy, szybki, dysocjacja</div><div class="ir">VT</div><div class="iw">PQ długi stały</div><div class="ir">blok I°</div><div class="iw">PQ rośnie → wypada</div><div class="ir">Mobitz I</div><div class="iw">PQ stały → nagle wypada</div><div class="ir">Mobitz II</div><div class="iw">P i QRS niezależne</div><div class="ir">blok III°</div><div class="iw">Iglice + szeroki QRS jak LBBB</div><div class="ir">stymulacja z prawej komory</div><div class="iw">V1 w górę rSR′, szeroki S w I/V6</div><div class="ir">RBBB</div><div class="iw">V1 w dół, szeroki R bez q w V6</div><div class="ir">LBBB</div><div class="iw">Lewogram, wąski QRS</div><div class="ir">LAFB</div><div class="iw">Ogromne QRS + strain V5–V6</div><div class="ir">LVH</div><div class="iw">Prawogram + wysoki R w V1</div><div class="ir">RVH</div><div class="iw">Uniesienie ST II, III, aVF + lustro</div><div class="ir">STEMI dolny</div><div class="iw">Uniesienie ST V1–V4</div><div class="ir">STEMI przedni</div><div class="iw">Obniżenie ST wszędzie + ↑ aVR</div><div class="ir">pień / wiele naczyń</div><div class="iw">Wklęsłe ST wszędzie + ↓PQ</div><div class="ir">zapalenie osierdzia</div><div class="iw">T szpiczaste</div><div class="ir">hiperkaliemia</div><div class="iw">T płaskie + U</div><div class="ir">hipokaliemia</div><div class="iw">Długi ST</div><div class="ir">hipokalcemia</div><div class="iw">Brak ST</div><div class="ir">hiperkalcemia</div></div>
-<div class="key"><p><b>Liczby:</b> mała kratka 0,04 s · duża 0,2 s · częstość = 300 / duże kratki · PQ 0,12–0,20 s · QRS &lt; 0,12 s · QT &lt; połowy RR.</p></div></div>
+<div class="key"><p><b class="et">Liczby:</b> mała kratka 0,04 s · duża 0,2 s · częstość = 300 / duże kratki · PQ 0,12–0,20 s · QRS &lt; 0,12 s · QT &lt; połowy RR.</p></div></div>
 
   <div class="tbl"><table>
     <tr><th>Parametr</th><th>Norma</th><th>Odchylenia</th></tr>
@@ -2703,9 +2698,7 @@ body.nv2{
 
 <!-- ================= PAMIĘCIÓWKA ================= -->
 <section class="view pam" data-view="pamieciowka" hidden>
-  <div class="eyebrow">Powtórka</div>
-  <h2>Pamięciówka: definicje i normy</h2>
-  <p class="lead">Same liczby i definicje z całej notatki (309 haseł), bez wyjaśnień. Niżej druga część: <a href="#pamieciowka" onclick="event.preventDefault();document.getElementById('pam-prosta').scrollIntoView()">tryb prosty</a>.</p>
+<header class="chead keepsimple"><div class="eyebrow">Powtórka</div><h2>Pamięciówka: definicje i normy</h2><p class="lead">Same liczby i definicje z całej notatki (309 haseł), bez wyjaśnień. Niżej druga część: <a href="#pamieciowka" onclick="event.preventDefault();document.getElementById('pam-prosta').scrollIntoView()">tryb prosty</a>.</p></header>
   <label class="pam-sw"><input type="checkbox" id="pam-hide"> <span>Zakryj odpowiedzi (dotknij hasła, żeby odsłonić)</span></label>
   <h3>1. Papier i kalibracja</h3>
   <dl class="defs">
@@ -3320,9 +3313,7 @@ body.nv2{
 </section>
 <!-- ================= SKRÓTY ================= -->
 <section class="view gl" data-view="skroty" hidden>
-  <div class="eyebrow">Słowniczek</div>
-  <h2>Skróty: co znaczą</h2>
-  <p class="lead">Wszystkie skróty z notatki: rozwinięcie i jedno zdanie po ludzku. W tekście skrót podkreślony kropkami możesz najechać albo dotknąć, żeby zobaczyć wyjaśnienie (podkreślone jest pierwsze wystąpienie w rozdziale).</p>
+<header class="chead keepsimple"><div class="eyebrow">Słowniczek</div><h2>Skróty: co znaczą</h2><p class="lead">Wszystkie skróty z notatki: rozwinięcie i jedno zdanie po ludzku. W tekście skrót podkreślony kropkami możesz najechać albo dotknąć, żeby zobaczyć wyjaśnienie (podkreślone jest pierwsze wystąpienie w rozdziale).</p></header>
   <div class="gl-search"><input id="gl-q" type="search" placeholder="Szukaj: np. LAD, blok, potas…" aria-label="Szukaj skrótu"><span id="gl-n"></span></div>
   <div id="gl-list"></div>
 </section>
@@ -4931,7 +4922,7 @@ function initSimple(){
     const d = document.createElement('details'); d.className = 'full-pics';
     d.innerHTML = `<summary>Schematy w pigułce (${uniq.length})</summary>`;
     uniq.forEach(p => d.appendChild(p.cloneNode(true)));
-    const anchor = $(':scope > .lead', sec) || $(':scope > h2, :scope > h1', sec);
+    const anchor = $(':scope > .chead', sec) || $(':scope > .simple-only', sec);
     anchor.after(d);
   });
   $$('.simpleT').forEach(c => c.onchange = () => { setSimple(c.checked); window.scrollTo(0, 0); });

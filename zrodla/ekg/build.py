@@ -58,6 +58,21 @@ def grupa(gid, tytul, zapisy):
     return '\n'.join(s) + '\n</div>\n\n'
 
 
+def naglowek(sek):
+    """Etykieta, tytuł i wstęp rozdziału w jednej karcie. Wstęp trybu pełnego znika w trybie prostym (ma tam własny)."""
+    m = re.match(r'(<section [^>]*>)\s*(<div class="eyebrow">.*?</div>)\s*<(h[12])>(.*?)</\3>\n', sek, re.S)
+    assert m, sek[:200]
+    reszta, wstep = sek[m.end():], ''
+    prosty = reszta.lstrip().startswith('<div class="simple-only">')
+    # wstęp trybu pełnego ma w źródle wcięcie, wstęp trybu prostego (w .simple-only) nie
+    l = re.search(r'^  <p class="lead">.*?</p>\n', reszta, re.M | re.S) if prosty else re.match(r'\s*<p class="lead">.*?</p>\n', reszta, re.S)
+    if l and '\n  <h3' not in reszta[:l.start()]:
+        wstep, reszta = l.group(0).strip(), reszta[:l.start()] + reszta[l.end():]
+    if 'data-view="start"' in m.group(1): return f'{m.group(1)}\n{reszta}'     # tytuł i wstęp startu są w .hero (szablon.html)
+    if prosty: wstep = wstep.replace('class="lead"', 'class="lead full-only"')
+    return f'{m.group(1)}\n<header class="chead keepsimple">{m.group(2)}<h2>{m.group(4)}</h2>{wstep}</header>\n{reszta}'
+
+
 def main():
     h = notatka()
     # --- treść: bez odwołań do prywatnej talii Anki ---
@@ -98,6 +113,8 @@ const store = { n: k => 'stk:ekg:' + k.replace(/^ekg-/, ''), get(k){ try { retur
   set(k,v){ try { const s = store.get(k); if (s === String(v) || (s === null && v === '0')) return; localStorage.setItem(store.n(k), v); window.Stetoskop && Stetoskop.scheduleSave(); } catch(e){} } };""")
     # dymek skrótu: strona bywa przeskalowana (zoom na laptopach), a position:fixed liczy się w pikselach po skalowaniu
     js = raz(js, "const r = a.getBoundingClientRect(), tw = Math.min(320, innerWidth - 24);", "const Z = +getComputedStyle(document.documentElement).zoom || 1, R = a.getBoundingClientRect(), r = {left: R.left/Z, top: R.top/Z, bottom: R.bottom/Z, width: R.width/Z}, innerWidth = window.innerWidth/Z, innerHeight = window.innerHeight/Z, tw = Math.min(320, innerWidth - 24);")
+    # schematy wchodzą pod kartę tytułu (na starcie, gdzie tytuł jest w .hero, pod część trybu prostego)
+    js = raz(js, "const anchor = $(':scope > .lead', sec) || $(':scope > h2, :scope > h1', sec);", "const anchor = $(':scope > .chead', sec) || $(':scope > .simple-only', sec);")
     # losowanie: za każdym razem nowy wariant patologii (warianty.js) zamiast stałego zapisu
     js = raz(js, "s *= gn;", "s *= gn*(ev.spec.gain || 1);")
     js = raz(js, "function initDraw(el){", (ROOT / 'warianty.js').read_text(encoding='utf-8') + "function initDraw(el){")
@@ -139,6 +156,11 @@ const store = { n: k => 'stk:ekg:' + k.replace(/^ekg-/, ''), get(k){ try { retur
     js += '\n' + (ROOT / 'stetoskop.js').read_text(encoding='utf-8')
 
     s = (ROOT / 'szablon.html').read_text(encoding='utf-8')
+    # nagłówki jak w innych notatkach: tytuł rozdziału na karcie .chead, ciemny pas .hero na stronie startowej
+    czesci = re.split(r'(?=<section class="view)', tresc)
+    tresc = czesci[0] + ''.join(naglowek(c) for c in czesci[1:])
+    # etykieta ramki („Na zaliczeniu:”) nad treścią, jak PROSTO / ZAPAMIĘTAJ
+    tresc, n = re.subn(r'(<div class="(?:key|key2|warnbox|note)"[^>]*>\s*(?:<p>)?)<b>([^<]{2,40}:)</b>', r'\1<b class="et">\2</b>', tresc); assert n > 8, n
     for k, v in {'CSS': css, 'STYL': (ROOT / 'stetoskop.css').read_text(encoding='utf-8'), 'NAV': nav, 'TRESC': tresc, 'JS': js}.items():
         s = raz(s, '{{%s}}' % k, v)
     (OUT / 'index.html').write_text(s, encoding='utf-8')

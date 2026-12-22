@@ -27,6 +27,9 @@ a{color:var(--he)}
 .bar a.back{font-weight:700;text-decoration:none;white-space:nowrap}
 .bar .t{flex:1;font:600 17px "Source Serif 4",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{border:1px solid var(--line);background:var(--side);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.hero .in{padding:clamp(20px,4vw,36px) max(5vw,16px);max-width:1200px;margin:auto}
+.hero h1{font:600 clamp(28px,4.4vw,42px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;color:#fff}
+.hero p{margin:0;max-width:62ch}
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1200px;margin:auto;padding:0 max(3vw,14px)}
 .side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;padding:12px 0;font-size:14px}
 .side .tc{margin-bottom:10px}.side a{display:block;text-decoration:none;color:var(--mute);padding:3px 8px;border-radius:6px}
@@ -40,6 +43,7 @@ a{color:var(--he)}
 </head>
 <body class="nv2">
 <div class="bar"><div class="in"><a class="homeb" href="/" title="Menu główne Stetoskopu" aria-label="Powrót do menu głównego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Menu</span></a><a class="back" href="/ekg/">← EKG</a><span class="t">EKG od A do Z</span><select id="mnav" aria-label="Rozdział" hidden></select><label class="sw" title="Tylko podstawy, po ludzku"><input type="checkbox" class="simpleT"><span class="trk" aria-hidden="true"></span><b>Tryb prosty</b></label><button id="tocbtn" type="button" aria-controls="toc" aria-expanded="true"><span>Spis treści</span></button></div></div>
+<header class="hero"><div class="in"><h1>EKG od A do Z</h1><p>Wszystko, czego potrzebujesz, żeby samodzielnie opisać zapis: od papieru i załamków, przez systematyczną analizę, po patologie z pięciu zajęć. Na końcu symulator zaliczenia: 10 zapisów, w każdym zaznaczasz, co widzisz.</p></div></header>
 <div class="wrap">
 <aside class="side" id="toc" aria-label="Rozdziały">
 {{NAV}}</aside>
