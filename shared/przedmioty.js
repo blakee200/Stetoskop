@@ -76,20 +76,20 @@ window.STK_PRZEDMIOTY = [
       {
         nr: 1,
         nazwa: 'Egzamin',
-        zakres: ['Semiotyka, łuszczyca i rogowacenia', 'Choroby bakteryjne, wirusowe i grzybice', 'Kiła', 'Choroby alergiczne i AZS', 'Nowotwory skóry i chłoniaki', 'Pula pytań: 480 pytań w 16 działach (m.in. HIV, STD, kolagenozy, pęcherzowe)'],
+        zakres: ['Semiotyka, łuszczyca i rogowacenia', 'Choroby bakteryjne, wirusowe i grzybice', 'Kiła', 'Choroby alergiczne i AZS', 'Nowotwory skóry i chłoniaki', 'Pula pytań: 477 pytań w 16 działach (m.in. HIV, STD, kolagenozy, pęcherzowe)'],
         sciezka: '/dermatologia/egzamin/',
         linki: [
           ['Notatki – 8 rozdziałów', ''],
-          ['Quiz – 480 pytań', 'quiz.html'],
+          ['Quiz – 477 pytań', 'quiz.html'],
           ['Fiszki ze zdjęć – 169', 'fiszki.html']
         ],
         quiz: '/dermatologia/egzamin/quiz.html',
-        pytania: 480,
+        pytania: 477,
         hist: 'stk:dermatologia:q_hist'
       }
     ],
     quiz: '/dermatologia/egzamin/quiz.html',
-    pytania: 480,
+    pytania: 477,
     hist: 'stk:dermatologia:q_hist'
   },
   {

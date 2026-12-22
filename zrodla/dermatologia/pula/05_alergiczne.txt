@@ -1,0 +1,457 @@
+## 251
+? Który typ reakcji nadwrażliwości odpowiada za alergiczne kontaktowe zapalenie skóry?
+E= I lub IV
+- Typ I (IgE) to pokrzywka i anafilaksja.
+- Typ II to reakcja cytotoksyczna, np. niedokrwistość hemolityczna.
+- Typ III to kompleksy immunologiczne.
+- Typ IV: limfocyty T, objawy po ok. 48 godzinach.
+- Typy I i IV razem działają w AZS.
+## 252
+? Który typ reakcji nadwrażliwości odpowiada za chorobę posurowiczą?
+- Typ I to reakcja natychmiastowa z IgE.
+- Typ II to reakcja cytotoksyczna.
+- Kompleksy immunologiczne odkładają się w tkankach, objawy po ok. 9 dniach.
+- Typ IV to reakcja limfocytów T.
+- Choroba posurowicza to tylko typ III.
+## 253
+? Które połączenie typu nadwrażliwości z chorobą jest prawidłowe?
+A= typ I – pokrzywka ostra
+B= typ II – pokrzywka naczyniowa
+C= typ III – alergiczne kontaktowe zapalenie skóry
+D= typ IV – niealergiczne kontaktowe zapalenie skóry
+E= typ IV – choroba posurowicza
+- IgE uwalnia histaminę z mastocytów i powstają bąble.
+- Pokrzywka naczyniowa to typ III.
+- Alergiczne kontaktowe zapalenie skóry to typ IV.
+- Niealergiczne (z podrażnienia) nie ma mechanizmu immunologicznego.
+- Choroba posurowicza to typ III.
+## 254
+? Jaki mechanizm przeważa w alergicznym wyprysku kontaktowym?
+A= reakcja opóźniona zależna od limfocytów T (typ IV)
+B= reakcja cytotoksyczna (typ II)
+C= reakcja natychmiastowa (typ I)
+D= reakcja kompleksów immunologicznych (typ III)
+E= reakcja zależna od przeciwciał IgG
+e Pytanie powtarza się w puli. W oryginale „reakcja typu I” i „mediowana przez IgE” to ta sama odpowiedź, dlatego jedną zmieniono.
+- Uczulone limfocyty T wywołują wyprysk po ok. 48 godzinach.
+- Typ II niszczy komórki krwi, np. w niedokrwistości hemolitycznej.
+- Typ I daje bąble w ciągu minut.
+- Typ III to np. leukocytoklastyczne zapalenie naczyń.
+- W wyprysku kontaktowym działają komórki, a nie przeciwciała.
+## 255
+? Który typ nadwrażliwości leży u podłoża leukocytoklastycznego zapalenia naczyń?
+- Typ I to pokrzywka i anafilaksja.
+- Typ II to reakcja cytotoksyczna.
+- Kompleksy immunologiczne odkładają się w ścianach naczyń.
+- Typ IV to reakcja limfocytów T.
+- Takiego typu nie ma: klasyfikacja Gella i Coombsa obejmuje tylko typy I–IV.
+## 256
+? Które zdanie o pokrzywce jest prawdziwe?
+A= w diagnostyce wykonuje się punktowe testy skórne
+B= wynika z nadwrażliwości typu IV
+C= w diagnostyce wykonuje się testy płatkowe
+D= w każdym przypadku podaje się oczyszczony inhibitor esterazy C1
+E= wynika z typu IV i diagnozuje się ją testami płatkowymi
+- Prawda: testy punktowe wykrywają alergię IgE-zależną.
+- Fałsz: pokrzywka alergiczna to typ I.
+- Fałsz: testy płatkowe służą do diagnostyki wyprysku kontaktowego.
+- Fałsz: inhibitor C1 podaje się w dziedzicznym obrzęku naczynioruchowym.
+- Fałsz: to opis wyprysku kontaktowego.
+## 257
+? Które zdanie o reakcji nadwrażliwości typu III jest prawdziwe?
+A= jest reakcją cytotoksyczną
+B= biorą w niej udział kompleksy immunologiczne
+C= polega na działaniu limfocytów T
+D= jest reakcją natychmiastową
+E= występuje wyłącznie po lekach
+- Fałsz: to typ II.
+- Prawda: kompleksy antygen–przeciwciało aktywują dopełniacz.
+- Fałsz: to typ IV.
+- Fałsz: to typ I.
+- Fałsz: wywołują ją też zakażenia i obce białka.
+## 258
+? Alergen to:
+A= każdy antygen wewnątrzpochodny wywołujący reakcję alergiczną
+B= każdy antygen zewnątrzpochodny wywołujący reakcję alergiczną
+C= wyłącznie substancja pochodzenia roślinnego lub zwierzęcego
+D= wyłącznie substancja o strukturze haptenu
+- Antygeny własne wywołują choroby autoimmunologiczne, nie alergię.
+- Alergen pochodzi z zewnątrz: pyłek, pokarm, lek, metal.
+- Alergenem bywa też prosty związek chemiczny, np. nikiel.
+- Hapteny to tylko część alergenów.
+## 259
+? Alergia na który czynnik może wywołać pokrzywkę?
+E= na nikiel i chrom
+- Nikiel wywołuje wyprysk kontaktowy (typ IV).
+- Chrom wywołuje wyprysk kontaktowy (typ IV).
+- Ten składnik farb wywołuje wyprysk kontaktowy (typ IV).
+- Jad osy lub pszczoły daje reakcję IgE-zależną (typ I).
+- Oba metale wywołują wyprysk kontaktowy.
+## 260
+? Który opis pasuje do pokrzywki?
+A= zmiany wypełnione płynem, jedno- lub wielokomorowe
+B= zmiany skłonne do owrzodzenia i bliznowacenia
+C= płaskie zmiany zabarwienia skóry
+D= powierzchowna utrata naskórka
+E= bardzo swędzące zmiany, które szybko pojawiają się i znikają
+- To pęcherze.
+- Bąble znikają bez śladu.
+- To plamy.
+- To nadżerki.
+- Pojedynczy bąbel zwykle znika w ciągu 24 godzin.
+## 261
+? Które zdanie o pokrzywce przewlekłej jest fałszywe?
+A= trwa co najmniej 6 tygodni
+B= występuje najczęściej u dzieci i młodzieży
+C= wiąże się z chorobami układu krążenia
+D= może wskazywać na przewlekłe zakażenie w organizmie
+e W oryginale podano granicę „powyżej 4 tygodni”, a przy poprawnej opcji była podpowiedź. Wg wykładu granica to 6 tygodni, więc zmieniono ją, a podpowiedź usunięto.
+- Prawda: do 6 tygodni mówimy o pokrzywce ostrej.
+- Fałsz: dotyczy głównie dorosłych, częściej kobiet. U dzieci typowa jest ostra.
+- Wg klucza prawda. Mocniejszy jest związek z chorobami autoimmunologicznymi, np. tarczycy.
+- Prawda: np. zatoki, migdałki, zęby, H. pylori.
+## 262 s=15
+? Który objaw jest swoisty dla liszaja płaskiego?
+C= siateczka Wickhama
+D= objaw Koebnera
+E= objaw naparstka
+e Pytanie doprecyzowano: objaw Koebnera też bywa w liszaju płaskim, ale występuje również w łuszczycy.
+- To objaw pęcherzycy.
+- To objaw łuszczycy.
+- Biała siatka na powierzchni grudek występuje w liszaju płaskim.
+- Występuje w liszaju płaskim, ale też w łuszczycy, więc nie jest swoisty.
+- To objaw łuszczycy paznokci.
+## 263
+? Które badanie wykonuje się w pierwszej kolejności u dziecka z podejrzeniem pokrzywki alergicznej?
+A= punktowe testy skórne (prick)
+C= badanie histopatologiczne
+D= oznaczenie całkowitego i swoistego IgE (RIST/RAST)
+E= pomiar ciśnienia tętniczego
+e Pytanie doprecyzowano, bo oznaczenie IgE też można wykonać, jako badanie uzupełniające.
+- Są szybkie, tanie i wykrywają alergię IgE-zależną.
+- To badanie w kierunku kiły.
+- Biopsja jest potrzebna tylko przy podejrzeniu pokrzywki naczyniowej.
+- Można je wykonać, ale zwykle jako uzupełnienie testów.
+- Nie pomaga znaleźć przyczyny pokrzywki.
+## 264
+? Lekiem pierwszego wyboru w pokrzywce przewlekłej jest:
+A= niesedatywny lek przeciwhistaminowy H1 (II generacji)
+B= lek przeciwhistaminowy I generacji
+- Blokuje receptor H1 i nie usypia, więc można go brać stale.
+- Usypia i działa krótko.
+- To lek na bakterie beztlenowe i pierwotniaki.
+- Podaje się go w dziedzicznym obrzęku naczynioruchowym.
+## 265
+? Które zdanie o przyczynach pokrzywki jest fałszywe?
+C= wywołują ją leki przeciwhistaminowe
+D= często wywołują ją NLPZ
+E= mogą ją wywołać antybiotyki
+- Prawda: to reakcja IgE-zależna.
+- Prawda: np. dermografizm.
+- Fałsz: leki przeciwhistaminowe leczą pokrzywkę.
+- Prawda: uwalniają mediatory bez udziału IgE.
+- Prawda: np. penicylina.
+## 266
+? Wykwitem pierwotnym w pokrzywce jest:
+- Plama jest płaska.
+- Krosta zawiera ropę.
+- Bąbel to obrzęk górnych warstw skóry właściwej.
+- Pęcherz zawiera płyn pod pokrywą. Bąbel jest lity.
+- Owrzodzenie to wykwit wtórny.
+## 267
+? Które zdanie o bąblu pokrzywkowym jest fałszywe?
+C= ustępuje z pozostawieniem blizny
+D= szybko się pojawia i szybko znika
+E= jest barwy porcelanowobiałej lub różowej
+- Prawda.
+- Prawda.
+- Fałsz: znika bez śladu, zwykle w ciągu 24 godzin.
+- Prawda.
+- Prawda.
+## 268
+? W której chorobie stosuje się miejscowe inhibitory kalcyneuryny?
+A= w opryszczce pospolitej
+B= w trądziku pospolitym
+C= w atopowym zapaleniu skóry (AZS)
+D= w łupieżu pstrym
+E= w gruźlicy skóry
+- Tłumią odporność, więc nasiliłyby zakażenie.
+- Nie działają na trądzik.
+- Takrolimus i pimekrolimus zastępują steroidy, np. na twarzy.
+- To zakażenie drożdżakowe, leczy się je lekami przeciwgrzybiczymi.
+- To zakażenie, wymaga leków przeciwprątkowych.
+## 269
+? Objaw Dennie-Morgana w atopowym zapaleniu skóry (AZS) to:
+B= zapalenie czerwieni wargowej
+C= dodatkowy fałd pod dolną powieką
+- To jasne plamy na policzkach, inne kryterium mniejsze.
+- To inne kryterium mniejsze.
+- Fałd oczny pod dolną powieką jest kryterium mniejszym AZS.
+- To inne kryterium mniejsze.
+- To inne kryterium mniejsze.
+## 270
+? Co jest kryterium mniejszym AZS wg Hanifina i Rajki?
+- Kryterium jest dermografizm BIAŁY, a nie pokrzywkowy.
+- Sucha skóra wynika z uszkodzonej bariery naskórka.
+- Świąd to kryterium WIĘKSZE.
+- Występuje w łuszczycy i liszaju płaskim.
+- Nie należy do kryteriów.
+## 271
+? Co nie należy do kryteriów rozpoznania atopowego zapalenia skóry (AZS)?
+- Należy do kryteriów większych.
+- Kryterium jest ZAPALENIE czerwieni wargowej, nie zanik.
+- Należy do kryteriów większych.
+- Należy do kryteriów mniejszych.
+- Należy do kryteriów większych.
+## 272
+? Co nie należy do mniejszych kryteriów atopowego zapalenia skóry (AZS)?
+- Świąd jest kryterium WIĘKSZYM.
+- Należy do mniejszych.
+- Należy do mniejszych.
+- Należy do mniejszych.
+- Należą do mniejszych.
+## 273
+? Czego nie stosuje się w leczeniu atopowego zapalenia skóry (AZS)?
+A= cetyryzyny
+B= cyklofosfamidu
+C= prednizonu
+D= cyklosporyny A
+E= fototerapii PUVA
+- To lek przeciwhistaminowy, łagodzi świąd.
+- To lek przeciwnowotworowy, zbyt toksyczny w AZS.
+- To glikokortykosteroid, stosowany krótko w ciężkich zaostrzeniach.
+- To lek immunomodulujący na ciężkie postaci.
+- Stosuje się ją u dorosłych w ciężkim AZS.
+## 274
+? 16-letni pacjent ma suchą, swędzącą skórę i czerwonobrązowe zmiany na dłoniach, stopach, szyi, klatce piersiowej, powiekach oraz w zgięciach łokci i kolan. Skóra jest pogrubiała, popękana i łuszcząca się, z obrzękniętymi śladami drapania. Najbardziej prawdopodobne rozpoznanie to:
+A= atopowe zapalenie skóry (AZS)
+D= toczeń rumieniowaty układowy
+- Świąd, suchość, lichenifikacja i zajęte zgięcia to typowy obraz AZS.
+- W świerzbie świąd jest nocny, a zmiany są między palcami.
+- To chłoniak dorosłych.
+- W toczniu nie ma lichenifikacji w zgięciach.
+- Łuszczyca zajmuje wyprostne strony łokci i kolan.
+## 275 A
+? Które zdanie o atopowym zapaleniu skóry (AZS) jest fałszywe?
+A= z wiekiem ustępuje u wszystkich chorych
+B= jest najczęstszą chorobą skóry wieku dziecięcego
+C= ma związek z alergiami pokarmowymi
+D= jedną z metod leczenia jest fototerapia
+E= żadne, wszystkie zdania są prawdziwe
+- Fałsz: u części chorych utrzymuje się w wieku dorosłym.
+- Prawda.
+- Prawda: alergię pokarmową ma 25–50% chorych.
+- Prawda: UVB i PUVA.
+- Zdanie o ustępowaniu u WSZYSTKICH jest fałszywe.
+## 276
+? Która lokalizacja nie jest charakterystyczna dla atopowego zapalenia skóry (AZS)?
+A= klatka piersiowa
+B= doły podkolanowe
+C= zgięcia łokciowe
+D= twarz
+E= szyja
+- Zmiany mogą się tam pojawić, ale nie jest to typowe miejsce.
+- Typowa u dzieci i dorosłych.
+- Typowa u dzieci i dorosłych.
+- Typowa, zwłaszcza u niemowląt.
+- Typowa.
+## 277
+? Typowa lokalizacja atopowego zapalenia skóry u dzieci (po okresie niemowlęcym) to:
+e W oryginale nie podano wieku. U niemowląt najbardziej typowa jest twarz, a u starszych dzieci zgięcia.
+- Jest najbardziej typowa u niemowląt (do 2. r.ż.).
+- W fazie dziecięcej dominują zgięcia dużych stawów.
+- Zmiany bywają tam u dorosłych.
+- Bywa zajęta u niemowląt.
+- Nie jest to typowe miejsce.
+## 278
+? Jak należy stosować emolienty w atopowym zapaleniu skóry (AZS)?
+A= przez 6–8 tygodni
+- Emolientów nie odstawia się po kuracji.
+- Stosuje się je też w remisji.
+- Stosuje się je przez cały rok.
+- Stosuje się je w każdym wieku.
+- Odbudowują barierę naskórka, dlatego stosuje się je codziennie i stale.
+## 279
+? Które zdanie o atopowym zapaleniu skóry (AZS) jest fałszywe?
+B= może być wywołane alergenami powietrznopochodnymi
+- Prawda.
+- Prawda: np. roztocza i pyłki.
+- Fałsz: zaczyna się zwykle we wczesnym dzieciństwie.
+- Prawda: łagodzą świąd.
+## 280
+? Które zdanie o atopowym zapaleniu skóry (AZS) jest prawdziwe?
+- Fałsz: przyczyn jest wiele, nie tylko pokarmy.
+- Fałsz: przyczyn jest wiele, nie tylko alergeny wziewne.
+- Fałsz: dotyczy głównie dzieci.
+- Prawda: zmniejszają świąd.
+## 281
+? Która cecha jest typowa dla atopowego zapalenia skóry (AZS)?
+A= podwyższone stężenie IgE u większości chorych
+B= najczęściej chorują starsi mężczyźni
+C= zawsze współistnieje astma
+D= zawsze występuje nadwrażliwość skóry na światło
+E= jedynym mechanizmem jest nadwrażliwość typu IV
+- Podwyższone IgE to kryterium mniejsze AZS.
+- Chorują głównie dzieci.
+- Astma współistnieje często, ale nie zawsze.
+- Światło zwykle poprawia stan skóry.
+- W AZS działają typy I i IV razem.
+## 282
+? Co zaleca się w atopowym zapaleniu skóry (AZS) nawet wtedy, gdy nie ma objawów?
+D= niesedatywne leki przeciwhistaminowe H1
+E= kannabidiol
+- Codzienne natłuszczanie zapobiega nawrotom.
+- Stosuje się je w zaostrzeniu.
+- Stosuje się je w zaostrzeniu lub okresowo na miejsca nawrotów.
+- Stosuje się je przy świądzie.
+- Nie jest standardem leczenia.
+## 283 s=5
+? 35-letni pacjent ma silnie swędzącą, pęcherzykowo-grudkową wysypkę na kolanach, łokciach i pośladkach. Najbardziej prawdopodobne rozpoznanie to:
+- Silny świąd i symetryczne zmiany na łokciach, kolanach i pośladkach to klasyczny obraz.
+- Świerzb zajmuje przestrzenie międzypalcowe i nadgarstki.
+- Pemfigoid dotyczy starszych i daje duże, napięte pęcherze.
+- W pęcherzycy są wiotkie pęcherze, świąd nie jest typowy.
+- Mięczak nie swędzi tak silnie i ma zagłębienie w środku.
+## 284 s=5
+? W której chorobie występuje glutenozależna enteropatia?
+A= w linijnej dermatozie IgA
+B= w dziecięcej postaci zapalenia skórno-mięśniowego
+C= w pęcherzycy paraneoplastycznej
+D= w chorobie Duhringa
+E= w chorobie Dariera
+- Zwykle nie wiąże się z glutenem.
+- Nie wiąże się z glutenem.
+- Wiąże się z nowotworem.
+- Choroba Duhringa to skórna postać celiakii.
+- To genetyczne zaburzenie rogowacenia.
+## 285 s=5
+? W której chorobie występują przeciwciała przeciw transglutaminazie tkankowej (anty-tTG)?
+A= w twardzinie układowej
+B= w zapaleniu skórno-mięśniowym
+C= w pemfigoidzie
+D= w chorobie Duhringa
+E= w chorobie Dariera
+- Tu są przeciwciała Scl-70 i antycentromerowe.
+- Tu są przeciwciała Mi-2 i Jo-1.
+- Tu są przeciwciała przeciw BP180 i BP230.
+- To te same przeciwciała co w celiakii.
+- To choroba genetyczna, bez przeciwciał.
+## 286 s=5
+? Które zdanie o chorobie Duhringa (opryszczkowym zapaleniu skóry) jest fałszywe?
+A= bardzo charakterystyczne są przeciwciała IgA-EmA przeciw endomysium mięśni gładkich
+B= dapson usuwa zmiany skórne, ale nie wpływa na zmiany jelitowe
+C= dieta bezglutenowa normalizuje zmiany skórne i jelitowe
+D= wpływ diety bezglutenowej na skórę widać już po tygodniu
+E= cechą charakterystyczną jest wielopostaciowość zmian skórnych
+- Prawda.
+- Prawda.
+- Prawda: dlatego jest podstawą leczenia.
+- Fałsz: na poprawę skóry trzeba czekać miesiące.
+- Prawda: jednocześnie są rumień, grudki, pęcherzyki i przeczosy.
+## 287 s=5
+? Które zdanie o leczeniu choroby Duhringa jest fałszywe?
+B= działaniami niepożądanymi dapsonu są methemoglobinemia i niedokrwistość
+C= dapson zmniejsza zmiany skórne po kilku dniach
+D= dieta bezglutenowa wyraźnie poprawia stan skóry po około 7 miesiącach
+E= dapson zmniejsza zmiany skórne oraz jelitowe
+- Prawda.
+- Prawda: dlatego kontroluje się morfologię.
+- Prawda: działa bardzo szybko.
+- Prawda: dieta działa powoli.
+- Fałsz: dapson działa tylko na skórę, jelita leczy wyłącznie dieta.
+## 288 s=5
+? Co stosuje się w leczeniu choroby Duhringa?
+A= dapson
+B= dietę bezglutenową
+C= steroidy
+E= dapson, dietę bezglutenową i steroidy
+- To prawda, ale odpowiedź jest niepełna.
+- To prawda, ale odpowiedź jest niepełna.
+- To prawda (pomocniczo), ale odpowiedź jest niepełna.
+- Nie są standardem w tej chorobie.
+- To najpełniejsza odpowiedź: podstawą są dapson i dieta, steroidy pomagają na świąd.
+## 289 s=5
+? Z czym w pierwszej kolejności różnicuje się chorobę Duhringa?
+A= z atopowym zapaleniem skóry i liszajem płaskim
+B= z zespołem Stevensa-Johnsona i ospą wietrzną
+C= z osutką polekową i opryszczką pospolitą
+D= z wypryskiem opryszczkowym i łuszczycą wysiewną
+E= ze świerzbem i kontaktowym zapaleniem skóry
+- Mają inną lokalizację i wygląd zmian.
+- To choroby ostre, z gorączką.
+- Mają inny przebieg i układ zmian.
+- Mają inny obraz kliniczny.
+- Obie swędzą i dają grudki, pęcherzyki oraz przeczosy.
+## 290
+? 54-letni mężczyzna prawie 30 lat pracował jako murarz. Od 5 lat ma nawracający, przewlekły wyprysk rąk. Najbardziej prawdopodobne rozpoznanie to:
+A= niealergiczne zapalenie skóry rąk
+B= alergiczne zapalenie skóry rąk z uczuleniem na nikiel
+C= alergiczne zapalenie skóry rąk z uczuleniem na chrom
+D= alergiczne zapalenie skóry rąk z uczuleniem na siarczan neomycyny
+- Możliwe, ale zawód i przebieg wskazują na alergię.
+- Nikiel to biżuteria i klamry, uczula głównie kobiety.
+- Chrom jest w cemencie, stąd „wyprysk murarzy”.
+- Neomycyna jest w maściach z antybiotykiem.
+## 291 C
+? Które zdanie o alergenach kontaktowych jest prawdziwe?
+A= alergia na nikiel częściej dotyczy mężczyzn
+B= chrom jest najczęstszym alergenem w populacji europejskiej
+C= chrom jest częstym alergenem zawodowym, ale uczula też na co dzień, np. przez wyroby skórzane
+D= parafenylenodwuamina jest alergenem zawodowym w budownictwie
+E= lateks z rękawiczek najczęściej wywołuje kontaktowe zapalenie skóry
+- Fałsz: częściej dotyczy kobiet (biżuteria).
+- Fałsz: najczęstszym alergenem jest nikiel.
+- Prawda: jest w cemencie i w garbowanej skórze.
+- Fałsz: to składnik ciemnych farb do włosów, uczula fryzjerów.
+- Fałsz: białka lateksu wywołują głównie pokrzywkę (typ I). Wyprysk dają dodatki do gumy.
+## 292
+? Które zdanie o alergenach kontaktowych jest prawdziwe?
+B= dwuchromian potasu jest najczęstszym alergenem w populacji europejskiej
+C= dwuchromian potasu jest częstym alergenem zawodowym, ale uczula też na co dzień, np. przez wyroby skórzane
+D= parafenylenodwuamina jest alergenem zawodowym w budownictwie
+- Fałsz: częściej dotyczy kobiet (biżuteria).
+- Fałsz: najczęstszym alergenem jest nikiel.
+- Prawda: jest w cemencie i w garbowanej skórze.
+- Fałsz: to składnik ciemnych farb do włosów.
+## 293
+? Najczęstsze alergeny kontaktowe to:
+A= składniki gumy
+C= terpentyna
+- Uczulają, ale rzadziej niż metale.
+- To konserwanty, uczulają rzadko.
+- Dawniej częstsza, dziś rzadka.
+- Metale są na pierwszym miejscu, a najczęstszy jest nikiel.
+- Częściej podrażnia, niż uczula.
+## 294
+? Jakie badanie wykonuje się w diagnostyce wyprysku kontaktowego?
+A= punktowe testy skórne
+B= testy śródskórne
+C= naskórkowe testy płatkowe
+D= oznaczenie całkowitego IgE
+E= oznaczenie swoistych IgG
+- Wykrywają alergię typu I.
+- Wykrywają głównie alergię typu I, np. na jady i leki.
+- Alergen przykleja się na 48 godzin, bo to reakcja opóźniona (typ IV).
+- IgE dotyczy typu I.
+- IgG nie służy do rozpoznania wyprysku.
+## 295
+? Co obejmuje postępowanie w kontaktowym zapaleniu skóry?
+D= oznaczenie całkowitego IgE w surowicy
+E= wykonanie testów RIST i RAST
+- Pozwalają znaleźć alergen, którego trzeba unikać.
+- Służą do wykrywania alergii typu I.
+- Antybiotyk jest potrzebny tylko przy nadkażeniu.
+- IgE dotyczy alergii typu I.
+- RIST i RAST mierzą IgE, czyli typ I.
+## 296
+? Gdzie najczęściej lokalizuje się obrzęk Quinckego (naczynioruchowy)?
+A= na twarzy, w błonie śluzowej jamy ustnej, gardle i krtani
+B= w okolicy moczowo-płciowej i na tułowiu
+C= na dystalnych częściach kończyn
+D= w okolicy moczowo-płciowej, na udach i pośladkach
+E= w okolicy międzypośladkowej i dołach podkolanowych
+- Wargi, powieki i krtań. Obrzęk krtani zagraża życiu.
+- Narządy płciowe bywają zajęte, ale rzadziej, a tułów nietypowo.
+- Bywają zajęte w postaci dziedzicznej, ale rzadziej.
+- Nie jest to najczęstsza lokalizacja.
+- Nie jest to typowa lokalizacja.

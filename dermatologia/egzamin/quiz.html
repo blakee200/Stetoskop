@@ -170,7 +170,7 @@ mark{background:var(--el);color:inherit;border-radius:3px}
    <div class="small" id="sc2">Pytanie 1 z 0</div></div>
   <div class="panel"><div class="small">Łącznie (zapisane na koncie)</div><div id="tot" class="small" style="margin-top:6px"></div></div>
   <div class="panel"><div class="small">Wyniki wg działów (ta sesja)</div><div class="rows" id="secs"></div></div>
-  <div class="panel small">Pełny punkt tylko za dokładnie ten sam zestaw odpowiedzi co w kluczu. <span class="tag w">niepewne</span> – odpowiedź zakreślona w źródle jako wątpliwa. <span class="tag f">klucz uzupełniony</span> – w źródle nie zaznaczono odpowiedzi.</div>
+  <div class="panel small">Pełny punkt tylko za dokładnie ten sam zestaw odpowiedzi co w kluczu. <span class="tag w">niepewne</span> – klucz ze źródła budzi wątpliwości, szczegóły pod odpowiedzią. <span class="tag f">klucz uzupełniony</span> – w źródle nie zaznaczono odpowiedzi. <span class="tag f">klucz poprawiony</span> – w źródle zaznaczono błędną odpowiedź.</div>
  </aside>
 </div></main>
 
@@ -182,7 +182,7 @@ mark{background:var(--el);color:inherit;border-radius:3px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L='abcdefgh';
-let ADMIN=false,hist={},D=null,sel=new Set(),deck=[],pos=0,ans={},wrong=new Set(),bq='',bn=30;
+let ADMIN=false,hist={},D=null,NQ=0,sel=new Set(),deck=[],pos=0,ans={},wrong=new Set(),bq='',bn=30;
 const store={get(k,d){try{const v=localStorage.getItem('stk:dermatologia:q_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('stk:dermatologia:q_'+k,JSON.stringify(v))}catch(e){}try{window.Stetoskop&&Stetoskop.scheduleSave()}catch(e){}}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -209,11 +209,28 @@ function saveSess(){
   const j=JSON.stringify({d:deck.map(x=>[x.id,x.perm]),p:pos,a:ans});
   if(j!==lastSess){lastSess=j;store.set('sess',JSON.parse(j))}
 }
+/* odpowiedzi na usunięte duplikaty (D.dup: stare id -> id, które zostaje) dolicza do pytania, które zostało */
+function przeniesDuplikaty(){
+  let h=0,w=0;
+  for(const [a,b] of Object.entries(D.dup||{})){
+    if(Array.isArray(hist[a])){const x=hist[b]||[0,0];hist[b]=[x[0]+hist[a][0],x[1]+hist[a][1]];delete hist[a];h=1}
+    if(wrong.delete(+a)){wrong.add(b);w=1}
+  }
+  if(h)store.set('hist',hist);
+  if(w)store.set('wrong',[...wrong]);
+}
 function loadSess(){
   const s=store.get('sess',null);
+  if(s&&Array.isArray(s.d)&&D.dup){
+    const usun=x=>Array.isArray(x)&&x[0] in D.dup;
+    s.p-=s.d.slice(0,s.p).filter(usun).length;s.d=s.d.filter(x=>!usun(x));
+    if(s.a)for(const a in D.dup)delete s.a[a];
+  }
   if(!s||!Array.isArray(s.d)||!s.d.length||!(s.p>=0&&s.p<=s.d.length))return false;
-  if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])&&x[1].length===D.qs[x[0]].o.length))return false;
-  deck=s.d.map(x=>({id:x[0],perm:x[1]}));pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
+  if(!s.d.every(x=>Array.isArray(x)&&D.qs[x[0]]&&Array.isArray(x[1])))return false;
+  pos=s.p;ans=s.a&&typeof s.a==='object'?s.a:{};lastSess=JSON.stringify(s);
+  /* pytanie, któremu zmieniła się liczba opcji, losujemy od nowa; reszta sesji zostaje */
+  deck=s.d.map(x=>{if(x[1].length===D.qs[x[0]].o.length)return{id:x[0],perm:x[1]};delete ans[x[0]];return mkDeck([x[0]])[0]});
   return true;
 }
 let tmId=0,tmEnd=0,tmKey=null;
@@ -244,6 +261,7 @@ function render0(){
   tags.unshift(multi?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>');
   if(q.u)tags.push('<span class="tag w">niepewne w źródle</span>');
   if(q.f)tags.push('<span class="tag f">klucz uzupełniony</span>');
+  if(q.k)tags.push('<span class="tag f">klucz poprawiony</span>');
   if(q._ed)tags.push('<span class="tag sc">poprawione</span>');
   const ops=d.perm.map((oi,k)=>{
     const isC=q.c.includes(oi),isP=picked.includes(oi);
@@ -254,7 +272,7 @@ function render0(){
     return `<li><label class="op ${cls}"><input type="checkbox" data-o="${oi}" ${isP?'checked':''} ${done?'disabled':''}><span>${esc(q.o[oi])}</span><span class="k">${k+1}</span>${why?`<span class="why">${why}</span>`:''}</label></li>`}).join('');
   let res='';
   if(done){const ok=a.score===1,part=!ok&&a.score>0;
-    res=`<div class="res on ${ok?'good':part?'part':'bad'}"><h3>${ok?'Dobrze!':part?'Częściowo dobrze':'Niestety źle'}</h3><p>Poprawne: <b>${q.c.map(oi=>L[d.perm.indexOf(oi)]).sort().join(', ').toUpperCase()}</b></p><p>${esc(q.e)}</p>${q.n?`<div class="src">Z opracowania: ${esc(q.n)}</div>`:''}${xb(q,true)}</div>`}
+    res=`<div class="res on ${ok?'good':part?'part':'bad'}"><h3>${ok?'Dobrze!':part?'Częściowo dobrze':'Niestety źle'}</h3>${q.c.map(oi=>[d.perm.indexOf(oi),oi]).sort((x,y)=>x[0]-y[0]).map(([k,oi])=>`<p>Poprawna: <b>${L[k].toUpperCase()} – ${esc(q.o[oi])}</b></p>`).join('')}${q.e?`<p>${esc(q.e)}</p>`:''}${q.n?`<div class="src">Z opracowania: ${esc(q.n)}</div>`:''}${xb(q,true)}</div>`}
   c.className='card'+(done?' done':'');
   c.innerHTML=`<div class="meta">${tags.join('')}<span style="margin-left:auto">${pos+1} / ${deck.length}</span>${!done&&+$('#tmr').value?'<span class="tm" id="tm"></span>':''}</div>${!done&&+$('#tmr').value?'<div class="tmb" id="tmb"><i></i></div>':''}<h2 class="qt">${esc(q.q)}</h2><p class="hint">${multi?'Pytanie wielokrotnego wyboru – zaznacz wszystkie poprawne odpowiedzi.':'Pytanie jednokrotnego wyboru – zaznacz jedną odpowiedź.'}</p><ol class="ol">${ops.replace(/<span class="k">(\d+)<\/span>/g,(m,n)=>`<span class="k">${L[n-1].toUpperCase()}</span>`)}</ol>${res}<div class="nav"><button class="btn" id="prev" ${pos?'':'disabled'}>← Poprzednie</button>${done?`<button class="btn pri" id="next">${pos+1<deck.length?'Następne →':'Podsumowanie'}</button>`:`<button class="btn pri" id="chk">Sprawdź</button><button class="btn" id="skip">Pomiń</button>`}${ADMIN?'<button class="btn" id="edq" style="flex-basis:100%">✎ Edytuj pytanie</button>':''}<span class="keys">1–8 zaznacz · Enter sprawdź/dalej · ←/→</span></div>`;
   c._pick=picked.slice();
@@ -275,7 +293,7 @@ function check(){
 }
 function stats(){
   $('#nBledy').textContent=B.ile()||'';
-  {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${D.qs.length}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
+  {const ids=Object.keys(hist),done=ids.length,good=ids.filter(i=>hist[i][1]>0).length;const el=$('#tot');if(el&&D)el.innerHTML=`Przerobione pytania: <b>${done}</b> z ${NQ}<br>Choć raz dobrze: <b>${good}</b><br>Na liście błędnych: <b>${wrong.size}</b>`;}
   const vals=Object.values(ans),ok=vals.filter(a=>a.score===1).length,part=vals.filter(a=>a.score>0&&a.score<1).length,bad=vals.length-ok-part;
   $('#sc').textContent=`${ok} / ${vals.length}`;
   const t=Math.max(deck.length,1);
@@ -335,7 +353,7 @@ const B=StkBledy.init({host:$('#bledy'),stan:()=>({D,hist,wrong}),
   sesja:()=>{const n=Object.keys(ans).length;return n&&pos<deck.length&&n<deck.length?n+' z '+deck.length:''},
   cwicz:ids=>{deck=mkDeck(ids);pos=0;ans={};$('#qc')._pick=[];mode('quiz');render();stats();scrollTo({top:0})}});
 function hi(t){const s=esc(t);if(!bq)return s;const r=new RegExp('('+bq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(r,'<mark>$1</mark>')}
-function qbody(q){return `<p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${hi(q.e)}</p>${xb(q,false)}`}
+function qbody(q){return `<p style="margin:0 0 6px">${q.c.length>1?'<span class="tag mc">Wielokrotny wybór</span>':'<span class="tag sc">Jednokrotny wybór</span>'}</p><ul>${q.o.map((o,i)=>`<li class="${q.c.includes(i)?'c':''}">${hi(o)}${q.c.includes(i)?' ✓':''}${wOk(q)?`<span class="bw">${hi(q.w[i])}</span>`:''}</li>`).join('')}</ul><p>${q.u?'<span class="tag w">niepewne</span> ':''}${q.f?'<span class="tag f">klucz uzupełniony</span> ':''}${q.k?'<span class="tag f">klucz poprawiony</span> ':''}${hi(q.e)}</p>${xb(q,false)}`}
 function browse(){
   const k=bq.toLowerCase();
   const list=D.qs.filter(q=>sel.has(q.s)&&(!k||(q.q+' '+q.o.join(' ')+' '+q.e).toLowerCase().includes(k)));
@@ -349,12 +367,14 @@ $('#more').onclick=()=>{bn+=30;browse()};
 
 const T=window.StkTresc;
 Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false,window.Stetoskop&&Stetoskop.token?Stetoskop.pull().catch(()=>0):0]).then(([d,edits,adm])=>{
+  /* id pytań są stałe: po usuniętych duplikatach zostają luki, więc D.qs indeksujemy po id (filter/map pomijają luki) */
+  NQ=d.qs.length;d.qs=d.qs.reduce((t,q)=>(t[q.id]=q,t),[]);
   D=d;standalone();if(T)T.applyQuiz(D,edits);
-  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});
+  if(adm){const upd=()=>{ADMIN=T.adminMode();if(D&&deck.length&&!$('#qc').querySelector('.stk-q'))render();if(!$('#browse').hidden)browse()};ADMIN=T.adminMode();T.onModeChange(upd);}wrong=new Set(store.get('wrong',[]));hist=store.get('hist',{});przeniesDuplikaty();
   const o=store.get('opt',null);
   if(o){(o.sel||[]).forEach(i=>sel.add(i));$('#cnt').value=o.cnt||'0';$('#ord').checked=!!o.ord;$('#shuf').checked=o.shuf!==false;$('#tmr').value=o.tmr||'0'}
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
-  $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · jednokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
+  $('#sub').textContent=`${NQ} pytań z ${D.sections.length} działów · klucz i wyjaśnienie po sprawdzeniu`;
   chips();if(loadSess()){render();stats()}else newSession();
   if(location.hash==='#bledy')mode('bledy');
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Buduje dermatologia/egzamin/data.json z pula_raw.json (wynik parse_pula.py).
-Pytania bez klucza w źródle pomijamy, poza kilkoma, których odpowiedź da się jednoznacznie wywnioskować (OVR)."""
+Pytania bez klucza w źródle pomijamy, poza kilkoma, których odpowiedź da się jednoznacznie wywnioskować (OVR).
+Treść, wyjaśnienia i poprawione klucze nakłada popraw_pule.py z plików pula/*.txt (tam się edytuje pulę)."""
 import json, os
+from popraw_pule import zastosuj
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'dermatologia', 'egzamin', 'data.json')
 raw = json.load(open(os.path.join(HERE, 'pula_raw.json'), encoding='utf-8'))
@@ -23,6 +25,7 @@ for i, r in enumerate(raw):
     qs.append({'id': len(qs), 's': sections.index(r['s']), 'p': r['p'], 'q': r['q'].strip(),
                'o': [opts[k].strip() for k in keep], 'c': [keep.index(idx)], 'u': False, 'f': f,
                'e': '', 'n': '', 'on': [''] * len(keep), 'x': []})
+qs, dup = zastosuj(qs)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({'sections': sections, 'qs': qs, 'blocks': {}}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'sections': sections, 'qs': qs, 'dup': dup, 'blocks': {}}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(qs), 'pytań,', len(sections), 'działów')

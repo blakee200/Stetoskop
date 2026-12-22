@@ -1,0 +1,588 @@
+## 120
+? Który objaw jest charakterystyczny dla chorób pęcherzowych?
+E= objaw Gottrona
+- To objaw łuszczycy.
+- To objaw łuszczycy i liszaja płaskiego.
+- To bolesność wałów paznokciowych w zapaleniu skórno-mięśniowym.
+- Potarcie pozornie zdrowej skóry powoduje spełzanie naskórka.
+- To grudki nad stawami w zapaleniu skórno-mięśniowym.
+## 121
+? W której chorobie objaw Nikolskiego typowo nie występuje?
+A= w zespole Stevensa-Johnsona
+B= w zespole Lyella
+C= w pęcherzycy zwykłej
+D= w pemfigoidzie
+E= w pęcherzycy liściastej
+- Może być dodatni, bo naskórek obumiera.
+- Jest dodatni: naskórek spełza płatami.
+- Jest dodatni, bo komórki tracą połączenia (akantoliza).
+- Jest ujemny, bo pęcherz leży pod całym, mocnym naskórkiem.
+- Jest dodatni, bo występuje akantoliza.
+## 122 B
+? Co jest charakterystyczne dla pęcherzycy zwykłej?
+A= dobrze napięte pęcherzyki na śluzówce jamy ustnej, świąd, impetiginizacja
+B= wiotkie pęcherze, ból, zmiany na śluzówce jamy ustnej
+C= zmiany rumieniowo-złuszczające, starszy wiek, nietolerancja glutenu
+D= nadwrażliwość na UV, zmiany w okolicach łojotokowych, świąd
+E= dobrze napięte pęcherze, współistnienie innych chorób pęcherzowych, ból
+- Pęcherze w pęcherzycy są wiotkie, a nie napięte.
+- Pęcherze są śródnaskórkowe, więc wiotkie. Bolesne nadżerki w ustach to często pierwszy objaw.
+- Gluten wiąże się z chorobą Duhringa.
+- To bliżej pęcherzycy łojotokowej.
+- Dobrze napięte pęcherze to cecha pemfigoidu.
+## 123
+? Czym jest pęcherzyca zwykła? Wskaż najlepszą definicję.
+A= nabytą autoimmunologiczną chorobą pęcherzową skóry i błon śluzowych
+B= wrodzoną chorobą pęcherzową skóry i błon śluzowych
+C= chorobą z podnaskórkowymi pęcherzami
+D= chorobą, w której IgG wiążą się in vivo z powierzchnią keratynocytów
+E= najczęstszą postacią pęcherzycy u dzieci
+e Pytanie doprecyzowane: zdanie o IgG też jest prawdziwe, ale opisuje wynik badania, a nie definicję.
+- To pełna definicja: nabyta, autoimmunologiczna, skóra i śluzówki.
+- Wrodzone jest pęcherzowe oddzielanie się naskórka.
+- Pęcherze są śródnaskórkowe. Podnaskórkowe ma pemfigoid.
+- To prawda, ale taki sam wynik daje pęcherzyca liściasta, więc nie jest to definicja.
+- Pęcherzyca zwykła dotyczy głównie dorosłych w średnim wieku.
+## 124
+? Jaki jest mechanizm pęcherzycy zwykłej?
+A= przeciwciała IgG przeciw desmogleinie 3
+B= przeciwciała IgG przeciw składnikom hemidesmosomów
+C= złogi IgA w szczytach brodawek skórnych
+D= defekt tyrozynazy
+E= przeciwciała IgA przeciw składnikom hemidesmosomów
+- Desmogleina 3 łączy keratynocyty. Bez niej komórki się rozdzielają (akantoliza).
+- To pemfigoid (BP180, BP230).
+- To choroba Duhringa.
+- To bielactwo wrodzone (albinizm).
+- To linijna dermatoza IgA.
+## 125
+? Które badanie nie jest potrzebne w diagnostyce chorób pęcherzowych?
+A= immunofluorescencja bezpośrednia (DIF)
+B= immunofluorescencja pośrednia (IIF)
+E= ani badanie histopatologiczne, ani testy płatkowe
+- Jest potrzebna: wykrywa przeciwciała w skórze.
+- Jest potrzebna: wykrywa przeciwciała w surowicy.
+- Jest potrzebna: pokazuje poziom pęcherza.
+- Testy płatkowe służą do wykrywania alergii kontaktowej.
+- Badanie histopatologiczne jest potrzebne.
+## 126 A
+? Które badanie pozwala najlepiej odróżnić pemfigoid od nabytego pęcherzowego oddzielania się naskórka (EBA)?
+A= immunofluorescencja pośrednia na zdrowej skórze rozdzielonej roztworem soli (salt-split)
+B= test Tzancka
+C= rutynowe badanie histopatologiczne
+D= ocena zajęcia błon śluzowych jamy ustnej
+E= diaskopia
+e W skórze rozdzielonej solą przeciwciała wiążą się w pemfigoidzie z „dachem” pęcherza (naskórkiem), a w EBA z „dnem” (skórą właściwą).
+- Pokazuje, po której stronie rozdzielenia leżą przeciwciała.
+- Test Tzancka szuka komórek akantolitycznych, a ich nie ma w żadnej z tych chorób.
+- W obu chorobach pęcherz jest podnaskórkowy i obraz może być identyczny.
+- Śluzówki mogą być zajęte w obu chorobach.
+- Diaskopia służy do oceny rumienia i ziarniniaków.
+## 127
+? Czego nie stosuje się w leczeniu pęcherzycy?
+B= steroidy miejscowo
+C= dapson (Disulone) doustnie
+D= fototerapia UVB
+- Stosuje się w ciężkich przypadkach.
+- Stosuje się pomocniczo.
+- Stosuje się jako lek dodatkowy.
+- UV może wywołać i zaostrzyć pęcherzycę.
+- To podstawa leczenia.
+## 128
+? Lekiem immunosupresyjnym pierwszego wyboru (obok steroidów) w pęcherzycy zwykłej jest:
+- To lek na cięższe, oporne przypadki.
+- To lek dalszego wyboru.
+- To lek dalszego wyboru.
+- Azatiopryna pozwala zmniejszyć dawkę steroidu.
+- To lek rzadko stosowany, dalszego wyboru.
+## 129
+? Jaki antybiotyk stosuje się w pemfigoidzie?
+A= gentamycynę
+B= tetracyklinę
+C= cefalosporynę
+D= penicylinę
+E= klindamycynę
+- Gentamycyna nie działa na pemfigoid.
+- Tetracykliny działają przeciwzapalnie, często z amidem kwasu nikotynowego.
+- Cefalosporyna leczy tylko zakażenia.
+- Penicylina leczy tylko zakażenia.
+- Klindamycyna leczy tylko zakażenia.
+## 130
+? Leczenie pierwszego wyboru w pęcherzycy zwykłej to:
+- Steroid w monoterapii wymagałby zbyt dużych dawek.
+- Azatiopryna zmniejsza potrzebną dawkę steroidu i jego skutki uboczne.
+- To leki dalszego wyboru, nie łączy się ich na początek.
+- Tak leczy się łagodniejsze dermatozy pęcherzowe.
+- Cetyryzyna nie działa na pęcherzycę.
+## 131
+? Mężczyzna ok. 50 lat ma pęcherze i nadżerki na skórze oraz pęcherze na śluzówce jamy ustnej. Najbardziej prawdopodobne rozpoznanie to:
+- Pemfigoid dotyczy starszych osób, a śluzówki zajmuje rzadko.
+- Pęcherzyca liściasta nie zajmuje śluzówek.
+- Wiek ok. 50 lat, nadżerki i zajęte usta to typowy obraz.
+## 132
+? W której chorobie nie ma zmian na błonach śluzowych?
+A= w pęcherzycy bujającej
+B= w pęcherzycy liściastej
+C= w pemfigoidzie pęcherzowym
+D= w łuszczycy
+E= w żadnej, wszystkie wymienione zajmują śluzówki
+- To odmiana pęcherzycy zwykłej, więc zajmuje śluzówki.
+- Przeciwciała są tylko przeciw desmogleinie 1, a śluzówkę chroni desmogleina 3.
+- Śluzówki są zajęte u części chorych.
+- Wg puli śluzówki mogą być zajęte, np. w łuszczycy krostkowej.
+- Pęcherzyca liściasta oszczędza śluzówki.
+## 133
+? 45-letni mężczyzna ma na tułowiu wiotkie pęcherze śródnaskórkowe, a w jamie ustnej nadżerki. Podejrzewasz:
+A= pęcherzycę liściastą
+B= pęcherzycę łojotokową
+C= pęcherzycę bujającą
+D= pęcherzycę zwykłą
+- Nie zajmuje śluzówek.
+- To powierzchowna odmiana bez zmian na śluzówkach.
+- Tu są brodawkujące rozrosty w fałdach.
+- Wiotkie pęcherze + nadżerki w ustach = pęcherzyca zwykła.
+- W pemfigoidzie pęcherze są napięte i podnaskórkowe.
+## 134
+? W której chorobie pęcherz powstaje podnaskórkowo?
+A= w pemfigoidzie pęcherzowym
+B= w pęcherzycy zwykłej
+C= w pęcherzycy liściastej
+D= w pęcherzycy bujającej
+E= w zespole Stevensa-Johnsona
+- Przeciwciała niszczą połączenie naskórka z błoną podstawną, więc odrywa się cały naskórek.
+- Pęcherz jest śródnaskórkowy.
+- Pęcherz jest podrogowy.
+- Pęcherz jest śródnaskórkowy.
+- Tu główną cechą jest martwica naskórka, a nie choroba autoimmunologiczna błony podstawnej.
+## 135 u
+? W której dermatozie pęcherze nie powstają w obrębie naskórka (śródnaskórkowo ani podrogowo)?
+A= w zespole Lyella
+B= w pęcherzycy liściastej
+C= w pęcherzycy zwykłej
+D= w pęcherzycy bujającej
+E= w pemfigoidzie
+e W oryginale pytano tylko o pęcherze „podrogowe”, ale te ma jedynie pęcherzyca liściasta. Pytanie doprecyzowano zgodnie z kluczem. W zespole Lyella naskórek obumiera i oddziela się w całości, dlatego ta opcja jest dyskusyjna.
+- Wg klucza nie jest to odpowiedź; naskórek jest tu martwy na całej grubości.
+- Pęcherze są podrogowe.
+- Pęcherze są śródnaskórkowe, tuż nad warstwą podstawną.
+- To odmiana pęcherzycy zwykłej, pęcherze są śródnaskórkowe.
+- Pęcherze są podnaskórkowe, dlatego mocne i napięte.
+## 136
+? Które zdanie o pemfigoidzie jest prawdziwe?
+A= pęcherze są podnaskórkowe
+B= objaw Nikolskiego jest typowo dodatni
+C= antygenem jest desmogleina 1
+D= wszystkie wymienione zdania są prawdziwe
+E= żadne z wymienionych zdań nie jest prawdziwe
+- Prawda: pokrywą pęcherza jest cały naskórek.
+- Fałsz: objaw jest ujemny, bo nie ma akantolizy.
+- Fałsz: desmogleina 1 to antygen pęcherzycy liściastej, a w pemfigoidzie to BP180 i BP230.
+- Prawdziwe jest tylko zdanie o pęcherzach podnaskórkowych.
+- Zdanie o pęcherzach podnaskórkowych jest prawdziwe.
+## 137 B
+? Które zdanie o pemfigoidzie pęcherzowym jest prawdziwe?
+A= jest najczęstszą chorobą pęcherzową u dzieci
+B= jedną z jego odmian jest pemfigoid guzkowy
+C= pęcherze są śródnaskórkowe
+D= przeciwciała są skierowane przeciw desmogleinom desmosomów
+- Fałsz: to choroba ludzi starszych.
+- Prawda: odmiany to m.in. guzkowy, pęcherzykowy, łojotokowy i ograniczony do podudzi.
+- Fałsz: pęcherze są podnaskórkowe, dlatego dobrze napięte.
+- Fałsz: to pęcherzyca. W pemfigoidzie celem są hemidesmosomy.
+## 138 B
+? Które zdanie o pemfigoidzie jest fałszywe?
+A= pęcherze są podnaskórkowe
+B= pierwsze objawy pojawiają się w 2.–3. dekadzie życia
+C= występują przeciwciała przeciw błonie podstawnej
+D= pęcherze są dobrze napięte
+E= nie ma akantolizy
+- Prawda: to podstawowa cecha pemfigoidu.
+- Fałsz: chorują głównie osoby po 60. r.ż.
+- Prawda: przeciwciała wiążą się wzdłuż błony podstawnej.
+- Prawda: pokrywą jest cały naskórek.
+- Prawda: akantoliza jest cechą pęcherzycy.
+## 139
+? Czego nie zaliczamy do odmian pemfigoidu?
+A= pemfigoidu łojotokowego
+B= pemfigoidu guzkowego
+C= pemfigoidu pęcherzykowego
+D= pemfigoidu liściastego
+E= pemfigoidu ograniczonego do podudzi
+- To odmiana pemfigoidu.
+- To odmiana pemfigoidu.
+- To odmiana pemfigoidu.
+- Liściasta jest pęcherzyca, nie pemfigoid.
+- To odmiana pemfigoidu.
+## 140
+? Czym nie leczy się pemfigoidu?
+- To podstawa leczenia.
+- Stosuje się je ze względu na działanie przeciwzapalne.
+- Stosuje się w ciężkich przypadkach.
+- Cefalosporyny to antybiotyki bez działania w pemfigoidzie.
+- Sulfony (dapson) stosuje się jako leki dodatkowe.
+## 141
+? Czego nie stosuje się ogólnie w pemfigoidzie pęcherzowym?
+C= azoli przeciwgrzybiczych
+- Stosuje się.
+- Stosuje się, to podstawa leczenia.
+- Azole leczą grzybice.
+- Wg puli należy do stosowanych leków.
+- Stosuje się jako immunosupresję.
+## 142
+? Podstawowe leczenie pemfigoidu to:
+A= PUVA
+B= glikokortykosteroidy w średnich dawkach
+- Fototerapia może wywołać pęcherze.
+- Pemfigoid dobrze reaguje na dawki mniejsze niż w pęcherzycy.
+- Retinoidy to leki na łuszczycę i trądzik.
+- Dapson jest lekiem dodatkowym, a podstawowym w chorobie Duhringa.
+- Acyklowir leczy zakażenia herpes.
+## 143
+? Które zdanie o pęcherzycy liściastej jest prawdziwe?
+A= należy do akantolitycznych chorób pęcherzowych
+B= głównym antygenem jest desmogleina 3
+C= pęcherze są trwałe i mają dobrze napiętą pokrywę
+D= wszystkie wymienione zdania są prawdziwe
+- Prawda: przeciwciała rozrywają połączenia między keratynocytami.
+- Fałsz: głównym antygenem jest desmogleina 1.
+- Fałsz: pęcherze są podrogowe i bardzo nietrwałe.
+- Prawdziwe jest tylko zdanie o akantolizie.
+## 144
+? Która cecha odróżnia pęcherzycę zwykłą od liściastej?
+A= zmiany na błonach śluzowych
+B= pęcherze w obrębie naskórka
+C= pęcherze podnaskórkowe
+D= akantoliza
+E= leki jako możliwa przyczyna
+- Śluzówki zajmuje tylko pęcherzyca zwykła.
+- Występują w obu (w liściastej bardzo płytko).
+- Nie występują w żadnej z nich.
+- Występuje w obu.
+- Leki mogą wywołać obie.
+## 145
+? Czym pęcherzyca zwykła różni się od pemfigoidu?
+A= pęcherzami podnaskórkowymi
+B= pęcherzami śródnaskórkowymi
+C= obecnością akantolizy
+D= pęcherzami podnaskórkowymi i akantolizą
+E= pęcherzami śródnaskórkowymi i akantolizą
+- Podnaskórkowe pęcherze ma pemfigoid.
+- To prawda, ale niepełna: różni je też akantoliza.
+- To prawda, ale niepełna: różni je też poziom pęcherza.
+- Podnaskórkowe pęcherze ma pemfigoid.
+- Pełna odpowiedź: akantoliza powoduje powstanie pęcherza wewnątrz naskórka.
+## 146
+? Które zdanie o pęcherzycy zwykłej i liściastej jest fałszywe?
+A= w obu pęcherze powstają w obrębie naskórka
+B= w obu objaw Nikolskiego jest dodatni
+C= w obu zajęta jest skóra
+D= w obu zajęte są błony śluzowe
+E= żadne, wszystkie zdania są prawdziwe
+- Prawda: w zwykłej nad warstwą podstawną, w liściastej pod rogową.
+- Prawda: w obu jest akantoliza.
+- Prawda.
+- Fałsz: pęcherzyca liściasta oszczędza śluzówki.
+- Zdanie o błonach śluzowych jest fałszywe.
+## 147
+? Które zdanie o pęcherzycy liściastej jest prawdziwe?
+A= jest najcięższą z chorób pęcherzowych
+B= zajmuje błony śluzowe
+C= widać wiotkie pęcherze i nadżerki ze złuszczającym się naskórkiem
+D= obecne są przeciwciała przeciw desmogleinie 3
+E= żadne z wymienionych
+- Fałsz: przebiega łagodniej niż pęcherzyca zwykła.
+- Fałsz: oszczędza śluzówki.
+- Prawda: płytkie pęcherze szybko pękają i zostawiają „liściaste” łuski.
+- Fałsz: przeciwciała są przeciw desmogleinie 1.
+- Zdanie o wiotkich pęcherzach jest prawdziwe.
+## 148
+? Która z wymienionych chorób pęcherzowych jest najczęstsza u dzieci?
+C= pęcherzyca paraneoplastyczna
+- Dotyczy dorosłych w średnim wieku.
+- U dzieci rzadka.
+- Towarzyszy nowotworom, głównie u dorosłych.
+- Z tej listy u dzieci występuje najczęściej, zwykle razem z celiakią.
+- Dotyczy osób starszych.
+## 149 u
+? Najcięższa postać pęcherzycy (wg klucza puli) to:
+C= pęcherzyca paraneoplastyczna
+e Klucz wskazuje pęcherzycę zwykłą. Uwaga: wg współczesnych podręczników najgorsze rokowanie ma pęcherzyca paraneoplastyczna. Jeśli takie pytanie padnie, sprawdź, co mówił prowadzący.
+- Wg klucza jest najcięższa: bez leczenia zwykle kończyła się śmiercią.
+- Przebiega łagodniej, bo pęcherze są płytkie.
+- Towarzyszy nowotworom i ma bardzo wysoką śmiertelność, dlatego klucz jest tu dyskusyjny.
+- To nie jest pęcherzyca.
+- To nie jest pęcherzyca.
+## 150
+? Które zdanie o wczesnej kile wrodzonej jest prawdziwe?
+A= do zakażenia płodu może dojść już w pierwszym dniu ciąży
+B= jej triada to kwadratowa czaszka, szablaste podudzia i lornetkowaty nos
+C= można ją leczyć tetracykliną
+D= ryzyko zakażenia dziecka nie zależy od tego, kiedy zachorowała matka
+E= występują wielopostaciowe zmiany skórne
+- Fałsz: krętki przechodzą przez łożysko od 9.–10. tygodnia ciąży.
+- Fałsz: to objawy kiły późnej. Triada Hutchinsona to zęby, rogówka i głuchota.
+- Fałsz: tetracykliny są u dzieci przeciwwskazane, leczy się penicyliną.
+- Fałsz: im świeższa kiła matki, tym większe ryzyko.
+- Prawda: zmiany plamiste, grudkowe, krostkowe i pęcherzowe.
+## 151
+? Czym leczy się kiłę w ciąży?
+C= tetracykliną
+D= ceftriaksonem w ciężkich przypadkach
+E= żadnym z wymienionych leków
+- Penicylina przechodzi przez łożysko i leczy płód. Przy uczuleniu matkę się odczula.
+- Doksycyklina jest w ciąży przeciwwskazana.
+- Tetracykliny uszkadzają zęby i kości płodu.
+- W ciąży stosuje się wyłącznie penicylinę.
+- Lek z wyboru jest na liście.
+## 152
+? Które zdanie o leczeniu kiły jest prawdziwe?
+A= kiłę nabytą II okresu leczy się penicyliną prokainową przez 30 dni
+B= zespół Hoigné’a wywołują toksyny zabitych bakterii
+C= odczyn Jarischa-Herxheimera wynika z działania penicyliny prokainowej na OUN
+D= przy uczuleniu penicylinę można zastąpić fluorochinolonem
+E= żadne z wymienionych
+- Fałsz: lekiem z wyboru jest jednorazowo penicylina benzatynowa, a prokainową podaje się 14 dni.
+- Fałsz: to odczyn Jarischa-Herxheimera (nazwy zamieniono miejscami).
+- Fałsz: to zespół Hoigné’a (nazwy zamieniono miejscami).
+- Fałsz: zastępuje się ją doksycykliną lub ceftriaksonem.
+- Każde z czterech zdań zawiera błąd.
+## 153
+? Którego antybiotyku nie stosuje się w kile?
+C= gentamycyny
+D= erytromycyny
+E= ani penicyliny, ani cefalosporyny
+- To lek z wyboru.
+- Ceftriakson stosuje się przy uczuleniu na penicylinę.
+- Aminoglikozydy nie działają na krętki.
+- Wg puli to lek alternatywny.
+- Oba leki się stosuje.
+## 154
+? Co nie należy do triady Hutchinsona?
+C= głuchota kiłowa
+D= zęby Hutchinsona
+E= ani śródmiąższowe zapalenie rogówki, ani głuchota kiłowa
+- Należy do triady.
+- Szablaste podudzia to objaw późnej kiły wrodzonej, ale spoza triady.
+- Należy do triady.
+- Należą do triady.
+- Oba objawy należą do triady.
+## 155
+? Które zdanie o kile ośrodkowego układu nerwowego jest fałszywe?
+A= w płynie mózgowo-rdzeniowym stwierdza się leukopenię, limfopenię, obniżoną glukozę i podwyższone białko
+B= objawy uszkodzenia rdzenia to zaburzenia czucia głębokiego, ataksja i trudności w oddawaniu moczu
+C= wiąd rdzenia to uszkodzenie sznurów tylnych i korzeni tylnych
+D= kiła miąższowa obejmuje wiąd rdzenia i porażenie postępujące
+E= w porażeniu postępującym zanikają neurony kory mózgu
+- Fałsz: w płynie jest NADMIAR limfocytów (pleocytoza), a nie ich brak.
+- Prawda: to obraz wiądu rdzenia.
+- Prawda.
+- Prawda: obie postaci niszczą miąższ układu nerwowego.
+- Prawda: stąd otępienie i zmiany osobowości.
+## 156
+? Klasyczny objaw kiły I okresu to:
+A= pojedyncze owrzodzenie pierwotne
+- Twarde, niebolesne owrzodzenie w miejscu wniknięcia krętka.
+- To nietypowa odmiana objawu pierwotnego.
+- To nietypowa odmiana objawu pierwotnego.
+- To nietypowa odmiana objawu pierwotnego.
+- To nietypowa odmiana objawu pierwotnego.
+## 157
+? Bielactwo kiłowe jest charakterystyczne dla:
+A= kiły I okresu
+B= kiły II okresu
+C= kiły utajonej wczesnej
+D= kiły III okresu
+- W I okresie jest owrzodzenie.
+- Odbarwienia na karku i szyi pojawiają się po osutkach II okresu.
+- W kile utajonej nie ma objawów.
+- W III okresie są kilaki.
+- Nie jest to jej typowy objaw.
+## 158
+? Który objaw nie występuje w kile II okresu?
+- Występuje w II okresie.
+- Występuje w II okresie.
+- To postać kiły późnej (III okresu).
+- Występują w II okresie i są bardzo zakaźne.
+- Od niej zaczyna się II okres.
+## 159
+? Co nie należy do stygmatów (znamion) kiły wrodzonej?
+A= zęby Hutchinsona
+C= plamy barwy kawy z mlekiem
+- Należą.
+- Należą.
+- To cecha nerwiakowłókniakowatości typu 1.
+- Należy.
+- Należy.
+## 160
+? Co nie należy do stygmatów (znamion) kiły wrodzonej?
+- Hutchinsona są zęby, nie paznokcie. „Objaw Hutchinsona” na paznokciu dotyczy czerniaka.
+- Należą: to blizny wokół ust i odbytu.
+- Należy.
+- Należy, jest częścią triady.
+- Należy.
+## 161
+? Triada Hutchinsona to:
+C= stawy Cluttona, szablaste podudzia, zęby Hutchinsona
+- Zęby, oczy i uszy: tak najłatwiej ją zapamiętać.
+- Podudzia i nos są stygmatami, ale spoza triady.
+- Stawy Cluttona i podudzia są spoza triady.
+- Stawy Cluttona i nos są spoza triady.
+- Zamiast podudzi powinny być zęby Hutchinsona.
+## 162
+? Które zdanie o testach niekrętkowych (VDRL, RPR, USR) jest fałszywe?
+A= mogą wskazywać na kiłę (są testami przesiewowymi)
+B= są dodatnie przez cały okres kiły pierwotnej
+C= służą do oceny skuteczności leczenia
+D= w ciąży mogą być fałszywie dodatnie
+- Prawda: od nich zaczyna się diagnostykę.
+- Fałsz: na początku kiły pierwotnej są jeszcze ujemne (okres seronegatywny).
+- Prawda: miano spada po skutecznym leczeniu.
+- Prawda: ciąża to częsta przyczyna odczynu biologicznie mylnego.
+## 163
+? Który odczyn potwierdza wczesną kiłę wrodzoną?
+- To test przesiewowy.
+- IgM nie przechodzą przez łożysko, więc wytworzyło je samo dziecko.
+- To test przesiewowy.
+- IgG mogą pochodzić od matki.
+- Wykrywa też przeciwciała matki, a służy do kiły późnej.
+## 164
+? Który odczyn jest nieswoisty i przesiewowy w diagnostyce kiły?
+C= odczyn Nelsona (TPI)
+E= żaden z wymienionych
+- USR to odczyn z kardiolipiną, podobnie jak VDRL i RPR.
+- To odczyn swoisty (krętkowy).
+- To odczyn swoisty (krętkowy).
+- To odczyn swoisty (krętkowy).
+- Odczyn nieswoisty jest na liście.
+## 165
+? Którego odczynu nie zaliczamy do swoistych (krętkowych) w kile?
+E= EIA
+e W oryginale opcja E brzmiała „FIA”. Najpewniej chodziło o EIA, czyli krętkowy test immunoenzymatyczny.
+- USR wykrywa przeciwciała przeciw kardiolipinie, a nie przeciw krętkowi.
+- To odczyn swoisty.
+- To odczyn swoisty.
+- To odczyn swoisty (unieruchomienia krętków).
+- To odczyn swoisty.
+## 166
+? Które badanie jest nieprzydatne w rozpoznawaniu kiły nabytej?
+- Przydatne: swoiste potwierdzenie.
+- Testy płatkowe wykrywają alergię kontaktową.
+- Przydatne: pozwala zobaczyć żywe krętki.
+- Przydatne: odczyn swoisty.
+- Przydatne: badanie przesiewowe.
+## 167
+? Który układ wyników oznacza biologicznie fałszywie dodatni odczyn?
+- Oba dodatnie: kiła.
+- Oba dodatnie: kiła.
+- Oba dodatnie: kiła.
+- Przesiewowy dodatni, a swoisty ujemny: krętka nie ma.
+- Dotyczy to dwóch testów swoistych, nie odczynu kardiolipinowego.
+## 168
+? U 24-letniej ciężarnej rutynowy odczyn Wassermanna jest dodatni, a FTA-ABS ujemny. Najbardziej prawdopodobna przyczyna to:
+D= kiła przebyta w przeszłości
+E= błąd przedlaboratoryjny
+- Test swoisty jest ujemny, więc nie ma kiły. Ciąża często daje odczyn mylny.
+- W kile wczesnej FTA-ABS jest dodatni.
+- W kile późnej FTA-ABS jest dodatni.
+- Po przebytej kile FTA-ABS zwykle pozostaje dodatni.
+- Możliwy, ale ciąża jest dużo częstszą przyczyną.
+## 169
+? Obecność przeciwciał której klasy u noworodka świadczy, że to on sam odpowiedział na zakażenie Treponema pallidum?
+- Nie służą do rozpoznania.
+- IgM nie przechodzą przez łożysko, więc muszą pochodzić od dziecka.
+- IgG przechodzą od matki przez łożysko.
+- Nie służą do rozpoznania.
+- Dotyczą alergii i pasożytów.
+## 170
+? Które zdanie o wrzodzie Huntera (twardym, objawie pierwotnym kiły) jest prawdziwe?
+A= swędzi, więc łatwo go zauważyć
+B= okoliczne węzły chłonne są bolesne
+C= ma twardą podstawę i utrzymuje się 2–6 tygodni
+D= powstaje po dwóch tygodniach od zakażenia
+E= towarzyszy mu gorączka i uogólnione powiększenie węzłów chłonnych
+- Fałsz: nie swędzi i nie boli, dlatego łatwo go przeoczyć.
+- Fałsz: węzły są powiększone, twarde i niebolesne.
+- Prawda: twarde podłoże to jego główna cecha, a goi się samoistnie.
+- Fałsz: pojawia się po ok. 3 tygodniach.
+- Fałsz: objawy ogólne są w II okresie.
+## 171
+? Blizny Parrota to:
+E= promieniście ułożone blizny po pęknięciach skóry wokół ust, nosa i odbytu
+- Zlewne nacieki dłoni i podeszew to objaw wczesnej kiły wrodzonej.
+- To kiłowy nieżyt nosa (sapka).
+- To porażenie rzekome Parrota (ta sama nazwa, inny objaw).
+- To inny stygmat kiły wrodzonej.
+- Nacieki pękają przy ruchach ust, a potem bliznowacieją.
+## 172
+? Gdzie lokalizuje się bielactwo kiłowe?
+A= na twarzy
+B= na tułowiu
+C= na kończynach górnych
+D= na kończynach dolnych
+E= na szyi i karku
+- Nie jest to typowe miejsce.
+- Nie jest to typowe miejsce.
+- Nie jest to typowe miejsce.
+- Nie jest to typowe miejsce.
+- Jasne plamy układają się tu w tzw. naszyjnik Wenery.
+## 173
+? Okres wylęgania kiły wynosi:
+D= do 3 miesięcy
+E= do 6 miesięcy
+- Średnio 21 dni od zakażenia do objawu pierwotnego.
+- Po 6 tygodniach dodatnie stają się odczyny serologiczne.
+- W 9.–16. tygodniu zaczyna się II okres.
+- To za długo; średnio są to 3 tygodnie.
+- To za długo; średnio są to 3 tygodnie.
+## 174
+? Średni okres wylęgania kiły wynosi:
+- Za krótko.
+- Za krótko.
+- Za krótko.
+- 21 dni, czyli 3 tygodnie.
+- Za długo.
+## 175
+? Lekiem pierwszego wyboru w nabytej kile wczesnej jest:
+E= cefalosporyna III generacji
+- Jest lekiem z wyboru w kile układu nerwowego.
+- Stosuje się przy uczuleniu na penicylinę.
+- Wystarcza jedno wstrzyknięcie 2,4 mln j.
+- To lek drugiego wyboru.
+- Stosuje się przy uczuleniu na penicylinę.
+## 176
+? Lekiem pierwszego wyboru w kile układu nerwowego jest:
+- Ceftriakson to lek zastępczy przy alergii.
+- Nie jest lekiem z wyboru.
+- Podawana dożylnie dobrze przenika do płynu mózgowo-rdzeniowego.
+- Zbyt słabo przenika do OUN.
+- Nie jest lekiem pierwszego wyboru.
+## 177
+? Tuż po wstrzyknięciu penicyliny prokainowej mężczyzna ma szybki oddech, duszność i lęk przed śmiercią. Z czego to wynika?
+B= wstrząs anafilaktyczny
+D= zespół rozsianego wykrzepiania (DIC)
+E= zespół Hoigné’a (reakcja pseudoanafilaktyczna)
+- Wywołują go toksyny bakterii, nie lek.
+- Podobny, ale z zapaścią krążenia. W zespole Hoigné’a ciśnienie rośnie.
+- Wynika z utraty płynów.
+- Nie jest skutkiem wstrzyknięcia penicyliny.
+- Prokaina tworzy mikrozatory w naczyniach OUN. Mija w ok. 30 minut.
+## 178
+? Zespół Hoigné’a może być spowodowany podaniem:
+C= prednizonu
+- Podaje się ją doustnie, nie powoduje mikrozatorów.
+- Winna jest prokaina, która dostaje się do naczyń.
+- Prednizon nie powoduje tego zespołu.
+- Klindamycyna nie powoduje tego zespołu.
+- Nie zawiera prokainy.
+## 179
+? Reakcja Jarischa-Herxheimera-Łukasiewicza to:
+A= reakcja na rozpad krętków po podaniu penicyliny
+B= nietolerancja doksycykliny
+C= wstrząs anafilaktyczny po penicylinie
+D= alergia na cefalosporyny III generacji
+E= nietolerancja prokainy
+- W pierwszej dobie są gorączka, dreszcze i zaostrzenie osutki.
+- To nie jest nietolerancja leku.
+- To nie jest alergia, leczenia nie trzeba przerywać.
+- To nie jest alergia.
+- Z prokainą wiąże się zespół Hoigné’a.
