@@ -104,7 +104,7 @@ function mqRender(box){
   const all=D.qs.filter(q=>q.s===si);const pick=shuffle(all.slice()).slice(0,5);
   box.innerHTML=`<h3>Mini-quiz z puli</h3><small>${esc(box.dataset.s)} · ${all.length} pytań w puli · losowe 5</small>`+pick.map(q=>`<div class="q1" data-id="${q.id}"><p>${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="o" data-i="${i}">${esc(o)}</button>`).join('')}</div>`).join('')+`<button class="go">Losuj kolejne</button> <a href="quiz.html">Cała pula →</a>`;
   box.querySelectorAll('.q1').forEach(d=>d.addEventListener('click',e=>{const b=e.target.closest('button.o');if(!b||d.dataset.done)return;d.dataset.done=1;
-    const q=D.qs[+d.dataset.id],i=+b.dataset.i,ok=q.c.includes(i);
+    const q=D.qs.find(q=>q.id===+d.dataset.id),i=+b.dataset.i,ok=q.c.includes(i);
     d.querySelectorAll('button.o').forEach(x=>{x.disabled=true;const xi=+x.dataset.i;if(q.c.includes(xi))x.classList.add('ok');else if(xi===i)x.classList.add('bad')});
     const h=lsget('q_hist',{});const r=h[q.id]||[0,0];r[0]++;if(ok)r[1]++;h[q.id]=r;lsset('q_hist',h)}));
   box.querySelector('.go').onclick=()=>mqRender(box);

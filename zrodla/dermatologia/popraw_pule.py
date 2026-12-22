@@ -1,6 +1,7 @@
 """Nakłada redakcję pytań z pula/*.txt na pulę dermatologii (woła to build_data.py).
 
 Format pliku (jedno pytanie):
+  ## 446 =254               duplikat: pytanie 446 znika z puli, jego postępy przejmuje 254
   ## 35 [KLUCZ] [s=N] [u]   id pytania; KLUCZ = litera/litery, tylko gdy zmieniamy klucz źródła;
                             s=N – przeniesienie do działu N; u – tag „niepewne w źródle”
   ? treść pytania
@@ -38,6 +39,7 @@ def wczytaj():
                 for x in cz[1:]:
                     if x.startswith('s='): cur['s'] = int(x[2:])
                     elif x == 'u': cur['u'] = True
+                    elif x[0] == '=': cur['dup'] = int(x[1:])
                     else: cur['c'] = [LIT.index(z) for z in x]
                 i = int(cz[0])
                 assert i not in pop, f'{cur["miejsce"]}: pytanie {i} powtórzone'
@@ -52,7 +54,10 @@ def wczytaj():
 
 
 def zastosuj(qs):
+    """Zwraca (pytania bez duplikatów, {id duplikatu: id pytania, które zostaje}). Id się nie zmieniają."""
     pop = wczytaj()
+    dup = {i: p['dup'] for i, p in pop.items() if 'dup' in p}
+    qs = [q for q in qs if q['id'] not in dup]
     bledy = [f'brak redakcji pytania {q["id"]}' for q in qs if q['id'] not in pop]
     for q in qs:
         p = pop.get(q['id'])
@@ -77,6 +82,7 @@ def zastosuj(qs):
         if any(c >= len(nowe) for c in q['c']): bledy.append(f'{gdzie}: klucz poza listą opcji')
         for t in [q['q'], *nowe]:
             if ODWOLANIE.search(t): bledy.append(f'{gdzie}: odwołanie do litery lub pozycji: {t}')
+    bledy += [f'duplikat {a} wskazuje na usunięte lub nieistniejące pytanie {b}' for a, b in dup.items() if b in dup or b not in pop]
     if bledy:
         raise SystemExit('\n'.join(bledy))
-    return qs
+    return qs, dup
