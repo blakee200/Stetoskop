@@ -14,6 +14,26 @@ function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate
 function daysUntil(s) { const t = new Date(); const a = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((parse(s) - a) / 864e5); }
 const fmt = d => d.getDate() + ' ' + MIES[d.getMonth()];
 
+/* ---------- przerwy i dni wolne ----------
+   Zarządzenie Rektora PUM nr 54/2026 (organizacja roku 2026/2027), § 2, 4 i 5. Harmonogram podaje tylko zakresy
+   dat zajęć i nie pomija przerw, więc te dni odejmujemy przy rozwijaniu wierszy. Daty włącznie („do” to ostatni wolny dzień).
+   Co roku dopisz nowe wpisy z zarządzenia na kolejny rok akademicki. */
+const WOLNE_ZRODLO = { nazwa: 'zarządzenie Rektora PUM nr 54/2026', url: 'https://www.pum.edu.pl/uploads/members/boz_har/26-54_Zarz%C4%85dzenie_w_sprawie_podzia%C5%82u_roku_akademickiego_2026-2027.pdf' };
+const WOLNE = [
+  { od: '2026-10-01', do: '2026-10-01', n: 'Dzień rektorski' },
+  { od: '2026-11-02', do: '2026-11-02', n: 'Dzień rektorski' },
+  { od: '2026-12-23', do: '2027-01-07', n: 'Przerwa świąteczna' },
+  { od: '2027-01-08', do: '2027-01-08', n: 'Dzień rektorski' },
+  { od: '2027-02-15', do: '2027-02-21', n: 'Przerwa semestralna' },
+  { od: '2027-03-26', do: '2027-03-30', n: 'Przerwa świąteczna' },
+  { od: '2027-05-04', do: '2027-05-04', n: 'Dzień rektorski' },
+  { od: '2027-05-21', do: '2027-05-21', n: 'Dzień rektorski (Juwenalia)' },
+  { od: '2027-05-28', do: '2027-05-28', n: 'Dzień rektorski' },
+  { od: '2027-06-28', do: '2027-09-30', n: 'Praktyki i wakacje' },
+];
+const wolne = ds => WOLNE.find(w => w.od <= ds && ds <= w.do) || null;
+const zakres = w => w.od === w.do ? fmt(parse(w.od)) : fmt(parse(w.od)) + ' – ' + fmt(parse(w.do));
+
 /* ---------- grupy: „kl7-kl12”, „fk1,2,3”, „III.,V.”, „XVIII.-XIX.” -> zbiór tokenów ---------- */
 function roman(s) { let n = 0; for (let i = 0; i < s.length; i++) { const v = ROM[s[i]], w = ROM[s[i + 1]] || 0; n += v < w ? -v : v; } return n; }
 function tok(s, pfx) {
@@ -45,9 +65,9 @@ function mine(z, my, fak) {
   return false;
 }
 
-function occurrences(z, from, to) { // daty zajęć z wiersza w zakresie [from, to]
+function occurrences(z, from, to) { // daty zajęć z wiersza w zakresie [from, to], bez dni wolnych
   const out = []; let d = parse(z.dOd); const end = parse(z.dDo);
-  while (d <= end) { if (d >= from && d <= to) out.push(ymd(d)); d = addDays(d, 7); }
+  while (d <= end) { if (d >= from && d <= to && !wolne(ymd(d))) out.push(ymd(d)); d = addDays(d, 7); }
   return out;
 }
 function place(k) { if (!PLAN || !PLAN.miejsca || !k) return null; if (PLAN.miejsca[k]) return PLAN.miejsca[k]; const l = k.toLowerCase(); for (const x in PLAN.miejsca) if (x.toLowerCase() === l) return PLAN.miejsca[x]; return null; }
@@ -68,5 +88,5 @@ function myClasses(plan, from, to) {
 }
 let cache = null;
 function load() { return cache || (cache = fetch('/kalendarz/plan.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })); }
-window.StkPlan = { DNI, MIES, ymd, parse, addDays, monday, daysUntil, fmt, tokens, label, toRoman, isFk, mine, occurrences, place, grupy, myTokens, myClasses, load };
+window.StkPlan = { DNI, MIES, ymd, parse, addDays, monday, daysUntil, fmt, WOLNE, WOLNE_ZRODLO, wolne, zakres, tokens, label, toRoman, isFk, mine, occurrences, place, grupy, myTokens, myClasses, load };
 })();

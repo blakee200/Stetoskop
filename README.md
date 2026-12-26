@@ -57,6 +57,7 @@ Każdy przedmiot ma stronę `/<przedmiot>/` z kartami kolokwiów, a materiały k
 - Zakładka „Moje błędy” w każdym quizie (2026-12-22): `shared/bledy.js` (lista pytań od największej liczby pomyłek, filtr działu, „Ćwicz”; adres `quiz.html#bledy`). Liczy z istniejącego klucza `…q_hist` ([podejścia, trafienia]) i `…q_wrong`, nie zapisuje nic nowego. Szablon quizu ma w sobie tylko podpięcie (`const B=StkBledy.init(…)`), więc kopia wzorca dostaje ją za darmo.
 - Nowe kolokwium z quizem: skopiować `quiz.html` z kolokwium 2 i zmienić prefiks kluczy `patq_` (np. na `stk:<przedmiot>:kN:q_`, żeby szło na konto), inaczej statystyki pomieszają się z kolokwium 2.
 - Poprawki admina (`app_content.subject`): `tresc.js` bierze `<meta name="stk-subject">`, a bez niej ścieżkę: `/<przedmiot>/kolokwium-N/` -> `<przedmiot>-kN`. Kolokwium 2 patomorfologii ma meta `patomorfologia`, żeby działały poprawki sprzed podziału.
+- Kalendarz: przerwy, ferie i dni rektorskie są w stałej `WOLNE` w `shared/plan.js` (z zarządzenia Rektora na dany rok akademicki; plan z PDF ich nie uwzględnia). `occurrences()` pomija te dni, więc zajęcia znikają w kalendarzu, na stronie głównej i w eksporcie .ics. Co roku dopisać nowe daty.
 - Kalendarz: termin z numerem w opisie („Kolokwium 3”, „kol. 2”) liczy plan quizu tylko dla tego kolokwium.
 
 Wszystkie ścieżki w podstronie są **względne** (`img/…`, `quiz.html`, `data.json`), dlatego przedmiot musi być pod adresem z ukośnikiem na końcu (`/patomorfologia/`) – stąd przekierowanie w `vercel.json`.
