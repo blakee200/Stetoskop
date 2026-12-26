@@ -32,6 +32,12 @@
 .ev{border-left:4px solid var(--he);background:light-dark(#f1f3f5,#2a2d32);border-radius:0 8px 8px 0;padding:6px 8px 6px 9px;margin:8px;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
 .ev.t-S{border-color:var(--ok);background:var(--ok-bg)}.ev.t-W{border-color:var(--mute)}.ev.t-F{border-color:#8a6fb0;background:light-dark(#f1ecf6,#2a2533)}
 .ev.mine{border-color:var(--eo);background:var(--eo-bg);padding-right:8px}
+.ev.free{border-color:light-dark(#b07d1a,#d9ac4f);background:light-dark(#faf1dc,#352d1c)}
+.wolne{margin-top:12px}.wolne summary{cursor:pointer;font-weight:700}
+.wolne ul{list-style:none;margin:8px 0;padding:0;max-width:620px}
+.wolne li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.wolne li .btn{flex:none}
+.wolne li.past{opacity:.6}
 .ev .h{font-weight:700;font-variant-numeric:tabular-nums}
 .ev .p{font-weight:700}
 .ev .m{color:var(--mute);font-size:13.5px}
@@ -86,7 +92,8 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
   <div id="noGroups" class="note" hidden>Nie masz jeszcze wybranych grup, więc widzisz tylko wykłady dla całego roku i swoje terminy. <button class="btn sm" type="button" id="openGr2">Wybierz grupy</button></div>
   <div class="wk"><button class="btn sm ghost" type="button" id="prev" aria-label="Poprzedni tydzień">←</button><span class="lbl" id="wkLbl"></span><button class="btn sm ghost" type="button" id="next" aria-label="Następny tydzień">→</button><button class="btn sm ghost" type="button" id="today">Dziś</button><select id="flt" aria-label="Przedmiot" style="width:auto;max-width:100%;margin-left:auto"><option value="">Wszystkie przedmioty</option></select></div>
   <div class="days" id="days"></div>
-  <div class="legend"><span><i style="background:var(--he)"></i>ćwiczenia</span><span><i style="background:var(--ok)"></i>seminarium</span><span><i style="background:var(--mute)"></i>wykład</span><span><i style="background:#8a6fb0"></i>fakultet</span><span><i style="background:var(--eo)"></i>Twój termin</span></div>
+  <div class="legend"><span><i style="background:var(--he)"></i>ćwiczenia</span><span><i style="background:var(--ok)"></i>seminarium</span><span><i style="background:var(--mute)"></i>wykład</span><span><i style="background:#8a6fb0"></i>fakultet</span><span><i style="background:var(--eo)"></i>Twój termin</span><span><i style="background:light-dark(#b07d1a,#d9ac4f)"></i>wolne</span></div>
+  <details class="wolne"><summary>Przerwy i dni wolne 2026/2027</summary><ul id="wolne"></ul><p class="muted" style="font-size:14px;margin:0">Źródło: <a id="wolneSrc" target="_blank" rel="noopener"></a>. W tych dniach plan nie pokazuje zajęć.</p></details>
   <p class="muted" style="font-size:14px" id="src"></p>
  </section>
 
@@ -125,7 +132,7 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
 {
 const S = window.Stetoskop, $ = id => document.getElementById(id);
 const K_GR = ['plan', 'grupy'], K_TERM = ['hub', 'terminy'];
-const { DNI, ymd, parse, addDays, monday, daysUntil, fmt, tokens, label, isFk, mine, occurrences } = window.StkPlan;
+const { DNI, ymd, parse, addDays, monday, daysUntil, fmt, WOLNE, WOLNE_ZRODLO, wolne, zakres, tokens, label, isFk, mine, occurrences } = window.StkPlan;
 let PLAN = null, week0 = monday(new Date()), editId = null;
 const place = k => window.StkPlan.place(PLAN, k);
 function getGr() { return window.StkPlan.grupy(); }
@@ -146,12 +153,17 @@ function renderWeek() {
   $('wkLbl').textContent = fmt(from) + ' – ' + fmt(to);
   const box = $('days'); box.textContent = ''; const today = ymd(new Date());
   for (let i = 0; i < 7; i++) {
-    const ds = ymd(addDays(from, i)), list = byDay[ds].sort((a, b) => (a.od || '').localeCompare(b.od || ''));
+    const ds = ymd(addDays(from, i)), free = wolne(ds), list = byDay[ds].sort((a, b) => (a.od || '').localeCompare(b.od || ''));
     if (i >= 5 && !list.length) continue; // pusty weekend pomijamy
-    const el = document.createElement('article'); el.className = 'day' + (ds === today ? ' today' : '') + (list.length ? '' : ' empty');
+    const el = document.createElement('article'); el.className = 'day' + (ds === today ? ' today' : '') + (list.length || free ? '' : ' empty');
     const h = document.createElement('h3'); h.textContent = DNI[i][0].toUpperCase() + DNI[i].slice(1);
     const sm = document.createElement('small'); sm.textContent = fmt(addDays(from, i)) + (ds === today ? ' · dziś' : ''); h.append(sm); el.append(h);
-    if (!list.length) { const p = document.createElement('div'); p.className = 'muted'; p.style.fontSize = '15px'; p.textContent = 'Brak zajęć'; el.append(p); }
+    if (free) {
+      const e = document.createElement('div'); e.className = 'ev free';
+      const p = document.createElement('div'); p.className = 'p'; p.textContent = free.n; e.append(p);
+      if (free.od !== free.do) { const m = document.createElement('div'); m.className = 'm'; m.textContent = zakres(free); e.append(m); }
+      el.append(e);
+    } else if (!list.length) { const p = document.createElement('div'); p.className = 'muted'; p.style.fontSize = '15px'; p.textContent = 'Brak zajęć'; el.append(p); }
     for (const z of list) {
       const e = document.createElement('div'); e.className = 'ev ' + (z.kind === 'mine' ? 'mine' : 't-' + z.kind);
       const hh = document.createElement('div'); hh.className = 'h'; hh.textContent = z.kind === 'mine' ? (z.od || 'cały dzień') : z.od + '–' + z.do; e.append(hh);
@@ -177,6 +189,19 @@ function renderWeek() {
     box.append(el);
   }
   $('noGroups').hidden = !PLAN || getGr().grupy.length > 0;
+}
+
+/* ---------- przerwy i dni wolne ---------- */
+function renderWolne() {
+  const ul = $('wolne'), today = ymd(new Date()); ul.textContent = '';
+  for (const w of WOLNE) {
+    const li = document.createElement('li'); if (w.do < today) li.className = 'past';
+    const t = document.createElement('span'), b = document.createElement('b'); b.textContent = zakres(w); t.append(b, ' · ' + w.n);
+    const go = document.createElement('button'); go.className = 'btn sm ghost'; go.type = 'button'; go.textContent = 'Pokaż'; go.setAttribute('aria-label', 'Pokaż w planie: ' + w.n + ', ' + zakres(w));
+    go.onclick = () => { week0 = monday(parse(w.od)); renderWeek(); $('hPlan').scrollIntoView({ block: 'start' }); };
+    li.append(t, go); ul.append(li);
+  }
+  $('wolneSrc').textContent = WOLNE_ZRODLO.nazwa; $('wolneSrc').href = WOLNE_ZRODLO.url;
 }
 
 /* ---------- okno grup ---------- */
@@ -292,6 +317,8 @@ $('ics').onclick = () => {
       L.push('BEGIN:VEVENT', 'UID:stk-' + (i++) + '-' + d + '@stetoskop', 'DTSTAMP:' + stamp, 'DTSTART;TZID=Europe/Warsaw:' + icsDT(d, z.od), 'DTEND;TZID=Europe/Warsaw:' + icsDT(d, z.do),
         'SUMMARY:' + icsEsc(z.p + ' (' + ({ W: 'wykład', S: 'sem.', 'Ćw': 'ćw.' }[z.t]) + ')'), 'LOCATION:' + icsEsc((place(z.m) ? place(z.m).nazwa + (place(z.m).adres ? ', ' + place(z.m).adres : '') : z.m) + (z.s ? ', s. ' + z.s : '')), ...(z.x ? ['DESCRIPTION:' + icsEsc('Uwaga: ' + z.x)] : []), 'END:VEVENT');
   }
+  for (const w of WOLNE) L.push('BEGIN:VEVENT', 'UID:stk-wolne-' + w.od + '@stetoskop', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + w.od.replace(/-/g, ''),
+    'DTEND;VALUE=DATE:' + ymd(addDays(parse(w.do), 1)).replace(/-/g, ''), 'SUMMARY:' + icsEsc(w.n), 'TRANSP:TRANSPARENT', 'END:VEVENT');
   for (const t of terms()) {
     const st = t.godz ? 'DTSTART;TZID=Europe/Warsaw:' + icsDT(t.data, t.godz) : 'DTSTART;VALUE=DATE:' + t.data.replace(/-/g, '');
     L.push('BEGIN:VEVENT', 'UID:stk-t-' + t.id + '@stetoskop', 'DTSTAMP:' + stamp, st, 'SUMMARY:' + icsEsc(t.typ + (t.przedmiot ? ' – ' + t.przedmiot : '')), ...(t.opis ? ['DESCRIPTION:' + icsEsc(t.opis)] : []), 'END:VEVENT');
@@ -303,6 +330,7 @@ $('ics').onclick = () => {
 /* ---------- start ---------- */
 $('prev').onclick = () => { week0 = addDays(week0, -7); renderWeek(); };
 $('next').onclick = () => { week0 = addDays(week0, 7); renderWeek(); };
+renderWolne();
 $('today').onclick = () => { week0 = monday(new Date()); renderWeek(); };
 $('flt').onchange = () => { const u = new URL(location.href); if ($('flt').value) u.searchParams.set('p', $('flt').value); else u.searchParams.delete('p'); history.replaceState(null, '', u); renderWeek(); };
 function renderAll() { renderWeek(); renderTerms(); }

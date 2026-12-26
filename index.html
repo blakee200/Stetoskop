@@ -230,9 +230,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
   const g=P.grupy();
   if(!PLAN){line(zaj,'…','Wczytywanie planu…');}
   else{
-   const list=P.myClasses(PLAN,P.parse(today),P.addDays(P.parse(today),14)).filter(z=>z.data>today||z.do>hm);
+   const list=P.myClasses(PLAN,P.parse(today),P.addDays(P.parse(today),30)).filter(z=>z.data>today||z.do>hm);
+   const w=P.wolne(today);if(w)line(zaj,'dziś','Wolne: '+w.n,P.zakres(w));
    if(!g.grupy.length){const p=document.createElement('p');p.style.margin='0';p.innerHTML='Wybierz swoje grupy w <a href="/kalendarz/">Kalendarzu</a>, a tu zobaczysz swoje najbliższe zajęcia.';zaj.append(p);}
-   else if(!list.length)line(zaj,'—','Brak zajęć w najbliższych 2 tygodniach.');
+   else if(!list.length)line(zaj,'—','Brak zajęć w najbliższych 30 dniach.');
    else{const day=list[0].data,dd=P.parse(day),n=P.daysUntil(day);
     $('zajT').textContent=n===0?'Dziś na zajęciach':n===1?'Jutro na zajęciach':'Zajęcia: '+P.DNI[(dd.getDay()+6)%7]+', '+P.fmt(dd);
     for(const z of list.filter(z=>z.data===day)){const pl=P.place(PLAN,z.m);
