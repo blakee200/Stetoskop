@@ -13,6 +13,7 @@
       var m = null; try { m = localStorage.getItem('pato-mode'); } catch (e) {}
       if (m && MODES[m]) { h = '#' + m; t += ' · ' + MODES[m]; }
     }
+    if (p === '/slajdy/') h = location.hash; // temat i slajd są w adresie
     return { u: p + location.search + h, t: t || p, ts: Date.now() };
   }
   function save() {

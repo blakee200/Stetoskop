@@ -298,7 +298,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betwee
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeM()});
  $('mform').addEventListener('submit',async e=>{e.preventDefault();const b=$('mbtn');b.disabled=true;$('merr').textContent='';
   try{await S.login($('mu').value,$('mp').value,mode==='register');$('mp').value='';closeM();
-   if(new URLSearchParams(location.search).has('wroc'))location.href=new URLSearchParams(location.search).get('wroc');}
+   const w=new URLSearchParams(location.search).get('wroc');if(w){const u=new URL(w,location.origin);if(u.origin===location.origin)location.href=u.href;}}
   catch(err){$('merr').textContent=S.niceError(err)}
   finally{b.disabled=false}});
  renderSubjects();
