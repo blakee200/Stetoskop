@@ -12,6 +12,19 @@
      "value": "same-origin"
     }
    ]
+  },
+  {
+   "source": "/slajdy/pliki/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "private, max-age=604800"
+    },
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, noimageindex"
+    }
+   ]
   }
  ],
  "redirects": [
@@ -33,6 +46,11 @@
   {
    "source": "/:p(patomorfologia|patofizjologia)/:k(kolokwium-\\d+)",
    "destination": "/:p/:k/",
+   "permanent": true
+  },
+  {
+   "source": "/slajdy",
+   "destination": "/slajdy/",
    "permanent": true
   }
  ]

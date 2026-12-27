@@ -202,7 +202,7 @@ body.nv2{
 .nv2 #main-nowa .chap.tp-off,.nv2 .tp-off{display:none!important}
 .nv2 .side .tc.tp-fold a:not(.tch){display:none}
 .nv2 .tp{max-width:860px;margin:24px 0 80px}
-.nv2 .tp[hidden],.nv2 .tp-nav[hidden],.nv2 .tp-foot[hidden]{display:none}
+.nv2 .tp[hidden],.nv2 .tp-nav[hidden],.nv2 .tp-foot[hidden],.nv2 .tp-slajdy[hidden]{display:none}
 .nv2 .tp h2{font-size:clamp(24px,4vw,30px);margin:0 0 6px;color:var(--ink)}
 .nv2 .tp-lead{color:var(--mute);margin:0 0 18px;font-size:16px;line-height:1.55}
 .nv2 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}

@@ -105,11 +105,20 @@ document.addEventListener('click', function (e) {
   var nav = mk('nav', 'tp-nav'); nav.setAttribute('aria-label', 'Temat');
   var back = mk('a', 'tp-back', '← Wszystkie tematy'); back.href = '#tematy';
   var cur = mk('span', 'tp-cur');
-  nav.appendChild(back); nav.appendChild(cur);
+  var slajdy = mk('a', 'tp-back tp-slajdy', 'Slajdy z prezentacji'); slajdy.hidden = true;
+  nav.appendChild(back); nav.appendChild(slajdy); nav.appendChild(cur);
   var foot = mk('nav', 'tp-foot'); foot.setAttribute('aria-label', 'Sąsiednie tematy');
   var prev = mk('a', 'tp-prev'), next = mk('a', 'tp-next'), list = mk('a', 'tp-list', 'Wszystkie tematy'); list.href = '#tematy';
   foot.appendChild(prev); foot.appendChild(list); foot.appendChild(next);
   main.parentNode.insertBefore(pick, main); main.parentNode.insertBefore(nav, main); main.parentNode.appendChild(foot);
+
+  /* temat ma slajdy w przeglądarce (/slajdy/dane.js, pole nt = adres rozdziału) -> link obok „Wszystkie tematy” */
+  function linkSlajdy() {
+    var adres = location.pathname.replace(/index\.html$/, '') + '#' + state, h = '';
+    (window.STK_SLAJDY || []).forEach(function (p) { p.tematy.forEach(function (t) { if (t.nt === adres) h = '/slajdy/#/' + p.id + '/' + t.id; }); });
+    slajdy.hidden = !h; if (h) slajdy.href = h;
+  }
+  var ds = document.createElement('script'); ds.src = '/slajdy/dane.js'; ds.onload = linkSlajdy; document.head.appendChild(ds);
 
   function owner(el) { for (var e = el; e && e !== main; e = e.parentNode) if (e.parentNode === main) return e; return null; }
   var state = '';
@@ -119,6 +128,7 @@ document.addEventListener('click', function (e) {
     var idx = -1;
     info.forEach(function (c, i) { var on = s === 'all' || c.id === s; c.el.classList.toggle('tp-off', !on); if (c.id === s) idx = i; });
     pick.hidden = s !== 'pick'; nav.hidden = s === 'pick'; foot.hidden = s === 'pick' || s === 'all';
+    linkSlajdy();
     cur.textContent = s === 'all' ? 'Cała notatka' : (idx >= 0 ? (info[idx].num ? info[idx].num + ': ' : '') + info[idx].title : '');
     if (idx >= 0) {
       var p = info[idx - 1], n = info[idx + 1];

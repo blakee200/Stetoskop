@@ -1,0 +1,72 @@
+/* Stetoskop – przeglądarka slajdów (/slajdy/). Kolory i pasek z shared/baza.css. */
+.crumb{margin:18px 0 0;font-size:15px}
+.crumb a{text-decoration:none;font-weight:700}
+.crumb+h1{margin-top:6px}
+.wyb{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.wyb a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15.5px;text-decoration:none}
+.wyb a[aria-current=true]{background:var(--he);border-color:var(--he);color:light-dark(#fff,#191b1e)}
+#tem h2{margin:26px 0 10px;font-size:22px}
+.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.siatka a{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.siatka a:hover{border-color:var(--he)}
+.siatka b{font-size:16.5px;line-height:1.35;hyphens:auto}
+.siatka span{font-size:14px;color:var(--mute)}
+.siatka .post{margin-top:auto;padding-top:6px;color:var(--ok);font-weight:700}
+/* przeglądarka */
+.pg{max-width:1240px;margin:auto;padding:0 max(3vw,12px) 64px}
+.gora{display:flex;align-items:center;gap:10px 14px;margin:14px 0 10px}
+.gora h1{flex:1;margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.2}
+.wr{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:15px;text-decoration:none}
+.wr:hover{border-color:var(--he)}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pre:empty{display:none}
+.pre button{min-height:40px;padding:4px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14.5px;text-align:left;cursor:pointer}
+.pre button[aria-pressed=true]{border-color:var(--he);background:var(--he-bg);color:var(--he);font-weight:700}
+.scena{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.kadr{position:relative;display:grid;place-items:center;background:light-dark(#e6e3dd,#121315);height:calc(100dvh / var(--zoom,1) - 290px);min-height:420px;touch-action:pan-y pinch-zoom;cursor:pointer}
+.kadr img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}
+.kadr.czeka img{opacity:.45}
+.blad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);cursor:default}
+.ster{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.ster button{min-width:44px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--side);font-weight:700;font-size:15px;cursor:pointer}
+.ster button:hover:not(:disabled){border-color:var(--he);color:var(--he)}
+.ster button:disabled{opacity:.4;cursor:default}
+.ster button[aria-pressed=true]{background:var(--he-bg);color:var(--he);border-color:var(--he)}
+#wst,#dal{font-size:20px}
+.ster input{flex:1;accent-color:var(--he);min-height:44px;margin:0}
+.licz{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;white-space:nowrap}
+.opis{margin:8px 2px 0;font-size:14px;color:var(--mute)}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.minis button{position:relative;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--side);aspect-ratio:4/3;cursor:pointer}
+.minis button[aria-current=true]{border-color:var(--he)}
+.minis img{display:block;width:100%;height:100%;object-fit:contain}
+.minis span{position:absolute;right:4px;bottom:4px;padding:0 6px;border-radius:6px;background:var(--card);font-size:12.5px;font-weight:700}
+.sas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+.sas a{max-width:100%;padding:9px 14px}
+.sas .n{margin-left:auto;text-align:right}
+/* pełny ekran: Fullscreen API, a gdzie go nie ma (iPhone) – warstwa na całe okno */
+.scena.full{position:fixed;inset:0;z-index:50;border:0;border-radius:0;display:flex;flex-direction:column}
+.scena.full .kadr{flex:1;height:auto;min-height:0;background:#000}
+.scena.full .ster{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+body:has(.scena.full){overflow:hidden}
+@media(max-width:700px){
+ .gora{flex-wrap:wrap}
+ .gora h1{order:3;flex:1 0 100%}
+ .gora .wr:last-child{margin-left:auto}
+ .kadr{height:auto;min-height:0;aspect-ratio:4/3}
+ .ster{flex-wrap:wrap}
+ .ster input{order:-1;flex:1 0 100%}
+ .licz{flex:1 0 calc(100% - 130px);text-align:center}
+ .ster #min,.ster #pel{flex:1 0 40%}
+ .ster #dal{order:0}
+ .scena.full .kadr{aspect-ratio:auto}
+ .scena.full #min{display:none}
+ .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sas a{flex:1 0 100%;justify-content:center;text-align:center}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .scena.full .ster{flex-wrap:nowrap;padding-block:4px}
+ .scena.full .ster input{order:0;flex:1}
+ .scena.full .ster #pel{flex:none}
+ .scena.full .licz{flex:none}
+}

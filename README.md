@@ -45,6 +45,8 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
       src_n06..10.txt                   tekst starych notatek – wzorzec do kontroli kompletności
       check.py, linecheck.py            skrypty kontroli kompletności (patrz sekcja 4)
 /backup/                     kopie starej notatki i szablonu z 2026-12-13
+/slajdy/                     przeglądarka slajdów (dane.js i pliki/ GENEROWANE z zrodla/slajdy/; obrazy tylko po zalogowaniu)
+/middleware.js               Vercel Routing Middleware: sprawdza sesję przy /slajdy/pliki/*
 /vercel.json                 nagłówki + przekierowanie /patomorfologia -> /patomorfologia/
 ```
 
@@ -101,6 +103,13 @@ Pliki wielokrotnego użytku: `shared/notatki.css` (cały styl, włączany klasą
 
 ### Pediatria (`/pediatria/csm-1/`)
 Przedmiot z kolokwiami-symulacjami (wpis w `shared/przedmioty.js`; CSM 1 = BLS u dziecka wg sylabusa, CSM 2 = wstrząsy – jeszcze bez materiałów). Źródła w `zrodla/pediatria/`: `rozdzialy/*.html` (ABCDE, SAMPLE, BLS, pytania; styl v2 jak dermatologia), `pytania.py` (48 pytań sprawdzających, 5 odpowiedzi, wstawiane makrem `[[pytania abcde|sample|bls]]`), `fiszki.py` (82 fiszki Anki). `python3 build.py` składa `pediatria/csm-1/index.html` i `fiszki-anki.txt` (talia `III Rok::Claude::Stetoskop::Pediatria::CSM1`; kopia trafia też do `/mnt/project-files/fiszki/`). Treść: slajdy „Stany zagrożenia życia u dzieci” (Dysk: Studia/Pediatria) + wytyczne ERC/PRC 2021 i APLS; fragmenty spoza slajdów są oznaczone w tekście („spoza slajdów”), bez znaczników `[uzupełnienie]`.
+
+### Slajdy z prezentacji (`/slajdy/`, 2026-12-27)
+Przeglądarka slajdów po kolei w każdym temacie: patofizjologia K1 (18 tematów), patomorfologia K2 (15), dermatologia (8). Adres `#/<przedmiot>/<temat>/<prezentacja>/<nr strony w PDF>`; pozycja w `stk:slajdy:poz`.
+- `zrodla/slajdy/tematy.py` – które strony których PDF-ów należą do tematu i do którego rozdziału notatek; `build.py` renderuje PDF-y (`$SLAJDY_PDF/<klucz>.pdf`, nie ma ich w repo) do `slajdy/pliki/<klucz>/NNN.webp` i zapisuje `slajdy/dane.js`. Build przerywa się, gdy jakiś slajd nie trafił do żadnego tematu. Nowa prezentacja = wpis w `PLIKI` i `TEMATY`, build i poprawiona liczba tematów w `shared/przedmioty.js`.
+- Obrazy wydaje dopiero `middleware.js` po sprawdzeniu sesji (`app_me`), bo to materiały prowadzących, a strona i konta są publiczne. Token idzie w ciasteczku `stk_slajdy` ograniczonym do `/slajdy/pliki`. Lokalnie (`python3 -m http.server`) middleware nie działa, więc obrazy widać bez logowania na serwerze.
+- Link „Slajdy z prezentacji” w pasku tematu notatek dodaje `shared/notatki.js` na podstawie pola `nt` w `dane.js` (bez przebudowy notatek).
+- Bez slajdów, bo pliki na Dysku mają ponad 10 MB (limit konektora): seminarium o piersi w długiej wersji, dwie wersje seminarium o skórze, wykład 15 (neuroblastoma, Wilms, Ewing).
 
 ### Choroby wewnętrzne (`/choroby-wewnetrzne/badanie-fizykalne/`)
 Poradnik podstawowego badania fizykalnego (6 rozdziałów: ogólne, serce, płuca, brzuch, głowa/szyja/neurologia, zapis i czerwone flagi). Treść z wiedzy podręcznikowej, NIE ze slajdów (na końcu jest o tym uwaga). Źródła w `zrodla/choroby-wewnetrzne/`:
