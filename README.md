@@ -78,6 +78,12 @@ Wynik idzie wprost do `/patomorfologia/kolokwium-2/index.html` (z tytułem „Pa
 
 Uwaga historyczna: `build.py` nadal zamienia ewentualne `[uzupełnienie]` na `<span class="uz">…` (w treści ich już nie ma). Treść „Nowej wersji” jest wstawiana PO tej zamianie (ma już własne spany) – nie przenoś tego kroku, bo wyjdą podwójne znaczniki.
 
+### Planer (`/planer/`, 2026-12-27)
+Zadania do odhaczenia i bloki nauki na konkretny dzień (adres `?d=2027-01-14` otwiera dany dzień); obok zajęcia i terminy z kalendarza, z ostrzeżeniem, gdy blok nachodzi na zajęcia. Niezrobione zadania z poprzednich dni pokazują się dziś jako zaległe. Lista na dziś jest też na stronie głównej, a kalendarz pokazuje licznik „Plan nauki: 2/4” i eksportuje bloki do .ics.
+- `shared/planer.js` (`StkPlaner`) – dane i wiersz zadania, `shared/planer.css` – wygląd wiersza. Format wpisów jest opisany na początku `planer.js`.
+- Klucz `stk:plan:zadania` jest **scalany wpis po wpisie** (`LACZONE` w `shared/konto.js`, wygrywa nowsze `z`), żeby odhaczenia z telefonu i komputera się nie nadpisywały. Dlatego zmieniaj go tylko przez `StkPlaner.change()` (usunięcie = ślad `u:1`), a przy wpisywaniu planu wprost do bazy ustaw `z` = bieżący czas w ms. Szablon patomorfologii ma własną synchronizację i celowo pomija ten klucz.
+- Zadanie zaczynające się od „Pula…” albo z „pytań / quiz / błędy z puli” i z przypisanym przedmiotem dostaje link „Otwórz quiz”.
+
 ### Ustawienia (`/ustawienia/`)
 Osobna zakładka: motyw (auto / jasny / ciemny), rozmiar tekstu (90 / 100 / 112 / 125 %, przez CSS `zoom` na `<html>`) i paleta barw (domyślna + Nord, Catppuccin, Gruvbox, Rosé Pine, Everforest). Całość obsługuje `shared/motyw.js` (ładowany w `<head>` każdej strony): klucze `stk:ust:motyw|rozmiar|paleta` synchronizują się z kontem. Paleta nadpisuje zmienne CSS (`:root:root` i `body.nv2`, razem z aliasami quizu `--h`, `--e`, `--mut` …), więc nowa podstrona dostaje ją za darmo, o ile ładuje `motyw.js`. Wartości palet mają kontrast min. 4,5:1 (sprawdzone skryptem). Dodanie palety = jeden wpis w `PALETTES`.
 
