@@ -23,6 +23,19 @@
   /* synchronizowane z kontem: stare klucze patomorfologii + wszystko nowe pod „stk:” */
   const synced = k => k.startsWith(PFX) || k.startsWith('patq_') || k === 'pato-mode';
 
+  /* Klucze scalane wpis po wpisie: {id: {…, z: czas zmiany}}, wygrywa nowszy wpis (planer, shared/planer.js).
+     Reszta kluczy jest podmieniana w całości, więc tu trafiają dane zmieniane na zmianę z telefonu i komputera. */
+  const LACZONE = ['stk:plan:zadania'];
+  let zmienione = false; // klucz z LACZONE zmieniony na tej stronie i jeszcze niezapisany na koncie
+  function scal(zdalne, lokalne) {
+    let r = {}, l = {};
+    try { r = JSON.parse(zdalne || '{}') || {}; } catch (e) {}
+    try { l = JSON.parse(lokalne || '{}') || {}; } catch (e) {}
+    let nowe = false;
+    for (const id in l) if (!r[id] || (l[id].z || 0) > (r[id].z || 0)) { r[id] = l[id]; nowe = true; }
+    return { tekst: JSON.stringify(r), nowe }; // nowe = lokalnie jest coś, czego konto nie ma
+  }
+
   async function rpc(fn, body) {
     const r = await fetch(SB + fn, { method: 'POST', headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => null);
@@ -33,10 +46,14 @@
   const niceError = e => (e && e.message === 'Failed to fetch') ? 'Brak połączenia z serwerem.' : (e && e.message || 'Błąd');
 
   function snapshot() { const d = {}; for (const k of LS.keys()) if (synced(k)) d[k] = LS.get(k); return d; }
+  /* true, gdy po scaleniu lokalnie zostało coś, czego nie ma na koncie (np. odhaczone bez internetu) */
   function apply(d) {
+    d = { ...d }; let nowe = false;
+    for (const k of LACZONE) { const l = LS.get(k); if (l) { const s = scal(d[k], l); d[k] = s.tekst; nowe = nowe || s.nowe; } }
     for (const k of LS.keys()) if (synced(k)) LS.del(k);
-    for (const k in (d || {})) if (synced(k)) LS.set(k, d[k]);
+    for (const k in d) if (synced(k)) LS.set(k, d[k]);
     repaint();
+    return nowe;
   }
   function clearData() { for (const k of LS.keys()) if (synced(k)) LS.del(k); repaint(); }
   /* motyw, rozmiar tekstu i paleta z konta (shared/motyw.js) */
@@ -54,19 +71,24 @@
     try {
       const d = await rpc('app_load', { p_token: token }); const r = d && d.data || {};
       for (const k in r) if (synced(k) && !(k in local)) { local[k] = r[k]; LS.set(k, r[k]); added = true; }
+      for (const k of LACZONE) if (r[k]) {
+        const teraz = LS.get(k), s = scal(r[k], teraz); // teraz, a nie local: w trakcie pobierania można było coś odhaczyć
+        local[k] = s.tekst; if (s.tekst !== teraz) { LS.set(k, s.tekst); added = true; }
+      }
     } catch (e) { if (isSessionError(e)) throw e; }
     return { data: local, added };
   }
   async function save() {
     if (!token) return;
     clearTimeout(timer); dirty = false;
+    const bylo = zmienione; zmienione = false;
     emit({ type: 'sync', state: 'saving' });
     try {
       const r = await merged();
       await rpc('app_save', { p_token: token, p_data: r.data });
       emit({ type: 'sync', state: 'ok', synced: r.added });
     }
-    catch (e) { emit({ type: 'sync', state: 'err' }); if (isSessionError(e)) logout(true); }
+    catch (e) { zmienione = zmienione || bylo; emit({ type: 'sync', state: 'err' }); if (isSessionError(e)) logout(true); }
   }
   function scheduleSave() {
     if (!token) return;
@@ -81,8 +103,9 @@
       const d = await rpc('app_load', { p_token: token });
       const remote = d && d.data || {};
       const had = Object.keys(remote).length > 0;
-      if (had) apply(remote);
+      const nowe = had && apply(remote);
       emit({ type: 'sync', state: 'ok', synced: true });
+      if (nowe) { zmienione = true; scheduleSave(); }
       return had;
     } catch (e) {
       if (isSessionError(e)) { logout(true); } else emit({ type: 'sync', state: 'offline' });
@@ -97,7 +120,7 @@
     else {
       const d = await rpc('app_load', { p_token: token });
       const remote = d && d.data || {};
-      if (Object.keys(remote).length) apply(remote);
+      if (Object.keys(remote).length) { if (apply(remote)) { zmienione = true; scheduleSave(); } }
       else await rpc('app_save', { p_token: token, p_data: snapshot() }).catch(() => {});
     }
     emit({ type: 'auth', loggedIn: true });
@@ -120,7 +143,8 @@
   window.addEventListener('pagehide', () => {
     if (!token || !dirty) return;
     clearTimeout(timer); dirty = false;
-    try { fetch(SB + 'app_save', { method: 'POST', keepalive: true, headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token, p_data: snapshot() }) }); } catch (e) {}
+    const dane = snapshot(); if (!zmienione) for (const k of LACZONE) delete dane[k]; // bez scalania, więc nie nadpisuj zmian z innego urządzenia
+    try { fetch(SB + 'app_save', { method: 'POST', keepalive: true, headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token, p_data: dane }) }); } catch (e) {}
   });
 
   const subjectFromPath = () => (location.pathname.split('/').filter(Boolean)[0] || '');
@@ -128,12 +152,13 @@
   window.Stetoskop = {
     get token() { return token; },
     get user() { return user; },
+    get dirty() { return dirty; },
     get guest() { return !!LS.get(ACC.guest); },
     setGuest() { LS.set(ACC.guest, '1'); },
     subject: subjectFromPath(),
     key: (subject, name) => PFX + subject + ':' + name,
     get(subject, name) { return LS.get(PFX + subject + ':' + name); },
-    set(subject, name, value) { LS.set(PFX + subject + ':' + name, value); scheduleSave(); },
+    set(subject, name, value) { const k = PFX + subject + ':' + name; LS.set(k, value); if (LACZONE.includes(k)) zmienione = true; scheduleSave(); },
     getJSON(subject, name, def) { try { const v = LS.get(PFX + subject + ':' + name); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     login, logout, pull, save, scheduleSave, snapshot,
     on(f) { listeners.push(f); },
