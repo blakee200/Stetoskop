@@ -8,7 +8,7 @@
      dalej      stare linki z kotwicą (/patomorfologia/#quiz) prowadzą do tej podstrony (sprzed podziału na kolokwia)
      pytania, hist, quiz   quiz przedmiotu dla kalendarza i paska postępu (= kolokwium, które ma quiz)
    Pola kolokwium:
-     nr, nazwa (opcjonalnie zamiast „Kolokwium N”, np. „Egzamin”), zakres (lista tematów), sciezka, linki [[tekst, kotwica|plik]], pytania, hist, quiz
+     nr, nazwa (opcjonalnie zamiast „Kolokwium N”, np. „Egzamin”), zakres (lista tematów), sciezka, linki [[tekst, kotwica|plik|/adres od głównego katalogu]], pytania, hist, quiz
      hist: klucz localStorage z historią quizu (obiekt {idPytania: [podejścia, trafienia]}). */
 window.STK_PRZEDMIOTY = [
   {
@@ -27,7 +27,8 @@ window.STK_PRZEDMIOTY = [
         linki: [
           ['Notatki – wybierz wersję', 'notatki.html'],
           ['Quiz – pula pytań (603)', '#quiz'],
-          ['Szkiełka – fiszki (11)', '#szkielka']
+          ['Szkiełka – fiszki (11)', '#szkielka'],
+          ['Slajdy z prezentacji – 15 tematów', '/slajdy/#/patomorfologia']
         ],
         quiz: '/patomorfologia/kolokwium-2/#quiz',
         pytania: 603,
@@ -53,7 +54,8 @@ window.STK_PRZEDMIOTY = [
         sciezka: '/patofizjologia/kolokwium-1/prezentacje/',
         linki: [
           ['Notatka z prezentacji – 18 tematów + 253 pytania kontrolne', ''],
-          ['Quiz – 88 pytań z puli (wyjaśnienie każdej opcji)', '../quiz.html']
+          ['Quiz – 88 pytań z puli (wyjaśnienie każdej opcji)', '../quiz.html'],
+          ['Slajdy z prezentacji – 18 tematów', '/slajdy/#/patofizjologia']
         ],
         quiz: '/patofizjologia/kolokwium-1/quiz.html',
         pytania: 88,
@@ -81,7 +83,8 @@ window.STK_PRZEDMIOTY = [
         linki: [
           ['Notatki – 8 rozdziałów', ''],
           ['Quiz – 477 pytań', 'quiz.html'],
-          ['Fiszki ze zdjęć – 169', 'fiszki.html']
+          ['Fiszki ze zdjęć – 169', 'fiszki.html'],
+          ['Slajdy z prezentacji – 8 tematów', '/slajdy/#/dermatologia']
         ],
         quiz: '/dermatologia/egzamin/quiz.html',
         pytania: 477,

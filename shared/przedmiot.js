@@ -37,7 +37,7 @@
           const n = window.STK_PRZEDMIOTY.przerobione(k);
           if (n) { const pr = el('div', 'prog'); pr.append(el('span', null, 'Przerobione pytania: ' + n + ' z ' + k.pytania)); const bar = el('i'); bar.style.width = Math.min(100, n / k.pytania * 100) + '%'; const t = el('span', 'bar'); t.append(bar); pr.append(t); a.append(pr); }
         }
-        if (k.linki && k.linki.length) { const ls = el('div', 'links'); for (const [t, hh] of k.linki) { const x = el('a', null, t); x.href = k.sciezka + hh; ls.append(x); } a.append(ls); }
+        if (k.linki && k.linki.length) { const ls = el('div', 'links'); for (const [t, hh] of k.linki) { const x = el('a', null, t); x.href = hh[0] === '/' ? hh : k.sciezka + hh; ls.append(x); } a.append(ls); }
         const go = el('a', 'btn go', (k.nazwa ? 'Otwórz materiały' : 'Otwórz kolokwium ' + k.nr)); go.href = k.sciezka; a.append(go);
       }
       box.append(a);
