@@ -1,5 +1,5 @@
 /* Stetoskop – planer nauki: zadania do odhaczenia i bloki nauki na konkretny dzień.
-   Używany przez /planer/, stronę główną i kalendarz. Wymaga konto.js i plan.js.
+   Używany przez /planer/, stronę główną i kalendarz. Wymaga konto.js i plan.js; odnośniki do slajdów, notatek i pytań daje planer-linki.js.
    Dane: stk:plan:zadania = {id: wpis}, na koncie razem z resztą postępu.
      zadanie: { d:'2026-12-28', t:'tekst', p:'przedmiot', n:'notatka', o:kolejność, x:czas odhaczenia, z:czas zmiany }
      blok:    { d, k:'b', od:'10:00', do:'16:00', m:'miejsce', z }
@@ -32,11 +32,6 @@
   const odhacz = (id, on) => change({ [id]: { x: on ? Date.now() : 0 } });
   /* przeniesienie na inny dzień, na koniec listy, z zachowaniem kolejności */
   function przenies(ids, d) { let o = koniec(d); const ch = {}; for (const id of ids) ch[id] = { d, o: o++ }; change(ch); }
-  /* quiz do zadania typu „Pula: 60 pytań” (fiszki „z puli” to nie quiz) z przypisanym przedmiotem */
-  function quiz(w) {
-    if (!w.p || !/^pula|pyta[nń]|quiz|błędy z puli/i.test(w.t)) return null;
-    const p = window.STK_PRZEDMIOTY && window.STK_PRZEDMIOTY.znajdz(w.p); return p && p.quiz || null;
-  }
   /* wiersz z polem do odhaczenia (planer i strona główna) */
   function wiersz(w, opis) {
     const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
@@ -46,7 +41,16 @@
     const inf = [opis, w.p].filter(Boolean).join(' · '); if (inf) b.append(el('span', 'zi', inf));
     if (w.n) b.append(el('span', 'zi', w.n));
     l.append(c, b); r.append(l);
-    const q = quiz(w); if (q) { const a = el('a', 'zq', 'Otwórz quiz'); a.href = q; r.append(a); }
+    const gr = window.StkPlanerLinki ? window.StkPlanerLinki(w) : [];
+    if (gr.length) {
+      const z = el('div', 'zl');
+      for (const g of gr) {
+        const kilka = g.l.length > 1, s = el('span', kilka ? 'zg' : ''); if (kilka) s.append(el('span', 'zi', g.n + ':'));
+        for (const [n, u] of g.l) { const a = el('a', null, kilka ? n : g.n); a.href = u; a.setAttribute('aria-label', g.n + ': ' + (n || w.t)); s.append(a); }
+        z.append(s);
+      }
+      r.append(z);
+    }
     return r;
   }
   window.addEventListener('storage', e => { if (e.key === 'stk:plan:zadania' || e.key === null) document.dispatchEvent(new CustomEvent('stk-planer')); });

@@ -9,7 +9,10 @@
 .zad .zn{display:block;font-weight:700;color:var(--ink)}
 .zad .zi{display:block;font-size:14.5px;color:var(--mute)}
 .zad.ok .zn{text-decoration:line-through;color:var(--mute);font-weight:400}
-.zad .zq{order:2;margin:-6px 0 6px 38px;font-size:14.5px;font-weight:700;color:var(--he);padding:4px 0}
-.zad:has(.zq) label{flex-basis:calc(100% - 60px)}
+.zad .zl{order:2;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 18px;margin:-6px 0 4px 38px;font-size:14.5px}
+.zad .zl a{display:inline-block;padding:6px 0;font-weight:700;color:var(--he)}
+.zad .zl .zg{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+.zad .zl .zg a{font-weight:400}
+.zad:has(.zl) label{flex-basis:calc(100% - 60px)}
 .pas{height:8px;border-radius:99px;background:var(--he-bg);overflow:hidden}
 .pas i{display:block;height:100%;background:var(--ok);border-radius:99px}
