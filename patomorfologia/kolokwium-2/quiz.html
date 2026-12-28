@@ -365,6 +365,17 @@ $('#q').addEventListener('input',e=>{bq=e.target.value.trim();bn=30;browse()});
 $('#blist').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)editQ(b.parentElement,+b.dataset.ed,browse)});
 $('#more').onclick=()=>{bn+=30;browse()};
 
+/* adres #dzialy=4,11 albo #dzialy=wszystkie (odnośniki z planera): tylko te działy; zaczęta sesja z tych samych działów trwa dalej */
+function zAdresu(){
+  const m=/^#dzialy=([\d,]+|wszystkie)$/.exec(location.hash),w=m?(m[1]==='wszystkie'?D.sections.map((_,i)=>i):m[1].split(',')).map(Number).filter(i=>D.sections[i]!==undefined):[];
+  if(!w.length)return false;
+  const byly=(store.get('opt',{}).sel||[]).slice().sort().join(),te=byly===w.slice().sort().join();
+  sel=new Set(w);chips();$('#qc')._pick=[];
+  if(te&&loadSess()&&pos<deck.length&&deck.every(x=>sel.has(D.qs[x.id].s))){render();stats()}else newSession();
+  mode('quiz');return true;
+}
+addEventListener('hashchange',()=>{if(!D)return;if(location.hash==='#bledy')mode('bledy');else zAdresu()});
+
 const T=window.StkTresc;
 Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?T.isAdmin().catch(()=>false):false,window.Stetoskop&&Stetoskop.token?Stetoskop.pull().catch(()=>0):0]).then(([d,edits,adm])=>{
   D=d;standalone();if(T)T.applyQuiz(D,edits);
@@ -374,7 +385,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),T?T.list().catch(()=>[]):[],T?
   if(!sel.size)D.sections.forEach((_,i)=>sel.add(i));
   $('#nPula').textContent=D.qs.length+' pytań';
   $('#sub').textContent=`${D.qs.length} pytań z ${D.sections.length} działów · wielokrotny wybór · klucz i wyjaśnienie po sprawdzeniu`;
-  chips();if(loadSess()){render();stats()}else newSession();
+  chips();if(zAdresu()){}else if(loadSess()){render();stats()}else newSession();
   if(location.hash==='#bledy')mode('bledy');
   if(location.hash==='#szkielka')mode('szk');
 }).catch(()=>{$('#qc').innerHTML='<p>Nie udało się wczytać pytań. Odśwież stronę.</p>'});
