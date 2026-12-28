@@ -32,14 +32,28 @@
   const odhacz = (id, on) => change({ [id]: { x: on ? Date.now() : 0 } });
   /* przeniesienie na inny dzień, na koniec listy, z zachowaniem kolejności */
   function przenies(ids, d) { let o = koniec(d); const ch = {}; for (const id of ids) ch[id] = { d, o: o++ }; change(ch); }
+  /* rodzaj zadania z początku treści: kolor i etykieta (kolory w planer.css); inne zadania zostają bez koloru */
+  const RODZAJE = [['pre', 'Prezentacja', /^(prezentacj|slajdy|wykład|seminarium)/i], ['fis', 'Fiszki', /^(fiszki|talia)|\banki\b/i], ['pul', 'Pula', /^(pula|pule|pytania|quiz|testy?\b)/i]];
+  const IKONY = {
+    pre: '<rect x="2.5" y="3" width="15" height="10.5" rx="1.5"/><path d="M10 13.5V17M6.5 17h7"/>',
+    fis: '<rect x="2.5" y="6.5" width="11" height="10.5" rx="1.5"/><path d="M6.5 3.5h9.5a1.5 1.5 0 0 1 1.5 1.5v8.5"/>',
+    pul: '<path d="M3 5l1.5 1.5L7 3.8M3 11.5L4.5 13 7 10.3M10 5.5h7.5M10 12h7.5M10 16.5h5"/>'
+  };
+  const rodzaj = t => RODZAJE.find(r => r[2].test(t || '')) || null;
+  /* „Pytania: skóra (79)” → etykieta „Pula” i sama nazwa „Skóra (79)” */
+  function bezRodzaju(t) { const n = t.replace(/^(prezentacja|fiszki|pytania|pula): */i, ''); return n && n !== t ? n[0].toUpperCase() + n.slice(1) : t; }
   /* wiersz z polem do odhaczenia (planer i strona główna) */
   function wiersz(w, opis) {
     const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
     const r = el('div', 'zad' + (w.x ? ' ok' : '')); r.dataset.id = w.id;
+    const rk = rodzaj(w.t); if (rk) r.dataset.r = rk[0];
     const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!w.x; c.onchange = () => odhacz(w.id, c.checked);
-    const b = el('span', 'zt'); b.append(el('span', 'zn', w.t));
-    const inf = [opis, w.p].filter(Boolean).join(' · '); if (inf) b.append(el('span', 'zi', inf));
-    if (w.n) b.append(el('span', 'zi', w.n));
+    const b = el('span', 'zt'); if (rk) {
+      const e = el('span', 'zr'); e.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true">' + IKONY[rk[0]] + '</svg>';
+      e.append(rk[1]); b.append(e, ' ');
+    } b.append(el('span', 'zn', rk ? bezRodzaju(w.t) : w.t));
+    const krotka = w.n && w.n.length < 40, inf = [opis, w.p, krotka && w.n].filter(Boolean).join(' · '); if (inf) b.append(el('span', 'zi', inf));
+    if (w.n && !krotka) b.append(el('span', 'zi', w.n));
     l.append(c, b); r.append(l);
     const gr = window.StkPlanerLinki ? window.StkPlanerLinki(w) : [];
     if (gr.length) {

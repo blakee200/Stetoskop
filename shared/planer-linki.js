@@ -1,7 +1,7 @@
 /* Stetoskop – odnośniki przy zadaniach planera: z treści zadania i przedmiotu wybiera slajdy, notatki i dział quizu.
    Nic nie jest zapisane w zadaniu, więc działa też dla zadań wpisanych ręcznie i przestaje działać dopiero, gdy zmieni się adres tematu.
    Nowy temat = wiersz w TEMATY: [wzorzec, krótka nazwa, slajdy (część adresu po #/<przedmiot>/), notatki, [działy quizu], slajd startowy „części 2”].
-   Fiszek celowo tu nie ma (użytkownik ma je w Anki). */
+   „Prezentacja: …” dostaje slajdy i notatki, „Pytania: …” sam quiz, „Fiszki: …” nic (użytkownik ma je w Anki), reszta wszystko. */
 (function () {
   'use strict';
   const PF = '/patofizjologia/kolokwium-1/prezentacje/#c-', PM = '/patomorfologia/kolokwium-2/prezentacje/#c-', PN = '/patomorfologia/kolokwium-2/#', DE = '/dermatologia/egzamin/#c-';
@@ -75,6 +75,7 @@
   }
   /* → [{ n:'Slajdy', l:[[krótka nazwa, adres], …] }, …]; pusta tablica = brak odnośników */
   function linki(w) {
+    if (/^fiszki:/i.test(w.t || '')) return []; /* fiszki są w Anki */
     const p = w.p && window.STK_PRZEDMIOTY && window.STK_PRZEDMIOTY.znajdz(w.p); if (!p) return [];
     const t = String(w.t || '').toLowerCase(), pytania = /^pula|^pytania|quiz/.test(t), bledy = /błęd/.test(t), out = [];
     const tab = TEMATY[p.id], sl = [], no = [], dz = new Set();
@@ -85,7 +86,7 @@
     if (!tab) { const k = window.STK_PRZEDMIOTY.gotowe(p)[0]; if (k) dodaj(no, p.nazwa, k.sciezka); }
     if (!pytania && sl.length) out.push({ n: 'Slajdy', l: sl });
     if (!pytania && no.length) out.push({ n: 'Notatki', l: no });
-    const q = bledy ? adresQuizu(p, 'bledy') : dz.size ? adresQuizu(p, [...dz].sort((a, b) => a - b).join(',')) : pytania || /pyta[nń]/.test(t) || !tab ? adresQuizu(p, tab ? 'wszystkie' : '') : '';
+    const q = /^prezentacja:/.test(t) ? '' : bledy ? adresQuizu(p, 'bledy') : dz.size ? adresQuizu(p, [...dz].sort((a, b) => a - b).join(',')) : pytania || /pyta[nń]/.test(t) || !tab ? adresQuizu(p, tab ? 'wszystkie' : '') : '';
     if (q) out.push({ n: bledy ? 'Moje błędy' : 'Pytania', l: [['', q]] });
     return out;
   }

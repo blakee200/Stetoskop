@@ -1,5 +1,19 @@
 /* Stetoskop – wiersz zadania z planera (planer i strona główna) */
-.zad{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 10px;padding:4px 0;border-top:1px solid var(--line)}
+/* kolory rodzajów zadań; w paletach z ustawień biorą się z kolorów palety */
+:root{--r-pre:light-dark(#1d5f9e,#8dbcec);--r-pre-bg:light-dark(#e3edf7,#1f2f3f);--r-fis:light-dark(#7a4596,#cfa8e4);--r-fis-bg:light-dark(#f1e8f5,#352a3c);--r-pul:light-dark(#96490a,#f0b27a);--r-pul-bg:light-dark(#f9ebdc,#3b2d1f)}
+:root[data-paleta]{--r-pre:var(--he);--r-pre-bg:var(--he-bg);--r-fis:var(--violet);--r-fis-bg:var(--violet-bg);--r-pul:var(--eo);--r-pul-bg:var(--eo-bg)}
+.zad[data-r=pre]{--rk:var(--r-pre);--rk-bg:var(--r-pre-bg)}
+.zad[data-r=fis]{--rk:var(--r-fis);--rk-bg:var(--r-fis-bg)}
+.zad[data-r=pul]{--rk:var(--r-pul);--rk-bg:var(--r-pul-bg)}
+.zad[data-r]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:9px;background:var(--rk)}
+.zad .zr{display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;padding:2px 10px 2px 8px;border:1.5px solid var(--rk);font-size:13px;font-weight:700;line-height:1.5;background:var(--rk-bg);color:var(--rk)}
+.zad .zr svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* każdy rodzaj ma też własny kształt: pełna etykieta, jasna zaokrąglona, sama ramka */
+.zad[data-r=pre] .zr{background:var(--rk);color:light-dark(#fff,#191b1e);border-radius:5px}
+.zad[data-r=fis] .zr{border-color:transparent;border-radius:99px}
+.zad[data-r=pul] .zr{background:none;border-style:dashed;border-radius:5px}
+.zad.ok::before{opacity:.35}
+.zad{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 10px;padding:4px 0 4px 14px;border-top:1px solid var(--line)}
 .zad:first-child{border-top:0}
 .zad label{flex:1 1 220px;min-width:0;display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 0}
 .zad input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--he);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer}
