@@ -30,3 +30,18 @@
 .zad:has(.zl) label{flex-basis:calc(100% - 60px)}
 .pas{height:8px;border-radius:99px;background:var(--he-bg);overflow:hidden}
 .pas i{display:block;height:100%;background:var(--ok);border-radius:99px}
+/* postęp z Anki pod zadaniem (shared/planer-anki.js) */
+.zad .za{order:2;flex:1 1 100%;margin:-4px 0 8px 38px}
+.zad .za .pas{margin:5px 0 4px;max-width:420px}
+.zad[data-r=fis] .za .pas{background:var(--r-fis-bg)}
+.zad[data-r=fis] .za .pas i{background:var(--r-fis)}
+.zad .za summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--he);padding:6px 0;width:fit-content}
+.zk{margin:2px 0 6px;padding:0;list-style:none;max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.4}
+.zk li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.zk li:first-child{border-top:0}
+.zk .zs{font-size:13.5px;font-weight:700;color:var(--mute)}
+.zk .s1 .zs{color:var(--r-pul)}
+.zk .s2 .zs{color:var(--ok)}
+.zk .s2{color:var(--mute)}
+.zad:has(.za) label{flex-basis:calc(100% - 60px)}
+@media(max-width:560px){.zad .za{margin-left:0}}

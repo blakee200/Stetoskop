@@ -26,6 +26,10 @@
   /* Klucze scalane wpis po wpisie: {id: {…, z: czas zmiany}}, wygrywa nowszy wpis (planer, shared/planer.js).
      Reszta kluczy jest podmieniana w całości, więc tu trafiają dane zmieniane na zmianę z telefonu i komputera. */
   const LACZONE = ['stk:plan:zadania'];
+  /* Klucze, które na konto wysyła ktoś inny (dodatek do Anki, zrodla/anki/): strona je pobiera i czyta, ale nigdy nie zapisuje,
+     więc stara karta nie cofnie nowszego stanu. */
+  const ODCZYT = ['anki:stan'];
+  function odbierz(d) { let nowe = false; for (const k of ODCZYT) { const v = d[k]; if (typeof v !== 'string') LS.del(k); else if (v !== LS.get(k)) { LS.set(k, v); nowe = true; } } return nowe; }
   let zmienione = false; // klucz z LACZONE zmieniony na tej stronie i jeszcze niezapisany na koncie
   function scal(zdalne, lokalne) {
     let r = {}, l = {};
@@ -52,10 +56,11 @@
     for (const k of LACZONE) { const l = LS.get(k); if (l) { const s = scal(d[k], l); d[k] = s.tekst; nowe = nowe || s.nowe; } }
     for (const k of LS.keys()) if (synced(k)) LS.del(k);
     for (const k in d) if (synced(k)) LS.set(k, d[k]);
+    odbierz(d);
     repaint();
     return nowe;
   }
-  function clearData() { for (const k of LS.keys()) if (synced(k)) LS.del(k); repaint(); }
+  function clearData() { for (const k of LS.keys()) if (synced(k)) LS.del(k); odbierz({}); repaint(); }
   /* motyw, rozmiar tekstu i paleta z konta (shared/motyw.js) */
   function repaint() { const m = window.StkMotyw; if (m) { m.paint(); m.paintLook(); } document.dispatchEvent(new CustomEvent('stk-wyglad')); }
 
@@ -71,6 +76,7 @@
     try {
       const d = await rpc('app_load', { p_token: token }); const r = d && d.data || {};
       for (const k in r) if (synced(k) && !(k in local)) { local[k] = r[k]; LS.set(k, r[k]); added = true; }
+      if (odbierz(r)) added = true;
       for (const k of LACZONE) if (r[k]) {
         const teraz = LS.get(k), s = scal(r[k], teraz); // teraz, a nie local: w trakcie pobierania można było coś odhaczyć
         local[k] = s.tekst; if (s.tekst !== teraz) { LS.set(k, s.tekst); added = true; }
@@ -159,6 +165,7 @@
     key: (subject, name) => PFX + subject + ':' + name,
     get(subject, name) { return LS.get(PFX + subject + ':' + name); },
     set(subject, name, value) { const k = PFX + subject + ':' + name; LS.set(k, value); if (LACZONE.includes(k)) zmienione = true; scheduleSave(); },
+    odczyt: k => ODCZYT.includes(k) ? LS.get(k) : null,
     getJSON(subject, name, def) { try { const v = LS.get(PFX + subject + ':' + name); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     login, logout, pull, save, scheduleSave, snapshot,
     on(f) { listeners.push(f); },

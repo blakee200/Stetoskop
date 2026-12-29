@@ -44,6 +44,7 @@ Ten plik jest dla kolejnego Claude'a (i dla mnie). Opisuje, jak projekt jest zbu
       nowa.css                          styl trybu
       src_n06..10.txt                   tekst starych notatek – wzorzec do kontroli kompletności
       check.py, linecheck.py            skrypty kontroli kompletności (patrz sekcja 4)
+/zrodla/anki/                dodatek do Anki (planer/stetoskop.ankiaddon jest z niego GENEROWANY)
 /backup/                     kopie starej notatki i szablonu z 2026-12-13
 /slajdy/                     przeglądarka slajdów (dane.js i pliki/ GENEROWANE z zrodla/slajdy/; obrazy tylko po zalogowaniu)
 /middleware.js               Vercel Routing Middleware: sprawdza sesję przy /slajdy/pliki/*
@@ -85,6 +86,15 @@ Zadania do odhaczenia i bloki nauki na konkretny dzień (adres `?d=2027-01-14` o
 - Kolory rodzajów (2026-12-28): zadanie zaczynające się od „Prezentacja / Fiszki / Pytania (Pula)” dostaje kolorowy pasek i etykietę z ikoną, każdy rodzaj w innym stylu (`RODZAJE` w `planer.js`, kolory `--r-*` w `planer.css`, w paletach z kolorów palety). Powtórki i inne zadania są bez koloru.
 - Odnośniki przy zadaniu (2026-12-28): `shared/planer-linki.js` rozpoznaje temat po treści zadania i przedmiocie i daje „Slajdy”, „Notatki” i „Pytania” (albo „Moje błędy”) prosto do właściwego miejsca. Nic nie zapisuje się w zadaniu; nowy temat = wiersz w tabeli `TEMATY`. „Prezentacja: …” ma slajdy i notatki, „Pytania: …” tylko link do quizu, „Fiszki: …” nic. Fiszek nie linkujemy (użytkownik ma je w Anki).
 - Quizy patomorfologii, patofizjologii i dermatologii przyjmują adres `quiz.html#dzialy=4,11` (numery działów z `data.json`) albo `#dzialy=wszystkie`; w patomorfologii z ramką: `/patomorfologia/kolokwium-2/#quiz=4,11` (też `#quiz=bledy`). Zaczęta sesja z tych samych działów trwa dalej, z innych zaczyna się nowa. Zmiana kolejności działów w `data.json` wymaga poprawki w `TEMATY`.
+
+### Anki i planer (dodatek do Anki, 2026-12-29)
+Dodatek na komputer pobiera z konta zadania „Fiszki: …”, znajduje do nich talie, tworzy talie filtrowane „Stetoskop 1 · …” z dokładnie tymi kartami i odsyła postęp. Planer i strona główna pokazują przy zadaniu „poznane 20 z 37” i listę fiszek, a karta „Anki” w planerze podsumowanie dnia.
+- Źródła: `zrodla/anki/stetoskop_planer/` (`rdzen.py` – dopasowanie, stan i talie, bez okien i sieci; `siec.py` – konto; `okno.py` – okno; `__init__.py` – kiedy synchronizuje). Po zmianie `python3 zrodla/anki/build.py` → `planer/stetoskop.ankiaddon`; numer wersji jest w `rdzen.py`, `manifest.json` i `shared/planer-anki.js`.
+- Testy na prawdziwej bibliotece Anki: `pip install anki`, `python zrodla/anki/testy.py` (układ talii odtworzony ze zrzutów użytkownika, zadania z planu na sesję). Sprawdzone w Anki 24.06.3 i 26.11.
+- Klucze konta: `anki:stan` (stan fiszek, format na początku `planer-anki.js`) i `anki:mapa` (talie wskazane ręcznie). Zapisuje je tylko dodatek; celowo nie mają przedrostka `stk:`, więc strona ich nie wysyła i stara karta nie cofnie stanu. Strona pobiera `anki:stan` przez `ODCZYT` w `konto.js`.
+- Dopasowanie: numery działów („4.1–4.5 i 4.7”), nazwa, przedmiot i liczba fiszek z notatki zadania („37 fiszek”). Dlatego w nowych planach trzymaj format „Fiszki: <numery z Anki> <nazwa>” i liczbę w notatce; „część N” dzieli każdą podtalię na równe części. Niepewne dopasowanie nie dostaje talii i nie jest odhaczane.
+- „Poznana” = pokazana i już nie w nauce na dziś. Gdy wszystkie są poznane, dodatek odhacza zadanie (jeden raz: cofniętego odhaczenia nie powtarza), a „Powtórki Anki”, gdy nie zostały powtórki. Nauka na telefonie dolicza się po synchronizacji Anki na komputerze z AnkiWeb.
+- Talie filtrowane są osobno na najwyższym poziomie, bo pod wspólną talią nadrzędną obowiązywałby jej dzienny limit nowych kart.
 
 ### Ustawienia (`/ustawienia/`)
 Osobna zakładka: motyw (auto / jasny / ciemny), rozmiar tekstu (90 / 100 / 112 / 125 %, przez CSS `zoom` na `<html>`) i paleta barw (domyślna + Nord, Catppuccin, Gruvbox, Rosé Pine, Everforest). Całość obsługuje `shared/motyw.js` (ładowany w `<head>` każdej strony): klucze `stk:ust:motyw|rozmiar|paleta` synchronizują się z kontem. Paleta nadpisuje zmienne CSS (`:root:root` i `body.nv2`, razem z aliasami quizu `--h`, `--e`, `--mut` …), więc nowa podstrona dostaje ją za darmo, o ile ładuje `motyw.js`. Wartości palet mają kontrast min. 4,5:1 (sprawdzone skryptem). Dodanie palety = jeden wpis w `PALETTES`.
