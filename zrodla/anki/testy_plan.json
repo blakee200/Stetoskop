@@ -1,0 +1,314 @@
+{
+"nc002": {
+"d": "2026-12-28",
+"t": "Fiszki: Semiotyka, część 1",
+"p": "Dermatologia",
+"n": "64 fiszki",
+"o": 2,
+"z": 1
+},
+"nc005": {
+"d": "2026-12-30",
+"t": "Fiszki: 2.1–2.4 Aminokwasy",
+"p": "Patofizjologia",
+"n": "59 fiszek",
+"o": 2,
+"z": 1
+},
+"nc007": {
+"d": "2026-12-29",
+"t": "Fiszki: Semiotyka, część 2",
+"p": "Dermatologia",
+"n": "64 fiszki",
+"o": 5,
+"z": 1
+},
+"nc010": {
+"d": "2027-01-02",
+"t": "Fiszki: 2.5 Dna moczanowa",
+"p": "Patofizjologia",
+"n": "30 fiszek",
+"o": 3,
+"z": 1
+},
+"nc014": {
+"d": "2027-01-02",
+"t": "Fiszki: 3.1–3.3 Lipidy",
+"p": "Patofizjologia",
+"n": "55 fiszek",
+"o": 6,
+"z": 1
+},
+"nc017": {
+"d": "2026-12-30",
+"t": "Fiszki: Stany przednowotworowe i nowotwory skóry",
+"p": "Dermatologia",
+"n": "130 fiszek",
+"o": 5,
+"z": 1
+},
+"nc020": {
+"d": "2026-12-31",
+"t": "Fiszki: 4.1–4.5 i 4.7 Skóra",
+"p": "Patomorfologia",
+"n": "71 fiszek",
+"o": 3,
+"z": 1
+},
+"nc022": {
+"d": "2026-12-31",
+"t": "Fiszki: 4.6 Czerniak",
+"p": "Patomorfologia",
+"n": "39 fiszek",
+"o": 5,
+"z": 1
+},
+"nc025": {
+"d": "2027-01-01",
+"t": "Fiszki: Nowotwory skóry, drugi wykład",
+"p": "Dermatologia",
+"n": "94 fiszki",
+"o": 3,
+"z": 1
+},
+"nc029": {
+"d": "2027-01-04",
+"t": "Fiszki: 3.4–3.5 Leptyna i otyłość",
+"p": "Patofizjologia",
+"n": "41 fiszek",
+"o": 3,
+"z": 1
+},
+"nc031": {
+"d": "2026-12-29",
+"t": "Fiszki: 4.3–4.4 Cukrzyca i insulinooporność",
+"p": "Patofizjologia",
+"n": "37 fiszek",
+"o": 2,
+"z": 1
+},
+"nc035": {
+"d": "2026-12-29",
+"t": "Fiszki: 4.5–4.6 Powikłania cukrzycy",
+"p": "Patofizjologia",
+"n": "37 fiszek",
+"o": 8,
+"z": 1
+},
+"nc037": {
+"d": "2027-01-04",
+"t": "Fiszki: Choroby wirusowe",
+"p": "Dermatologia",
+"n": "cała podtalia",
+"o": 5,
+"z": 1
+},
+"nc042": {
+"d": "2027-01-05",
+"t": "Fiszki: 5. OGTT i cukrzyca ciążowa",
+"p": "Patofizjologia",
+"n": "41 fiszek",
+"o": 3,
+"z": 1
+},
+"nc045": {
+"d": "2027-01-05",
+"t": "Fiszki: 1.1–1.3 Szyjka macicy i HPV",
+"p": "Patomorfologia",
+"n": "80 fiszek",
+"o": 6,
+"z": 1
+},
+"nc048": {
+"d": "2027-01-06",
+"t": "Fiszki: 1.4–1.5 Trzon macicy",
+"p": "Patomorfologia",
+"n": "47 fiszek",
+"o": 3,
+"z": 1
+},
+"nc050": {
+"d": "2027-01-06",
+"t": "Fiszki: 1.6–1.7 Trofoblast i jajnik",
+"p": "Patomorfologia",
+"n": "59 fiszek",
+"o": 5,
+"z": 1
+},
+"nc054": {
+"d": "2027-01-07",
+"t": "Fiszki: 6. Zespół metaboliczny i wysiłek",
+"p": "Patofizjologia",
+"n": "46 fiszek",
+"o": 3,
+"z": 1
+},
+"nc057": {
+"d": "2027-01-07",
+"t": "Fiszki: 3.1 Nowotwory jądra",
+"p": "Patomorfologia",
+"n": "54 fiszki",
+"o": 6,
+"z": 1
+},
+"nc060": {
+"d": "2027-01-08",
+"t": "Fiszki: 7. Nadciśnienie",
+"p": "Patofizjologia",
+"n": "88 fiszek",
+"o": 3,
+"z": 1
+},
+"nc065": {
+"d": "2027-01-09",
+"t": "Fiszki: Łuszczyca",
+"p": "Dermatologia",
+"n": "144 fiszki",
+"o": 3,
+"z": 1
+},
+"nc069": {
+"d": "2027-01-12",
+"t": "Fiszki: 8. Miażdżyca i choroba wieńcowa, 11. Przypadki",
+"p": "Patofizjologia",
+"n": "85 fiszek",
+"o": 3,
+"z": 1
+},
+"nc072": {
+"d": "2027-01-12",
+"t": "Fiszki: 10.1–10.2 Ostra niewydolność serca, wstrząs",
+"p": "Patofizjologia",
+"n": "29 fiszek",
+"o": 6,
+"z": 1
+},
+"nc075": {
+"d": "2027-01-13",
+"t": "Fiszki: 10.3–10.5 Przewlekła niewydolność serca",
+"p": "Patofizjologia",
+"n": "61 fiszek",
+"o": 3,
+"z": 1
+},
+"nc078": {
+"d": "2027-01-14",
+"t": "Fiszki: 10.6–10.8 Wady serca",
+"p": "Patofizjologia",
+"n": "56 fiszek",
+"o": 3,
+"z": 1
+},
+"nc081": {
+"d": "2027-01-14",
+"t": "Fiszki: 3.2 Prostata",
+"p": "Patomorfologia",
+"n": "43 fiszki",
+"o": 6,
+"z": 1
+},
+"nc086": {
+"d": "2027-01-15",
+"t": "Fiszki: 2. Patologia sutka",
+"p": "Patomorfologia",
+"n": "50 fiszek",
+"o": 5,
+"z": 1
+},
+"nc090": {
+"d": "2027-01-16",
+"t": "Fiszki: 5.1 i 5.3 Tarczyca i nadnercza",
+"p": "Patomorfologia",
+"n": "47 fiszek",
+"o": 4,
+"z": 1
+},
+"nc091": {
+"d": "2027-01-16",
+"t": "Fiszki: 7. Z puli – spoza prezentacji",
+"p": "Patomorfologia",
+"n": "29 fiszek",
+"o": 5,
+"z": 1
+},
+"nc097": {
+"d": "2027-01-19",
+"t": "Fiszki: 5.2 Raki tarczycy",
+"p": "Patomorfologia",
+"n": "68 fiszek",
+"o": 3,
+"z": 1
+},
+"nc100": {
+"d": "2027-01-19",
+"t": "Fiszki: 1. Zdjęcia",
+"p": "Patomorfologia",
+"n": "69 fiszek",
+"o": 6,
+"z": 1
+},
+"nc104": {
+"d": "2027-01-20",
+"t": "Fiszki: Choroby bakteryjne",
+"p": "Dermatologia",
+"n": "92 fiszki",
+"o": 4,
+"z": 1
+},
+"nc106": {
+"d": "2027-01-20",
+"t": "Fiszki: 6. Nowotwory wieku dziecięcego",
+"p": "Patomorfologia",
+"n": "68 fiszek, tylko jeśli starczy czasu, bo nie ma ich w puli pytań",
+"o": 6,
+"z": 1
+},
+"nc111": {
+"d": "2027-01-23",
+"t": "Fiszki: Grzybice, część 1",
+"p": "Dermatologia",
+"n": "70 fiszek",
+"o": 5,
+"z": 1
+},
+"nc115": {
+"d": "2027-01-25",
+"t": "Fiszki: Grzybice, część 2",
+"p": "Dermatologia",
+"n": "70 fiszek",
+"o": 4,
+"z": 1
+},
+"nc121": {
+"d": "2027-01-26",
+"t": "Fiszki: Kiła, część 1",
+"p": "Dermatologia",
+"n": "63 fiszki",
+"o": 6,
+"z": 1
+},
+"nc126": {
+"d": "2027-01-27",
+"t": "Fiszki: Kiła, część 2",
+"p": "Dermatologia",
+"n": "63 fiszki",
+"o": 5,
+"z": 1
+},
+"nc129": {
+"d": "2027-01-30",
+"t": "Fiszki: Choroby alergiczne",
+"p": "Dermatologia",
+"n": "126 fiszek",
+"o": 3,
+"z": 1
+},
+"nc137": {
+"z": 1,
+"d": "2026-12-28",
+"o": 3,
+"t": "Fiszki: 4.1–4.2 Wchłanianie i insulina",
+"n": "24 fiszki",
+"p": "Patofizjologia"
+}
+}
