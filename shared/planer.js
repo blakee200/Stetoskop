@@ -1,5 +1,5 @@
 /* Stetoskop – planer nauki: zadania do odhaczenia i bloki nauki na konkretny dzień.
-   Używany przez /planer/, stronę główną i kalendarz. Wymaga konto.js i plan.js; odnośniki do slajdów, notatek i pytań daje planer-linki.js.
+   Używany przez /planer/, stronę główną i kalendarz. Wymaga konto.js i plan.js; odnośniki do slajdów, notatek i pytań daje planer-linki.js, a stan fiszek planer-anki.js.
    Dane: stk:plan:zadania = {id: wpis}, na koncie razem z resztą postępu.
      zadanie: { d:'2026-12-28', t:'tekst', p:'przedmiot', n:'notatka', o:kolejność, x:czas odhaczenia, z:czas zmiany }
      blok:    { d, k:'b', od:'10:00', do:'16:00', m:'miejsce', z }
@@ -65,6 +65,7 @@
       }
       r.append(z);
     }
+    const an = window.StkPlanerAnki && window.StkPlanerAnki.przy(w); if (an) r.append(an);
     return r;
   }
   window.addEventListener('storage', e => { if (e.key === 'stk:plan:zadania' || e.key === null) document.dispatchEvent(new CustomEvent('stk-planer')); });

@@ -1,0 +1,227 @@
+"""Testy części bez okien na prawdziwej bibliotece Anki: pip install anki; python testy.py
+Talie odwzorowują układ talii użytkownika (zrzuty z 27–28.12.2026), zadania pochodzą z planu na sesję zimową."""
+
+import importlib.util
+import json
+import os
+import sys
+import tempfile
+import time
+
+from anki.collection import Collection
+
+TU = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("rdzen", os.path.join(TU, "stetoskop_planer", "rdzen.py"))
+R = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(R)
+
+PF = {
+    "02. Aminokwasy i puryny": [("2.1 Wrodzone wady metabolizmu", 11), ("2.2 Fenyloketonuria", 20), ("2.3 Tyrozynemia, alkaptonuria, albinizm", 16), ("2.4 Homocystynuria i hiperamonemie", 12), ("2.5 Dna moczanowa", 30)],
+    "03. Lipidy i otyłość": [("3.1 Lipoproteiny", 20), ("3.2 Lipidogram i przyczyny dyslipidemii", 8), ("3.3 Dyslipidemie", 27), ("3.4 Leptyna i adipokiny", 21), ("3.5 Otyłość", 20)],
+    "04. Węglowodany i cukrzyca": [("4.1 Zaburzenia wchłaniania i enzymopatie", 11), ("4.2 Insulina", 13), ("4.3 Cukrzyca typu 1 i 2", 21), ("4.4 Insulinooporność", 16), ("4.5 Powikłania ostre", 11), ("4.6 Powikłania przewlekłe", 26)],
+    "05. OGTT i cukrzyca ciążowa": [("5.1 Test tolerancji glukozy", 9), ("5.2 Rozpoznawanie zaburzeń glikemii", 16), ("5.3 Cukrzyca w ciąży", 16)],
+    "06. Zespół metaboliczny i wysiłek": [("6.1 Zespół metaboliczny", 20), ("6.2 Wysiłek fizyczny", 26)],
+    "07. Nadciśnienie": [("7.1 Definicja i nadciśnienie pierwotne", 15), ("7.2 Regulacja ciśnienia", 15), ("7.3 Powikłania i przełom", 5), ("7.4 Nadciśnienie wtórne – nerki", 10), ("7.5 Nadciśnienie wtórne – endokrynologia", 32), ("7.6 Bezdech senny, koarktacja, nadciśnienie płucne", 11)],
+    "08. Miażdżyca i choroba wieńcowa": [("8.1 Patogeneza miażdżycy", 18), ("8.2 Czynniki ryzyka miażdżycy", 12), ("8.3 Powikłania miażdżycy", 6), ("8.4 Przewlekły zespół wieńcowy", 7), ("8.5 Ostry zespół wieńcowy", 19), ("8.6 Zawał serca", 19)],
+    "09. Choroby naczyniowe mózgu": [],
+    "10. Niewydolność serca i wady": [("10.1 Ostra niewydolność serca", 15), ("10.2 Wstrząs", 14), ("10.3 Przewlekła niewydolność serca – podział", 19), ("10.4 Przewlekła niewydolność serca – mechanizmy", 25), ("10.5 Przewlekła niewydolność serca – objawy i leczenie", 17), ("10.6 Wady aortalne", 18), ("10.7 Wady mitralne", 13), ("10.8 Wady wrodzone", 25)],
+    "11. Podsumowanie układu krążenia – przypadki": 4,
+}
+PM = {
+    "1. Układ płciowy żeński": [("1.1 Szyjka – neoplazja i HPV", 31), ("1.2 Rak szyjki macicy", 35), ("1.3 Cytologia szyjki macicy", 14), ("1.4 Rozrost i rak endometrium", 22), ("1.5 Mięsaki i guzy mieszane trzonu", 25), ("1.6 Ciążowa choroba trofoblastyczna", 47), ("1.7 Jajnik, jajowód, endometrioza", 12)],
+    "2. Patologia sutka": [("2.1 Zmiany łagodne", 20), ("2.2 Raki", 30)],
+    "3. Układ płciowy męski": [("3.1 Nowotwory jądra", 54), ("3.2 Prostata", 43)],
+    "4. Skóra": [("4.1 Budowa", 10), ("4.2 Rogowacenie", 10), ("4.3 Rak kolczystokomórkowy", 14), ("4.4 Rak podstawnokomórkowy", 14), ("4.5 Inne", 14), ("4.6 Czerniak", 39), ("4.7 Znamiona, torbiele, zmiany łagodne", 9)],
+    "5. Tarczyca i nadnercza": [("5.1 Zapalenia i wole", 34), ("5.2 Raki tarczycy", 68), ("5.3 Nadnercza", 13)],
+    "6. Nowotwory wieku dziecięcego": [("6.1 Neuroblastoma", 27), ("6.2 Nephroblastoma (guz Wilmsa)", 22), ("6.3 Mięsak Ewinga / PNET", 19)],
+    "7. Z puli – spoza prezentacji [uzupełnienie]": 29,
+}
+# podtalie zdjęć mają te same numery co teoria – najtrudniejszy przypadek
+ZDJ = [("1. Układ płciowy żeński", 20), ("2. Patologia sutka", 12), ("3. Układ płciowy męski", 12), ("4. Skóra", 15), ("5. Tarczyca i nadnercza", 10)]
+DE = {"Choroby alergiczne": (111, 15), "Choroby bakteryjne": (81, 11), "Choroby wirusowe": (31, 13), "Grzybice": (126, 14), "Kiła": (95, 31), "Nowotwory skóry": (89, 5), "Semiotyka": (97, 31), "Stany przednowotworowe i nowotwory skóry": (106, 24), "Łuszczyca i zaburzenia rogowacenia": (122, 22)}
+STARE = {"Wysiłek fizyczny": 40, "Leptyna i otyłość": 50, "Nadciśnienie tętnicze": 60, "Niewydolność serca": 40, "Powikłania cukrzycy": 45}
+
+
+def kolekcja():
+    col = Collection(os.path.join(tempfile.mkdtemp(), "a.anki2"))
+    nt = col.models.by_name("Basic")
+    from anki.collection import AddNoteRequest
+
+    zad = []
+
+    def dodaj(talia, ile):
+        did = col.decks.id(talia)
+        for i in range(ile):
+            n = col.new_note(nt)
+            n["Front"], n["Back"] = f"{talia.split('::')[-1]} – <b>pytanie</b> {i + 1}&nbsp;?", "odp"
+            zad.append(AddNoteRequest(n, did))
+
+    r = "III Rok::Patofizjologia::"
+    for d, v in PF.items():
+        col.decks.id(r + "Kolokwium 1::" + d)
+        if isinstance(v, int):
+            dodaj(r + "Kolokwium 1::" + d, v)
+        else:
+            for n, i in v:
+                dodaj(f"{r}Kolokwium 1::{d}::{n}", i)
+    for n, i in STARE.items():
+        dodaj(r + "Tematy::" + n, i)
+    r = "III Rok::Patomorfologia::Kolokwium 2::Prezentacje::"
+    for n, i in ZDJ:
+        dodaj(r + "1. Zdjęcia::" + n, i)
+    for d, v in PM.items():
+        if isinstance(v, int):
+            dodaj(r + "2. Teoria::" + d, v)
+        else:
+            for n, i in v:
+                dodaj(f"{r}2. Teoria::{d}::{n}", i)
+    r = "III Rok::Dermatologia::Prezentacje::Egzamin::"
+    for n, (a, b) in DE.items():
+        dodaj(r + "Teoria::" + n, a)
+        dodaj(r + "Zdjęcia::" + n, b)
+    dodaj("Angielski::Wady serca", 30)
+    col.add_notes(zad)
+    return col
+
+
+def plan():
+    with open(os.path.join(TU, "testy_plan.json"), encoding="utf8") as f:
+        return json.load(f)
+
+
+def test_dopasowanie():
+    col, z = kolekcja(), plan()
+    t0 = time.time()
+    w = R.oblicz(col, z)
+    print(f"  {len(w['plan'])} zadań, {time.time() - t0:.2f} s, stan {len(json.dumps(w['stan'], ensure_ascii=False).encode()) // 1024} KB")
+    zle = 0
+    for p in w["plan"]:
+        # „Choroby wirusowe” nie mają liczby w planie; części dzielą się po podtaliach, więc mogą się różnić o 1
+        ok = p["pewne"] and (not p["wplanie"] or abs(p["razem"] - p["wplanie"]) <= 1)
+        zle += not ok
+        if not ok or "-v" in sys.argv:
+            print("  ", "ok " if ok else "ŹLE", p["p"][:6], p["t"], "| plan", p["wplanie"], "| jest", p["razem"], [n.split("::", 2)[-1] for n in p["talie"]])
+    assert not zle, f"{zle} zadań źle dopasowanych"
+    a, b = [p for p in w["plan"] if p["t"].startswith("Fiszki: Kiła")]
+    assert not set(a["cidy"]) & set(b["cidy"]) and len(set(a["cidy"]) | set(b["cidy"])) == 126, "części mają być rozłączne i dać całość"
+
+
+def z_dzis(col, ds):
+    return {
+        "a": {"d": ds, "t": "Fiszki: 11. Podsumowanie układu krążenia", "p": "Patofizjologia", "n": "4 fiszki", "o": 2, "z": 1},
+        "b": {"d": ds, "t": "Fiszki: 3.2 Lipidogram", "p": "Patofizjologia", "n": "8 fiszek", "o": 3, "z": 1},
+        "c": {"d": ds, "t": "Powtórki Anki", "p": "", "o": 1, "z": 1},
+        "d": {"d": ds, "t": "Fiszki: Coś, czego nie ma w Anki", "p": "Patofizjologia", "n": "8 fiszek", "o": 4, "z": 1},
+        "e": {"d": ds, "t": "Fiszki: Kiła", "p": "Dermatologia", "u": 1, "z": 1},
+        "f": {"d": ds, "k": "b", "od": "10:00", "do": "16:00", "z": 1},
+    }
+
+
+def ucz(col, did, ease, ile=999):
+    col.decks.select(did)
+    n = 0
+    while n < ile:
+        c = col.sched.getCard()
+        if not c:
+            break
+        c.start_timer()
+        col.sched.answerCard(c, ease)
+        n += 1
+    return n
+
+
+def test_dzien():
+    col = kolekcja()
+    ds = R.dzien_anki(col).strftime("%Y-%m-%d")
+    z = z_dzis(col, ds)
+    w = R.oblicz(col, z)
+    przed = col.db.all("select id, did from cards order by id")
+    dz = R.na_dzis(w["plan"], ds)
+    assert [x["id"] for x in dz] == ["a", "b"], dz
+    t = R.przygotuj(col, dz)
+    assert col.db.scalar("select count() from cards where did = ?", t["b"]) == 8
+    assert R.przygotuj(col, R.na_dzis(R.oblicz(col, z)["plan"], ds)) == t, "drugie przygotowanie niczego nie zmienia"
+    # pełny limit mimo domyślnych 20 nowych dziennie i kolejność jak w talii
+    assert ucz(col, t["b"], 3, 3) == 3
+    w = R.oblicz(col, z)
+    s = w["stan"]["zad"]["b"]
+    assert (s["t"], s["n"], s["u"]) == (8, 5, 3), s
+    assert [k[1] for k in s["k"]] == [1, 1, 1, 0, 0, 0, 0, 0] and s["k"][0][0] == "3.2 Lipidogram i przyczyny dyslipidemii – pytanie 1 ?", s["k"]
+    assert R.przygotuj(col, R.na_dzis(w["plan"], ds)) == t, "w trakcie nauki talia zostaje"
+    assert not w["odhacz"]
+    ucz(col, t["a"], 4)
+    stary = R.przygotuj(col, R.na_dzis(w["plan"], ds))  # plan sprzed nauki
+    assert list(stary) == ["b"] and not col.db.scalar("select count() from cards where type = 2 and odid <> 0"), "poznane karty nie wracają"
+    w = R.oblicz(col, z)
+    assert w["odhacz"] == ["a"] and w["stan"]["dni"][ds][0] == 7, (w["odhacz"], w["stan"]["dni"])
+    z2 = R.odhaczone(z, w["odhacz"])
+    assert z2["a"]["x"] and z2["a"]["z"] > 1
+    # użytkownik cofnął odhaczenie: dodatek nie wciska go drugi raz
+    z2["a"] = {**z2["a"], "x": 0}
+    assert R.oblicz(col, z2, poprzedni=w["stan"])["odhacz"] == []
+    # nieznany temat: bez talii i bez odhaczenia
+    assert w["stan"]["zad"]["d"]["t"] == 0 and w["stan"]["zad"]["d"]["pw"] == 0
+    # własne dopasowanie wygrywa
+    m = {R.klucz_mapy(z["d"]): ["Angielski::Wady serca"]}
+    assert R.oblicz(col, z, m)["stan"]["zad"]["d"]["t"] == 30
+    # przygotowanie po ukończeniu pierwszego zadania i sprzątanie: żadna karta nie ginie i wraca do siebie
+    R.przygotuj(col, R.na_dzis(R.oblicz(col, z2, poprzedni=w["stan"])["plan"], ds))
+    assert len(R.nasze_talie(col)) == 1
+    R.posprzataj(col)
+    assert not R.nasze_talie(col) and col.db.all("select id, did from cards order by id") == przed
+    assert col.db.scalar("select count() from cards where odid <> 0") == 0
+
+
+def test_obca_filtrowana():
+    """Talia filtrowana użytkownika zostaje, a jej karty nie są zabierane."""
+    from anki.decks import DeckId
+
+    col = kolekcja()
+    ds = R.dzien_anki(col).strftime("%Y-%m-%d")
+    f = col.sched.get_or_create_filtered_deck(DeckId(0))
+    f.name = "Moja sesja"
+    del f.config.search_terms[:]
+    s = f.config.search_terms.add()
+    s.search, s.limit = 'deck:"*3.2 Lipidogram*"', 3
+    moja = col.sched.add_or_update_filtered_deck(f).id
+    z = z_dzis(col, ds)
+    w = R.oblicz(col, z)
+    assert w["stan"]["zad"]["b"]["t"] == 8, "karty z talii filtrowanej liczą się do swojej talii"
+    t = R.przygotuj(col, R.na_dzis(w["plan"], ds))
+    assert col.db.scalar("select count() from cards where did = ?", t["b"]) == 5
+    assert R.przygotuj(col, R.na_dzis(R.oblicz(col, z)["plan"], ds)) == t
+    R.posprzataj(col)
+    assert col.db.scalar("select count() from cards where did = ?", moja) == 3
+
+
+def test_historia():
+    """Reset postępu: karta poznana drugi raz znowu liczy się jako nowa. Powtórki odhaczają „Powtórki Anki”."""
+    col = kolekcja()
+    ds = R.dzien_anki(col).strftime("%Y-%m-%d")
+    did = col.decks.id_for_name("Angielski::Wady serca")
+    ucz(col, did, 4, 5)
+    cidy = col.db.list("select distinct cid from revlog")
+    col.db.execute("update revlog set id = id - 86400000 * 3")
+    d = R.historia(col)[0]
+    assert sum(v[0] for v in d.values()) == 5 and ds not in d, d
+    col.sched.schedule_cards_as_new(cidy[:2])
+    col.sched.set_due_date(cidy[2:], "0")
+    z = z_dzis(col, ds)
+    w = R.oblicz(col, z)
+    assert w["stan"]["pow"] == [3, 0] and not w["odhacz"], w["stan"]["pow"]
+    ucz(col, did, 4)
+    # zresetowane karty są na końcu kolejki, za limitem nowych, więc idą osobną talią
+    ucz(col, R.przygotuj(col, [{"id": "r", "t": "Fiszki: reset", "cidy": cidy[:2]}])["r"], 4)
+    w = R.oblicz(col, z)
+    nowe = R.historia(col)[1]
+    assert set(cidy[:2]) <= nowe and not set(cidy[2:]) & nowe, "po resecie karta jest znowu nowa, zwykła powtórka nie"
+    assert w["stan"]["dni"][ds][:2] == [len(nowe), 3], w["stan"]["dni"]
+    assert w["stan"]["pow"] == [0, 3] and w["odhacz"] == ["c"], (w["stan"]["pow"], w["odhacz"])
+
+
+if __name__ == "__main__":
+    for n, f in list(globals().items()):
+        if n.startswith("test_") and callable(f):
+            print(n)
+            f()
+    print("OK")
