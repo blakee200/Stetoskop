@@ -12,11 +12,16 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-WERSJA = "1.0"
-PREFIKS = "Stetoskop "  # nazwy talii filtrowanych tworzonych przez dodatek: „Stetoskop 1 · Aminokwasy”
-WZOR_TALII = re.compile(r"^Stetoskop \d+ · ")
+WERSJA = "1.2"
+PREFIKS = "! Stetoskop "  # talie filtrowane dodatku: „! Stetoskop 1 · Aminokwasy”; wykrzyknik ustawia je na początku listy w Anki
+WZOR_TALII = re.compile(r"^(?:! )?Stetoskop \d+ · ")  # bez wykrzyknika = z wersji 1.0
+ID_POWTOREK = "powtorki"
+PRZEDMIOTY = {"patomorfologia", "patofizjologia", "dermatologia", "pediatria", "choroby wewnetrzne", "ekg"}
+# człony ścieżki talii, które niczego nie mówią o temacie („III Rok”, „Kolokwium 1”, „2. Teoria”)
+UKLAD = re.compile(r"^(\w+ )?(rok|semestr)( \w+)?$|^(kolokwium|kolos|csm)?( \d+)?$|^(prezentacje?|teoria|zdjecia|egzamin|tematy|claude|stetoskop|anki)$")
 FISZKI = re.compile(r"^(fiszki|talia)\b", re.I)
 POWTORKI = re.compile(r"^powt[oó]rki\b.*\banki\b", re.I)
+BEZ_LIMITU = 9999
 MAX_KART = 450  # tyle treści fiszek najwyżej trafia na konto (reszta zadań ma same liczby)
 DNI_NAPRZOD = 2
 DNI_HISTORII = 60
@@ -302,23 +307,67 @@ def historia(col) -> tuple:
         w = dni.setdefault(ds, {"n": set(), "p": set(), "s": 0, "ok": 0, "all": 0})
         if nowa:
             w["n"].add(cid)
-        elif cid not in w["n"]:
+        elif cid not in w["n"] and cid not in w["p"]:
             w["p"].add(cid)
-        w["s"] += czas / 1000
-        if typ == 1:
-            w["all"] += 1
+            w["all"] += 1  # skuteczność = pierwsza odpowiedź dnia na każdą powtarzaną kartę
             w["ok"] += ease > 1
+        w["s"] += czas / 1000
         if rid >= (cut - 86400) * 1000 and nowa:
             dzis_nowe.add(cid)
     return {d: [len(w["n"]), len(w["p"]), round(w["s"]), w["ok"], w["all"]] for d, w in dni.items()}, dzis_nowe
 
 
-def do_powtorki(col) -> int:
-    """Ile powtórek Anki chce jeszcze dziś pokazać (z uwzględnieniem limitów talii)."""
+def karty_powtorek(col) -> list:
+    """Wszystkie karty do powtórki na dziś, najbardziej zaległe najpierw: powtórki, nauka z terminem na dziś,
+    karty pomylone przy powtórce i niedokończona nauka z poprzednich dni. Limit powtórek z ustawień talii tu nie działa."""
+    dzis, rano = col.sched.today, col.sched.day_cutoff - 86400
+    termin = "(case when odid and (odue or queue != 1) then odue else due end)"
+    return col.db.list(
+        f"select id from cards where (queue in (2, 3) and {termin} <= ?) or (queue = 1 and (type = 3 or {termin} < ?)) order by queue = 1, {termin}, id", dzis, rano
+    )
+
+
+def do_powtorki(col, wszystkie: bool = True) -> int:
+    """Ile powtórek zostało na dziś: wszystkie (tyle jest w talii „Powtórki”) albo tyle, ile Anki pokaże w zwykłych taliach (z limitem)."""
+    if wszystkie:
+        return len(karty_powtorek(col))
     n = 0
     for w in col.sched.deck_due_tree().children:
         n += w.review_count
     return n + (col.db.scalar("select count() from cards where queue = 3 and due <= ?", col.sched.today) or 0)
+
+
+def przedmiot_i_temat(talia: str) -> tuple:
+    """„III Rok::Patofizjologia::Kolokwium 1::02. Aminokwasy::2.1 Wady” → („Patofizjologia”, „02. Aminokwasy”).
+    Teoria i zdjęcia tego samego działu to jeden temat."""
+    cz = talia.split("::")
+    if WZOR_TALII.match(cz[0]):  # karta dodana przez użytkownika prosto do naszej talii
+        cz = cz[1:]
+    if not cz:
+        return "Inne", "Inne"
+
+    def uklad(c: str) -> bool:
+        return bool(UKLAD.match(re.sub(r"^\d+ ", "", norm(c)) or norm(c)))
+
+    i = next((i for i, c in enumerate(cz) if norm(c) in PRZEDMIOTY), None)
+    if i is None:
+        i = next((i for i, c in enumerate(cz) if not uklad(c)), 0)
+    reszta = cz[i + 1 :]
+    return cz[i], next((c for c in reszta if not uklad(c)), reszta[-1] if reszta else "Inne")
+
+
+def podziel_powtorki(col, cidy: list) -> dict:
+    """{przedmiot: {temat: [cid]}} w kolejności z Anki; w temacie zostaje kolejność z `cidy`."""
+    nazwy = {d.id: d.name for d in col.decks.all_names_and_ids()}
+    dom = dict(col.db.all(f"select id, case when odid then odid else did end from cards where id in ({','.join(map(str, cidy))})")) if cidy else {}
+    pam, out, pisownia = {}, {}, {}
+    for c in cidy:
+        did = dom[c]
+        if did not in pam:  # „Kiła” i „kiła” to dla Anki ta sama nazwa
+            pam[did] = tuple(pisownia.setdefault(x.lower(), x) for x in przedmiot_i_temat(nazwy.get(did, "Inne")))
+        p, t = pam[did]
+        out.setdefault(p, {}).setdefault(t, []).append(c)
+    return {p: dict(sorted(out[p].items(), key=lambda x: klucz_kolejnosci(x[0]))) for p in sorted(out, key=str.lower)}
 
 
 def lista_fiszek(zadania: dict) -> list:
@@ -326,7 +375,7 @@ def lista_fiszek(zadania: dict) -> list:
     return sorted(out, key=lambda z: (z["d"], z.get("o") or 0, z["id"]))
 
 
-def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None = None, teraz: int | None = None) -> dict:
+def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None = None, teraz: int | None = None, wszystkie: bool = True) -> dict:
     """Cały stan do wysłania. Nic nie zmienia w kolekcji.
     → {stan, odhacz: [id], plan: [{id, t, p, d, x, talie, pewne, razem, nowe, nauka, cidy}]}"""
     mapa, poprzedni = mapa or {}, poprzedni or {}
@@ -378,7 +427,8 @@ def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None 
     for s in stan_zad.values():
         if "k" in s:
             s["k"] = [[tresc(col, cid), x] for cid, x in s["k"]]
-    zostalo, zrobione = do_powtorki(col), (dni.get(ds) or [0, 0])[1]
+    pow_ = karty_powtorek(col) if wszystkie else []
+    zostalo, zrobione = len(pow_) if wszystkie else do_powtorki(col, False), (dni.get(ds) or [0, 0])[1]
     for i, z in zadania.items():
         if isinstance(z, dict) and not z.get("u") and not z.get("x") and z.get("d") == ds and POWTORKI.search(z.get("t") or "") and i not in odh:
             if not zostalo and zrobione:
@@ -388,6 +438,8 @@ def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None 
         "v": 1, "wer": WERSJA, "kiedy": teraz, "d": ds, "mod": col.mod, "zad": stan_zad, "dni": dni, "pow": [zostalo, zrobione], "odh": odh,
         "prz": {p: [len(k), sum(1 for s, _ in k.values() if s == 0), sum(1 for _, i in k.values() if i >= 21)] for p, k in przed.items() if k},
     }  # fmt: skip
+    if pow_:
+        stan["powt"] = [[p, [[t, len(k)] for t, k in tem.items()]] for p, tem in podziel_powtorki(col, pow_).items()]
     return {"stan": stan, "odhacz": odhacz, "plan": plan, "dzis": ds}
 
 
@@ -409,16 +461,43 @@ def na_dzis(plan: list, dzis: str) -> list:
     return [w for w in plan if w["d"] <= dzis and not w["x"] and w["cidy"] and w["pewne"]]
 
 
-def nazwa_talii(nr: int, w: dict) -> str:
+def nazwa_talii(nr: int, w: dict, cyfr: int = 1) -> str:
     t = re.sub(r"^\s*(fiszki|talia)\b\s*:?\s*", "", w["t"], flags=re.I).replace("::", " ").replace('"', "")
-    return f"{PREFIKS}{nr} · {t}"[:90].strip()
+    return f"{PREFIKS}{nr:0{cyfr}} · {t}"[:90].strip()
 
 
 def nasze_talie(col) -> dict:
     return {d.name: d.id for d in col.decks.all_names_and_ids() if WZOR_TALII.match(d.name) and col.decks.is_filtered(d.id)}
 
 
-def zamiar(col, zadania_dnia: list) -> tuple:
+def nadrzedne(col) -> dict:
+    """Zwykłe talie nad powtórkami („! Stetoskop 0 · Powtórki” i przedmioty). Anki nie pozwala, żeby talia filtrowana miała podtalie."""
+    return {d.name: d.id for d in col.decks.all_names_and_ids(include_filtered=False) if WZOR_TALII.match(d.name)}
+
+
+def id_powtorek(col, chce) -> dict:
+    """Identyfikatory do przycisku „Ucz się” dla wszystkich powtórek i dla przedmiotu."""
+    nad, out = nadrzedne(col), {}
+    for n in chce:
+        cz = n.split("::")
+        if len(cz) == 3:
+            for zid, x in ((ID_POWTOREK, cz[0]), (f"{ID_POWTOREK}::{cz[1]}", "::".join(cz[:2]))):
+                if x in nad:
+                    out[zid] = nad[x]
+    return out
+
+
+def usun_puste(col, potrzebne=()) -> None:
+    """Usuwa niepotrzebne talie nadrzędne, ale tylko całkiem puste: Anki kasuje karty razem ze zwykłą talią,
+    a użytkownik mógł do niej coś dodać."""
+    for n, did in sorted(nadrzedne(col).items(), key=lambda x: -x[0].count("::")):
+        if any(p.startswith(n + "::") for p in potrzebne) or any(d.name.startswith(n + "::") for d in col.decks.all_names_and_ids()):
+            continue
+        if not col.db.scalar("select count() from cards where did = ? or odid = ?", did, did):
+            col.decks.remove([did])
+
+
+def zamiar(col, zadania_dnia: list, powtorki: bool = True) -> tuple:
     """Co trzeba zmienić, żeby talie zgadzały się z planem. Nic nie zmienia.
     → ({id zadania: id gotowej talii}, [id talii do usunięcia], [(nazwa, id zadania, [cid])] do utworzenia)"""
     gotowe, usun, nowe = {}, [], []
@@ -428,14 +507,21 @@ def zamiar(col, zadania_dnia: list) -> tuple:
 
     # plan mógł powstać przed ostatnimi odpowiedziami: karta już poznana nie może wrócić jako przedwczesna powtórka
     zadania_dnia = [{**w, "cidy": [c for c in w["cidy"] if c in zostaly]} for w in zadania_dnia for zostaly in [lista("type = 0 or (type = 1 and queue = 1)", w["cidy"])] if zostaly]
-    chce = {nazwa_talii(i + 1, w): w for i, w in enumerate(zadania_dnia)}
+    cyfr = len(str(len(zadania_dnia)))
+    chce = {nazwa_talii(i + 1, w, cyfr): w for i, w in enumerate(zadania_dnia)}
+    if powtorki:
+        w_zadaniach = {c for w in zadania_dnia for c in w["cidy"]}
+        pow_ = [c for c in karty_powtorek(col) if c not in w_zadaniach]
+        if pow_:
+            g = nazwa_talii(0, {"t": "Powtórki"}, cyfr)
+            chce = {**{f"{g}::{p}::{t}": {"id": f"{ID_POWTOREK}::{p}::{t}", "cidy": k} for p, tem in podziel_powtorki(col, pow_).items() for t, k in tem.items()}, **chce}
 
     for n, did in nasze_talie(col).items():
         w = chce.get(n)
         if w:
             sa = set(col.db.list("select id from cards where did = ?", did))
             # karty w nauce mogą zostać w swojej talii; talię odnawiamy, gdy brakuje nowych albo są w niej obce
-            if sa and not (sa - set(w["cidy"])) and not lista("type = 0 and odid = 0", set(w["cidy"]) - sa):
+            if sa and not (sa - set(w["cidy"])) and not lista("odid = 0" if w["id"].startswith(ID_POWTOREK) else "type = 0 and odid = 0", set(w["cidy"]) - sa):
                 gotowe[w["id"]] = did
                 continue
         usun.append(did)
@@ -445,15 +531,15 @@ def zamiar(col, zadania_dnia: list) -> tuple:
             wolne = lista(wolne_w, w["cidy"])
             if wolne:
                 nowe.append((n, w["id"], [c for c in w["cidy"] if c in wolne]))
-    return gotowe, usun, nowe
+    return {**gotowe, **id_powtorek(col, chce)}, usun, nowe
 
 
-def przygotuj(col, zadania_dnia: list) -> dict:
-    """Tworzy talie filtrowane z dokładnie tymi fiszkami, które są w planie; stare talie dodatku usuwa
+def przygotuj(col, zadania_dnia: list, powtorki: bool = True) -> dict:
+    """Tworzy talie z dzisiejszymi powtórkami (przedmiot → temat) i talie z dokładnie tymi fiszkami, które są w planie; stare talie dodatku usuwa
     (karty wracają do swoich talii). → {id zadania: id talii}. Nie rusza talii filtrowanych użytkownika."""
     from anki.decks import DeckId
 
-    wynik, usun, nowe = zamiar(col, zadania_dnia)
+    wynik, usun, nowe = zamiar(col, zadania_dnia, powtorki)
     if usun:
         col.decks.remove(usun)
     for n, zid, cidy in nowe:
@@ -462,13 +548,22 @@ def przygotuj(col, zadania_dnia: list) -> dict:
         f.config.reschedule = True
         del f.config.search_terms[:]
         s = f.config.search_terms.add()
-        s.search, s.limit, s.order = "cid:" + ",".join(map(str, cidy)), 9999, 5  # 5 = kolejność dodania
+        s.search, s.limit, s.order = "cid:" + ",".join(map(str, cidy)), 9999, 6 if zid.startswith(ID_POWTOREK) else 5  # 6 = najdawniejszy termin, 5 = kolejność dodania
         wynik[zid] = col.sched.add_or_update_filtered_deck(f).id
-    return wynik
+    powt = [n for n in nasze_talie(col) if "::" in n]
+    usun_puste(col, powt)
+    for n, did in nadrzedne(col).items():
+        d = col.decks.get(did)
+        if d.get("reviewLimit") != BEZ_LIMITU:  # inaczej talia nadrzędna obcina powtórki do limitu z ustawień (zwykle 200)
+            d["reviewLimit"] = d["newLimit"] = BEZ_LIMITU
+            d["collapsed"] = False  # od razu widać tematy; późniejsze zwinięcie przez użytkownika zostaje
+            col.decks.update_dict(d)
+    return {k: v for k, v in wynik.items() if not k.startswith(ID_POWTOREK) or k.count("::") == 2} | id_powtorek(col, powt)
 
 
 def posprzataj(col) -> int:
     t = list(nasze_talie(col).values())
     if t:
         col.decks.remove(t)
+    usun_puste(col)
     return len(t)
