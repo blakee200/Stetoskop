@@ -46,6 +46,10 @@ class Lacznik:
     def token(self) -> str:
         return self.ust.get("token", "") if mw.pm.profile is not None else ""
 
+    @property
+    def auto_talie(self) -> bool:
+        return self.ust.get("auto_talie", True)
+
     # ---------- przebieg
 
     def sync(self, talie: bool = False, recznie: bool = False, potem=None) -> None:
@@ -76,7 +80,7 @@ class Lacznik:
         def policz(konto: dict) -> None:
             if not mw.col or self.zamykanie:
                 return self._koniec()
-            QueryOp(parent=mw, op=lambda col: rdzen.oblicz(col, konto["zadania"], konto["mapa"], konto["stan"]), success=lambda w: wyslij(konto, w)).failure(blad).run_in_background()
+            QueryOp(parent=mw, op=lambda col: rdzen.oblicz(col, konto["zadania"], konto["mapa"], konto["stan"], wszystkie=self.auto_talie), success=lambda w: wyslij(konto, w)).failure(blad).run_in_background()
 
         def wyslij(konto: dict, w: dict) -> None:
             self.plan, self.dzis, self.stan = w["plan"], w["dzis"], w["stan"]
@@ -140,7 +144,7 @@ class Lacznik:
         if self.token and self.odpowiedzi and mw.col:
             try:
                 konto = siec.wczytaj(self.token, 4)
-                w = rdzen.oblicz(mw.col, konto["zadania"], konto["mapa"], konto["stan"])
+                w = rdzen.oblicz(mw.col, konto["zadania"], konto["mapa"], konto["stan"], wszystkie=self.auto_talie)
                 if not self._nieaktualne(konto["stan"], w["stan"]):
                     zapisz_wynik(self.token, w, self.ust["host"], 4)
             except Exception as e:  # zamykanie Anki nie może się na tym zatrzymać
@@ -179,7 +183,7 @@ def otworz() -> None:
 
 
 def auto(talie: bool = True) -> None:
-    L.sync(talie=talie and L.ust.get("auto_talie", True))
+    L.sync(talie=talie and L.auto_talie)
 
 
 def po_otwarciu() -> None:

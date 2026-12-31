@@ -1,12 +1,12 @@
 /* Stetoskop – fiszki z Anki w planerze. Dane wysyła dodatek do Anki (zrodla/anki/) do klucza konta „anki:stan”; strona tylko je czyta
    (ODCZYT w konto.js). Format, liczony w zrodla/anki/stetoskop_planer/rdzen.py:
      { kiedy: ms, d: 'dzień według Anki', wer, pow: [powtórki zostało, zrobione],
-       dni: { 'RRRR-MM-DD': [nowe, powtórki, sekundy, dobre, wszystkie odpowiedzi z powtórek] },
+       dni: { 'RRRR-MM-DD': [nowe, powtórki, sekundy, powtórki dobrze za pierwszym razem, wszystkie powtórki] },
        prz: { przedmiot: [fiszek w planie, nowe, utrwalone (odstęp od 21 dni)] },
        zad: { id zadania: { t: razem, n: nowe, u: w nauce, tal: [talie], pw: 0 = niepewne dopasowanie, k: [[treść, 0 nowa | 1 w nauce | 2 poznana]] } } } */
 (function () {
   'use strict';
-  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.0', PLIK = '/planer/stetoskop.ankiaddon';
+  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.1', PLIK = '/planer/stetoskop.ankiaddon';
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ODM = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
   let tekst = null, dane = null;

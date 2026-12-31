@@ -88,12 +88,13 @@ Zadania do odhaczenia i bloki nauki na konkretny dzień (adres `?d=2027-01-14` o
 - Quizy patomorfologii, patofizjologii i dermatologii przyjmują adres `quiz.html#dzialy=4,11` (numery działów z `data.json`) albo `#dzialy=wszystkie`; w patomorfologii z ramką: `/patomorfologia/kolokwium-2/#quiz=4,11` (też `#quiz=bledy`). Zaczęta sesja z tych samych działów trwa dalej, z innych zaczyna się nowa. Zmiana kolejności działów w `data.json` wymaga poprawki w `TEMATY`.
 
 ### Anki i planer (dodatek do Anki, 2026-12-29)
-Dodatek na komputer pobiera z konta zadania „Fiszki: …”, znajduje do nich talie, tworzy talie filtrowane „Stetoskop 1 · …” z dokładnie tymi kartami i odsyła postęp. Planer i strona główna pokazują przy zadaniu „poznane 20 z 37” i listę fiszek, a karta „Anki” w planerze podsumowanie dnia.
+Dodatek na komputer pobiera z konta zadania „Fiszki: …”, znajduje do nich talie, tworzy talie filtrowane „! Stetoskop 0 · Powtórki” i „! Stetoskop 1 · …” z dokładnie tymi kartami i odsyła postęp. Planer i strona główna pokazują przy zadaniu „poznane 20 z 37” i listę fiszek, a karta „Anki” w planerze podsumowanie dnia.
 - Źródła: `zrodla/anki/stetoskop_planer/` (`rdzen.py` – dopasowanie, stan i talie, bez okien i sieci; `siec.py` – konto; `okno.py` – okno; `__init__.py` – kiedy synchronizuje). Po zmianie `python3 zrodla/anki/build.py` → `planer/stetoskop.ankiaddon`; numer wersji jest w `rdzen.py`, `manifest.json` i `shared/planer-anki.js`.
 - Testy na prawdziwej bibliotece Anki: `pip install anki`, `python zrodla/anki/testy.py` (układ talii odtworzony ze zrzutów użytkownika, zadania z planu na sesję). Sprawdzone w Anki 24.06.3 i 26.11.
 - Klucze konta: `anki:stan` (stan fiszek, format na początku `planer-anki.js`) i `anki:mapa` (talie wskazane ręcznie). Zapisuje je tylko dodatek; celowo nie mają przedrostka `stk:`, więc strona ich nie wysyła i stara karta nie cofnie stanu. Strona pobiera `anki:stan` przez `ODCZYT` w `konto.js`.
 - Dopasowanie: numery działów („4.1–4.5 i 4.7”), nazwa, przedmiot i liczba fiszek z notatki zadania („37 fiszek”). Dlatego w nowych planach trzymaj format „Fiszki: <numery z Anki> <nazwa>” i liczbę w notatce; „część N” dzieli każdą podtalię na równe części. Niepewne dopasowanie nie dostaje talii i nie jest odhaczane.
 - „Poznana” = pokazana i już nie w nauce na dziś. Gdy wszystkie są poznane, dodatek odhacza zadanie (jeden raz: cofniętego odhaczenia nie powtarza), a „Powtórki Anki”, gdy nie zostały powtórki. Nauka na telefonie dolicza się po synchronizacji Anki na komputerze z AnkiWeb.
+- „Powtórki” (od 1.1) = wszystkie karty z terminem na dziś, także zaległe, bez dziennego limitu powtórek z ustawień talii. Wykrzyknik w nazwach ustawia talie na początku listy (Anki sortuje po nazwie).
 - Talie filtrowane są osobno na najwyższym poziomie, bo pod wspólną talią nadrzędną obowiązywałby jej dzienny limit nowych kart.
 
 ### Ustawienia (`/ustawienia/`)

@@ -96,7 +96,7 @@ class Okno(QDialog):
             mw.pm.save()
             self.L.blad = ""
             self.odswiez()
-            self.L.sync(talie=self.L.ust.get("auto_talie", True), recznie=True)
+            self.L.sync(talie=self.L.auto_talie, recznie=True)
 
         def blad(e: Exception) -> None:
             self.zaloguj.setEnabled(True)
@@ -121,7 +121,7 @@ class Okno(QDialog):
         self.info = etykieta()
         g.addWidget(self.info, 1)
         self.b_sync = QPushButton("Synchronizuj")
-        qconnect(self.b_sync.clicked, lambda: self.L.sync(recznie=True, talie=self.L.ust.get("auto_talie", True)))
+        qconnect(self.b_sync.clicked, lambda: self.L.sync(recznie=True, talie=self.L.auto_talie))
         self.b_sync.setAutoDefault(False)
         g.addWidget(self.b_sync)
         b = QPushButton("Wyloguj")
@@ -134,8 +134,8 @@ class Okno(QDialog):
         z.addTab(self._talie(), "Dopasowanie talii")
         self.zakladki = z
         u.addWidget(z)
-        self.c_talie = QCheckBox("Codziennie przygotowuj w Anki talie z fiszkami na dziś")
-        self.c_talie.setChecked(self.L.ust.get("auto_talie", True))
+        self.c_talie = QCheckBox("Codziennie przygotowuj w Anki talie z powtórkami i fiszkami na dziś")
+        self.c_talie.setChecked(self.L.auto_talie)
         qconnect(self.c_talie.toggled, self._auto_talie)
         u.addWidget(self.c_talie)
         return w
@@ -143,7 +143,7 @@ class Okno(QDialog):
     def _dzis(self) -> QWidget:
         w = QWidget()
         u = QVBoxLayout(w)
-        self.t_dzis = drzewo(["Zadanie z planera", "Nowe", "W nauce", "Razem", ""], 0)
+        self.t_dzis = drzewo(["Zadanie z planera", "Nowe", "Do dokończenia", "Razem", ""], 0)
         self.t_dzis.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         u.addWidget(self.t_dzis)
         self.opis_dzis = etykieta()
@@ -182,6 +182,15 @@ class Okno(QDialog):
     def _wypelnij_dzis(self) -> None:
         L, t = self.L, self.t_dzis
         t.clear()
+        zostalo, zrobione = (L.stan.get("pow") or [0, 0]) if L.stan else (0, 0)
+        if zostalo + zrobione:
+            i = QTreeWidgetItem([("" if zostalo else "✓ ") + "Powtórki", "", str(zostalo), str(zostalo + zrobione), ""])
+            t.addTopLevelItem(i)
+            if zostalo:
+                b = QPushButton("Ucz się")
+                b.setAutoDefault(False)
+                qconnect(b.clicked, lambda _c=False: self._ucz(rdzen.ID_POWTOREK))
+                t.setItemWidget(i, 4, b)
         zad = [w for w in L.plan if w["d"] == L.dzis or (w["d"] < L.dzis and not w["x"])]
         for w in zad:
             opis = w["t"] + (f"  (zaległe z {data(w['d'])})" if w["d"] < L.dzis else "") + ("" if w["talie"] else "  – nie znaleziono talii")
@@ -193,11 +202,10 @@ class Okno(QDialog):
                 b.setAutoDefault(False)
                 qconnect(b.clicked, lambda _c=False, x=w["id"], ok=w["pewne"]: self._ucz(x) if ok else self._zmien(x))
                 t.setItemWidget(i, 4, b)
-        p = (L.stan.get("pow") or [0, 0]) if L.stan else [0, 0]
         d = (L.stan.get("dni") or {}).get(L.dzis) or [0, 0, 0, 0, 0]
         self.opis_dzis.setText(
             ("" if zad or not L.stan else "Na dziś nie ma w planerze zadań „Fiszki: …”. ")
-            + (f"Powtórki: zostało {p[0]}, zrobione {p[1]}. Dziś nowych: {d[0]}, czas nauki: {round(d[2] / 60)} min." if L.stan else "")
+            + (f"Dziś: nowe {d[0]}, powtórki {d[1]}, czas nauki {round(d[2] / 60)} min." if L.stan else "")
         )
 
     def _wypelnij_talie(self) -> None:
@@ -259,7 +267,7 @@ class Okno(QDialog):
                 m.pop(kl, None)
             siec.zapisz(token, {siec.MAPA: m})
 
-        QueryOp(parent=self, op=op, success=lambda _r: self.L.sync(talie=self.L.ust.get("auto_talie", True), recznie=True)).failure(
+        QueryOp(parent=self, op=op, success=lambda _r: self.L.sync(talie=self.L.auto_talie, recznie=True)).failure(
             lambda e: tooltip(str(e), parent=self)
         ).without_collection().run_in_background()
 
