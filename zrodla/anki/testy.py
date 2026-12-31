@@ -243,21 +243,27 @@ def test_powtorki():
     z = z_dzis(col, ds)
     w = R.oblicz(col, z)
     assert w["stan"]["pow"] == [305, 0] and R.oblicz(col, z, wszystkie=False)["stan"]["pow"][0] == 200, w["stan"]["pow"]
-    # talia z wersji 1.0 (bez wykrzyknika) zostaje zastąpiona
+    # talie z wersji 1.0 (bez wykrzyknika) i 1.1 (powtórki bez podziału) zostają zastąpione
     from anki.decks import DeckId
 
-    f = col.sched.get_or_create_filtered_deck(DeckId(0))
-    f.name = "Stetoskop 1 · stara"
-    del f.config.search_terms[:]
-    s = f.config.search_terms.add()
-    s.search, s.limit = 'deck:"*3.2 Lipidogram*"', 99
-    col.sched.add_or_update_filtered_deck(f)
+    for nazwa, szukaj in (("Stetoskop 1 · stara", 'deck:"*3.2 Lipidogram*"'), ("! Stetoskop 0 · Powtórki", "is:due")):
+        f = col.sched.get_or_create_filtered_deck(DeckId(0))
+        f.name = nazwa
+        del f.config.search_terms[:]
+        s = f.config.search_terms.add()
+        s.search, s.limit = szukaj, 999
+        col.sched.add_or_update_filtered_deck(f)
     dz = R.na_dzis(w["plan"], ds)
     t = R.przygotuj(col, dz)
     did = t[R.ID_POWTOREK]
     gora = [n.name for n in col.sched.deck_due_tree().children]
     assert gora[:3] == ["! Stetoskop 0 · Powtórki", "! Stetoskop 1 · 11. Podsumowanie układu krążenia", "! Stetoskop 2 · 3.2 Lipidogram"] and "Stetoskop 1 · stara" not in gora, gora
-    assert set(col.db.list("select id from cards where did = ?", did)) == ma_byc
+    pod = {n.name: n for n in col.sched.deck_due_tree().children[0].children}
+    assert list(pod) == ["Dermatologia"] and [(n.name, n.review_count + n.learn_count) for n in pod["Dermatologia"].children] == [(x, y) for x, y in w["stan"]["powt"][0][1]], pod
+    assert not any(n.collapsed for n in (col.sched.deck_due_tree().children[0], pod["Dermatologia"])), "przedmioty i tematy są rozwinięte"
+    assert [x for x, _ in w["stan"]["powt"][0][1]] == ["Choroby alergiczne", "Grzybice", "Kiła"] and sum(y for _, y in w["stan"]["powt"][0][1]) == 305
+    assert sum((col.sched.deck_due_tree().children[0].review_count, col.sched.deck_due_tree().children[0].learn_count)) == 305, "limit 200 nie obcina talii nadrzędnej"
+    assert set(col.db.list("select id from cards where did in (%s)" % ",".join(str(v) for k, v in t.items() if k.startswith(R.ID_POWTOREK)))) == ma_byc
     assert R.karty_powtorek(col) and R.do_powtorki(col) == 305 and R.zamiar(col, dz) == (t, [], []), "gotowe talie zostają"
     # dobrze ×40, źle ×2: pomylone zostają w talii i liczą się jako niedokończone, talia się nie przebudowuje
     ucz(col, did, 3, 40)
@@ -271,8 +277,40 @@ def test_powtorki():
     ruszone = set(col.db.list("select distinct cid from revlog where id > ?", (col.sched.day_cutoff - 86400) * 1000))
     po = {k[0]: k for k in col.db.all("select id, did, type, queue, due from cards")}
     assert all(po[k[0]] == k for k in przed if k[0] not in ruszone) and not col.db.scalar("select count() from cards where odid")
+    assert not R.nadrzedne(col)
+    # karta dodana przez użytkownika do talii nadrzędnej nigdy nie ginie razem z nią
+    t = R.przygotuj(col, dz)
+    n = col.new_note(col.models.by_name("Basic"))
+    n["Front"] = "moja"
+    col.add_note(n, t[R.ID_POWTOREK + "::Dermatologia"])
+    ile = col.card_count()
+    R.posprzataj(col)
+    assert col.card_count() == ile and len(R.nadrzedne(col)) == 2 and not R.nasze_talie(col)
+    R.przygotuj(col, dz)
+    assert col.card_count() == ile and R.zamiar(col, dz)[1:] == ([], [])
+    col.remove_notes([n.id])
+    R.posprzataj(col)
+    assert not R.nadrzedne(col)
     # powtórki wyłączone
     assert R.ID_POWTOREK not in R.przygotuj(col, dz, powtorki=False)
+
+
+def test_podzial():
+    for t, w in {
+        "III Rok::Patofizjologia::Kolokwium 1::02. Aminokwasy i puryny::2.1 Wady": ("Patofizjologia", "02. Aminokwasy i puryny"),
+        "III Rok::Patofizjologia::Tematy::Nadciśnienie tętnicze": ("Patofizjologia", "Nadciśnienie tętnicze"),
+        "III Rok::Patomorfologia::Kolokwium 2::Prezentacje::1. Zdjęcia::4. Skóra": ("Patomorfologia", "4. Skóra"),
+        "III Rok::Patomorfologia::Kolokwium 2::Prezentacje::2. Teoria::4. Skóra::4.6 Czerniak": ("Patomorfologia", "4. Skóra"),
+        "III Rok::Dermatologia::Prezentacje::Egzamin::Zdjęcia::Kiła": ("Dermatologia", "Kiła"),
+        "III Rok::Claude::Stetoskop::Pediatria::CSM1": ("Pediatria", "CSM1"),
+        "Angielski::Wady serca": ("Angielski", "Wady serca"),
+        "Angielski": ("Angielski", "Inne"),
+        "Default": ("Default", "Inne"),
+        "III Rok": ("III Rok", "Inne"),
+        "! Stetoskop 0 · Powtórki": ("Inne", "Inne"),
+        "! Stetoskop 0 · Powtórki::Dermatologia": ("Dermatologia", "Inne"),
+    }.items():
+        assert R.przedmiot_i_temat(t) == w, (t, R.przedmiot_i_temat(t))
 
 
 if __name__ == "__main__":

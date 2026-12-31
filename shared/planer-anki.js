@@ -1,12 +1,12 @@
 /* Stetoskop – fiszki z Anki w planerze. Dane wysyła dodatek do Anki (zrodla/anki/) do klucza konta „anki:stan”; strona tylko je czyta
    (ODCZYT w konto.js). Format, liczony w zrodla/anki/stetoskop_planer/rdzen.py:
-     { kiedy: ms, d: 'dzień według Anki', wer, pow: [powtórki zostało, zrobione],
+     { kiedy: ms, d: 'dzień według Anki', wer, pow: [powtórki zostało, zrobione], powt: [[przedmiot, [[temat, ile zostało]]]] (od 1.2),
        dni: { 'RRRR-MM-DD': [nowe, powtórki, sekundy, powtórki dobrze za pierwszym razem, wszystkie powtórki] },
        prz: { przedmiot: [fiszek w planie, nowe, utrwalone (odstęp od 21 dni)] },
        zad: { id zadania: { t: razem, n: nowe, u: w nauce, tal: [talie], pw: 0 = niepewne dopasowanie, k: [[treść, 0 nowa | 1 w nauce | 2 poznana]] } } } */
 (function () {
   'use strict';
-  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.1', PLIK = '/planer/stetoskop.ankiaddon';
+  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.2', PLIK = '/planer/stetoskop.ankiaddon';
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ODM = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
   let tekst = null, dane = null;
@@ -19,6 +19,20 @@
   const pasek = (ile, z, opis) => { const p = el('div', 'pas'), i = el('i'); i.style.width = (z ? ile / z * 100 : 0) + '%'; p.setAttribute('role', 'img'); p.setAttribute('aria-label', opis); p.append(i); return p; };
   const STAT = ['nowa', 'w nauce', 'poznana'];
 
+  /* z czego są dzisiejsze powtórki: przedmiot (suma) → tematy */
+  function podzial(a, klucz) {
+    if (!a.powt || !a.powt.length) return null;
+    const d = el('details', 'zpo'); d.open = otwarte.has(klucz);
+    d.append(el('summary', null, 'Z czego powtórki'));
+    for (const [p, tem] of a.powt) {
+      const g = el('div', 'zpp'), u = el('ul'); g.append(el('b', null, p), el('b', null, tem.reduce((s, t) => s + t[1], 0)));
+      for (const [t, n] of tem) { const li = el('li'); li.append(el('span', null, t), el('span', null, n)); u.append(li); }
+      d.append(g, u);
+    }
+    d.ontoggle = () => { if (d.open) otwarte.add(klucz); else otwarte.delete(klucz); };
+    return d;
+  }
+
   /* dopisek pod zadaniem planera; null, gdy zadanie nie ma nic wspólnego z Anki albo dodatek nie jest połączony */
   function przy(w) {
     const a = stan(); if (!a) return null;
@@ -27,6 +41,7 @@
       const [zo, zr] = a.pow, b = el('div', 'za');
       b.append(el('span', 'zi', !zo && !zr ? 'Anki: dziś nie ma powtórek' : zo ? 'Anki: zostało ' + zo + ', zrobione ' + zr : 'Anki: ✓ wszystkie powtórki zrobione (' + zr + ')'));
       if (zo + zr) b.append(pasek(zr, zo + zr, 'Zrobione ' + zr + ' z ' + (zo + zr)));
+      const pd = podzial(a, 'powt:' + w.id); if (pd) b.append(pd);
       return b;
     }
     const s = a.zad[w.id]; if (!s) return null;
@@ -48,7 +63,7 @@
 
   /* karta „Anki” w planerze: podsumowanie dnia i postęp w przedmiotach, a bez połączenia instrukcja */
   function panel(box) {
-    const a = stan(), bylo = box.querySelector('details'), rozw = bylo && bylo.open; box.textContent = '';
+    const a = stan(), bylo = box.querySelector('.zhi'), rozw = bylo && bylo.open; box.textContent = '';
     const pobierz = () => { const l = el('a', 'btn sm', 'Pobierz dodatek'); l.href = PLIK; l.setAttribute('download', ''); return l; };
     if (!a) {
       box.append(el('p', 'muted', 'Połącz planer z Anki na komputerze. Przy zadaniach „Fiszki: …” zobaczysz konkretne fiszki na dany dzień i ile już umiesz.'));
@@ -61,6 +76,7 @@
     const pole = (x, op) => { const d = el('div'); d.append(el('b', null, x), el('span', null, op)); l.append(d); };
     pole(n[0], ODM(n[0], 'nowa', 'nowe', 'nowych')); pole(n[1], ODM(n[1], 'powtórka', 'powtórki', 'powtórek')); pole(Math.round(n[2] / 60), 'min nauki'); if (n[4]) pole(Math.round(n[3] / n[4] * 100) + '%', 'dobrze');
     box.append(el('p', 'muted', (a.d === dzis ? 'Dziś' : P.fmt(P.parse(a.d))) + ', stan z ' + (dz === dzis ? '' : P.fmt(kiedy) + ', ') + godz), l);
+    const pd = podzial(a, 'powt:panel'); if (pd) box.append(pd);
     for (const p in a.prz) {
       const [t, nw] = a.prz[p], r = el('div', 'zpr'), g = el('div'); g.append(el('b', null, p), el('span', null, (t - nw) + ' z ' + t));
       r.append(g, pasek(t - nw, t, p + ': zaczęte ' + (t - nw) + ' z ' + t + ' fiszek z planu')); box.append(r);
