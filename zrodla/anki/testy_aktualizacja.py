@@ -58,7 +58,7 @@ def paczka(wersja: str, **podmien) -> bytes:
     b = io.BytesIO()
     with zipfile.ZipFile(PACZKA) as z, zipfile.ZipFile(b, "w") as n:
         for x in z.namelist():
-            t = z.read(x).decode()
+            t = z.read(x)
             if x == "manifest.json":
                 t = json.dumps({**json.loads(t), "human_version": wersja})
             n.writestr(x, podmien.get(x[:-3], t))

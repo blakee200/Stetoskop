@@ -103,6 +103,22 @@ def test_cel():
     assert "cel" not in s["zad"][D0] and "czysto" in s["zad"][D0]
 
 
+def test_figurki():
+    """Każda postać ma rysunek dla każdej swojej formy, także jako cień i w złotym wariancie."""
+    import figurki as F
+
+    assert set(F.WYGLAD) == set(POSTACIE), set(F.WYGLAD) ^ set(POSTACIE)
+    for pid, p in POSTACIE.items():
+        assert F.WYGLAD[pid].count("|") + 1 == len(p["formy"]), pid
+        for f in range(len(p["formy"])):
+            for zlota in (False, True):
+                x = F.siatka(pid, f, zlota)
+                assert len(x) == len(x[0]) and len({len(w) for w in x}) == 1, (pid, f)
+        assert F.adres("cien", pid, "#888888").startswith("data:image/png;base64,")
+    for r in G.JAJKA:
+        assert F.siatka_jajka(r, 0) != F.siatka_jajka(r, 0.9), r
+
+
 def test_jajka():
     s = G.nowa_gra("grace", D0, 5)
     for i in range(600):
@@ -116,7 +132,7 @@ def test_jajka():
         rz[r] += 1
         od2, od3 = (0 if r >= 2 else od2 + 1), (0 if r == 3 else od3 + 1)
         assert od2 < G.PECH[2] and od3 < G.PECH[3]
-        assert POSTACIE[pid]["k"] in ("shonen", "gwiazdy")
+        assert POSTACIE[pid]["k"] in ("shonen", "gwiazdy", "gry")
     assert rz[0] > rz[1] > rz[2] > rz[3] > 10, rz
     for k, (_, _, szanse) in G.JAJKA.items():
         assert sum(szanse) == 100, k
