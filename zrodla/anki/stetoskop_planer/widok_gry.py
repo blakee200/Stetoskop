@@ -114,13 +114,14 @@ def ikona(n: str, w: int = 22) -> str:
     return f'<img class="px" src="{_ikony[n]}" style="width:{w}px" alt="">'
 
 
+# tło tylko na body: kolory nocne są na body.nightMode, więc html z własnym tłem świeciłby na żółto pod długą listą
 CSS = """
 :root{--sl:#2a2140;--tlo:#ffd873;--pan:#fff6e6;--te:#26807c;--ko:#ff6f61;--tx:#2a2140;--sl2:#5a4c78;--pus:#d8cbb8;--szk:#dff5f0;--sc:#9fdcd6;--po:#e09a6a;--po2:#f2b98a;--wyb:#2a2140;--wybt:#fff}
 .nightMode{--sl:#0f0a1f;--tlo:#2b2346;--pan:#41356a;--te:#1f6d6a;--tx:#fff3dc;--sl2:#cfc3ec;--pus:#63558f;--szk:#35586a;--sc:#2f4f78;--po:#7a4f58;--po2:#97656a;--wyb:#ffd873;--wybt:#2a2140}
 *{box-sizing:border-box}
-html,body{margin:0!important;height:100%;background:var(--tlo)!important}
+html{background:none!important}body{margin:0!important;min-height:100vh;background:var(--tlo)!important}
 body{font:21px/1.2 'Jersey 15',sans-serif!important;color:var(--tx)!important;-webkit-font-smoothing:none;user-select:none;overflow-x:hidden}
-#app{padding:18px 26px 26px;min-height:100%}
+#app{padding:18px 26px 26px}
 h1,h2,h3,p{margin:0;font-weight:400;line-height:1}h1{font-size:40px}h2{font-size:28px;margin-bottom:14px}
 .px{image-rendering:pixelated;display:block}
 .r{box-shadow:0 -4px 0 var(--sl),0 4px 0 var(--sl),-4px 0 0 var(--sl),4px 0 0 var(--sl);background:var(--pan);margin:4px}
