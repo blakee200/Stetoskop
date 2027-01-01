@@ -11,6 +11,7 @@ import time
 from anki.collection import Collection
 
 TU = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(TU, "stetoskop_planer"))
 spec = importlib.util.spec_from_file_location("rdzen", os.path.join(TU, "stetoskop_planer", "rdzen.py"))
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
@@ -238,11 +239,11 @@ def test_powtorki():
     for i, c in enumerate(wszystkie[:317]):
         col.db.execute("insert into revlog values (?, ?, -1, 3, 1, 0, 2500, 4000, 0)", (col.sched.day_cutoff - 4 * 86400 + 7200) * 1000 + i, c)
     przed = col.db.all("select id, did, type, queue, due from cards order by id")
-    ma_byc = set(wszystkie[:300] + miedzydn + zalegle)
+    ma_byc = set(wszystkie[:300] + miedzydn + zalegle + swieze)  # „swieze” = w trakcie nauki z dzisiaj, bez zadania na dziś
     assert set(R.karty_powtorek(col)) == ma_byc
     z = z_dzis(col, ds)
     w = R.oblicz(col, z)
-    assert w["stan"]["pow"] == [305, 0] and R.oblicz(col, z, wszystkie=False)["stan"]["pow"][0] == 200, w["stan"]["pow"]
+    assert w["stan"]["pow"] == [307, 0] and R.oblicz(col, z, wszystkie=False)["stan"]["pow"][0] == 204, w["stan"]["pow"]
     # talie z wersji 1.0 (bez wykrzyknika) i 1.1 (powtórki bez podziału) zostają zastąpione
     from anki.decks import DeckId
 
@@ -261,10 +262,10 @@ def test_powtorki():
     pod = {n.name: n for n in col.sched.deck_due_tree().children[0].children}
     assert list(pod) == ["Dermatologia"] and [(n.name, n.review_count + n.learn_count) for n in pod["Dermatologia"].children] == [(x, y) for x, y in w["stan"]["powt"][0][1]], pod
     assert not any(n.collapsed for n in (col.sched.deck_due_tree().children[0], pod["Dermatologia"])), "przedmioty i tematy są rozwinięte"
-    assert [x for x, _ in w["stan"]["powt"][0][1]] == ["Choroby alergiczne", "Grzybice", "Kiła"] and sum(y for _, y in w["stan"]["powt"][0][1]) == 305
-    assert sum((col.sched.deck_due_tree().children[0].review_count, col.sched.deck_due_tree().children[0].learn_count)) == 305, "limit 200 nie obcina talii nadrzędnej"
+    assert [x for x, _ in w["stan"]["powt"][0][1]] == ["Choroby alergiczne", "Grzybice", "Kiła"] and sum(y for _, y in w["stan"]["powt"][0][1]) == 307
+    assert sum((col.sched.deck_due_tree().children[0].review_count, col.sched.deck_due_tree().children[0].learn_count)) == 307, "limit 200 nie obcina talii nadrzędnej"
     assert set(col.db.list("select id from cards where did in (%s)" % ",".join(str(v) for k, v in t.items() if k.startswith(R.ID_POWTOREK)))) == ma_byc
-    assert R.karty_powtorek(col) and R.do_powtorki(col) == 305 and R.zamiar(col, dz) == (t, [], []), "gotowe talie zostają"
+    assert R.karty_powtorek(col) and R.do_powtorki(col) == 307 and R.zamiar(col, dz) == (t, [], []), "gotowe talie zostają"
     # dobrze ×40, źle ×2: pomylone zostają w talii i liczą się jako niedokończone, talia się nie przebudowuje
     ucz(col, did, 3, 40)
     ucz(col, did, 1, 2)
@@ -293,6 +294,93 @@ def test_powtorki():
     assert not R.nadrzedne(col)
     # powtórki wyłączone
     assert R.ID_POWTOREK not in R.przygotuj(col, dz, powtorki=False)
+
+
+def test_w_nauce():
+    """Karty w trakcie nauki z zadania, które użytkownik sam odhaczył, trafiają do „Powtórek” (zrzut z 1.01.2027: 55 „Uczonych”, a powtórek 0)."""
+    col = kolekcja()
+    ds = R.dzien_anki(col).strftime("%Y-%m-%d")
+    z = z_dzis(col, ds)
+    w = R.oblicz(col, z)
+    t = R.przygotuj(col, R.na_dzis(w["plan"], ds))
+    ucz(col, t["b"], 3, 5)  # 5 w trakcie nauki, 3 nowe
+    w = R.oblicz(col, z)
+    assert w["stan"]["pow"] == [0, 0] and w["stan"]["zad"]["b"]["u"] == 5, "karty z dzisiejszego zadania są w jego talii, nie w powtórkach"
+    z["b"] = {**z["b"], "x": 5, "z": 5}
+    w = R.oblicz(col, z)
+    assert w["stan"]["pow"] == [5, 0] and w["stan"]["powt"] == [["Patofizjologia", [["03. Lipidy i otyłość", 5]]]] and not w["odhacz"], w["stan"]["pow"]
+    t = R.przygotuj(col, R.na_dzis(w["plan"], ds))
+    assert col.db.scalar("select count() from cards where did = ?", t[R.ID_POWTOREK + "::Patofizjologia::03. Lipidy i otyłość"]) == 5
+    assert col.sched.deck_due_tree().children[0].learn_count == 5
+    # dodatek odhaczył powtórki, potem doszły karty: cofa swoje odhaczenie, ale nie odhaczenie użytkownika
+    z["c"] = {**z["c"], "x": 1000}
+    assert R.oblicz(col, z, poprzedni={"odh": {"c": 1000}})["zmien"] == {"c": {"x": 0}}
+    assert R.oblicz(col, z, poprzedni={"odh": {}})["zmien"] == {} and R.oblicz(col, z, poprzedni={"odh": {"c": 999999}})["zmien"] == {}
+    # plan bez powtórek na dziś: zadanie dochodzi samo, na początek listy, a usunięte nie wraca
+    del z["c"]
+    w = R.oblicz(col, z)
+    assert w["zmien"] == {f"pa-{ds}": {"d": ds, "t": "Powtórki Anki", "p": "", "n": "", "o": 1}}, w["zmien"]
+    assert R.oblicz(col, {**z, f"pa-{ds}": {"u": 1, "z": 9}})["zmien"] == {}
+    n = R.zmienione({**z}, z, w["zmien"], 77)
+    assert n[f"pa-{ds}"]["z"] == 77 and R.oblicz(col, n)["zmien"] == {}
+
+
+def test_dopasowanie_planu():
+    from dopasowanie import dopasuj_plan as D
+
+    def zad(d, t, o, p="A", **k):
+        return {"d": d, "t": t, "p": p, "o": o, "z": 1, **k}
+
+    def blok(d, do="16:00"):
+        return {"d": d, "k": "b", "od": "10:00", "do": do}
+
+    # 4.01.2027 = poniedziałek, 10.01 = niedziela; 6 h bloku = 306 min nauki
+    bl = {f"b{i}": blok(f"2027-01-{i:02}") for i in range(4, 17)}
+    ter = [{"przedmiot": "A", "data": "2027-01-16"}, {"przedmiot": "B", "data": "2027-02-20"}]
+    z = {
+        **bl,
+        "pw": zad("2027-01-04", "Powtórki Anki", 1, ""),
+        "a1": zad("2027-01-04", "Prezentacja: A1", 2, n="100 slajdów"),
+        "a2": zad("2027-01-04", "Fiszki: A1", 3, n="60 fiszek"),
+        "b1": zad("2027-01-04", "Pytania: B (40)", 4, "B"),
+        "pw5": zad("2027-01-05", "Powtórki Anki", 1, ""),
+        "a3": zad("2027-01-05", "Prezentacja: A2", 2, n="40 slajdów"),
+    }
+    t = (30, 10)
+    w = D(z, "2027-01-04", ter, {"a2": 60}, [60, 0], [], t)
+    assert w["zm"] == [] and w["min"] == 10 + 150 + 30 + 40 and w["cap"] == 306, w
+    # dużo powtórek: przechodzi dalszy ciąg, w kolejności, zaraz po powtórkach następnego dnia; drugi przedmiot zostaje, jeśli się mieści
+    w = D(z, "2027-01-04", ter, {"a2": 60}, [1000, 100], [], t)
+    assert [x[0] for x in w["zm"]] == ["a2", "b1"] and all(x[2] == "2027-01-05" for x in w["zm"]), w
+    assert 1 < w["pola"]["a2"]["o"] < w["pola"]["b1"]["o"] < 2 and not w["brak"]
+    # dzień opuszczony: zaległe idą na dziś, przed resztę; odhaczone i stare „Powtórki Anki” zostają
+    w = D({**z, "b1": {**z["b1"], "x": 5}}, "2027-01-05", ter, {"a2": 60}, [60, 0], [], t)
+    assert [(x[0], x[2]) for x in w["zm"]] == [("a1", "2027-01-05"), ("a2", "2027-01-05")] and w["pola"]["a2"]["o"] < 2, w
+    # niedziela: nic nowego, zaległe czekają do poniedziałku
+    w = D(z, "2027-01-10", [ter[1]], {"a2": 60}, [60, 0], [], t)
+    assert {x[2] for x in w["zm"]} == {"2027-01-11"} and len(w["zm"]) == 4, w
+    # ostatni dzień na nowy materiał (7 dni przed terminem): zostaje mimo braku miejsca i jest zgłoszony
+    w = D({**bl, "a": zad("2027-01-09", "Prezentacja: A", 2, n="200 slajdów"), "b": zad("2027-01-09", "Prezentacja: B", 3, "B", n="50 slajdów")}, "2027-01-09", ter, {}, [600, 0], [], t)
+    assert [(x[0], x[2]) for x in w["zm"]] == [("b", "2027-01-11")] and w["brak"] == ["A"], w
+    # przedmiot po terminie i zadania bez przedmiotu: nie ruszamy
+    w = D({**bl, "a": zad("2027-01-04", "Fiszki: A", 2), "c": zad("2027-01-04", "Kupić zeszyt", 2, "")}, "2027-01-05", [{"przedmiot": "A", "data": "2027-01-04"}], {}, [0, 0], [], t)
+    assert w["zm"] == [], w
+    # przyszły nawał powtórek widać w prognozie
+    w = D(z, "2027-01-04", ter, {"a2": 60}, [60, 0], [(1, 3, 1700)], t)
+    assert [(x[0], x[2]) for x in w["zm"]] == [("a3", "2027-01-06")], w
+
+
+def test_plan_codziennie():
+    """Cały plan na sesję: pierwszy raz w dniu dopasowuje, drugi raz nie; po opuszczonym dniu nic nie ginie i kolejność w przedmiocie zostaje."""
+    col, z = kolekcja(), plan()
+    ds = R.dzien_anki(col).strftime("%Y-%m-%d")
+    ter = [{"przedmiot": "Patofizjologia", "data": "2027-01-22"}, {"przedmiot": "Patomorfologia", "data": "2027-01-29"}, {"przedmiot": "Dermatologia", "data": "2027-02-09"}]
+    w = R.oblicz(col, z, terminy=ter)
+    assert w["stan"]["dop"]["d"] == ds
+    nowy = R.zmienione(json.loads(json.dumps(z)), z, w["zmien"])
+    w2 = R.oblicz(col, nowy, poprzedni=w["stan"], terminy=ter)
+    assert w2["stan"]["dop"] == w["stan"]["dop"] and not w2["zmien"]
+    assert {i: v.get("t") for i, v in z.items()} == {i: nowy[i].get("t") for i in z}
 
 
 def test_podzial():

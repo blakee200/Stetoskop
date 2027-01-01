@@ -12,7 +12,12 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-WERSJA = "1.2"
+try:
+    from .dopasowanie import POWTORKI, dopasuj_plan
+except ImportError:  # testy.py wczytuje ten plik bez pakietu
+    from dopasowanie import POWTORKI, dopasuj_plan
+
+WERSJA = "1.3"
 PREFIKS = "! Stetoskop "  # talie filtrowane dodatku: „! Stetoskop 1 · Aminokwasy”; wykrzyknik ustawia je na początku listy w Anki
 WZOR_TALII = re.compile(r"^(?:! )?Stetoskop \d+ · ")  # bez wykrzyknika = z wersji 1.0
 ID_POWTOREK = "powtorki"
@@ -20,7 +25,6 @@ PRZEDMIOTY = {"patomorfologia", "patofizjologia", "dermatologia", "pediatria", "
 # człony ścieżki talii, które niczego nie mówią o temacie („III Rok”, „Kolokwium 1”, „2. Teoria”)
 UKLAD = re.compile(r"^(\w+ )?(rok|semestr)( \w+)?$|^(kolokwium|kolos|csm)?( \d+)?$|^(prezentacje?|teoria|zdjecia|egzamin|tematy|claude|stetoskop|anki)$")
 FISZKI = re.compile(r"^(fiszki|talia)\b", re.I)
-POWTORKI = re.compile(r"^powt[oó]rki\b.*\banki\b", re.I)
 BEZ_LIMITU = 9999
 MAX_KART = 450  # tyle treści fiszek najwyżej trafia na konto (reszta zadań ma same liczby)
 DNI_NAPRZOD = 2
@@ -286,7 +290,8 @@ def _dzien(kon: int, ms: int, cutoff: int) -> str:
 
 
 def historia(col) -> tuple:
-    """Dzień po dniu: [nowe, powtórzone, sekundy, dobre, wszystkie odpowiedzi w powtórkach] i zbiór kart poznanych dziś."""
+    """Dzień po dniu: [nowe, powtórzone, sekundy, dobre, wszystkie odpowiedzi w powtórkach] i zbiór kart poznanych dziś
+    oraz tempo z ostatnich dni: (sekundy na nową fiszkę w dniu poznania, sekundy na powtarzaną kartę w ciągu dnia)."""
     cut = col.sched.day_cutoff
     od = (cut - DNI_HISTORII * 86400) * 1000
     pocz = int(dzien_anki(col).timestamp())
@@ -304,7 +309,7 @@ def historia(col) -> tuple:
         if rid < od:
             continue
         ds = _dzien(pocz, rid, cut)
-        w = dni.setdefault(ds, {"n": set(), "p": set(), "s": 0, "ok": 0, "all": 0})
+        w = dni.setdefault(ds, {"n": set(), "p": set(), "s": 0, "sn": 0, "ok": 0, "all": 0})
         if nowa:
             w["n"].add(cid)
         elif cid not in w["n"] and cid not in w["p"]:
@@ -312,29 +317,49 @@ def historia(col) -> tuple:
             w["all"] += 1  # skuteczność = pierwsza odpowiedź dnia na każdą powtarzaną kartę
             w["ok"] += ease > 1
         w["s"] += czas / 1000
+        w["sn"] += czas / 1000 if cid in w["n"] else 0
         if rid >= (cut - 86400) * 1000 and nowa:
             dzis_nowe.add(cid)
-    return {d: [len(w["n"]), len(w["p"]), round(w["s"]), w["ok"], w["all"]] for d, w in dni.items()}, dzis_nowe
+    return {d: [len(w["n"]), len(w["p"]), round(w["s"]), w["ok"], w["all"]] for d, w in dni.items()}, dzis_nowe, _tempo([dni[d] for d in sorted(dni)[-14:]])
 
 
-def karty_powtorek(col) -> list:
-    """Wszystkie karty do powtórki na dziś, najbardziej zaległe najpierw: powtórki, nauka z terminem na dziś,
-    karty pomylone przy powtórce i niedokończona nauka z poprzednich dni. Limit powtórek z ustawień talii tu nie działa."""
-    dzis, rano = col.sched.today, col.sched.day_cutoff - 86400
+def _tempo(dni: list) -> tuple:
+    def sr(ile: int, sek: float, domyslnie: float) -> float:
+        return min(120.0, max(5.0, sek / ile)) if ile >= 50 else domyslnie
+
+    return sr(sum(len(w["n"]) for w in dni), sum(w["sn"] for w in dni), 25.0), sr(sum(len(w["p"]) for w in dni), sum(w["s"] - w["sn"] for w in dni), 12.0)
+
+
+def prognoza(col) -> list:
+    """Przyszłe powtórki: [(za ile dni, odstęp karty, ile kart)]."""
+    t = "(case when odid and odue then odue else due end)"
+    return [(a, b, c) for a, b, c in col.db.all(f"select {t} - ?, max(1, ivl), count() from cards where queue in (2, 3) and {t} > ? group by 1, 2", col.sched.today, col.sched.today)]
+
+
+def karty_powtorek(col, poza=()) -> list:
+    """Wszystkie karty do zrobienia dziś poza nowymi, najbardziej zaległe najpierw: powtórki, nauka z terminem na dziś i na końcu karty
+    w trakcie nauki (w Anki kolumna „Uczone”), także z tematów, które w planerze są już odhaczone. `poza` = karty z talii dzisiejszych zadań.
+    Limit powtórek z ustawień talii tu nie działa."""
     termin = "(case when odid and (odue or queue != 1) then odue else due end)"
-    return col.db.list(
-        f"select id from cards where (queue in (2, 3) and {termin} <= ?) or (queue = 1 and (type = 3 or {termin} < ?)) order by queue = 1, {termin}, id", dzis, rano
-    )
+    poza = set(poza)
+    return [
+        c for c in col.db.list(
+            f"select id from cards where (queue in (2, 3) and {termin} <= ?) or (queue = 1 and {termin} < ?) order by queue = 1, {termin}, id", col.sched.today, col.sched.day_cutoff
+        ) if c not in poza
+    ]  # fmt: skip
 
 
-def do_powtorki(col, wszystkie: bool = True) -> int:
+def w_zadaniach(plan_dnia: list) -> set:
+    return {c for w in plan_dnia for c in w["cidy"]}
+
+
+def do_powtorki(col, wszystkie: bool = True, poza=()) -> int:
     """Ile powtórek zostało na dziś: wszystkie (tyle jest w talii „Powtórki”) albo tyle, ile Anki pokaże w zwykłych taliach (z limitem)."""
     if wszystkie:
-        return len(karty_powtorek(col))
-    n = 0
-    for w in col.sched.deck_due_tree().children:
-        n += w.review_count
-    return n + (col.db.scalar("select count() from cards where queue = 3 and due <= ?", col.sched.today) or 0)
+        return len(karty_powtorek(col, poza))
+    n = sum(w.review_count for w in col.sched.deck_due_tree().children)
+    uczone = col.db.list("select id from cards where (queue = 3 and due <= ?) or (queue = 1 and due < ?)", col.sched.today, col.sched.day_cutoff)
+    return n + len(set(uczone) - set(poza))
 
 
 def przedmiot_i_temat(talia: str) -> tuple:
@@ -375,9 +400,9 @@ def lista_fiszek(zadania: dict) -> list:
     return sorted(out, key=lambda z: (z["d"], z.get("o") or 0, z["id"]))
 
 
-def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None = None, teraz: int | None = None, wszystkie: bool = True) -> dict:
-    """Cały stan do wysłania. Nic nie zmienia w kolekcji.
-    → {stan, odhacz: [id], plan: [{id, t, p, d, x, talie, pewne, razem, nowe, nauka, cidy}]}"""
+def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None = None, teraz: int | None = None, wszystkie: bool = True, terminy: list | None = None) -> dict:
+    """Cały stan do wysłania. Nic nie zmienia w kolekcji. `terminy` = kolokwia z kalendarza; podane włączają codzienne dopasowanie planu.
+    → {stan, odhacz: [id], zmien: {id: pola zadania do zapisania}, plan: [{id, t, p, d, x, talie, pewne, razem, nowe, nauka, cidy}]}"""
     mapa, poprzedni = mapa or {}, poprzedni or {}
     teraz = teraz or int(time.time() * 1000)
     dzis = dzien_anki(col)
@@ -385,7 +410,7 @@ def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None 
     do = (dzis + timedelta(days=DNI_NAPRZOD)).strftime("%Y-%m-%d")
     od = (dzis - timedelta(days=1)).strftime("%Y-%m-%d")
     talie = Talie(col)
-    dni, dzis_nowe = historia(col)
+    dni, dzis_nowe, tempo = historia(col)
     fis = lista_fiszek(zadania)
     czesci = {}
     for z in fis:
@@ -427,8 +452,29 @@ def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None 
     for s in stan_zad.values():
         if "k" in s:
             s["k"] = [[tresc(col, cid), x] for cid, x in s["k"]]
-    pow_ = karty_powtorek(col) if wszystkie else []
-    zostalo, zrobione = len(pow_) if wszystkie else do_powtorki(col, False), (dni.get(ds) or [0, 0])[1]
+    poza = w_zadaniach(na_dzis(plan, ds))
+    pow_ = karty_powtorek(col, poza) if wszystkie else []
+    zostalo, zrobione = len(pow_) if wszystkie else do_powtorki(col, False, poza), (dni.get(ds) or [0, 0])[1]
+    dop = poprzedni.get("dop") if (poprzedni.get("dop") or {}).get("d") == ds else None
+    if terminy is not None and not dop:
+        w = dopasuj_plan(zadania, ds, terminy, {w["id"]: len(w["cidy"]) for w in plan if w["talie"] and w["pewne"]}, [zostalo, zrobione], prognoza(col), tempo)
+        pola = w.pop("pola")
+        dop = {"d": ds, **w}
+        if pola:  # jeszcze raz, już na przesuniętych zadaniach (talie i listy fiszek na dziś)
+            nowe = {i: {**z, **pola[i]} if i in pola else z for i, z in zadania.items()}
+            out = oblicz(col, nowe, mapa, {**poprzedni, "dop": dop}, teraz, wszystkie, terminy)
+            out["zmien"] = {**{i: dict(p) for i, p in pola.items()}, **out["zmien"]}
+            return out
+    zmien = {}
+    dzisiejsze = [i for i, z in zadania.items() if isinstance(z, dict) and not z.get("u") and z.get("d") == ds and POWTORKI.search(z.get("t") or "")]
+    if zostalo and not dzisiejsze and f"pa-{ds}" not in zadania:  # plan nie przewidział dziś powtórek; usuniętego zadania nie dodajemy drugi raz
+        kol = [z.get("o") or 0 for z in zadania.values() if isinstance(z, dict) and not z.get("u") and z.get("k") != "b" and z.get("d") == ds]
+        zmien[f"pa-{ds}"] = {"d": ds, "t": "Powtórki Anki", "p": "", "n": "", "o": min(kol, default=2) - 1}
+    for i in dzisiejsze:
+        x = zadania[i].get("x")
+        if zostalo and x and i in odh and abs(x - odh[i]) < 60000:  # odhaczył to dodatek, a doszły karty; odhaczenia użytkownika nie cofa
+            zmien[i] = {"x": 0}
+            del odh[i]
     for i, z in zadania.items():
         if isinstance(z, dict) and not z.get("u") and not z.get("x") and z.get("d") == ds and POWTORKI.search(z.get("t") or "") and i not in odh:
             if not zostalo and zrobione:
@@ -438,9 +484,11 @@ def oblicz(col, zadania: dict, mapa: dict | None = None, poprzedni: dict | None 
         "v": 1, "wer": WERSJA, "kiedy": teraz, "d": ds, "mod": col.mod, "zad": stan_zad, "dni": dni, "pow": [zostalo, zrobione], "odh": odh,
         "prz": {p: [len(k), sum(1 for s, _ in k.values() if s == 0), sum(1 for _, i in k.values() if i >= 21)] for p, k in przed.items() if k},
     }  # fmt: skip
+    if dop:
+        stan["dop"] = dop
     if pow_:
         stan["powt"] = [[p, [[t, len(k)] for t, k in tem.items()]] for p, tem in podziel_powtorki(col, pow_).items()]
-    return {"stan": stan, "odhacz": odhacz, "plan": plan, "dzis": ds}
+    return {"stan": stan, "odhacz": odhacz, "zmien": zmien, "plan": plan, "dzis": ds}
 
 
 def odhaczone(zadania: dict, ids: list, teraz: int | None = None) -> dict:
@@ -451,6 +499,16 @@ def odhaczone(zadania: dict, ids: list, teraz: int | None = None) -> dict:
         if z and not z.get("u") and not z.get("x"):
             zadania[i] = {**z, "x": teraz, "z": max(teraz, int(z.get("z") or 0) + 1)}
     return zadania
+
+
+def zmienione(teraz_na_koncie: dict, widziane: dict, zmien: dict, teraz: int | None = None) -> dict:
+    """Nanosi zmiany dodatku na świeży plan z konta. Zadania zmienione w międzyczasie na stronie (inne „z”) zostawia."""
+    teraz = teraz or int(time.time() * 1000)
+    for i, pola in zmien.items():
+        z, w = teraz_na_koncie.get(i), widziane.get(i)
+        if (z or {}).get("z") == (w or {}).get("z") and bool(z) == bool(w):
+            teraz_na_koncie[i] = {**(z or {}), **pola, "z": max(teraz, int((z or {}).get("z") or 0) + 1)}
+    return teraz_na_koncie
 
 
 # ---------------------------------------------------------------- talie na dziś
@@ -510,8 +568,7 @@ def zamiar(col, zadania_dnia: list, powtorki: bool = True) -> tuple:
     cyfr = len(str(len(zadania_dnia)))
     chce = {nazwa_talii(i + 1, w, cyfr): w for i, w in enumerate(zadania_dnia)}
     if powtorki:
-        w_zadaniach = {c for w in zadania_dnia for c in w["cidy"]}
-        pow_ = [c for c in karty_powtorek(col) if c not in w_zadaniach]
+        pow_ = karty_powtorek(col, w_zadaniach(zadania_dnia))
         if pow_:
             g = nazwa_talii(0, {"t": "Powtórki"}, cyfr)
             chce = {**{f"{g}::{p}::{t}": {"id": f"{ID_POWTOREK}::{p}::{t}", "cidy": k} for p, tem in podziel_powtorki(col, pow_).items() for t, k in tem.items()}, **chce}

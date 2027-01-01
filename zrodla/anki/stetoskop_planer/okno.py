@@ -138,6 +138,10 @@ class Okno(QDialog):
         self.c_talie.setChecked(self.L.auto_talie)
         qconnect(self.c_talie.toggled, self._auto_talie)
         u.addWidget(self.c_talie)
+        self.c_plan = QCheckBox("Codziennie dopasowuj plan w planerze do powtórek i zaległości")
+        self.c_plan.setChecked(self.L.auto_plan)
+        qconnect(self.c_plan.toggled, self._auto_plan)
+        u.addWidget(self.c_plan)
         return w
 
     def _dzis(self) -> QWidget:
@@ -217,9 +221,11 @@ class Okno(QDialog):
                 qconnect(b.clicked, lambda _c=False, x=w["id"], ok=w["pewne"]: self._ucz(x) if ok else self._zmien(x))
                 t.setItemWidget(i, 4, b)
         d = (L.stan.get("dni") or {}).get(L.dzis) or [0, 0, 0, 0, 0]
+        ile = len((L.stan.get("dop") or {}).get("zm") or [])
         self.opis_dzis.setText(
             ("" if zad or not L.stan else "Na dziś nie ma w planerze zadań „Fiszki: …”. ")
             + (f"Dziś: nowe {d[0]}, powtórki {d[1]}, czas nauki {round(d[2] / 60)} min." if L.stan else "")
+            + (f" Plan dopasowany dziś do Anki, przesunięte zadania: {ile} (szczegóły w planerze)." if ile else "")
         )
 
     def _wypelnij_talie(self) -> None:
@@ -247,6 +253,11 @@ class Okno(QDialog):
                 return col.merge_undo_entries(poz)
 
             CollectionOp(self, op).run_in_background()
+
+    def _auto_plan(self, on: bool) -> None:
+        self.L.ust["auto_plan"] = on
+        if on:
+            self.L.sync(talie=self.L.auto_talie)
 
     def _ucz(self, zid: str) -> None:
         if mw.state == "review":
