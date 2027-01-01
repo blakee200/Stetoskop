@@ -129,6 +129,7 @@ Przeglądarka slajdów po kolei w każdym temacie: patofizjologia K1 (18 temató
 - `zrodla/slajdy/tematy.py` – które strony których PDF-ów należą do tematu i do którego rozdziału notatek; `build.py` renderuje PDF-y (`$SLAJDY_PDF/<klucz>.pdf`, nie ma ich w repo) do `slajdy/pliki/<klucz>/NNN.webp` i zapisuje `slajdy/dane.js`. Build przerywa się, gdy jakiś slajd nie trafił do żadnego tematu. Nowa prezentacja = wpis w `PLIKI` i `TEMATY`, build i poprawiona liczba tematów w `shared/przedmioty.js`.
 - Obrazy wydaje dopiero `middleware.js` po sprawdzeniu sesji (`app_me`), bo to materiały prowadzących, a strona i konta są publiczne. Token idzie w ciasteczku `stk_slajdy` ograniczonym do `/slajdy/pliki`. Lokalnie (`python3 -m http.server`) middleware nie działa, więc obrazy widać bez logowania na serwerze.
 - Link „Slajdy z prezentacji” w pasku tematu notatek dodaje `shared/notatki.js` na podstawie pola `nt` w `dane.js` (bez przebudowy notatek).
+- Pad (Gamepad API, `slajdy.js`): A, RB, RT, krzyżak lub lewa gałka w prawo = następny slajd; B, LB, LT, krzyżak lub gałka w lewo = poprzedni. Jedno naciśnięcie = jeden slajd.
 - Bez slajdów, bo pliki na Dysku mają ponad 10 MB (limit konektora): seminarium o piersi w długiej wersji, dwie wersje seminarium o skórze, wykład 15 (neuroblastoma, Wilms, Ewing).
 
 ### Choroby wewnętrzne (`/choroby-wewnetrzne/badanie-fizykalne/`)
