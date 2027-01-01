@@ -173,6 +173,144 @@ def test_decyzje():
     assert s["druzyna"] == ["grace", pid]
 
 
+def _gracz(pkt: int = 75 * 12 * 11, ile: int = 60) -> dict:
+    s = G.nowa_gra("grace", D0, 5)
+    s["pkt"], s["tempo"] = pkt, 1.0
+    for i in list(POSTACIE)[:ile]:
+        s["postacie"].setdefault(i, {"x": 0, "e": 0, "d": D0})
+    return s
+
+
+def _nie(fn) -> None:
+    try:
+        fn()
+    except G.NieMozna:
+        return
+    raise AssertionError("powinno się nie udać")
+
+
+def test_stary_zapis():
+    """Stan z wersji 1.8 działa dalej i niczego nie traci."""
+    s = _gracz()
+    stary = {k: v for k, v in copy.deepcopy(s).items() if k not in ("wyp", "slady", "trop", "wypr", "wzlec", "nwyp", "ak")}
+    stary["licz"] = {k: v for k, v in s["licz"].items() if k not in ("wyprawy", "swietne", "tropy")}
+    stary["tyg"] = {G.tydzien(D0): {"id": "naruto", "hp": 100, "ok": 1}}
+    n = G.uzupelnij(json.loads(json.dumps(stary)))
+    assert all(n[k] == v for k, v in stary.items() if k != "licz") and n["licz"] == s["licz"]
+    ev = G.rozlicz(n, fakty({0: (300, 120)}, 0), 1)
+    assert n["pkt"] == s["pkt"] + 300 and set(stary["postacie"]) <= set(n["postacie"]) and not any(r == "boss" for r, _ in ev)
+
+
+def test_premie():
+    s = _gracz()
+    z3 = {}
+    for i in s["postacie"]:
+        z3.setdefault(POSTACIE[i]["z"], []).append(i)
+    tytul, l = next((z, l) for z, l in z3.items() if len(l) >= 3)
+    assert G.premie(s, l[:1])["jajka"] == 0 and G.premie(s, l[:2])["jajka"] == G.WIEZ[2] and G.premie(s, l[:3])["jajka"] == G.WIEZ[3]
+    G.ustaw_wiez(s, tytul)
+    assert len(s["druzyna"]) == 3 and {POSTACIE[i]["z"] for i in s["druzyna"]} == {tytul} and tytul not in [x[0] for x in G.wiezi(s)]
+    a = G.zdolnosc(s, l[0])[1]
+    s["postacie"][l[0]]["e"] = G.GWIAZDKI[-1]
+    assert G.zdolnosc(s, l[0])[1] >= 1.9 * a
+    # tempo wykluwania naprawdę rośnie o premię, także przy małych porcjach
+    s["wyp"] = {"lampy": 5}
+    pr = G.premie(s)["jajka"]
+    s["jajka"] = [{"n": 99, "r": "zwykle", "k": None, "p": 0, "c": 10**6}]
+    for _ in range(100):
+        G._punkty(s, 5, D0, [])
+    assert abs(s["jajka"][0]["p"] - 500 * (1 + pr / 100)) <= 1
+
+
+def test_wyprawy():
+    s = _gracz()
+    of = G.oferty_wypraw(s, D0)
+    assert len(of) == 3 and of == G.oferty_wypraw(s, D0) and len({o["id"] for o in of}) == 3
+    _nie(lambda: G.wyslij(s, 0, [s["druzyna"][0]], D0))
+    _nie(lambda: G.wyslij(s, 0, [], D0))
+    zal = G.najlepsza_zaloga(s, of[0]["typ"])
+    assert G.szansa(s, zal, of[0]["typ"]) >= G.szansa(s, G.wolne(s)[:3], of[0]["typ"])
+    G.wyslij(s, 0, zal, D0)
+    _nie(lambda: G.wyslij(s, 0, G.wolne(s)[:1], D0))  # ta oferta już wyruszyła
+    _nie(lambda: G.wyslij(s, 1, zal[:1], D0))  # ta postać jest w drodze
+    _nie(lambda: G.ustaw_druzyne(s, zal[0], 0))
+    x0 = s["postacie"][zal[0]]["x"]
+    ev: list = []
+    G._punkty(s, of[0]["c"] - 1, D0, ev)
+    assert len(s["wypr"]) == 1
+    G._punkty(s, 1, D0, ev)
+    assert not s["wypr"] and s["licz"]["wyprawy"] == 1 and s["postacie"][zal[0]]["x"] >= x0 + of[0]["c"] // 2 and any(r == "wyprawa" for r, _ in ev)
+    for w in G.WYPRAWY:  # każda nagroda da się wydać, zwykła i świetna
+        for szansa in (0, 100):
+            s["wypr"] = [{"n": 1, "id": w, "typ": "U", "zal": zal, "p": 0, "c": 1, "s": szansa}]
+            G._punkty(s, 1, D0, ev)
+    assert not s["wypr"] and s["licz"]["wyprawy"] == 1 + 2 * len(G.WYPRAWY)
+    s["pkt"] = 0
+    _nie(lambda: G.wyslij(s, 1, zal, D0))  # na poziomie 1 nie ma jeszcze miejsca
+
+
+def test_trop():
+    s = _gracz()
+    brak = next(i for i, p in POSTACIE.items() if i not in s["postacie"] and p["k"] in G.kolekcje(s) and p["r"] == 1)
+    _nie(lambda: G.ustaw_trop(s, "grace", D0))
+    G.ustaw_trop(s, brak, D0)
+    s["slady"] = G.SLADY[1] - 1
+    ev: list = []
+    G._slady(s, 1, D0, ev)
+    assert brak in s["postacie"] and s["trop"] is None and s["slady"] == 0 and s["licz"]["tropy"] == 1 and len(ev) == 1
+    G._slady(s, 10**6, D0, ev)
+    assert s["slady"] == G.SLADY[3] and len(ev) == 1
+
+
+def test_boss():
+    """Przewaga typu przyspiesza walkę, a każdy etap nagradza raz."""
+    w = {}
+    for atut in (False, True):
+        s = _gracz()
+        s["tyg"] = {G.tydzien(D0): {"id": "naruto", "hp": 300}}
+        przew = next(t for t, na in G.PRZEWAGA.items() if na == POSTACIE["naruto"]["typ"])
+        s["druzyna"] = [i for i in s["postacie"] if (POSTACIE[i]["typ"] == przew) == atut and i != "naruto"][:3]
+        ile = [sum(r == "boss" for r, _ in G.rozlicz(s, fakty({0: (k * 2, k)}, 0), 1)) for k in (90, 110, 210, 320, 330)]
+        w[atut] = ile
+        assert sum(ile) == 3 and s["licz"]["boss"] == 1 and s["tyg"][G.tydzien(D0)]["e"] == 3, ile
+    assert w[False][:4] == [0, 1, 1, 1] and w[True][0] == 1, w
+
+
+def test_wyposazenie():
+    s = _gracz()
+    s["monety"] = 0
+    _nie(lambda: G.ulepsz(s, "lampy"))
+    s["monety"] = 5 * sum(G.CENY_WYP)
+    for k in G.WYPOSAZENIE:
+        for _ in G.CENY_WYP:
+            G.ulepsz(s, k)
+        _nie(lambda: G.ulepsz(s, k))
+    assert "sprzet" in s["odzn"] and all(G.premie(s)[co] >= 5 * st for _, co, st in G.WYPOSAZENIE.values())
+    s["monety"] = G.POZLOTA[1]
+    _nie(lambda: G.pozloc(s, "grace"))
+    s["postacie"]["grace"]["x"] = G.prog_postaci(POSTACIE["grace"]["r"], G.POZLOTA[0])
+    G.pozloc(s, "grace")
+    assert s["postacie"]["grace"]["z"] and s["monety"] == 100 and "zlota" in s["odzn"]  # 100 monet to odznaka
+
+
+def test_widok():
+    """Każda zakładka składa się dla pustej, średniej i pełnej gry, a przyciski wysyłają znane polecenia."""
+    import re
+
+    import widok_gry as W
+
+    okno = open(os.path.join(TU, "stetoskop_planer", "okno_gry.py"), encoding="utf-8").read()
+    for s in (G.nowa_gra("naruto", D0, 1), _gracz(), _gracz(75 * 50 * 49, len(POSTACIE))):
+        f = fakty({0: (100, 40)}, 0)
+        G.rozlicz(s, f, 1)
+        for k, _ in W.STRONY:
+            for w in ({}, {"wyp": 0, "zal": G.wolne(s)[:3], "kol": "gry", "pid": "geralt"}):
+                h = W.strona(s, f, {"strona": k, **w})
+                assert h.count("<div") == h.count("</div>") and "None" not in h, k
+                for a in re.findall(r'data-a="([^":]+)', h):
+                    assert f'"{a}"' in okno, (k, a)
+
+
 def test_anki():
     from anki.collection import Collection
 
@@ -222,8 +360,8 @@ def test_anki():
     col.close()
 
 
-def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = False) -> dict:
-    """Zwykły dzień: 3/4 powtórek i 1/4 nowych, słabsze niedziele, co jakiś czas dzień przerwy. Gracz kupuje jajka i używa przedmiotów."""
+def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = False, nowe: bool = True) -> dict:
+    """Zwykły dzień: 3/4 powtórek i 1/4 nowych, słabsze niedziele, co jakiś czas dzień przerwy. Gracz kupuje postać dnia i wyposażenie, używa przedmiotów, wysyła wyprawy i tropi."""
     r = random.Random(ziarno)
     s = G.nowa_gra("naruto", D0, ziarno)
     h = {-i: (600, kart) for i in range(1, 15)}
@@ -243,14 +381,24 @@ def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = Fal
         o = G.oferta(s, dz(i))
         if o and s["monety"] >= G.CENA_POSTACI[POSTACIE[o]["r"]] + 50:
             G.kup(s, "postac", dz(i))
+        if nowe:
+            for o in G.oferty_wypraw(s, dz(i)):
+                if len(s["wypr"]) < G.miejsca(s, G.MIEJSCA_WYPRAW) and len(G.wolne(s)) >= 3:
+                    G.wyslij(s, o["nr"], G.najlepsza_zaloga(s, o["typ"]), dz(i))
+            brak = sorted((x for x, p in POSTACIE.items() if p["k"] in G.kolekcje(s) and x not in s["postacie"]), key=lambda x: (-POSTACIE[x]["r"], x))
+            if brak and not s["trop"]:
+                G.ustaw_trop(s, brak[0], dz(i))
+            tani = min(G.WYPOSAZENIE, key=lambda x: s["wyp"].get(x, 0))
+            if s["wyp"].get(tani, 0) < len(G.CENY_WYP) and s["monety"] >= G.CENY_WYP[s["wyp"].get(tani, 0)] + 100:
+                G.ulepsz(s, tani)
         for m, p in enumerate(s["druzyna"]):  # wymiana wytrenowanych
             if G.opis(s, p)["poziom"] >= 40:
-                n = min((x for x in s["postacie"] if x not in s["druzyna"]), key=lambda x: (-POSTACIE[x]["r"], s["postacie"][x]["x"]), default=None)
+                n = min((x for x in s["postacie"] if x not in s["druzyna"] and x not in G.na_wyprawie(s)), key=lambda x: (-POSTACIE[x]["r"], s["postacie"][x]["x"]), default=None)
                 if n:
                     G.ustaw_druzyne(s, n, m)
                 break
         if druk and i + 1 in (1, 2, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 240):
-            print(f"dzień {i + 1:3}: poz. {G.poziom_gracza(s['pkt']):2}, postaci {len(s['postacie']):3}/{len(POSTACIE)}, leg. {sum(POSTACIE[x]['r'] == 3 for x in s['postacie']):2}, wyklute {s['licz']['wyklute']:3}, czeka jajek {len(s['jajka']):2}, rekruci {s['licz']['rekruci']:3}, bilety {s['bilety']:3}, monety {s['monety']:4}, odznaki {len(s['odzn']):2}, ewolucje {s['licz']['formy']:2}, stan {len(json.dumps(s)) // 1024} KB")
+            print(f"dzień {i + 1:3}: poz. {G.poziom_gracza(s['pkt']):2}, postaci {len(s['postacie']):3}/{len(POSTACIE)}, leg. {sum(POSTACIE[x]['r'] == 3 for x in s['postacie']):2}, wyklute {s['licz']['wyklute']:3}, czeka jajek {len(s['jajka']):2}, rekruci {s['licz']['rekruci']:3}, bilety {s['bilety']:3}, monety {s['monety']:4}, odznaki {len(s['odzn']):2}, ewolucje {s['licz']['formy']:3}, wyprawy {s['licz']['wyprawy']:3} ({s['licz']['swietne']}), tropy {s['licz']['tropy']:2}, sprzęt {sum(s['wyp'].values()):2}, stan {len(json.dumps(s)) // 1024} KB")
         slad.append(len(s["postacie"]))
     return {"s": s, "slad": slad}
 
