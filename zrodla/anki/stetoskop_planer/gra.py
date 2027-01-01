@@ -57,6 +57,48 @@ SERIA_NAGRODY = {3: "bilety", 7: "rzadkie", 14: "rzadkie", 30: "epickie", 60: "e
 POKONANIE_XP, POKONANIE_MONETY = 25, 6
 PRZEWAGA = {"U": "S", "S": "C", "C": "U"}
 
+# premie w procentach. Każda postać w drużynie daje zdolność swojego typu: wartość według rzadkości, a gwiazdka dodaje 1/5 tej wartości
+ZDOLNOSCI = {"S": ("atak", (4, 6, 9, 14)), "U": ("xp", (4, 6, 9, 14)), "C": ("monety", (6, 9, 13, 20))}
+PREMIE = {"atak": "siła ataku", "xp": "doświadczenie drużyny", "monety": "monety z walk i wypraw", "jajka": "tempo wykluwania", "radar": "rzadsze spotkania", "wyprawy": "krótsze wyprawy"}
+WIEZ = {2: 6, 3: 15}  # tyle postaci z tego samego tytułu w drużynie → premia do tempa wykluwania
+MIESZANA = 8  # trzy różne typy w drużynie → premia do ataku i doświadczenia
+WYPOSAZENIE = {  # id: (nazwa, premia, procent za każdy stopień)
+    "lampy": ("Lampy grzewcze", "jajka", 3),
+    "notatnik": ("Notatnik trenera", "xp", 5),
+    "sakiewka": ("Sakiewka", "monety", 6),
+    "radar": ("Radar", "radar", 10),
+    "mapy": ("Mapy okolicy", "wyprawy", 5),
+}
+CENY_WYP = (150, 300, 500, 800, 1200)
+
+# tropienie: ślady zbierają się same, a gdy jest ich dość, tropiona postać dołącza
+SLADY = (30, 60, 130, 300)
+POZLOTA = (30, 1500)  # od którego poziomu postaci i za ile monet można kupić złoty wariant
+SLAD_SPOTKANIE, SLAD_JAJKO = 1, 2
+
+# wyprawy: postacie spoza drużyny. Długość w punktach (przy celu 160 kart, skaluje się jak jajka); nagroda: (co, ile), a świetny wynik daje drugą
+WYPRAWY = {
+    "dyzur": ("Nocny dyżur", 260, ("monety", 25), ("monety", 60)),
+    "targ": ("Targ staroci", 320, ("bilety", 1), ("bilety", 3)),
+    "oboz": ("Obóz treningowy", 320, ("cukierki", 1), ("cukierki", 3)),
+    "zrodla": ("Gorące źródła", 380, ("termofory", 1), ("termofory", 3)),
+    "slady": ("Świeże ślady", 420, ("slady", 5), ("slady", 12)),
+    "gniazdo": ("Opuszczone gniazdo", 1100, ("zwykle", 1), ("rzadkie", 1)),
+}
+MIEJSCA_WYPRAW = (2, 6, 12)  # poziom gracza
+OFERT, ZALOGA = 3, 3
+BOSS_OSLABIENIE = 8  # o tyle setnych karty mocniej trafia każdy punkt za każdą postać w drużynie z przewagą nad przeciwnikiem tygodnia
+BOSS_ETAPY = (("bilety", 2), ("cukierki", 2))  # nagrody po 1/3 i 2/3 życia
+RZECZ = {"monety": ("moneta", "monety", "monet"), "bilety": ("bilet", "bilety", "biletów"), "cukierki": ("cukierek", "cukierki", "cukierków"), "termofory": ("termofor", "termofory", "termoforów"), "slady": ("ślad", "ślady", "śladów")}
+
+
+def odmiana(n: int, jeden: str, dwa: str, piec: str) -> str:
+    return jeden if n == 1 else dwa if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else piec
+
+
+def ile_czego(co: str, n: int) -> str:
+    return JAJKA[co][0].lower() if co in JAJKA else f"{n} {odmiana(n, *RZECZ[co])}"
+
 
 # ---------------------------------------------------------------- poziomy
 
@@ -106,6 +148,15 @@ def nowa_gra(starter: str, dzis: str, ziarno: int | None = None) -> dict:
         "kup": {}, "min_bilet": 0, "log": [],
     }  # fmt: skip
     dodaj_jajko(s, "zwykle")
+    return uzupelnij(s)
+
+
+def uzupelnij(s: dict) -> dict:
+    """Dokłada pola, których nie ma w zapisie ze starszej wersji. „v” zostaje, żeby starszy dodatek na drugim komputerze dalej czytał ten sam stan."""
+    for k, v in {"wyp": {}, "slady": 0, "trop": None, "wypr": [], "wzlec": {}, "nwyp": 0, "ak": {"xp": 0, "jajka": 0}}.items():
+        s.setdefault(k, v if not isinstance(v, (dict, list)) else type(v)(v))
+    for k in ("wyprawy", "swietne", "tropy"):
+        s["licz"].setdefault(k, 0)
     return s
 
 
@@ -121,6 +172,40 @@ def kolekcje(s: dict) -> list:
 def miejsca(s: dict, progi: tuple) -> int:
     n = poziom_gracza(s["pkt"])
     return sum(n >= p for p in progi)
+
+
+def zdolnosc(s: dict, pid: str) -> tuple:
+    """(premia, procent), które ta postać daje w drużynie."""
+    p = POSTACIE[pid]
+    co, ile = ZDOLNOSCI[p["typ"]]
+    return co, round(ile[p["r"]] * (1 + 0.2 * gwiazdki(s["postacie"].get(pid, {}).get("e", 0))))
+
+
+def zrodla_premii(s: dict, druzyna: list | None = None) -> list:
+    """[(premia, procent, skąd)] z drużyny i wyposażenia."""
+    d = [i for i in (druzyna if druzyna is not None else s["druzyna"]) if i in POSTACIE]
+    out = [(*zdolnosc(s, i), opis(s, i)["nazwa"]) for i in d]
+    for tytul in dict.fromkeys(POSTACIE[i]["z"] for i in d):
+        n = sum(POSTACIE[i]["z"] == tytul for i in d)
+        if n in WIEZ:
+            out.append(("jajka", WIEZ[n], f"więź: {tytul}"))
+    if len({POSTACIE[i]["typ"] for i in d}) == 3:
+        out += [("atak", MIESZANA, "trzy różne typy"), ("xp", MIESZANA, "trzy różne typy")]
+    return out + [(co, st * s["wyp"][k], n) for k, (n, co, st) in WYPOSAZENIE.items() if s["wyp"].get(k)]
+
+
+def premie(s: dict, druzyna: list | None = None) -> dict:
+    out = dict.fromkeys(PREMIE, 0)
+    for co, ile, _ in zrodla_premii(s, druzyna):
+        out[co] += ile
+    return out
+
+
+def _monety(s: dict, ile: int) -> int:
+    """Monety z walk, wypraw i powtórzonych postaci, razem z premią."""
+    n = round(ile * (1 + premie(s)["monety"] / 100))
+    s["monety"] += n
+    return n
 
 
 def dodaj_jajko(s: dict, rodzaj: str, kol: str | None = None) -> None:
@@ -150,14 +235,14 @@ def _zdobadz(s: dict, pid: str, dzien: str, r: random.Random, skad: str, ev: lis
         return
     przed = gwiazdki(w["e"])
     w["e"] += 1
-    s["monety"] += MONETY_ZA_DUPLIKAT[p["r"]]
+    m = _monety(s, MONETY_ZA_DUPLIKAT[p["r"]])
     if zlota and not w.get("z"):
         w["z"] = 1
         ev.append(("nowa", f"{skad}: {n} w złotym wariancie"))
     elif gwiazdki(w["e"]) > przed:
         ev.append(("gwiazdka", f"{skad}: {n} ma {gwiazdki(w['e'])}. gwiazdkę"))
     else:
-        ev.append(("duplikat", f"{skad}: {n} jeszcze raz (+{MONETY_ZA_DUPLIKAT[p['r']]} monet)"))
+        ev.append(("duplikat", f"{skad}: {n} jeszcze raz (+{m} monet)"))
 
 
 def _wykluj(s: dict, j: dict, dzien: str, ev: list) -> None:
@@ -175,12 +260,15 @@ def _wykluj(s: dict, j: dict, dzien: str, ev: list) -> None:
     if rz == 3:
         s["pech"][1] = 0
     _zdobadz(s, _losuj_postac(s, r, rz, [j["k"]] if j["k"] else kolekcje(s)), dzien, r, "Z jajka", ev)
+    _slady(s, SLAD_JAJKO, dzien, ev)
 
 
 def _nowe_spotkanie(s: dict) -> None:
     s["nspot"] += 1
     r = los(s, "spotkanie", s["nspot"])
-    pid = _losuj_postac(s, r, _losuj_rzadkosc(r, SPOTKANIA), kolekcje(s))
+    x = premie(s)["radar"] / 100  # radar zabiera część szans zwykłym postaciom i oddaje rzadszym
+    a, b, c, d = SPOTKANIA
+    pid = _losuj_postac(s, r, _losuj_rzadkosc(r, (a * (1 - 0.5 * x), b + a * 0.3 * x, c + a * 0.15 * x, d + a * 0.05 * x)), kolekcje(s))
     n = max(1, opis(s, s["druzyna"][0])["poziom"] + r.randint(-3, 3))
     hp = round((60 + 15 * POSTACIE[pid]["r"]) * (1 + n / 50))
     s["spot"] = {"id": pid, "n": n, "hp": hp, "max": hp}
@@ -195,21 +283,34 @@ def _koniec_spotkania(s: dict, dzien: str, ev: list) -> None:
         s["licz"]["rekruci"] += 1
         _zdobadz(s, sp["id"], dzien, r, "Spotkanie", ev)
     else:
-        m = POKONANIE_MONETY + 4 * p["r"]
-        s["monety"] += m
+        m = _monety(s, POKONANIE_MONETY + 4 * p["r"])
         _xp(s, s["druzyna"][0], POKONANIE_XP + 10 * p["r"], ev)
         lup = r.random()
         co = "bilety" if lup < 0.1 else "cukierki" if lup < 0.2 else "termofory" if lup < 0.27 else ""
         if co:
             s[co] += 1
         ev.append(("walka", f"Pokonany przeciwnik: {p['formy'][0]}, poz. {sp['n']} (+{m} monet{', ' + {'bilety': 'bilet', 'cukierki': 'cukierek', 'termofory': 'termofor'}[co] if co else ''})"))
+    _slady(s, SLAD_SPOTKANIE, dzien, ev)
     _nowe_spotkanie(s)
+
+
+def _slady(s: dict, ile: int, dzien: str, ev: list) -> None:
+    """Ślady zbierają się także bez wybranego tropu (najwyżej tyle, ile kosztuje legendarna), więc zmiana zdania nic nie kosztuje."""
+    s["slady"] = min(SLADY[3], s["slady"] + ile)
+    pid = s["trop"]
+    if pid and (pid in s["postacie"] or pid not in POSTACIE):  # dołączyła inną drogą
+        s["trop"] = pid = None
+    if pid and s["slady"] >= SLADY[POSTACIE[pid]["r"]]:
+        s["slady"] -= SLADY[POSTACIE[pid]["r"]]
+        s["trop"] = None
+        s["licz"]["tropy"] += 1
+        _zdobadz(s, pid, dzien, los(s, "trop", s["licz"]["tropy"]), "Wytropiona", ev)
 
 
 def sila(s: dict, przeciwnik: str | None = None) -> float:
     """Ile punktów obrażeń daje jeden punkt nauki."""
     o = opis(s, s["druzyna"][0])
-    m = (1 + o["poziom"] / 50) * (1 + 0.04 * o["gw"])
+    m = (1 + o["poziom"] / 50) * (1 + 0.04 * o["gw"]) * (1 + premie(s)["atak"] / 100)
     if przeciwnik:
         t = POSTACIE[przeciwnik]["typ"]
         m *= 1.25 if PRZEWAGA[o["typ"]] == t else 0.85 if PRZEWAGA[t] == o["typ"] else 1
@@ -234,22 +335,37 @@ def _xp(s: dict, pid: str, ile: int, ev: list) -> None:
         ev.append(("poziom", f"{po['nazwa']} ma poziom {po['poziom']}"))
 
 
-def _punkty(s: dict, ile: int, dzien: str, ev: list) -> None:
-    """Rozdziela punkty: poziom gracza, doświadczenie drużyny, inkubatory i spotkanie. Po jednym, żeby wynik nie zależał od wielkości porcji."""
+def _punkty(s: dict, ile: int, dzien: str, ev: list, tyg: dict | None = None) -> None:
+    """Rozdziela punkty: poziom gracza, doświadczenie drużyny, inkubatory, wyprawy, spotkanie i przeciwnika tygodnia.
+    Po jednym, żeby wynik nie zależał od wielkości porcji; ułamki premii czekają w s["ak"] jako setne."""
     poz = poziom_gracza(s["pkt"])
-    obr = None
+    obr = pr = oslab = None
+    stan: tuple = ()
     for _ in range(ile):
         s["pkt"] += 1
         if s["pkt"] >= prog_gracza(poz + 1):
             poz += 1
             _awans(s, poz, ev)
+        if pr is None or stan != (len(ev), len(s["druzyna"])):  # premie zmienia tylko coś, co zostawia zdarzenie
+            pr, stan = premie(s), (len(ev), len(s["druzyna"]))
+            oslab = sum(PRZEWAGA[POSTACIE[i]["typ"]] == POSTACIE[tyg["id"]]["typ"] for i in s["druzyna"] if i in POSTACIE) * BOSS_OSLABIENIE if tyg else 0
+        dod = {}
+        for k in ("xp", "jajka"):
+            s["ak"][k] += pr[k]
+            dod[k], s["ak"][k] = divmod(s["ak"][k], 100)
+        if oslab:
+            tyg["d"] = tyg.get("d", 0) + oslab
         for i, pid in enumerate(s["druzyna"]):
             if i == 0 or s["pkt"] % 2 == 0:  # pierwsza postać dostaje wszystko, pozostałe połowę
-                _xp(s, pid, 1, ev)
+                _xp(s, pid, 1 + dod["xp"], ev)
         for j in s["jajka"][: sum(poz >= x for x in INKUBATORY)]:
-            j["p"] += 1
+            j["p"] += 1 + dod["jajka"]
             if j["p"] >= j["c"]:
                 _wykluj(s, j, dzien, ev)
+        for w in list(s["wypr"]):
+            w["p"] += 1
+            if w["p"] >= w["c"]:
+                _koniec_wyprawy(s, w, dzien, ev)
         if not s["spot"]:
             _nowe_spotkanie(s)
             obr = None
@@ -267,8 +383,81 @@ def _awans(s: dict, n: int, ev: list) -> None:
     if n % 5 == 0:
         dodaj_jajko(s, "rzadkie")
     nowe = [x[0] for x in KOLEKCJE.values() if x[1] == n]
-    extra = [f"nowa kolekcja „{x}”" for x in nowe] + (["kolejny inkubator"] if n in INKUBATORY else []) + (["miejsce w drużynie"] if n in DRUZYNA else []) + (["rzadkie jajko"] if n % 5 == 0 else [])
+    extra = [f"nowa kolekcja „{x}”" for x in nowe] + (["kolejny inkubator"] if n in INKUBATORY else []) + (["miejsce w drużynie"] if n in DRUZYNA else []) + (["miejsce na wyprawę"] if n in MIEJSCA_WYPRAW else []) + (["rzadkie jajko"] if n % 5 == 0 else [])
     ev.append(("awans", f"Poziom gracza {n}: 20 monet, bilet" + "".join(", " + x for x in extra)))
+
+
+# ---------------------------------------------------------------- wyprawy
+
+
+def na_wyprawie(s: dict) -> set:
+    return {i for w in s["wypr"] for i in w["zal"]}
+
+
+def wolne(s: dict) -> list:
+    """Kto może iść na wyprawę: postacie spoza drużyny i innych wypraw."""
+    zaj = na_wyprawie(s) | set(s["druzyna"])
+    return [i for i in s["postacie"] if i in POSTACIE and i not in zaj]
+
+
+def oferty_wypraw(s: dict, dzis: str) -> list:
+    """Trzy wyprawy na dziś: [{nr, id, typ (kto się najlepiej nadaje), c (długość), wzieta}]."""
+    r = los(s, "wyprawy", dzis)
+    rodz = r.sample(list(WYPRAWY), OFERT)
+    krocej = 1 - premie(s)["wyprawy"] / 100
+    return [{"nr": i, "id": k, "typ": r.choice("USC"), "c": max(20, round(WYPRAWY[k][1] * s["tempo"] * krocej)), "wzieta": i in s["wzlec"].get(dzis, [])} for i, k in enumerate(rodz)]
+
+
+def nadaje_sie(s: dict, pid: str, typ: str) -> int:
+    """Ile procent szansy na świetny wynik dokłada ta postać."""
+    o = opis(s, pid)
+    return 3 + (9 if o["typ"] == typ else 0) + 2 * o["r"] + o["poziom"] // 8
+
+
+def szansa(s: dict, zal: list, typ: str) -> int:
+    return min(90, sum(nadaje_sie(s, i, typ) for i in zal))
+
+
+def najlepsza_zaloga(s: dict, typ: str) -> list:
+    return sorted(wolne(s), key=lambda i: (-nadaje_sie(s, i, typ), i))[:ZALOGA]
+
+
+def wyslij(s: dict, nr: int, zal: list, dzis: str) -> list:
+    of = next((o for o in oferty_wypraw(s, dzis) if o["nr"] == nr), None)
+    if not of or of["wzieta"]:
+        raise NieMozna("Ta wyprawa już wyruszyła.")
+    if len(s["wypr"]) >= miejsca(s, MIEJSCA_WYPRAW):
+        raise NieMozna("Wszystkie miejsca na wyprawy są zajęte.")
+    zal = list(dict.fromkeys(zal))
+    if not 1 <= len(zal) <= ZALOGA or not set(zal) <= set(wolne(s)):
+        raise NieMozna("Wybierz od jednej do trzech postaci spoza drużyny.")
+    s["nwyp"] += 1
+    s["wzlec"].setdefault(dzis, []).append(nr)
+    s["wypr"].append({"n": s["nwyp"], "id": of["id"], "typ": of["typ"], "zal": zal, "p": 0, "c": of["c"], "s": szansa(s, zal, of["typ"])})
+    ev = [("wyprawa", f"Na wyprawę „{WYPRAWY[of['id']][0]}”: " + ", ".join(opis(s, i)["nazwa"] for i in zal))]
+    _zapisz_log(s, ev)
+    return ev
+
+
+def _koniec_wyprawy(s: dict, w: dict, dzien: str, ev: list) -> None:
+    s["wypr"].remove(w)
+    nazwa, _, zwykla, swietna = WYPRAWY[w["id"]]
+    ok = los(s, "wyprawa", w["n"]).random() * 100 < w["s"]
+    co, ile = swietna if ok else zwykla
+    s["licz"]["wyprawy"] += 1
+    s["licz"]["swietne"] += ok
+    if co in JAJKA:
+        dodaj_jajko(s, co)
+    elif co == "monety":
+        ile = _monety(s, ile)
+    elif co != "slady":
+        s[co] += ile
+    ev.append(("wyprawa", f"{nazwa}, {'świetny wynik' if ok else 'załoga wróciła'}: {ile_czego(co, ile)}"))
+    for i in w["zal"]:
+        if i in s["postacie"] and i in POSTACIE:
+            _xp(s, i, w["c"] // 2, ev)
+    if co == "slady":
+        _slady(s, ile, dzien, ev)
 
 
 # ---------------------------------------------------------------- zadania dnia, tygodnia, seria, odznaki
@@ -337,12 +526,12 @@ def tydzien(dzien: str) -> str:
 
 
 def boss(s: dict, f: dict, pon: str) -> dict:
-    """Przeciwnik tygodnia: legendarna postać z otwartej kolekcji; życie = pięć celów dnia. Zadaje mu obrażenia każda karta w tygodniu."""
+    """Przeciwnik tygodnia: legendarna postać z otwartej kolekcji; życie = pięć celów dnia. Zadaje mu obrażenia każda karta w tygodniu, a postacie z przewagą typu dodają swoje („d”, w setnych karty)."""
     t = s["tyg"].get(pon) or {"id": _losuj_postac(s, los(s, "boss", pon), 3, kolekcje(s), False), "hp": 5 * cel_dnia(f["karty"], pon)}
     d = date.fromisoformat(pon)
     od = max(pon, s["start"])
     jest = sum(f["karty"].get(x, 0) for x in ((d + timedelta(days=i)).isoformat() for i in range(7)) if x >= od)
-    return {**t, "jest": min(jest, t["hp"])}
+    return {**t, "jest": t["hp"] if t.get("ok") else min(jest + t.get("d", 0) // 100, t["hp"])}
 
 
 def _m(n: int):
@@ -375,6 +564,13 @@ ODZNAKI = {  # id: (nazwa, opis, warunek(s, f), nagroda)
     "plan30": ("Plan to plan", "30 razy fiszki z planera", _l("plan", 30), dict(jajko="epickie")),
     "boss1": ("Pogromca", "Pierwszy przeciwnik tygodnia", _l("boss", 1), dict(monety=50)),
     "boss8": ("Dwa miesiące walk", "8 przeciwników tygodnia", _l("boss", 8), dict(jajko="epickie")),
+    "wypr1": ("W drogę", "Pierwsza wyprawa", _l("wyprawy", 1), dict(monety=30)),
+    "wypr50": ("Biuro podróży", "50 wypraw", _l("wyprawy", 50), dict(jajko="epickie")),
+    "swietne10": ("Zgrana załoga", "10 wypraw ze świetnym wynikiem", _l("swietne", 10), dict(jajko="rzadkie")),
+    "trop1": ("Dobry nos", "Pierwsza wytropiona postać", _l("tropy", 1), dict(monety=50)),
+    "trop10": ("Detektyw", "10 wytropionych postaci", _l("tropy", 10), dict(jajko="epickie")),
+    "wiez": ("Zgrana paczka", "Trzy postacie z jednego tytułu w drużynie", lambda s, f: len(s["druzyna"]) == 3 and len({POSTACIE[i]["z"] for i in s["druzyna"] if i in POSTACIE}) == 1, dict(monety=60)),
+    "sprzet": ("Oddział marzeń", "Całe wyposażenie na najwyższym stopniu", lambda s, f: all(s["wyp"].get(k, 0) >= len(CENY_WYP) for k in WYPOSAZENIE), dict(jajko="legendarne")),
     "legenda": ("Legenda", "Pierwsza legendarna postać", lambda s, f: any(POSTACIE[i]["r"] == 3 for i in s["postacie"] if i in POSTACIE), dict(monety=50)),
     "zlota": ("Złota edycja", "Postać w złotym wariancie", lambda s, f: any(w.get("z") for w in s["postacie"].values()), dict(monety=100)),
     **{f"pol:{k}": (f"Półmetek: {n}", "Połowa kolekcji", lambda s, f, k=k, n2=(len(lst) + 1) // 2: sum(POSTACIE[i]["k"] == k for i in s["postacie"] if i in POSTACIE) >= n2, dict(jajko="rzadkie", kol=k)) for k, (n, _, lst) in KOLEKCJE.items()},
@@ -392,8 +588,12 @@ def rozlicz(s: dict, f: dict, teraz: int | None = None) -> list:
         if not s["start"] <= d <= f["dzis"]:
             continue
         bylo = s["roz"].get(d, [0, 0])
+        pon = tydzien(d)
+        if x["k"] and pon not in s["tyg"]:
+            b = boss(s, f, pon)
+            s["tyg"][pon] = {"id": b["id"], "hp": b["hp"]}
         if x["p"] > bylo[0]:
-            _punkty(s, x["p"] - bylo[0], d, ev)
+            _punkty(s, x["p"] - bylo[0], d, ev, s["tyg"].get(pon))
         s["licz"]["karty"] += max(0, x["k"] - bylo[1])
         nowe = [max(x["p"], bylo[0]), max(x["k"], bylo[1])]
         if nowe != bylo:
@@ -405,12 +605,15 @@ def rozlicz(s: dict, f: dict, teraz: int | None = None) -> list:
                 _nagroda(s, d, zid, ev, nazwa, **NAGRODY[zid])
                 if zid != "rozgrzewka":
                     s["licz"]["cele" if zid == "cel" else zid] += 1
-        pon = tydzien(d)
         if x["k"]:
-            b = boss(s, f, pon)
-            t = s["tyg"].setdefault(pon, {"id": b["id"], "hp": b["hp"]})
+            b, t = boss(s, f, pon), s["tyg"][pon]
+            for n, (co, ile) in enumerate(BOSS_ETAPY, 1):
+                if t.get("e", 0) < n and b["jest"] * 3 >= b["hp"] * n and not t.get("ok"):
+                    t["e"] = n
+                    s[co] += ile
+                    ev.append(("boss", f"Przeciwnik tygodnia, etap {n} z 3: {ile_czego(co, ile)}"))
             if b["jest"] >= b["hp"] and not t.get("ok"):
-                t["ok"] = 1
+                t["ok"], t["e"] = 1, 3
                 s["licz"]["boss"] += 1
                 s["monety"] += 80
                 dodaj_jajko(s, "rzadkie", POSTACIE[b["id"]]["k"])
@@ -428,7 +631,7 @@ def rozlicz(s: dict, f: dict, teraz: int | None = None) -> list:
             ev.append(("seria", f"Seria {n} dni: " + ("2 bilety" if co == "bilety" else JAJKA[co][0].lower())))
     _odznaki(s, f, ev)
     stare = (date.fromisoformat(f["dzis"]) - timedelta(days=OKNO_DNI + 7)).isoformat()
-    for k in ("roz", "cele", "zad", "tyg", "kup"):
+    for k in ("roz", "cele", "zad", "tyg", "kup", "wzlec"):
         s[k] = {d: v for d, v in s[k].items() if d >= stare}
     _zapisz_log(s, ev, teraz)
     return ev
@@ -461,6 +664,8 @@ def ustaw_druzyne(s: dict, pid: str, miejsce: int) -> None:
     """Wstawia postać na miejsce (0 = prowadzi). Jeśli była już w drużynie, zamienia się miejscami."""
     if pid not in s["postacie"] or not 0 <= miejsce < miejsca(s, DRUZYNA):
         raise NieMozna("To miejsce w drużynie nie jest jeszcze dostępne.")
+    if pid in na_wyprawie(s):
+        raise NieMozna("Ta postać jest na wyprawie. Wróci, gdy ją skończy.")
     d = s["druzyna"]
     if pid in d:
         i, m = d.index(pid), min(miejsce, len(d) - 1)
@@ -469,6 +674,72 @@ def ustaw_druzyne(s: dict, pid: str, miejsce: int) -> None:
         d[miejsce] = pid
     else:
         d.append(pid)
+
+
+def wiezi(s: dict) -> list:
+    """Więzi, które da się teraz ułożyć: [(tytuł, [postacie], procent)], najsilniejsze najpierw. Obecny skład pomija."""
+    ile, zaj, tyt = miejsca(s, DRUZYNA), na_wyprawie(s), {}
+    for i in s["postacie"]:
+        if i in POSTACIE and i not in zaj:
+            tyt.setdefault(POSTACIE[i]["z"], []).append(i)
+    out = []
+    for z, l in tyt.items():
+        n = min(ile, len(l), 3)
+        if n < 2:
+            continue
+        sklad = sorted(l, key=lambda i: (-POSTACIE[i]["r"], -s["postacie"][i]["x"], i))[:n]
+        if set(sklad) != set(s["druzyna"]):
+            out.append((z, sklad, WIEZ[n]))
+    return sorted(out, key=lambda x: (-x[2], -sum(POSTACIE[i]["r"] for i in x[1]), x[0]))
+
+
+def ustaw_wiez(s: dict, tytul: str) -> None:
+    sklad = next((l for z, l, _ in wiezi(s) if z == tytul), None)
+    if not sklad:
+        raise NieMozna("Tej więzi nie da się teraz ułożyć.")
+    reszta = [i for i in s["druzyna"] if i not in sklad]
+    s["druzyna"] = (sklad + reszta)[: miejsca(s, DRUZYNA)]
+
+
+def ustaw_trop(s: dict, pid: str | None, dzis: str) -> list:
+    """Wybiera tropioną postać. Gdy śladów już wystarcza, dołącza od razu."""
+    if pid and (pid not in POSTACIE or pid in s["postacie"] or POSTACIE[pid]["k"] not in kolekcje(s)):
+        raise NieMozna("Tropić można tylko brakującą postać z otwartej kolekcji.")
+    s["trop"] = pid or None
+    ev: list = []
+    _slady(s, 0, dzis, ev)
+    _odznaki(s, None, ev)
+    _zapisz_log(s, ev)
+    return ev
+
+
+def pozloc(s: dict, pid: str) -> list:
+    if pid not in s["postacie"] or s["postacie"][pid].get("z"):
+        raise NieMozna("Tej postaci nie da się pozłocić.")
+    if opis(s, pid)["poziom"] < POZLOTA[0]:
+        raise NieMozna(f"Pozłocić można postać od poziomu {POZLOTA[0]}.")
+    if s["monety"] < POZLOTA[1]:
+        raise NieMozna(f"Brakuje {POZLOTA[1] - s['monety']} monet.")
+    s["monety"] -= POZLOTA[1]
+    s["postacie"][pid]["z"] = 1
+    ev = [("zloto", f"{opis(s, pid)['nazwa']} w złotym wariancie")]
+    _odznaki(s, None, ev)
+    _zapisz_log(s, ev)
+    return ev
+
+
+def ulepsz(s: dict, co: str) -> list:
+    n = s["wyp"].get(co, 0)
+    if co not in WYPOSAZENIE or n >= len(CENY_WYP):
+        raise NieMozna("To wyposażenie ma już najwyższy stopień.")
+    if s["monety"] < CENY_WYP[n]:
+        raise NieMozna(f"Brakuje {CENY_WYP[n] - s['monety']} monet.")
+    s["monety"] -= CENY_WYP[n]
+    s["wyp"][co] = n + 1
+    ev = [("sprzet", f"{WYPOSAZENIE[co][0]}: stopień {n + 1}")]
+    _odznaki(s, None, ev)
+    _zapisz_log(s, ev)
+    return ev
 
 
 def jajko_na_poczatek(s: dict, n: int) -> None:
@@ -582,7 +853,7 @@ def nowszy(a, b) -> dict | None:
 def wczytaj(col, kopia: dict | None = None) -> dict | None:
     """Stan gry albo None, gdy gra jeszcze się nie zaczęła (lub została skasowana)."""
     s = nowszy(col.get_config(KLUCZ, None), kopia)
-    return json.loads(json.dumps(s)) if s and s.get("v") == 1 else None
+    return uzupelnij(json.loads(json.dumps(s))) if s and s.get("v") == 1 else None
 
 
 def zapisz(col, s: dict) -> dict:

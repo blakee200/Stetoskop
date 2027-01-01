@@ -106,8 +106,10 @@ Nagrody za naukę wzorowane na Ankimonie: postacie z kolekcji (anime, filmy, gry
 - Okno nie ładuje stylów Anki (`default_css=False`), bo zaokrąglają przyciski. Kod musi działać w Pythonie 3.9 (Anki 24.06), więc w f-stringach bez zagnieżdżonych takich samych cudzysłowów.
 - Punkty liczą się z historii odpowiedzi (`revlog`), więc także z telefonu i drugiego komputera: nowa karta 3, powtórka 2, inna 1, kolejne odpowiedzi tego dnia po 1 (najwyżej 2). Ocena nie zmienia nagrody, odpowiedzi poniżej 0,8 s się nie liczą, cofnięcie i ponowienie nic nie daje. Nie ma kar.
 - Stan jest w konfiguracji kolekcji (`stetoskop:gra`, AnkiWeb ją przenosi) i w kopii w profilu na komputerze. Wygrywa wyższy `rev`, bo telefon ze starszą konfiguracją potrafi ją cofnąć. W trakcie nauki nic nie zapisujemy, a przed synchronizacją przy starcie Anki też nie.
+- Systemy od 1.9 (prośba użytkownika „rozbuduj systemy”): zdolności typów, więzi i premie drużyny (`zrodla_premii`), wyprawy postaci spoza drużyny (`WYPRAWY`; czas liczony w punktach, nie w godzinach), tropienie brakującej postaci (`SLADY`), etapy i słaby punkt przeciwnika tygodnia, stałe wyposażenie (`WYPOSAZENIE`), pozłacanie. Ułamki premii czekają w `s["ak"]` jako setne, żeby wynik nie zależał od wielkości porcji. Zakładka „Jak grać” bierze liczby ze stałych w `gra.py`; przy nowej zasadzie dopisz ją w `widok_gry.jak`.
+- Nowe pola stanu dokłada `gra.uzupelnij` przy wczytaniu. `v` zostaje 1, żeby starszy dodatek na drugim komputerze dalej czytał ten sam zapis i żeby nikt nie stracił postępu.
 - Losowania zależą od ziarna i numeru jajka/spotkania. Cel dnia to 70% zwykłego dnia z ostatnich 2 tygodni; od niego zależy też, ile punktów potrzebuje jajko.
-- Testy: `python zrodla/anki/testy_gra.py`, a `testy_gra.py tempo` pokazuje symulację 240 dni (przy ok. 230 kartach dziennie połowa kolekcji po ok. 6 tygodniach, całość po ok. 8 miesiącach).
+- Testy: `python zrodla/anki/testy_gra.py`, a `testy_gra.py tempo` pokazuje symulację 240 dni (przy ok. 230 kartach dziennie i graczu, który wykorzystuje wszystko, połowa kolekcji po ok. 5 tygodniach, całość po ok. 5-6 miesiącach).
 - Talie filtrowane są osobno na najwyższym poziomie, bo pod wspólną talią nadrzędną obowiązywałby jej dzienny limit nowych kart.
 
 ### Ustawienia (`/ustawienia/`)
