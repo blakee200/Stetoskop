@@ -116,7 +116,7 @@ def test_jajka():
         rz[r] += 1
         od2, od3 = (0 if r >= 2 else od2 + 1), (0 if r == 3 else od3 + 1)
         assert od2 < G.PECH[2] and od3 < G.PECH[3]
-        assert POSTACIE[pid]["k"] in ("shonen", "gwiazdy")
+        assert POSTACIE[pid]["k"] in ("shonen", "gwiazdy", "gry")
     assert rz[0] > rz[1] > rz[2] > rz[3] > 10, rz
     for k, (_, _, szanse) in G.JAJKA.items():
         assert sum(szanse) == 100, k
