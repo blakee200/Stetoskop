@@ -9,6 +9,7 @@ import requests
 SB = "https://xwbkflfzknqruccfvozm.supabase.co/rest/v1/rpc/"
 KEY = "sb_publishable_qWmWbt5qHpUQDul3pSaUhQ_EvM8_RKf"  # klucz publiczny, ten sam co na stronie
 ZADANIA = "stk:plan:zadania"
+TERMINY = "stk:hub:terminy"  # tylko do odczytu
 # Klucze „anki:” zapisuje tylko dodatek. Strona ich nie wysyła (nie mają przedrostka „stk:”), więc stara karta ich nie cofnie.
 STAN = "anki:stan"
 MAPA = "anki:mapa"
@@ -46,18 +47,18 @@ def wyloguj(token: str) -> None:
     rpc("app_logout", {"p_token": token}, 8)
 
 
-def _json(d: dict, k: str) -> dict:
+def _json(d: dict, k: str, typ: type = dict):
     try:
-        v = json.loads(d.get(k) or "{}")
+        v = json.loads(d.get(k) or "null")
     except (TypeError, ValueError):
-        return {}
-    return v if isinstance(v, dict) else {}
+        return typ()
+    return v if isinstance(v, typ) else typ()
 
 
 def wczytaj(token: str, czas: float = 20) -> dict:
-    """→ {zadania, stan, mapa}"""
+    """→ {zadania, stan, mapa, terminy}"""
     d = (rpc("app_load", {"p_token": token}, czas) or {}).get("data") or {}
-    return {"zadania": _json(d, ZADANIA), "stan": _json(d, STAN), "mapa": _json(d, MAPA)}
+    return {"zadania": _json(d, ZADANIA), "stan": _json(d, STAN), "mapa": _json(d, MAPA), "terminy": _json(d, TERMINY, list)}
 
 
 def zapisz(token: str, klucze: dict, czas: float = 20) -> None:

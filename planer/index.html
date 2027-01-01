@@ -64,6 +64,7 @@
 .zak{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.zak li{margin:4px 0}
 .zal1{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
 .zal1 div{display:grid;line-height:1.25}.zal1 b{font:600 24px/1.15 "Source Serif 4",Georgia,serif;color:var(--he)}.zal1 span{font-size:14px;color:var(--mute)}
+.zmi{margin:2px 0 10px;padding-left:20px}.zmi li{padding:2px 0}
 .zpo{font-size:15px;margin:0 0 10px}.zpo summary{cursor:pointer;font-weight:700;color:var(--he)}.zpp,.zpo li{display:flex;justify-content:space-between;gap:12px}.zpp{margin-top:8px}.zpo ul{list-style:none;margin:0;padding:0}.zpo li{padding:3px 0 3px 12px;color:var(--mute)}.zpp b:last-child,.zpo li span:last-child{font-variant-numeric:tabular-nums;flex:none}
 .zpr{padding:7px 0;border-top:1px solid var(--line);font-size:15px}.zpr>div:first-child{display:flex;justify-content:space-between;gap:10px}.zpr span{color:var(--mute);font-variant-numeric:tabular-nums}
 .zpr .pas{margin:5px 0 3px}.zpr .pas i{background:var(--r-fis)}
@@ -99,6 +100,7 @@ dialog::backdrop{background:rgba(20,22,26,.45)}
    <div class="dh"><h2 id="hD"></h2><span class="ile" id="ile" aria-live="polite"></span></div>
    <div class="pas" id="pas"><i></i></div>
    <details class="note zal" id="zal" hidden><summary id="zalT"></summary><div id="zalL"></div><button class="btn sm" type="button" id="zalW">Przenieś wszystkie na dziś</button></details>
+   <div id="dop"></div>
    <div id="lista"></div>
    <form class="szybko" id="szybko"><input type="text" id="sT" placeholder="Dodaj zadanie na ten dzień" aria-label="Nowe zadanie" autocomplete="off"><button class="btn" type="submit">Dodaj</button></form>
    <button class="btn sm ghost" type="button" id="wiecej" style="margin-top:8px">Zadanie z przedmiotem lub powtarzane</button>
@@ -187,6 +189,7 @@ function rysujListe() {
   $('pas').hidden = !l.length; $('pas').firstElementChild.style.width = l.length ? z / l.length * 100 + '%' : 0;
   box.textContent = ''; for (const w of l) box.append(wiersz(w));
   if (!l.length) box.append(el('p', 'muted', 'Na ten dzień nie ma jeszcze zadań. Wpisz pierwsze poniżej.'));
+  const dop = dzien === dzis && window.StkPlanerAnki.zmiany(); $('dop').textContent = ''; if (dop) $('dop').append(dop);
   const zal = dzien === dzis ? Z.zalegle(dzis) : []; $('zal').hidden = !zal.length;
   if (zal.length) {
     $('zalT').textContent = zal.length + ' ' + ODM(zal.length, 'zaległe zadanie', 'zaległe zadania', 'zaległych zadań') + ' z wcześniejszych dni';

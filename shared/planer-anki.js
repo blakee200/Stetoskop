@@ -1,12 +1,13 @@
 /* Stetoskop – fiszki z Anki w planerze. Dane wysyła dodatek do Anki (zrodla/anki/) do klucza konta „anki:stan”; strona tylko je czyta
    (ODCZYT w konto.js). Format, liczony w zrodla/anki/stetoskop_planer/rdzen.py:
      { kiedy: ms, d: 'dzień według Anki', wer, pow: [powtórki zostało, zrobione], powt: [[przedmiot, [[temat, ile zostało]]]] (od 1.2),
+       dop: dzisiejsze dopasowanie planu { d, zm: [[id, z dnia, na dzień, dawna kolejność]], min, cap: minuty zadań i miejsca dziś, brak: [przedmioty] } (od 1.3),
        dni: { 'RRRR-MM-DD': [nowe, powtórki, sekundy, powtórki dobrze za pierwszym razem, wszystkie powtórki] },
        prz: { przedmiot: [fiszek w planie, nowe, utrwalone (odstęp od 21 dni)] },
        zad: { id zadania: { t: razem, n: nowe, u: w nauce, tal: [talie], pw: 0 = niepewne dopasowanie, k: [[treść, 0 nowa | 1 w nauce | 2 poznana]] } } } */
 (function () {
   'use strict';
-  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.2', PLIK = '/planer/stetoskop.ankiaddon';
+  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.3', PLIK = '/planer/stetoskop.ankiaddon';
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ODM = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
   let tekst = null, dane = null;
@@ -61,6 +62,23 @@
     return b;
   }
 
+  /* co dodatek dziś przesunął w planie (dopasowanie.py); znika po cofnięciu. null, gdy nic */
+  function zmiany() {
+    const a = stan(), dzis = P.ymd(new Date()), Z = window.StkPlaner; if (!a || !a.dop || a.dop.d !== dzis) return null;
+    const m = {}; for (const w of Z.list(() => true)) m[w.id] = w;
+    const zm = a.dop.zm.filter(([id, , na]) => m[id] && m[id].d === na && !m[id].x); if (!zm.length) return null;
+    const d = el('details', 'note zal'), grupa = (t, l, opis) => { if (!l.length) return; const u = el('ul', 'zmi'); for (const x of l) u.append(el('li', null, m[x[0]].t + opis(x))); d.append(el('b', null, t), u); };
+    const dzien = x => P.fmt(P.parse(x));
+    d.open = otwarte.has('dop'); d.ontoggle = () => { if (d.open) otwarte.add('dop'); else otwarte.delete('dop'); };
+    d.append(el('summary', null, 'Plan dopasowany do Anki: ' + zm.length + ' ' + ODM(zm.length, 'przesunięte zadanie', 'przesunięte zadania', 'przesuniętych zadań')));
+    grupa('Zaległe', zm.filter(x => x[1] < dzis), x => x[2] === dzis ? ', na dziś' : ', na ' + dzien(x[2]));
+    grupa('Przesunięte, żeby wszystko się zmieściło', zm.filter(x => x[1] >= dzis), x => ', z ' + dzien(x[1]) + ' na ' + dzien(x[2]));
+    if (a.dop.brak && a.dop.brak.length) d.append(el('p', null, 'Nie wszystko zmieści się przed terminem: ' + a.dop.brak.join(', ') + '.'));
+    const b = el('button', 'btn sm', 'Cofnij przesunięcia'); b.type = 'button';
+    b.onclick = () => { const ch = {}; for (const [id, z, , o] of zm) ch[id] = { d: z, o }; Z.change(ch); };
+    d.append(b); return d;
+  }
+
   /* karta „Anki” w planerze: podsumowanie dnia i postęp w przedmiotach, a bez połączenia instrukcja */
   function panel(box) {
     const a = stan(), bylo = box.querySelector('.zhi'), rozw = bylo && bylo.open; box.textContent = '';
@@ -90,5 +108,5 @@
     }
     if (a.wer && a.wer !== WERSJA && parseFloat(a.wer) < parseFloat(WERSJA)) { box.append(el('p', 'muted', 'Jest nowsza wersja dodatku.'), pobierz()); }
   }
-  window.StkPlanerAnki = { stan, przy, panel };
+  window.StkPlanerAnki = { stan, przy, panel, zmiany };
 })();
