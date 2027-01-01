@@ -7,7 +7,7 @@
        zad: { id zadania: { t: razem, n: nowe, u: w nauce, tal: [talie], pw: 0 = niepewne dopasowanie, k: [[treść, 0 nowa | 1 w nauce | 2 poznana]] } } } */
 (function () {
   'use strict';
-  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.3', PLIK = '/planer/stetoskop.ankiaddon';
+  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.5', PLIK = '/planer/stetoskop.ankiaddon';
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ODM = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
   let tekst = null, dane = null;
@@ -86,7 +86,7 @@
     if (!a) {
       box.append(el('p', 'muted', 'Połącz planer z Anki na komputerze. Przy zadaniach „Fiszki: …” zobaczysz konkretne fiszki na dany dzień i ile już umiesz.'));
       const o = el('ol', 'zak');
-      for (const t of ['Pobierz dodatek i otwórz plik, gdy Anki jest włączone.', 'Uruchom Anki ponownie.', 'Kliknij „Stetoskop” na górze okna Anki i zaloguj się swoim kontem ze strony.']) o.append(el('li', null, t));
+      for (const t of ['Pobierz dodatek i otwórz plik, gdy Anki jest włączone.', 'Uruchom Anki ponownie.', 'Kliknij „Stetoskop” na górze okna Anki i zaloguj się swoim kontem ze strony. Nowe wersje dodatek pobiera potem sam.']) o.append(el('li', null, t));
       box.append(o, pobierz()); return;
     }
     const kiedy = new Date(a.kiedy), godz = kiedy.toTimeString().slice(0, 5), dz = P.ymd(kiedy), dzis = P.ymd(new Date());
@@ -106,7 +106,7 @@
       for (const ds of dni) { const r = el('tr'), v = a.dni[ds]; for (const t of [P.fmt(P.parse(ds)), v[0], v[1], Math.round(v[2] / 60)]) r.append(el('td', null, t)); tb.append(r); }
       d.append(tb); box.append(d);
     }
-    if (a.wer && a.wer !== WERSJA && parseFloat(a.wer) < parseFloat(WERSJA)) { box.append(el('p', 'muted', 'Jest nowsza wersja dodatku.'), pobierz()); }
+    if (a.wer && a.wer.localeCompare(WERSJA, 'pl', { numeric: true }) < 0) { box.append(el('p', 'muted', 'Jest nowsza wersja dodatku (' + WERSJA + ').' + (a.wer.localeCompare('1.5', 'pl', { numeric: true }) < 0 ? ' Kolejne dodatek pobierze już sam.' : ' Dodatek pobierze ją sam, gdy uruchomisz Anki.')), pobierz()); }
   }
   window.StkPlanerAnki = { stan, przy, panel, zmiany };
 })();

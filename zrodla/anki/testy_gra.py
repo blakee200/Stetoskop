@@ -1,0 +1,257 @@
+"""Testy gry: pip install anki; python testy_gra.py. Z argumentem „tempo” pokazuje też symulację nagród dzień po dniu."""
+
+import copy
+import json
+import os
+import random
+import sys
+import tempfile
+import time
+from datetime import date, timedelta
+
+TU = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(TU, "stetoskop_planer"))
+import gra as G  # noqa: E402
+from postacie import KOLEKCJE, POSTACIE, STARTERY  # noqa: E402
+
+D0 = "2027-01-01"
+
+
+def dz(i: int) -> str:
+    return (date.fromisoformat(D0) + timedelta(days=i)).isoformat()
+
+
+def fakty(dni: dict, dzis: int, **kw) -> dict:
+    """dni: {numer dnia: (punkty, karty)}"""
+    w = {dz(i): {"p": p, "k": k, "pow": k} for i, (p, k) in dni.items()}
+    return {"dzis": dz(dzis), "dni": {d: x for d, x in w.items() if d >= dz(dzis - G.OKNO_DNI)}, "karty": {d: x["k"] for d, x in w.items()}, "czysto": kw.get("czysto"), "plan": kw.get("plan")}
+
+
+def test_dane():
+    for k, (_, poz, lista) in KOLEKCJE.items():
+        assert {r for _, r, *_ in lista} == {0, 1, 2, 3}, k  # jajko z kolekcji musi mieć z czego losować
+        assert poz >= 1
+    assert all(p["typ"] in "USC" and len(p["formy"]) in (2, 3) for p in POSTACIE.values())
+    assert {POSTACIE[s]["typ"] for s in STARTERY} == set("USC")
+    assert all(any(p == 1 for _, p, _ in [v]) for v in list(KOLEKCJE.values())[:1])
+
+
+def test_poziomy():
+    for n in range(1, 60):
+        assert G.poziom_gracza(G.prog_gracza(n)) == n and (n == 1 or G.poziom_gracza(G.prog_gracza(n) - 1) == n - 1)
+    for r in range(4):
+        for n in range(2, G.MAX_POZIOM + 1):
+            assert G.poziom_postaci(r, G.prog_postaci(r, n)) == n and G.poziom_postaci(r, G.prog_postaci(r, n) - 1) == n - 1
+
+
+def test_porcje():
+    """Ten sam wynik niezależnie od tego, jak często gra dolicza odpowiedzi."""
+    a, b = G.nowa_gra("grace", D0, 7), G.nowa_gra("grace", D0, 7)
+    G.rozlicz(a, fakty({0: (900, 300)}, 0), 1)
+    for p in range(0, 901, 9):
+        G.rozlicz(b, fakty({0: (p, p // 3)}, 0), 1)
+    for s in (a, b):
+        del s["log"], s["cele"], s["zad"], s["monety"], s["bilety"], s["jajka"], s["postacie"]  # nagroda za cel przychodzi w innej chwili
+    assert a["pkt"] == b["pkt"] == 900 and a["nspot"] and abs(a["nspot"] - b["nspot"]) <= 1
+
+
+def test_dwa_razy():
+    s = G.nowa_gra("naruto", D0, 1)
+    f = fakty({0: (400, 150)}, 0, czysto=True, plan=True)
+    ev = G.rozlicz(s, f, 1)
+    assert ev and {"rozgrzewka", "cel", "czysto", "plan"} == set(s["zad"][D0])
+    kopia = copy.deepcopy(s)
+    assert G.rozlicz(s, f, 1) == [] and s == kopia
+    # cofnięta i powtórzona odpowiedź
+    assert G.rozlicz(s, fakty({0: (398, 149)}, 0), 1) == [] and G.rozlicz(s, f, 1) == [] and s == kopia
+    json.dumps(s)
+
+
+def test_telefon():
+    """Nauka z wczoraj, która doszła dopiero dziś, liczy się do wczorajszego celu i do serii."""
+    s = G.nowa_gra("kaneki", D0, 2)
+    G.rozlicz(s, fakty({0: (200, 80)}, 0), 1)
+    G.rozlicz(s, fakty({0: (200, 80), 2: (100, 40)}, 2), 1)
+    p = s["pkt"]
+    G.rozlicz(s, fakty({0: (200, 80), 1: (200, 80), 2: (100, 40)}, 2), 1)
+    assert s["pkt"] == p + 200 and "cel" in s["zad"][dz(1)] and s["seria"][0] == 3
+
+
+def test_seria():
+    k = {dz(i): 20 for i in range(30) if i not in (3, 12, 13)}
+    w = G.seria(k, D0, dz(2))
+    assert (w["ile"], w["zapas"]) == (3, 1)
+    assert G.seria(k, D0, dz(3))["ile"] == 3  # dziś jeszcze można
+    w = G.seria(k, D0, dz(4))
+    assert (w["ile"], w["zapas"]) == (4, 0)
+    w = G.seria(k, D0, dz(11))
+    assert (w["ile"], w["zapas"]) == (11, 1)
+    w = G.seria(k, D0, dz(14))  # dwa wolne dni z rzędu przy jednym w zapasie
+    assert w["ile"] == 1 and w["rekord"] == 11 and w["pocz"] == dz(14)
+
+
+def test_cel():
+    assert G.cel_dnia({}, D0) == 40
+    assert G.cel_dnia({dz(-i): 200 for i in range(1, 8)}, D0) == 140
+    assert G.cel_dnia({dz(-i): 900 for i in range(1, 8)}, D0) == 250
+    s = G.nowa_gra("grace", D0, 3)  # lekki dzień: mało kart, ale wszystko zrobione
+    f = fakty({**{-i: (500, 200) for i in range(1, 8)}, 0: (80, 30)}, 0, czysto=True, plan=True)
+    G.rozlicz(s, f, 1)
+    assert "cel" in s["zad"][D0]
+    s = G.nowa_gra("grace", D0, 3)
+    G.rozlicz(s, {**f, "plan": False}, 1)
+    assert "cel" not in s["zad"][D0] and "czysto" in s["zad"][D0]
+
+
+def test_jajka():
+    s = G.nowa_gra("grace", D0, 5)
+    for i in range(600):
+        G.dodaj_jajko(s, "zwykle")
+    rz, ep, leg, od2, od3 = [0] * 4, 0, 0, 0, 0
+    while s["jajka"]:
+        przed = {i: w["e"] for i, w in s["postacie"].items()}
+        G._wykluj(s, s["jajka"][0], D0, [])
+        pid = next(i for i, w in s["postacie"].items() if i not in przed or w["e"] != przed[i])
+        r = POSTACIE[pid]["r"]
+        rz[r] += 1
+        od2, od3 = (0 if r >= 2 else od2 + 1), (0 if r == 3 else od3 + 1)
+        assert od2 < G.PECH[2] and od3 < G.PECH[3]
+        assert POSTACIE[pid]["k"] in ("shonen", "gwiazdy")
+    assert rz[0] > rz[1] > rz[2] > rz[3] > 10, rz
+    for k, (_, _, szanse) in G.JAJKA.items():
+        assert sum(szanse) == 100, k
+
+
+def test_decyzje():
+    s = G.nowa_gra("grace", D0, 5)
+    for zle in (lambda: G.kup(s, "rzadkie", D0), lambda: G.ustaw_druzyne(s, "grace", 1), lambda: G.uzyj_cukierka(s, "grace"), lambda: G.uzyj_termoforu(s, D0)):
+        try:
+            zle()
+            raise AssertionError("powinno się nie udać")
+        except G.NieMozna:
+            pass
+    s["monety"] = 5000
+    pid = G.oferta(s, D0)
+    G.kup(s, "postac", D0)
+    assert pid in s["postacie"] and G.oferta(s, D0) is None
+    G.kup(s, "wybrane", D0, "gwiazdy")
+    assert s["jajka"][-1]["k"] == "gwiazdy"
+    for _ in range(25):
+        G.kup(s, "cukierek", D0)
+    forma = G.opis(s, "grace")["nazwa"]
+    ev = [e for _ in range(20) for e in G.uzyj_cukierka(s, "grace")]
+    assert any(r == "forma" for r, _ in ev) and G.opis(s, "grace")["nazwa"] != forma and "forma" in s["odzn"]
+    G.kup(s, "termofor", D0), G.kup(s, "termofor", D0)
+    n, s["jajka"][0]["c"] = len(s["jajka"]), 2 * G.TERMOFOR_PKT
+    G.uzyj_termoforu(s, D0), G.uzyj_termoforu(s, D0)
+    assert len(s["jajka"]) == n - 1 and s["licz"]["wyklute"] == 1
+    j = s["jajka"][-1]["n"]
+    G.jajko_na_poczatek(s, j)
+    assert s["jajka"][0]["n"] == j
+    s["pkt"] = G.prog_gracza(4)
+    G.ustaw_druzyne(s, pid, 0)
+    assert s["druzyna"][0] == pid
+    if "grace" not in s["druzyna"]:
+        G.ustaw_druzyne(s, "grace", 1)
+    G.ustaw_druzyne(s, "grace", 0)
+    assert s["druzyna"] == ["grace", pid]
+
+
+def test_anki():
+    from anki.collection import Collection
+
+    kat = tempfile.mkdtemp()
+    col = Collection(os.path.join(kat, "a.anki2"))
+    nt = col.models.by_name("Basic")
+    for i in range(4):
+        n = col.new_note(nt)
+        n["Front"] = str(i)
+        col.add_note(n, 1)
+    dzis = G.dzis_anki(col)
+    s = G.nowa_gra("naruto", dzis, 1)
+    for ocena in (1, 3):
+        k = col.sched.getCard()
+        k.timer_started = time.time() - 5
+        col.sched.answerCard(k, ocena)
+    k = col.sched.getCard()
+    k.start_timer()
+    col.sched.answerCard(k, 3)  # za szybko
+    f = G.fakty(col, s)
+    assert f["dni"][dzis]["k"] == 2 and f["dni"][dzis]["p"] == 2 * G.PKT_NOWA, f  # „Znowu” i „Dobre” tyle samo
+    G.rozlicz(s, f)
+    G.zapisz(col, s)
+    assert col.undo_status().undo  # zapis gry nie psuje „Cofnij” w Anki
+    col.undo()
+    assert G.wczytaj(col) == json.loads(json.dumps(s))
+    # granica doby o 4:00, pierwszy dzień gry i wpisy bez oceny
+    t0 = int(time.mktime(date.fromisoformat(dzis).timetuple()))
+    s["start"] = (date.fromisoformat(dzis) - timedelta(days=3)).isoformat()
+    wczoraj = (date.fromisoformat(dzis) - timedelta(days=1)).isoformat()
+    for i, (sek, cid, ease, typ) in enumerate([(3 * 3600, 11, 3, 1), (-3600, 12, 1, 1), (-3500, 12, 3, 2), (-3400, 12, 3, 2), (-3300, 12, 3, 2), (-3200, 13, 0, 4), (-9 * 86400, 14, 3, 1)]):
+        col.db.execute("insert into revlog values (?,?,-1,?,1,1,2500,3000,?)", (t0 + sek) * 1000 + i, cid, ease, typ)
+    f = G.fakty(col, s)
+    assert f["dni"][wczoraj] == {"p": 2 + 2 + G.MAX_DODATKOWYCH, "k": 2, "pow": 2}, f
+    assert len(f["dni"]) == 2 and len(f["karty"]) == 3
+    # telefon ze starszą kopią konfiguracji cofa stan w kolekcji, ale nie na komputerze
+    stary = G.zapisz(col, s)
+    s["monety"] = 777
+    kopia = G.zapisz(col, s)
+    col.set_config(G.KLUCZ, stary)
+    assert G.wczytaj(col)["monety"] != 777 and G.wczytaj(col, kopia)["monety"] == 777
+    G.skasuj(col, kopia)
+    assert G.wczytaj(col) is None and G.wczytaj(col, kopia) is None
+    s = G.zacznij(col, "grace", kopia)
+    G.zapisz(col, s)
+    assert G.wczytaj(col, kopia)["druzyna"] == ["grace"]
+    col.close()
+
+
+def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = False) -> dict:
+    """Zwykły dzień: 3/4 powtórek i 1/4 nowych, słabsze niedziele, co jakiś czas dzień przerwy. Gracz kupuje jajka i używa przedmiotów."""
+    r = random.Random(ziarno)
+    s = G.nowa_gra("naruto", D0, ziarno)
+    h = {-i: (600, kart) for i in range(1, 15)}
+    slad = []
+    for i in range(dni):
+        d = date.fromisoformat(dz(i))
+        k = 0 if r.random() < 0.04 else round(kart * r.uniform(0.6, 1.3) * (0.5 if d.weekday() == 6 else 1))
+        h[i] = (round(k * 2.6), k)
+        G.rozlicz(s, fakty(h, i, czysto=r.random() < 0.85, plan=r.random() < 0.75), 1)
+        while s["cukierki"]:
+            c = next((x for x in s["druzyna"] if G.opis(s, x)["poziom"] < G.MAX_POZIOM), None)
+            if not c:
+                break
+            G.uzyj_cukierka(s, c)
+        while s["termofory"] and s["jajka"]:
+            G.uzyj_termoforu(s, dz(i))
+        o = G.oferta(s, dz(i))
+        if o and s["monety"] >= G.CENA_POSTACI[POSTACIE[o]["r"]] + 50:
+            G.kup(s, "postac", dz(i))
+        for m, p in enumerate(s["druzyna"]):  # wymiana wytrenowanych
+            if G.opis(s, p)["poziom"] >= 40:
+                n = min((x for x in s["postacie"] if x not in s["druzyna"]), key=lambda x: (-POSTACIE[x]["r"], s["postacie"][x]["x"]), default=None)
+                if n:
+                    G.ustaw_druzyne(s, n, m)
+                break
+        if druk and i + 1 in (1, 2, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 240):
+            print(f"dzień {i + 1:3}: poz. {G.poziom_gracza(s['pkt']):2}, postaci {len(s['postacie']):3}/{len(POSTACIE)}, leg. {sum(POSTACIE[x]['r'] == 3 for x in s['postacie']):2}, wyklute {s['licz']['wyklute']:3}, czeka jajek {len(s['jajka']):2}, rekruci {s['licz']['rekruci']:3}, bilety {s['bilety']:3}, monety {s['monety']:4}, odznaki {len(s['odzn']):2}, ewolucje {s['licz']['formy']:2}, stan {len(json.dumps(s)) // 1024} KB")
+        slad.append(len(s["postacie"]))
+    return {"s": s, "slad": slad}
+
+
+def test_tempo():
+    w = symulacja(90)
+    assert w["slad"][0] >= 3 and 30 <= w["slad"][13] <= 110 and w["slad"][89] < len(POSTACIE), (w["slad"][0], w["slad"][13], w["slad"][89])
+    assert len(w["s"]["jajka"]) < 15 and len(json.dumps(w["s"])) < 40000
+
+
+if __name__ == "__main__":
+    for n, f in list(globals().items()):
+        if n.startswith("test_") and callable(f):
+            print(n)
+            f()
+    if "tempo" in sys.argv:
+        for kart in (60, 230, 400):
+            print(f"\n{kart} kart dziennie")
+            symulacja(240, kart, 1, True)
+    print("OK")
