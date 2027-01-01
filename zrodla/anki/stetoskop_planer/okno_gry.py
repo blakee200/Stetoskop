@@ -58,6 +58,25 @@ class OknoGry(QDialog):
             self.odswiez(gora)
         elif n == "druzyna":
             g.akcja(lambda s: gra.ustaw_druzyne(s, a[0], int(a[1])))
+        elif n == "wiez":
+            g.akcja(lambda s: gra.ustaw_wiez(s, ":".join(a)))
+        elif n == "trop":
+            g.akcja(lambda s: gra.ustaw_trop(s, a[0] or None, dzis))
+        elif n == "ulepsz":
+            g.akcja(lambda s: gra.ulepsz(s, a[0]))
+        elif n == "pozloc":
+            g.akcja(lambda s: gra.pozloc(s, a[0]))
+        elif n == "wyp":  # od razu proponujemy najlepszą załogę
+            of = next(o for o in gra.oferty_wypraw(s, dzis) if o["nr"] == int(a[0]))
+            self.w.update(wyp=of["nr"], zal=gra.najlepsza_zaloga(s, of["typ"]))
+            self.odswiez()
+        elif n == "zaloga":
+            zal = self.w.get("zal", [])
+            self.w["zal"] = [i for i in zal if i != a[0]] if a[0] in zal else [*zal, a[0]][-gra.ZALOGA :]
+            self.odswiez()
+        elif n == "wyslij":
+            nr, zal = self.w.pop("wyp", None), self.w.pop("zal", [])
+            g.akcja(lambda s: gra.wyslij(s, nr, zal, dzis))
         elif n == "cukierek":
             g.akcja(lambda s: gra.uzyj_cukierka(s, a[0]))
         elif n == "jajko":

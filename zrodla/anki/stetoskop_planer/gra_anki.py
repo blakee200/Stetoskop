@@ -11,7 +11,7 @@ from aqt.utils import tooltip
 from . import gra, rdzen
 
 CO_ILE = 5  # co tyle odpowiedzi sprawdza w trakcie nauki, czy zrobione są powtórki i plan (punkty dolicza po każdej, zapis dopiero po wyjściu z nauki)
-W_DYMKU = {"nowa", "gwiazdka", "forma", "awans", "boss", "odznaka", "seria", "zadanie"}
+W_DYMKU = {"nowa", "gwiazdka", "forma", "awans", "boss", "odznaka", "seria", "zadanie", "wyprawa"}
 
 
 class Gra:
