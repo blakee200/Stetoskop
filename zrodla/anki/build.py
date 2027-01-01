@@ -21,7 +21,7 @@ for plik, wzor in ((TU / "stetoskop_planer" / "rdzen.py", r'^WERSJA = "(.+?)"'),
 
 with zipfile.ZipFile(CEL, "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted((TU / "stetoskop_planer").iterdir()):
-        if p.suffix in (".py", ".json"):
+        if p.suffix in (".py", ".json", ".ttf", ".txt"):
             i = zipfile.ZipInfo(p.name, (2026, 1, 1, 0, 0, 0))
             i.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(i, p.read_bytes())

@@ -1,6 +1,8 @@
-"""Łączy grę z Anki: kiedy doliczać naukę, kiedy zapisywać i co pokazać w dymku. Zasady są w gra.py, okno w okno_gry.py."""
+"""Łączy grę z Anki: kiedy doliczać naukę, kiedy zapisywać i co pokazać. Zasady są w gra.py, okno w okno_gry.py, pasek pod kartą w pasek_gry.py."""
 
 from __future__ import annotations
+
+import html
 
 from aqt import gui_hooks, mw
 from aqt.qt import QAction, QTimer, qconnect
@@ -8,7 +10,7 @@ from aqt.utils import tooltip
 
 from . import gra, rdzen
 
-CO_ILE = 5  # co tyle odpowiedzi dolicza w trakcie nauki (zapis dopiero po wyjściu z nauki)
+CO_ILE = 5  # co tyle odpowiedzi sprawdza w trakcie nauki, czy zrobione są powtórki i plan (punkty dolicza po każdej, zapis dopiero po wyjściu z nauki)
 W_DYMKU = {"nowa", "gwiazdka", "forma", "awans", "boss", "odznaka", "seria", "zadanie"}
 
 
@@ -19,7 +21,8 @@ class Gra:
         self.f: dict | None = None
         self.zmiana = False
         self.odpowiedzi = 0
-        self.okno = None
+        self.okno = self.pasek = self.dymek = None
+        self.stan_dnia: tuple = (None, None)
 
     @property
     def dymki(self) -> bool:
@@ -40,15 +43,21 @@ class Gra:
     def dolicz(self, zapis: bool = True) -> None:
         if not mw.col or not self.s:
             return
-        self.odpowiedzi = 0
-        czysto, plan = self._stan_dnia()
-        self.f = gra.fakty(mw.col, self.s, czysto, plan)
+        if zapis or self.odpowiedzi % CO_ILE == 0 or self.f is None:
+            self.stan_dnia = self._stan_dnia()
+        if zapis:
+            self.odpowiedzi = 0
+        self.f = gra.fakty(mw.col, self.s, *self.stan_dnia)
+        formy = self._formy()
         przed = (self.s["pkt"], self.s["licz"]["karty"])
         ev = gra.rozlicz(self.s, self.f)
         self.zmiana = self.zmiana or bool(ev) or przed != (self.s["pkt"], self.s["licz"]["karty"])
         if zapis:
             self.zapisz()
-        self.pokaz(ev)
+        self.pokaz(ev, formy)
+
+    def _formy(self) -> dict:
+        return {i: gra.opis(self.s, i)["forma"] for i in self.s["postacie"] if i in gra.POSTACIE}
 
     def zapisz(self) -> None:
         if self.zmiana and self.s and mw.col:
@@ -57,6 +66,7 @@ class Gra:
 
     def akcja(self, fn) -> None:
         """Decyzja gracza z okna: fn(stan) → zdarzenia."""
+        formy = self._formy()
         try:
             ev = fn(self.s) or []
         except gra.NieMozna as e:
@@ -64,7 +74,7 @@ class Gra:
             return
         self.zmiana = True
         self.zapisz()
-        self.pokaz(ev, zawsze=True)
+        self.pokaz(ev, formy, zawsze=True)
 
     def zacznij(self, starter: str) -> None:
         self.s = gra.zacznij(mw.col, starter, self.L.ust.get("gra"))
@@ -76,12 +86,37 @@ class Gra:
         self.s = self.f = None
         self.pokaz([])
 
-    def pokaz(self, ev: list, zawsze: bool = False) -> None:
+    def pokaz(self, ev: list, formy: dict | None = None, zawsze: bool = False) -> None:
         t = [x for r, x in ev if zawsze or r in W_DYMKU]
         if t and (zawsze or self.dymki):
-            tooltip("<br>".join(t[:4]) + (f"<br>i jeszcze {len(t) - 4}" if len(t) > 4 else ""), period=3000, parent=self.okno if self.okno and self.okno.isVisible() else mw)
-        if self.okno:
+            reszta = f"i jeszcze {len(t) - 4}" if len(t) > 4 else ""
+            if self.okno and self.okno.isVisible():
+                tooltip("<br>".join(html.escape(x) for x in (*t[:4], reszta) if x), period=3000, parent=self.okno)
+            else:
+                self._powiadom([x for x in (*t[:4], reszta) if x], formy or {})
+        if self.okno and self.okno.isVisible():
             self.okno.odswiez()
+        self.odswiez_pasek()
+
+    def _powiadom(self, t: list, formy: dict) -> None:
+        from .pasek_gry import Powiadomienie, nowosc
+
+        if self.dymek is None:
+            self.dymek = Powiadomienie()
+        dol = (mw.bottomWeb.height() if mw.bottomWeb.isVisible() else 0) + (self.pasek.height() if self.pasek and self.pasek.isVisible() else 0)
+        self.dymek.pokaz(*nowosc(formy, self.s), t, dol)
+
+    def odswiez_pasek(self) -> None:
+        """Pasek widać tylko podczas powtórek, gdy gra jest zaczęta i nie wyłączono go w ustawieniach."""
+        ma = bool(self.s and self.f and mw.state == "review" and self.L.ust.get("gra_pasek", True))
+        if ma and self.pasek is None:
+            from .pasek_gry import Pasek
+
+            self.pasek = Pasek(self)
+            mw.mainLayout.insertWidget(mw.mainLayout.indexOf(mw.bottomWeb), self.pasek)
+        if self.pasek:
+            self.pasek.setVisible(ma)
+            self.pasek.update()
 
     # ---------- zdarzenia Anki
 
@@ -101,19 +136,25 @@ class Gra:
 
     def po_odpowiedzi(self, *_a) -> None:
         self.odpowiedzi += 1
-        if self.s and self.odpowiedzi >= CO_ILE:
+        if self.s:
             self._bezpiecznie(lambda: self.dolicz(zapis=False))
 
     def po_zmianie_ekranu(self, nowy: str, stary: str) -> None:
         if stary == "review" and nowy != "review" and mw.col and (self.odpowiedzi or self.zmiana):
             self._bezpiecznie(self.dolicz)
+        elif nowy == "review" and self.s and self.f is None:
+            self._bezpiecznie(lambda: self.dolicz(zapis=False))
+        self._bezpiecznie(self.odswiez_pasek)
 
     def przy_zamykaniu(self) -> None:
         if self.odpowiedzi or self.zmiana:
             self._bezpiecznie(self.dolicz)
         if self.okno:
             self.okno.hide()
+        if self.dymek:
+            self.dymek.hide()
         self.s = self.f = None
+        self._bezpiecznie(self.odswiez_pasek)
 
     def _bezpiecznie(self, fn) -> None:
         """Błąd w grze nie może przerwać nauki ani zamykania Anki."""
