@@ -13,6 +13,7 @@ from aqt.qt import (
 from aqt.utils import askUser, tooltip
 
 from . import rdzen, siec
+from .aktualizacja import A
 
 MIES = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"]
 
@@ -57,7 +58,31 @@ class Okno(QDialog):
         self.strony.addWidget(self._glowna())
         u = QVBoxLayout(self)
         u.addWidget(self.strony)
+        u.addLayout(self._wersja())
+        A.po_zmianie = self._odswiez_wersje
+        self._odswiez_wersje()
         self.odswiez()
+
+    # ---------- wersja i aktualizacje (widoczne też bez logowania)
+
+    def _wersja(self) -> QHBoxLayout:
+        g = QHBoxLayout()
+        self.i_wersja = etykieta()
+        g.addWidget(self.i_wersja, 1)
+        c = QCheckBox("Pobieraj też wersje testowe")
+        c.setToolTip("Nowości trafiają najpierw do wersji testowej. Po wyłączeniu zostaje obecna wersja, aż publiczna ją dogoni.")
+        c.setChecked(A.testowe)
+        qconnect(c.toggled, A.ustaw_testowe)
+        g.addWidget(c)
+        self.b_wersja = QPushButton("Sprawdź aktualizacje")
+        self.b_wersja.setAutoDefault(False)
+        qconnect(self.b_wersja.clicked, lambda: A.sprawdz(recznie=True))
+        g.addWidget(self.b_wersja)
+        return g
+
+    def _odswiez_wersje(self) -> None:
+        self.i_wersja.setText(A.opis())
+        self.b_wersja.setEnabled(not A.trwa)
 
     # ---------- logowanie
 
