@@ -165,6 +165,29 @@
     if (e.target.closest('.blad') || Date.now() - przesuniecie < 500) return;
     const r = kadr.getBoundingClientRect(); pokaz(nr + (e.clientX - r.left < r.width / 3 ? -1 : 1));
   });
+  /* pad (Xbox 360 i inne): A, RB, RT, krzyżak lub lewa gałka w prawo = następny; B, LB, LT, krzyżak lub gałka w lewo = poprzedni.
+     Przeglądarka pokazuje pad dopiero po pierwszym naciśnięciu; requestAnimationFrame staje, gdy karta jest ukryta. */
+  const NAST = [0, 5, 7, 15], POPRZ = [1, 4, 6, 14];
+  const wcisniete = {}; // numer pada -> kierunek trzymany w poprzedniej klatce (1, -1, 0), żeby jedno naciśnięcie = jeden slajd
+  let petla = 0;
+  const pady = () => Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(g => g && g.connected);
+  function kierunek(g, byl) {
+    const std = g.mapping === 'standard'; // bez tego układu numery spustów, krzyżaka i gałek są różne, pewne są tylko A, B, LB, RB
+    const jest = l => l.some(i => (std || i < 6) && g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.5));
+    const os = std && g.axes[0] || 0, prog = byl ? 0.3 : 0.6; // niższy próg puszczenia: drżąca gałka nie przeskakuje dwa razy
+    return jest(NAST) || os > prog ? 1 : jest(POPRZ) || os < -prog ? -1 : 0;
+  }
+  function pad() {
+    const l = pady();
+    for (const g of l) {
+      const byl = wcisniete[g.index] || 0, k = wcisniete[g.index] = kierunek(g, byl);
+      if (k && !byl && t && nr + k >= pr.od && nr + k <= pr.do) pokaz(nr + k);
+    }
+    petla = l.length ? requestAnimationFrame(pad) : 0;
+  }
+  const padStart = () => { if (!petla) petla = requestAnimationFrame(pad); };
+  addEventListener('gamepadconnected', padStart);
+  addEventListener('gamepaddisconnected', e => { delete wcisniete[e.gamepad.index]; });
   addEventListener('hashchange', trasa);
   S.on(ev => { if (ev.type === 'auth') { ciastko(); trasa(); } else if (ev.type === 'sync' && ev.synced && !t) lista(); });
   trasa();
