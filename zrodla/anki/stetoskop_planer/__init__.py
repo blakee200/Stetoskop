@@ -15,7 +15,7 @@ from aqt.operations import CollectionOp, QueryOp
 from aqt.qt import QAction, QTimer, qconnect
 from aqt.utils import showWarning, tooltip
 
-from . import rdzen, siec
+from . import gra_anki, rdzen, siec
 
 CO_ILE_ODPOWIEDZI = 15
 
@@ -33,6 +33,7 @@ class Lacznik:
         self.dzis = ""
         self.blad = ""
         self.okno = None
+        self.gra = None
 
     # ---------- ustawienia w profilu Anki (nie idą do AnkiWeb)
 
@@ -117,6 +118,8 @@ class Lacznik:
 
     def _koniec(self, potem=None) -> None:
         self.trwa = False
+        if self.gra and mw.col and not self.zamykanie and mw.state != "review":
+            self.gra._bezpiecznie(self.gra.dolicz)  # plan mógł się właśnie odhaczyć
         self.odswiez()
         if potem:
             potem()
@@ -224,6 +227,7 @@ def link_w_pasku(linki: list, pasek) -> None:
     linki.append(pasek.create_link("stetoskop", "Stetoskop", otworz, tip="Fiszki na dziś z planera Stetoskopu", id="stetoskop"))
 
 
+L.gra = gra_anki.podepnij(L)
 gui_hooks.profile_did_open.append(po_otwarciu)
 gui_hooks.sync_did_finish.append(po_sync_ankiweb)
 gui_hooks.reviewer_did_answer_card.append(po_odpowiedzi)

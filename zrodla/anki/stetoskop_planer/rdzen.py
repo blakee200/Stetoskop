@@ -17,7 +17,7 @@ try:
 except ImportError:  # testy.py wczytuje ten plik bez pakietu
     from dopasowanie import POWTORKI, dopasuj_plan
 
-WERSJA = "1.3"
+WERSJA = "1.4"
 PREFIKS = "! Stetoskop "  # talie filtrowane dodatku: „! Stetoskop 1 · Aminokwasy”; wykrzyknik ustawia je na początku listy w Anki
 WZOR_TALII = re.compile(r"^(?:! )?Stetoskop \d+ · ")  # bez wykrzyknika = z wersji 1.0
 ID_POWTOREK = "powtorki"
