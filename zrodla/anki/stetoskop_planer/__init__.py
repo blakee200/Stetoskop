@@ -50,6 +50,15 @@ class Lacznik:
     def auto_talie(self) -> bool:
         return self.ust.get("auto_talie", True)
 
+    @property
+    def auto_plan(self) -> bool:
+        return self.ust.get("auto_plan", True)
+
+    def oblicz(self, col, konto: dict) -> dict:
+        w = rdzen.oblicz(col, konto["zadania"], konto["mapa"], konto["stan"], wszystkie=self.auto_talie, terminy=konto["terminy"] if self.auto_plan else None)
+        w["widziane"] = konto["zadania"]
+        return w
+
     # ---------- przebieg
 
     def sync(self, talie: bool = False, recznie: bool = False, potem=None) -> None:
@@ -80,7 +89,7 @@ class Lacznik:
         def policz(konto: dict) -> None:
             if not mw.col or self.zamykanie:
                 return self._koniec()
-            QueryOp(parent=mw, op=lambda col: rdzen.oblicz(col, konto["zadania"], konto["mapa"], konto["stan"], wszystkie=self.auto_talie), success=lambda w: wyslij(konto, w)).failure(blad).run_in_background()
+            QueryOp(parent=mw, op=lambda col: self.oblicz(col, konto), success=lambda w: wyslij(konto, w)).failure(blad).run_in_background()
 
         def wyslij(konto: dict, w: dict) -> None:
             self.plan, self.dzis, self.stan = w["plan"], w["dzis"], w["stan"]
@@ -144,7 +153,7 @@ class Lacznik:
         if self.token and self.odpowiedzi and mw.col:
             try:
                 konto = siec.wczytaj(self.token, 4)
-                w = rdzen.oblicz(mw.col, konto["zadania"], konto["mapa"], konto["stan"], wszystkie=self.auto_talie)
+                w = self.oblicz(mw.col, konto)
                 if not self._nieaktualne(konto["stan"], w["stan"]):
                     zapisz_wynik(self.token, w, self.ust["host"], 4)
             except Exception as e:  # zamykanie Anki nie może się na tym zatrzymać
@@ -158,9 +167,10 @@ class Lacznik:
 
 def zapisz_wynik(token: str, w: dict, host: str, czas: float = 20) -> None:
     klucze = {siec.STAN: {**w["stan"], "host": host}}
-    if w["odhacz"]:
+    if w["odhacz"] or w["zmien"]:
         # świeży plan tuż przed zapisem, żeby nie cofnąć tego, co właśnie odhaczono na telefonie
-        klucze[siec.ZADANIA] = rdzen.odhaczone(siec.wczytaj(token, czas)["zadania"], w["odhacz"])
+        swieze = rdzen.zmienione(siec.wczytaj(token, czas)["zadania"], w["widziane"], w["zmien"])
+        klucze[siec.ZADANIA] = rdzen.odhaczone(swieze, w["odhacz"])
     siec.zapisz(token, klucze, czas)
 
 

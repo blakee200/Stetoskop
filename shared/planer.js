@@ -26,7 +26,8 @@
   const byOrder = (a, b) => (a.o || 0) - (b.o || 0) || (a.id < b.id ? -1 : 1);
   const zadania = d => list(w => w.k !== 'b' && w.d === d).sort(byOrder);
   const bloki = d => list(w => w.k === 'b' && w.d === d).sort((a, b) => (a.od || '').localeCompare(b.od || ''));
-  const zalegle = d => list(w => w.k !== 'b' && w.d < d && !w.x).sort((a, b) => a.d.localeCompare(b.d) || byOrder(a, b));
+  /* stare „Powtórki Anki” nie są zaległością: z połączonym Anki te karty są w dzisiejszych powtórkach */
+  const zalegle = d => list(w => w.k !== 'b' && w.d < d && !w.x && !(/^powt[oó]rki\b.*\banki\b/i.test(w.t || '') && window.StkPlanerAnki && window.StkPlanerAnki.stan())).sort((a, b) => a.d.localeCompare(b.d) || byOrder(a, b));
   const licz = d => { const l = zadania(d); return { n: l.length, z: l.filter(w => w.x).length }; };
   const koniec = d => zadania(d).reduce((o, w) => Math.max(o, w.o || 0), 0) + 1;
   const odhacz = (id, on) => change({ [id]: { x: on ? Date.now() : 0 } });
