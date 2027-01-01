@@ -4,7 +4,7 @@ Nazwy form nie zdradzają dalszych sezonów serii, które jeszcze wychodzą (Hai
 Kolekcja: identyfikator → (nazwa, poziom gracza, od którego jest dostępna, lista postaci).
 Postać: (identyfikator, rzadkość 0–3, typ, tytuł, [formy]). Kolejne formy to ewolucje.
 Identyfikator postaci jest zapisany w postępie gracza, więc raz wydanego NIE zmieniaj ani nie używaj ponownie;
-nazwę, rzadkość i formy można poprawiać. „Kasety” to postacie wymyślone, bez nazw prawdziwych artystów.
+nazwę, rzadkość i formy można poprawiać. „Gry” są z półki użytkownika, bez spoilerów. „Kasety” to postacie wymyślone, bez nazw prawdziwych artystów.
 """
 
 from __future__ import annotations
@@ -289,6 +289,51 @@ KOLEKCJE: dict = {
         ("neon", 1, "S", "electroclash", ["Neonowa Para", "Skórzana kurtka"]),
         ("karmazyn", 3, "S", "rock progresywny", ["Nadworny Błazen", "Epitafium", "Karmazynowy Król"]),
         ("mellotron", 0, "U", "rock progresywny", ["Strażnik Mellotronu", "Jedenaście ósmych"]),
+    ]),
+    "gry": ("Gry", 1, [
+        ("geralt", 3, "S", "Wiedźmin 3", ["Geralt z Rivii", "Biały Wilk", "Mistrz Szkoły Wilka"]),
+        ("ciri", 3, "C", "Wiedźmin 3", ["Ciri", "Starsza Krew", "Jaskółka"]),
+        ("yennefer", 2, "U", "Wiedźmin 3", ["Yennefer z Vengerbergu", "Bez i agrest"]),
+        ("triss", 1, "U", "Wiedźmin 3", ["Triss Merigold", "Czternasta ze Wzgórza"]),
+        ("vesemir", 1, "S", "Wiedźmin 3", ["Vesemir", "Najstarszy w Kaer Morhen"]),
+        ("jaskier", 0, "U", "Wiedźmin 3", ["Jaskier", "Mistrz ballady"]),
+        ("plotka", 0, "S", "Wiedźmin 3", ["Płotka", "Koń na dachu"]),
+        ("joker", 3, "C", "Persona 5", ["Joker", "Zamaskowany złodziej", "Przywódca złodziei serc"]),
+        ("makoto", 2, "S", "Persona 5", ["Makoto Niijima", "Przewodnicząca z pazurem"]),
+        ("futaba", 2, "U", "Persona 5", ["Futaba Sakura", "Geniusz zza monitora"]),
+        ("morgana", 1, "U", "Persona 5", ["Morgana", "To nie jest kot"]),
+        ("ryuji", 1, "S", "Persona 5", ["Ryuji Sakamoto", "Skull"]),
+        ("ann", 1, "S", "Persona 5", ["Ann Takamaki", "Panther"]),
+        ("yusuke", 1, "C", "Persona 5", ["Yusuke Kitagawa", "Głodny artysta"]),
+        ("sojiro", 0, "U", "Persona 5", ["Sojiro Sakura", "Kawa i curry"]),
+        ("cloud", 3, "S", "Final Fantasy VII", ["Cloud Strife", "Najemnik z wielkim mieczem", "Przełamany limit"]),
+        ("sephiroth", 3, "C", "Final Fantasy VII", ["Sephiroth", "Legenda SOLDIER", "Jednoskrzydły anioł"]),
+        ("tifa", 2, "S", "Final Fantasy VII", ["Tifa Lockhart", "Pięści z Siódmego Nieba"]),
+        ("aerith", 2, "U", "Final Fantasy VII", ["Aerith Gainsborough", "Kwiaciarka ze slumsów"]),
+        ("barret", 1, "S", "Final Fantasy VII", ["Barret Wallace", "Głos Avalanche"]),
+        ("redxiii", 1, "U", "Final Fantasy VII", ["Red XIII", "Płomień na ogonie"]),
+        ("yuffie", 1, "C", "Final Fantasy VII", ["Yuffie Kisaragi", "Łowczyni materii"]),
+        ("chocobo", 0, "S", "Final Fantasy VII", ["Chocobo", "Kweh!"]),
+        ("maelle", 3, "S", "Expedition 33", ["Maelle", "Szermierka", "Ekspedycja 33"]),
+        ("gustave", 2, "U", "Expedition 33", ["Gustave", "Inżynier z Lumière"]),
+        ("malarka", 2, "C", "Expedition 33", ["Malarka", "Liczba na monolicie"]),
+        ("esquie", 2, "U", "Expedition 33", ["Esquie", "Wielki, puchaty przyjaciel"]),
+        ("lune", 1, "U", "Expedition 33", ["Lune", "Badaczka żywiołów"]),
+        ("sciel", 1, "C", "Expedition 33", ["Sciel", "Karty słońca i księżyca"]),
+        ("monoco", 1, "S", "Expedition 33", ["Monoco", "Zawsze chętny do walki"]),
+        ("gestral", 0, "S", "Expedition 33", ["Gestral", "Kupiec z pędzlem na głowie"]),
+        ("owieczka", 3, "C", "Cult of the Lamb", ["Owieczka", "Czerwona Korona", "Głowa kultu"]),
+        ("leshy", 2, "C", "Cult of the Lamb", ["Leshy", "Biskup Mrocznego Lasu"]),
+        ("ratau", 0, "U", "Cult of the Lamb", ["Ratau", "Mistrz gry w kości"]),
+        ("wyznawca", 0, "U", "Cult of the Lamb", ["Wyznawca", "Wierny do końca"]),
+        ("leon", 3, "S", "Resident Evil", ["Leon Kennedy", "Pierwszy dzień w pracy", "Agent specjalny"]),
+        ("jill", 2, "S", "Resident Evil", ["Jill Valentine", "Ucieczka z Raccoon City"]),
+        ("ada", 2, "C", "Resident Evil", ["Ada Wong", "Kobieta w czerwieni"]),
+        ("dimitrescu", 2, "C", "Resident Evil", ["Lady Dimitrescu", "Pani zamku"]),
+        ("claire", 1, "S", "Resident Evil", ["Claire Redfield", "Motocyklem do Raccoon City"]),
+        ("kupiec", 1, "C", "Resident Evil", ["Kupiec", "Ma coś na sprzedaż, nieznajomy"]),
+        ("ethan", 1, "U", "Resident Evil", ["Ethan Winters", "Pięści w gardzie"]),
+        ("marvin", 0, "U", "Resident Evil", ["Marvin Branagh", "Ostatni na komisariacie"]),
     ]),
 }  # fmt: skip
 
