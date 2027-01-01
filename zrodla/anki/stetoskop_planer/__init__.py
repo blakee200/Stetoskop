@@ -15,7 +15,11 @@ from aqt.operations import CollectionOp, QueryOp
 from aqt.qt import QAction, QTimer, qconnect
 from aqt.utils import showWarning, tooltip
 
-from . import gra_anki, rdzen, siec
+from . import aktualizacja
+
+aktualizacja.podepnij()  # przed resztą, żeby zepsuta wersja mogła się naprawić następną
+
+from . import gra_anki, rdzen, siec  # noqa: E402
 
 CO_ILE_ODPOWIEDZI = 15
 
