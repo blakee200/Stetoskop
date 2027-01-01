@@ -103,6 +103,22 @@ def test_cel():
     assert "cel" not in s["zad"][D0] and "czysto" in s["zad"][D0]
 
 
+def test_figurki():
+    """Każda postać ma rysunek dla każdej swojej formy, także jako cień i w złotym wariancie."""
+    import figurki as F
+
+    assert set(F.WYGLAD) == set(POSTACIE), set(F.WYGLAD) ^ set(POSTACIE)
+    for pid, p in POSTACIE.items():
+        assert F.WYGLAD[pid].count("|") + 1 == len(p["formy"]), pid
+        for f in range(len(p["formy"])):
+            for zlota in (False, True):
+                x = F.siatka(pid, f, zlota)
+                assert len(x) == len(x[0]) and len({len(w) for w in x}) == 1, (pid, f)
+        assert F.adres("cien", pid, "#888888").startswith("data:image/png;base64,")
+    for r in G.JAJKA:
+        assert F.siatka_jajka(r, 0) != F.siatka_jajka(r, 0.9), r
+
+
 def test_jajka():
     s = G.nowa_gra("grace", D0, 5)
     for i in range(600):
