@@ -192,8 +192,8 @@ def _nie(fn) -> None:
 def test_stary_zapis():
     """Stan z wersji 1.8 działa dalej i niczego nie traci."""
     s = _gracz()
-    stary = {k: v for k, v in copy.deepcopy(s).items() if k not in ("wyp", "slady", "trop", "wypr", "wzlec", "nwyp", "ak")}
-    stary["licz"] = {k: v for k, v in s["licz"].items() if k not in ("wyprawy", "swietne", "tropy")}
+    stary = {k: v for k, v in copy.deepcopy(s).items() if k not in ("wyp", "slady", "trop", "wypr", "wzlec", "nwyp", "ak", "zetony", "zp", "gacha")}
+    stary["licz"] = {k: v for k, v in s["licz"].items() if k not in ("wyprawy", "swietne", "tropy", "losy", "losy3", "wybory")}
     stary["tyg"] = {G.tydzien(D0): {"id": "naruto", "hp": 100, "ok": 1}}
     n = G.uzupelnij(json.loads(json.dumps(stary)))
     assert all(n[k] == v for k, v in stary.items() if k != "licz") and n["licz"] == s["licz"]
@@ -280,7 +280,7 @@ def test_wyposazenie():
     s = _gracz()
     s["monety"] = 0
     _nie(lambda: G.ulepsz(s, "lampy"))
-    s["monety"] = 5 * sum(G.CENY_WYP)
+    s["monety"] = len(G.WYPOSAZENIE) * sum(G.CENY_WYP)
     for k in G.WYPOSAZENIE:
         for _ in G.CENY_WYP:
             G.ulepsz(s, k)
@@ -291,6 +291,96 @@ def test_wyposazenie():
     s["postacie"]["grace"]["x"] = G.prog_postaci(POSTACIE["grace"]["r"], G.POZLOTA[0])
     G.pozloc(s, "grace")
     assert s["postacie"]["grace"]["z"] and s["monety"] == 100 and "zlota" in s["odzn"]  # 100 monet to odznaka
+
+
+def _los_testowy(s: dict) -> tuple:
+    s["zetony"] += 9
+    k, ev = G.losuj(s, "staly", 10, D0)
+    return k, [x for _, x in ev]
+
+
+def test_automat():
+    s = _gracz()
+    s["zetony"] = 0
+    _nie(lambda: G.losuj(s, "staly", 1, D0))
+    _nie(lambda: G.losuj(s, "dzien", 10, D0))
+    k, _ = G.losuj(s, "dzien", 1, D0)  # pierwszy los dnia za darmo
+    assert len(k) == 1 and s["zetony"] == 0 and k[0]["id"] in s["postacie"]
+    _nie(lambda: G.losuj(s, "dzien", 1, D0))
+    # gwarancje, koszt i kapsuła wyboru
+    s["zetony"] = 9 * 200
+    rz, od2, od3 = [0] * 4, 1 if k[0]["r"] < 2 else 0, 1 if k[0]["r"] < 3 else 0
+    for i in range(200):
+        for x in G.losuj(s, ("staly", "tydzien", "dzien")[i % 3], 10, dz(i))[0]:
+            r = POSTACIE[x["id"]]["r"]
+            assert r == x["r"] and x["kolor"] in (r, r - 1)
+            rz[r] += 1
+            od2, od3 = (0 if r >= 2 else od2 + 1), (0 if r == 3 else od3 + 1)
+            assert od2 < G.GWARANCJA[2] and od3 < G.GWARANCJA[3]
+    assert s["zetony"] == 0 and s["gacha"]["n"] == 2001 and s["gacha"]["wybor"] == 2001 // G.CO_ILE_WYBOR
+    assert rz[0] > rz[1] > rz[2] > rz[3] > 20, rz
+    op = s["gacha"]["opcje"]
+    assert [POSTACIE[i]["r"] for i in op][:2] == [1, 2] and len(set(op)) == 3
+    _nie(lambda: G.wybierz(s, "grace", D0))
+    G.wybierz(s, op[1], D0)
+    assert op[1] in s["postacie"] and s["gacha"]["wybor"] == 2001 // G.CO_ILE_WYBOR - 1 and len(s["gacha"]["opcje"]) == 3
+    json.dumps(s)
+    assert sum(G.KAPSULA) == 100
+
+
+def test_automat_pule():
+    """Automat dnia i tygodnia losują tylko to, co obiecują, a awans w ciągu dnia niczego nie przestawia."""
+    odmiany = set()
+    for i in range(40):
+        s = _gracz(75 * 3 * 2)
+        s["zetony"] = 90
+        _, co, arg = G.automat_dnia(s, dz(i))
+        odmiany.add(co)
+        for a in G.AUTOMATY:
+            assert {POSTACIE[x]["r"] for x in G.pula_automatu(s, a, dz(i))} == {0, 1, 2, 3}, (a, co, arg)
+        ids = [x["id"] for _ in range(3) for x in G.losuj(s, "dzien", 10, dz(i))[0]]
+        assert co != "typ" or {POSTACIE[x]["typ"] for x in ids} == {arg}
+        assert co != "tytul" or {POSTACIE[x]["z"] for x in ids} == {arg}
+        przed = G.automat_dnia(s, dz(i)), G.automat_tygodnia(s, dz(i))
+        s["pkt"] = 75 * 50 * 49
+        assert przed == (G.automat_dnia(s, dz(i)), G.automat_tygodnia(s, dz(i)))
+        assert all(POSTACIE[x["id"]]["k"] == przed[1][1] for x in G.losuj(s, "tydzien", 10, dz(i))[0])
+    assert odmiany == set(G.ODMIANY_DNIA)
+    s = _gracz(ile=0)
+    for x in KOLEKCJE["shonen"][2]:
+        s["postacie"][x[0]] = {"x": 0, "e": 0, "d": D0}
+    for i in range(60):
+        s["gacha"]["tyg"] = s["gacha"]["dz"] = None
+        assert G.automat_tygodnia(s, dz(7 * i))[1] != "shonen" and G.automat_dnia(s, dz(i))[2] not in {x[3] for x in KOLEKCJE["shonen"][2]}
+
+
+def test_gwiazda():
+    """Po pudle następna epicka w automacie tygodnia jest gwiazdą tygodnia."""
+    trafione = pudla = 0
+    for z in range(60):
+        s = G.uzupelnij(G.nowa_gra("grace", D0, z))
+        s["zetony"] = 900
+        ep = G.automat_tygodnia(s, D0)[2]
+        for _ in range(60):
+            byl = 2 in s["gacha"]["gw"]
+            x = G.losuj(s, "tydzien", 1, D0)[0][0]
+            if x["r"] == 2:
+                assert not byl or x["id"] == ep
+                trafione, pudla = trafione + (x["id"] == ep), pudla + (x["id"] != ep)
+                if x["id"] == ep:
+                    break
+    assert trafione == 60 and 10 < pudla < 50, pudla
+
+
+def test_zetony():
+    s = _gracz()
+    s["zetony"], s["druzyna"] = 0, ["grace"]
+    G._punkty(s, G.PKT_ZETON * 3, D0, [])
+    assert s["zetony"] >= 3
+    s["zetony"], s["zp"], s["wyp"] = 0, 0, {"skarbonka": 5}
+    s["pkt"] = G.prog_gracza(40)
+    G._punkty(s, G.PKT_ZETON * 10, D0, [])
+    assert s["zetony"] == 13
 
 
 def test_widok():
@@ -304,7 +394,7 @@ def test_widok():
         f = fakty({0: (100, 40)}, 0)
         G.rozlicz(s, f, 1)
         for k, _ in W.STRONY:
-            for w in ({}, {"wyp": 0, "zal": G.wolne(s)[:3], "kol": "gry", "pid": "geralt"}):
+            for w in ({}, {"wyp": 0, "zal": G.wolne(s)[:3], "kol": "gry", "pid": "geralt", **dict(zip(("kaps", "przy"), _los_testowy(s)))}):
                 h = W.strona(s, f, {"strona": k, **w})
                 assert h.count("<div") == h.count("</div>") and "None" not in h, k
                 for a in re.findall(r'data-a="([^":]+)', h):
@@ -388,6 +478,12 @@ def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = Fal
             brak = sorted((x for x, p in POSTACIE.items() if p["k"] in G.kolekcje(s) and x not in s["postacie"]), key=lambda x: (-POSTACIE[x]["r"], x))
             if brak and not s["trop"]:
                 G.ustaw_trop(s, brak[0], dz(i))
+            if G.darmowy(s, dz(i)):
+                G.losuj(s, "dzien", 1, dz(i))
+            while s["zetony"] >= G.DZIESIEC:
+                G.losuj(s, r.choice(list(G.AUTOMATY)), 10, dz(i))
+            while s["gacha"]["wybor"]:
+                G.wybierz(s, next((x for x in s["gacha"]["opcje"] if x not in s["postacie"]), s["gacha"]["opcje"][0]), dz(i))
             tani = min(G.WYPOSAZENIE, key=lambda x: s["wyp"].get(x, 0))
             if s["wyp"].get(tani, 0) < len(G.CENY_WYP) and s["monety"] >= G.CENY_WYP[s["wyp"].get(tani, 0)] + 100:
                 G.ulepsz(s, tani)
@@ -398,7 +494,7 @@ def symulacja(dni: int = 120, kart: int = 230, ziarno: int = 1, druk: bool = Fal
                     G.ustaw_druzyne(s, n, m)
                 break
         if druk and i + 1 in (1, 2, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 240):
-            print(f"dzień {i + 1:3}: poz. {G.poziom_gracza(s['pkt']):2}, postaci {len(s['postacie']):3}/{len(POSTACIE)}, leg. {sum(POSTACIE[x]['r'] == 3 for x in s['postacie']):2}, wyklute {s['licz']['wyklute']:3}, czeka jajek {len(s['jajka']):2}, rekruci {s['licz']['rekruci']:3}, bilety {s['bilety']:3}, monety {s['monety']:4}, odznaki {len(s['odzn']):2}, ewolucje {s['licz']['formy']:3}, wyprawy {s['licz']['wyprawy']:3} ({s['licz']['swietne']}), tropy {s['licz']['tropy']:2}, sprzęt {sum(s['wyp'].values()):2}, stan {len(json.dumps(s)) // 1024} KB")
+            print(f"dzień {i + 1:3}: poz. {G.poziom_gracza(s['pkt']):2}, postaci {len(s['postacie']):3}/{len(POSTACIE)}, leg. {sum(POSTACIE[x]['r'] == 3 for x in s['postacie']):2}, wyklute {s['licz']['wyklute']:3}, czeka jajek {len(s['jajka']):2}, rekruci {s['licz']['rekruci']:3}, bilety {s['bilety']:3}, monety {s['monety']:4}, odznaki {len(s['odzn']):2}, ewolucje {s['licz']['formy']:3}, wyprawy {s['licz']['wyprawy']:3} ({s['licz']['swietne']}), tropy {s['licz']['tropy']:2}, sprzęt {sum(s['wyp'].values()):2}, kapsuły {s['licz']['losy']:3}, stan {len(json.dumps(s)) // 1024} KB")
         slad.append(len(s["postacie"]))
     return {"s": s, "slad": slad}
 

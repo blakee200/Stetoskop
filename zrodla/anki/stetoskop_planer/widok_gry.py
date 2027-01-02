@@ -20,7 +20,7 @@ except ImportError:  # podglad_gry.py wczytuje ten plik bez pakietu
     from postacie import KOLEKCJE, POSTACIE, RZADKOSCI, STARTERY, TYPY
 
 TYTUL = "Oddział jajek"
-STRONY = (("oddzial", "Oddział"), ("druzyna", "Drużyna"), ("postacie", "Postacie"), ("jajka", "Jajka"), ("wyprawy", "Wyprawy"), ("sklep", "Sklep"), ("odznaki", "Odznaki"), ("jak", "Jak grać"), ("ustawienia", "Ustawienia"))
+STRONY = (("oddzial", "Oddział"), ("automat", "Automat"), ("druzyna", "Drużyna"), ("postacie", "Postacie"), ("jajka", "Jajka"), ("wyprawy", "Wyprawy"), ("sklep", "Sklep"), ("odznaki", "Odznaki"), ("jak", "Jak grać"), ("ustawienia", "Ustawienia"))
 TLO_RZ = ("#dbe6cf", "#bfe6df", "#dccbf5", "#ffe08a")
 
 IKONY = {k: v.strip("\n").split("\n") for k, v in {
@@ -104,6 +104,30 @@ kok.kkk.kok
 ..koooooook
 ..kkooookk.
 ....kkkk...""",
+"zeton": """
+...kkkkk...
+..krrrrrk..
+.krrrwrrqk.
+.krrrwrrqk.
+krrwwwwwrqk
+krrrwwwrrqk
+krrwwrwwrqk
+.krwrrrwqk.
+.krrrrrqqk.
+..kqqqqqk..
+...kkkkk...""",
+"skarbonka": """
+...........
+..kk...kk..
+.kppkkkppk.
+.kpppkppppk
+kppkpppppkk
+kpppppppppk
+kqppppppppk
+kqqpppppppk
+.kqqqqqqqk.
+..kqkkkqk..
+..kkk.kkk..""",
 "monety": """
 ...kkkkkk..
 ..kzzwzzok.
@@ -217,7 +241,7 @@ button,select{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:0
 button:focus,select:focus{outline:none}.kb :focus-visible{outline:3px solid #58c8f0;outline-offset:5px}
 .nag{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nag h1{flex:1}
 nav{display:flex;gap:4px;margin:14px 0 20px;flex-wrap:wrap}
-nav button{background:none;color:var(--tx);padding:7px 14px;font-size:23px;line-height:1}nav button.t{background:var(--wyb);color:var(--wybt)}nav button:hover:not(.t){background:var(--pan)}
+nav button{background:none;color:var(--tx);padding:7px 11px;font-size:23px;line-height:1}nav button.t{background:var(--wyb);color:var(--wybt)}nav button:hover:not(.t){background:var(--pan)}
 .dwa{display:grid;grid-template-columns:400px minmax(0,1fr);gap:30px}
 .pas{display:grid;gap:2px;height:12px}.pas i{background:var(--pus)}.pas i.p{background:var(--ko)}.pas.c i.p{background:#35a8a2}
 .scena{height:262px;position:relative;overflow:hidden;background:linear-gradient(var(--sc) 0 180px,var(--po2) 180px 188px,var(--po) 188px)}
@@ -255,7 +279,16 @@ label{display:flex;gap:12px;align-items:center;cursor:pointer}input[type=checkbo
 .ikz{display:flex;justify-content:center;width:20px}
 .jaki{columns:2;column-gap:22px}.jak{padding:16px 20px 18px;line-height:1.25}.jaki .jak{break-inside:avoid;margin:4px 4px 22px;display:inline-block;width:calc(100% - 8px)}.jak p{line-height:1.25;margin-bottom:9px}.jak p:last-child{margin-bottom:0}.jak ol{margin:0 0 10px;padding-left:26px}.jak li{margin-bottom:5px}
 .tab{display:grid;gap:6px 16px;margin:0 0 10px;align-items:baseline}.tab:last-child{margin-bottom:0}.tab>span:nth-child(even){color:var(--sl2)}
-@media (max-width:760px){.skl3,.dwr{grid-template-columns:1fr}.jaki{columns:1}}
+.aut{align-items:center;text-align:center}.aut .los{margin-top:auto;flex-wrap:wrap;justify-content:center;gap:4px}.aut .g{margin-top:4px}
+.stan{display:grid;grid-template-columns:auto 1fr;gap:16px 40px;padding:14px 18px;align-items:center}.gwar{display:grid;grid-template-columns:auto 1fr 28px;gap:7px 14px;align-items:center;line-height:1.1}.gwar>span:nth-child(3n){text-align:right}
+.kapsuly{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.kap{padding:0;display:flex;flex-direction:column;min-height:208px;color:var(--tx);line-height:1.1;position:relative}
+.kap .zam{flex:1;display:flex;align-items:center;justify-content:center}.kap .k2,.kap .wn,.kap .op{display:none}.kap.ul .k1{display:none}.kap.ul .k2{display:block}
+.kap.ot{cursor:default}.kap.ot .zam{display:none}.kap.ot .wn{display:flex;justify-content:center;padding:12px 0 8px}.kap.ot .op{display:flex;flex-direction:column;gap:5px;align-items:center;padding:9px 8px 11px;text-align:center}.kap .nz{font-size:22px}
+.kap .now{background:var(--ko);color:#2a2140;padding:2px 9px 3px}.kap.ot[data-rz="2"]{box-shadow:0 -4px 0 #a877e8,0 4px 0 #a877e8,-4px 0 0 #a877e8,4px 0 0 #a877e8}.kap.ot[data-rz="3"]{box-shadow:0 -4px 0 #ffb800,0 4px 0 #ffb800,-4px 0 0 #ffb800,4px 0 0 #ffb800,0 0 0 9px rgba(255,255,255,.55)}
+.wyniki:not(.gotowe)~*{display:none!important}.wyniki .przy,.wyniki .kon{display:none}.wyniki.gotowe .przy,.wyniki.gotowe .kon{display:block}.wyniki.gotowe [data-wsz]{display:none}.przy{margin-top:12px;line-height:1.25}
+@keyframes spad{from{transform:translateY(-46px);opacity:0}}@keyframes drg{25%{transform:translateX(-5px) rotate(-8deg)}75%{transform:translateX(5px) rotate(8deg)}}@keyframes wysk{from{transform:scale(.4)}60%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:no-preference){.swieze .kap .zam{animation:spad .32s steps(5) backwards;animation-delay:calc(var(--i)*70ms)}.kap:not(.ot):hover .zam img{animation:drg .3s steps(3) infinite}.kap.ul .k2{animation:wysk .35s steps(6)}.kap.swk .wn img{animation:wysk .35s steps(6)}}
+@media (max-width:760px){.stan{grid-template-columns:1fr}.skl3,.dwr{grid-template-columns:1fr}.jaki{columns:1}}
 @media (max-width:900px){.dwa{grid-template-columns:1fr}.trzy{grid-template-columns:190px minmax(0,1fr);height:auto}.trzy>:last-child{grid-column:1/-1}}
 @keyframes odd{50%{transform:translateY(-5px)}}@keyframes odp{50%{transform:scaleX(-1) translateY(-5px)}}
 @media (prefers-reduced-motion:no-preference){.lid{animation:odd 1.6s steps(2) infinite}.prz{animation:odp 1.3s steps(2) infinite}}
@@ -266,6 +299,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList
 function gra(x){pycmd('gra:'+x)}
 document.addEventListener('click',function(z){var b=z.target.closest('[data-a]');if(b&&!b.disabled)gra(b.dataset.a)});
 document.addEventListener('change',function(z){var b=z.target;if(b.dataset.z)gra(b.dataset.z+':'+(b.type=='checkbox'?(b.checked?1:0):b.value))});
+function otworz(b){if(b.classList.contains('ot'))return;if(b.dataset.rz!=b.dataset.kol&&!b.classList.contains('ul')){b.classList.add('ul');return}
+b.classList.remove('ul');b.classList.add('ot','swk');gra('kaps:'+b.dataset.kap);if(!document.querySelector('.kap:not(.ot)'))document.querySelector('.wyniki').classList.add('gotowe')}
+document.addEventListener('click',function(z){var b=z.target.closest('[data-kap]');if(b)otworz(b);
+if(z.target.closest('[data-wsz]'))document.querySelectorAll('.kap:not(.ot)').forEach(function(x){x.classList.add('ul');otworz(x)})});
+function swieze(){document.querySelector('.wyniki').classList.add('swieze')}
 function pokaz(h,gora){var s={};document.querySelectorAll('[data-sc]').forEach(function(x){s[x.dataset.sc]=x.scrollTop});
 var f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.a:null,y=window.scrollY;
 document.getElementById('app').innerHTML=h;
@@ -442,7 +480,7 @@ def sklep(s: dict, f: dict, w: dict) -> str:
     jaj = lambda r: obraz(adres("jajko", r, 0), 80)  # noqa: E731
     t += towar(jaj("zwykle"), S["zwykle"][0], "dowolna otwarta kolekcja", "kup:zwykle", S["zwykle"][1]) + towar(jaj("rzadkie"), S["rzadkie"][0], "w środku co najmniej rzadka postać", "kup:rzadkie", S["rzadkie"][1])
     t += towar(jaj("zwykle"), S["wybrane"][0], "zwykłe jajko z jednej kolekcji", "kup:wybrane:" + wyb, S["wybrane"][1], kol)
-    t += towar(ikona("bilet", 66), S["bilet"][0], f"masz {s['bilety']}, dołącza spotkaną postać", "kup:bilet", S["bilet"][1]) + towar(ikona("cukierek", 66), S["cukierek"][0], f"masz {s['cukierki']}, przyspiesza poziom postaci", "kup:cukierek", S["cukierek"][1]) + towar(ikona("termofor", 66), S["termofor"][0], f"masz {s['termofory']}, dodaje {gra.TERMOFOR_PKT} pkt jajku", "kup:termofor", S["termofor"][1])
+    t += towar(ikona("bilet", 66), S["bilet"][0], f"masz {s['bilety']}, dołącza spotkaną postać", "kup:bilet", S["bilet"][1]) + towar(ikona("zeton", 66), S["zeton"][0], f"masz {s['zetony']}, jeden los w automacie", "kup:zeton", S["zeton"][1]) + towar(ikona("cukierek", 66), S["cukierek"][0], f"masz {s['cukierki']}, przyspiesza poziom postaci", "kup:cukierek", S["cukierek"][1]) + towar(ikona("termofor", 66), S["termofor"][0], f"masz {s['termofory']}, dodaje {gra.TERMOFOR_PKT} pkt jajku", "kup:termofor", S["termofor"][1])
     bil = '<select data-z="minbilet" aria-label="Na kogo wydawać bilety">' + "".join(f'<option value="{i}"{" selected" if i == s["min_bilet"] else ""}>{"na każdego" if not i else f"od rzadkości: {r} ({gra.CENA_BILETOW[i]} bil.)"}</option>' for i, r in enumerate(RZADKOSCI)) + "</select>"
     wyp = ""
     for k, (nazwa, co, st) in gra.WYPOSAZENIE.items():
@@ -451,6 +489,120 @@ def sklep(s: dict, f: dict, w: dict) -> str:
         stopnie = pasek(n, mx, mx)
         wyp += f'<div class="r"><div style="height:88px;display:flex;align-items:center">{ikona(k, 66)}</div><div style="font-size:23px;line-height:1.05">{e(nazwa)}</div><div class="ja" style="line-height:1.1">{e(ile)}</div><div style="width:100%">{stopnie}</div>{guzik("ulepsz:" + k, f"{gra.CENY_WYP[n]} monet", "c", s["monety"] < gra.CENY_WYP[n]) if n < mx else guzik("", "najwyższy stopień", "c", True)}</div>'
     return f'<div class="skl">{t}</div><div class="w" style="margin-top:22px"><span>Bilety wydawaj</span>{bil}</div><h2 style="margin-top:30px">Wyposażenie oddziału</h2><p class="ja" style="margin:-4px 0 14px;line-height:1.2">Działa na stałe i nigdy się nie psuje.</p><div class="skl">{wyp}</div>'
+
+
+KOLOR_RZ = (("#9fc27a", "#7d9f5c"), ("#35b5aa", "#23857d"), ("#a877e8", "#7f52bd"), ("#ffc42e", "#e0902a"))
+_rys: dict = {}
+
+
+def _adres(klucz: tuple, siatka) -> str:
+    if klucz not in _rys:
+        _rys[klucz] = "data:image/png;base64," + base64.b64encode(png(siatka())).decode()
+    return _rys[klucz]
+
+
+def _obrys(g: list) -> list:
+    """Dokłada ciemny kontur wokół narysowanych pikseli."""
+    w, h = len(g[0]), len(g)
+    pelne = lambda x, y: 0 <= x < w and 0 <= y < h and g[y][x]  # noqa: E731
+    return [[g[y][x] or (KONTUR if any(pelne(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) else None) for x in range(w)] for y in range(h)]
+
+
+def _siatka_kapsuly(rz: int) -> list:
+    """Kula 14×14: kolorowa góra mówi o rzadkości, dół jest jasny."""
+    (j, c), g = KOLOR_RZ[rz], [[None] * 14 for _ in range(14)]
+    for y in range(1, 13):
+        for x in range(1, 13):
+            if (x - 6.5) ** 2 + (y - 6.5) ** 2 <= 34:
+                g[y][x] = KONTUR if y == 7 else (c if x + y > 14 else j) if y < 7 else ("#d8cbb8" if x + y > 18 else "#fff6e6")
+    for x, y in ((4, 3), (5, 3), (3, 4), (3, 5)):
+        g[y][x] = "#ffffff"
+    return _obrys(g)
+
+
+def _siatka_automatu(jasny: str, ciemny: str) -> list:
+    """Automat 24×32: szklana kopuła z kapsułami, pokrętło i otwór."""
+    g = [[None] * 24 for _ in range(32)]
+
+    def prost(x0: int, y0: int, x1: int, y1: int, k: str) -> None:
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                g[y][x] = k
+
+    prost(8, 1, 15, 2, jasny)
+    prost(5, 3, 18, 3, "#dff5f0")
+    prost(3, 4, 20, 15, "#dff5f0")
+    for n, (x, y) in enumerate(((4, 12), (8, 12), (12, 12), (16, 12), (6, 9), (10, 9), (14, 9), (17, 9), (8, 6), (13, 6))):
+        j, c = KOLOR_RZ[(n * 3 + 1) % 4]
+        prost(x, y, x + 2, y, j)
+        prost(x, y + 1, x + 2, y + 1, c)
+        prost(x, y + 2, x + 2, y + 2, "#fff6e6")
+    prost(4, 5, 4, 9, "#ffffff")
+    prost(2, 16, 21, 17, ciemny)
+    prost(3, 18, 20, 28, jasny)
+    prost(18, 18, 20, 28, ciemny)
+    prost(5, 20, 9, 24, "#fff6e6")
+    prost(7, 19, 7, 25, KONTUR)
+    prost(12, 21, 17, 26, KONTUR)
+    prost(13, 24, 16, 26, "#5a4c78")
+    prost(4, 29, 6, 30, ciemny)
+    prost(17, 29, 19, 30, ciemny)
+    return _obrys(g)
+
+
+def kapsula(rz: int, w: int, klasa: str = "") -> str:
+    return f'<img class="px {klasa}" src="{_adres(("k", rz), lambda: _siatka_kapsuly(rz))}" style="width:{w}px;height:{w}px" alt="">'
+
+
+def _wynik(s: dict, i: int, k: dict, otwarta: bool) -> str:
+    p = POSTACIE[k["id"]]
+    if k["nowa"]:
+        dop = '<span class="now">nowa!</span>'
+    else:
+        dop = f'<span class="ja">{"kolejna gwiazdka" if k["gw"] else "powtórka"}, {gra.ile_czego("slady", k["slady"])}</span>'
+    return f"""<button class="r kap{" ot" if otwarta else ""}" style="--i:{i}" data-kap="{i}" data-rz="{k["r"]}" data-kol="{k["kolor"]}" aria-label="Kapsuła {i + 1}">
+<span class="zam">{kapsula(k["kolor"], 84, "k1")}{kapsula(k["r"], 84, "k2") if k["kolor"] != k["r"] else ""}</span>
+<span class="wn{" zl" if k["zl"] else ""}" style="background-color:{TLO_RZ[k["r"]]}">{obraz(adres("postac", k["id"], 0, k["zl"]), 84, p["formy"][0])}</span><span class="op"><span class="nz">{e(p["formy"][0])}</span><span>{RZADKOSCI[p["r"]]}{", złota" if k["zl"] else ""}</span>{dop}</span></button>"""
+
+
+def automat(s: dict, f: dict, w: dict) -> str:
+    dzis, g = f["dzis"], s["gacha"]
+    gora = ""
+    if w.get("kaps"):
+        ot = w.get("ot") or set()
+        wszystkie = len(ot) >= len(w["kaps"])
+        przy = f'<p class="przy">Przy okazji: {e("; ".join(w["przy"]))}</p>' if w.get("przy") else ""
+        gora = f"""<div class="wyniki{" gotowe" if wszystkie else ""}"><div class="w mb" style="margin-bottom:12px;flex-wrap:wrap"><h2 style="margin:0">{"Twoja kapsuła" if len(w["kaps"]) == 1 else "Twoje kapsuły"}</h2><div class="w"><button class="g m c" data-wsz="1">Otwórz wszystkie</button>{guzik("kaps_koniec", "Schowaj", "m c kon")}</div></div>
+<div class="kapsuly">{"".join(_wynik(s, i, k, i in ot) for i, k in enumerate(w["kaps"]))}</div>{przy}</div>"""
+    if g["wybor"] and g["opcje"]:
+        k = "".join(f'<div class="r wyp" style="align-items:center;text-align:center"><div style="background:{TLO_RZ[POSTACIE[i]["r"]]};align-self:stretch;display:flex;justify-content:center;padding:10px 0">{obraz(adres("postac", i, 0, False), 96, POSTACIE[i]["formy"][0])}</div><span style="font-size:23px">{e(POSTACIE[i]["formy"][0])}</span><span class="ja">{RZADKOSCI[POSTACIE[i]["r"]]}, {e(POSTACIE[i]["z"])}{", już ją masz" if i in s["postacie"] else ""}</span>{guzik("wybor:" + i, "Biorę", "m")}</div>' for i in g["opcje"])
+        gora += f'<div><h2>Kapsuła wyboru: weź jedną z trzech</h2><div class="skl3">{k}</div></div>'
+    _, kol, ep, leg = gra.automat_tygodnia(s, dzis)
+    _, co, arg = gra.automat_dnia(s, dzis)
+    zasada = {"typ": f"dziś tylko postacie typu {TYPY.get(arg, '')}", "tytul": f"dziś tylko postacie z: {arg}", "zloto": f"dziś co {gra.ZLOTA_W_ZLOTYM}. postać jest złota, zwykle co {gra.ZLOTA}.", "nowe": "dziś rzadziej trafiają się powtórki"}[co]
+    gwiazdy = "".join(f'<span class="w" style="gap:6px">{obraz(adres("postac", i, 0, False), 48, POSTACIE[i]["formy"][0])}<span style="line-height:1.05">{e(POSTACIE[i]["formy"][0])}<br><span class="ja">{"już ją masz" if i in s["postacie"] else RZADKOSCI[POSTACIE[i]["r"]]}</span></span></span>' for i in (leg, ep))
+    dane = {
+        "staly": (("#ff6f61", "#c9473f"), "postacie ze wszystkich otwartych kolekcji", ""),
+        "tydzien": (("#35a8a2", "#1f7476"), f"do niedzieli tylko kolekcja „{KOLEKCJE[kol][0]}”", f'<div class="k" style="gap:6px;text-align:left">{gwiazdy}</div>'),
+        "dzien": (("#a877e8", "#7f52bd"), zasada, ""),
+    }
+    k = ""
+    for a, nazwa in gra.AUTOMATY.items():
+        (j, c), opis, dod = dane[a]
+        pula = gra.pula_automatu(s, a, dzis)
+        ma = sum(i in s["postacie"] for i in pula)
+        gratis = a == "dzien" and gra.darmowy(s, dzis)
+        rys = f'<img class="px" src="{_adres(("a", j), lambda j=j, c=c: _siatka_automatu(j, c))}" style="width:120px;height:160px" alt="">'
+        jeden = guzik(f"los:{a}:1", "Los za darmo" if gratis else "1 los za 1", "m", not gratis and s["zetony"] < 1)
+        k += f'<div class="r wyp aut">{rys}<span style="font-size:24px">{nazwa}</span><span class="ja">{e(opis)}</span>{dod}<span class="ja">masz {ma} z {len(pula)}</span><div class="w los">{jeden}{guzik(f"los:{a}:10", f"10 losów za {gra.DZIESIEC}", "m c", s["zetony"] < gra.DZIESIEC)}</div></div>'
+    de, dl = gra.do_gwarancji(s)
+    prog = round(gra.PKT_ZETON * s["tempo"])
+    zost = max(1, prog - s["zp"] // 100)
+    dowyb = gra.CO_ILE_WYBOR - g["n"] % gra.CO_ILE_WYBOR
+    szanse = ", ".join(f"{RZADKOSCI[i]} {x}%" for i, x in enumerate(gra.KAPSULA))
+    stan = f"""<div class="r stan"><div class="w">{ikona("zeton", 44)}<div style="line-height:1.15"><span style="font-size:25px">{gra.ile_czego("zetony", s["zetony"])}</span><div class="ja">następny za {zost} pkt nauki</div></div></div>
+<div class="gwar"><span>Epicka najpóźniej za</span>{pasek(g["pech"][0], gra.GWARANCJA[2], 10)}<span>{de}</span><span>Legendarna najpóźniej za</span>{pasek(g["pech"][1], gra.GWARANCJA[3], 10)}<span>{dl}</span><span>Kapsuła wyboru za</span>{pasek(g["n"] % gra.CO_ILE_WYBOR, gra.CO_ILE_WYBOR, 10)}<span>{dowyb}</span></div></div>"""
+    return f"""<div class="k" style="gap:26px">{gora}{stan}<div class="skl3">{k}</div><p class="ja" style="line-height:1.25">Szanse w każdym automacie: {szanse}. Powtórka daje monety, przybliża do gwiazdki i zostawia ślady.</p></div>"""
 
 
 def druzyna(s: dict, f: dict, _w: dict) -> str:
@@ -473,7 +625,7 @@ def druzyna(s: dict, f: dict, _w: dict) -> str:
     p = POSTACIE[b["id"]]
     slaby = next(t for t, na in gra.PRZEWAGA.items() if na == p["typ"])
     ilu = sum(POSTACIE[i]["typ"] == slaby for i in s["druzyna"] if i in POSTACIE)
-    etapy = "".join(f'<span class="w" style="gap:8px"><span class="pole{" p" if b["jest"] * 3 >= b["hp"] * n else ""}"></span>{t}</span>' for n, t in [*((n, gra.ile_czego(*x)) for n, x in enumerate(gra.BOSS_ETAPY, 1)), (3, "80 monet i rzadkie jajko")])
+    etapy = "".join(f'<span class="w" style="gap:8px"><span class="pole{" p" if b["jest"] * 3 >= b["hp"] * n else ""}"></span>{t}</span>' for n, t in [*((n, gra.ile_czego(*x)) for n, x in enumerate(gra.BOSS_ETAPY, 1)), (3, "80 monet, 3 żetony i rzadkie jajko")])
     wrog = f"""<div class="r" style="display:flex;gap:16px;padding:14px 16px;align-items:center">{obraz(adres("postac", b["id"], len(p["formy"]) - 1, False), 112, p["formy"][-1])}<div class="k" style="flex:1;gap:9px"><div class="w mb"><span style="font-size:23px">{e(p["formy"][-1])}</span><span>{b["jest"]} z {b["hp"]}</span></div>{pasek(b["jest"], b["hp"], 21)}
 <div class="w" style="flex-wrap:wrap;gap:6px 16px">{etapy}</div><div class="w" style="flex-wrap:wrap">Słaby punkt: {typ(slaby)}<span class="ja">{f"w drużynie: {ilu}, trafiasz mocniej" if ilu else "wstaw taką postać, żeby trafiać mocniej"}</span></div></div></div>"""
     w = "".join(f'<div class="r wiez"><div class="w" style="gap:2px">{"".join(figurka(s, i, 48) for i in sk)}</div><div style="flex:1;line-height:1.1">{e(t)}<div class="ja">jajka +{ile}%</div></div>{guzik("wiez:" + t, "Ustaw", "m c")}</div>' for t, sk, ile in gra.wiezi(s)[:8])
@@ -485,7 +637,7 @@ def _nagroda(x: tuple) -> str:
     co, ile = x
     if co in gra.JAJKA:
         return f'<span class="w" style="gap:6px">{obraz(adres("jajko", co, 0), 28)}{nazwa_jajka(co)}</span>'
-    return f'<span class="w" style="gap:6px">{ikona({"bilety": "bilet", "cukierki": "cukierek", "termofory": "termofor"}.get(co, co), 24)}{ile}</span>'
+    return f'<span class="w" style="gap:6px">{ikona({"bilety": "bilet", "cukierki": "cukierek", "termofory": "termofor", "zetony": "zeton"}.get(co, co), 24)}{ile}</span>'
 
 
 def wyprawy(s: dict, f: dict, w: dict) -> str:
@@ -531,7 +683,7 @@ def jak(s: dict, _f: dict, _w: dict) -> str:
     kroki = "".join(f'<li>{x}</li>' for x in (
         "Ucz się w Anki jak zwykle, na komputerze albo na telefonie. Każda karta daje punkty.",
         "Punkty same trenują drużynę, grzeją jajka, posuwają wyprawy i osłabiają napotkane postacie.",
-        "Raz dziennie zajrzyj tutaj: wyślij wyprawy, ułóż drużynę i wydaj monety.",
+        "Raz dziennie zajrzyj tutaj: weź darmowy los z automatu, wyślij wyprawy, ułóż drużynę i wydaj monety.",
     ))  # fmt: skip
     return f"""<div class="r jak" style="margin-bottom:22px"><h2>W skrócie</h2><ol>{kroki}</ol><p>Gra nie ma kar. Gdy zrobisz przerwę, niczego nie stracisz poza serią dni.</p></div><div class="jaki">""" + "".join([
         dzial(ikona("gwiazdka", 36), "Punkty", f"Nowa karta daje {G.PKT_NOWA} punkty, powtórka {G.PKT_POWTORKA}, karta w nauce {G.PKT_INNA}. Kolejne odpowiedzi na tę samą kartę tego samego dnia dają po jednym, najwyżej {G.MAX_DODATKOWYCH}.",
@@ -542,9 +694,13 @@ def jak(s: dict, _f: dict, _w: dict) -> str:
               "Umysł wygrywa z Siłą, Siła z Cieniem, a Cień z Umysłem. Przewaga wzmacnia ataki o jedną czwartą."),
         dzial(ikona("bilet", 36), "Spotkania", "Podczas nauki podchodzą do Ciebie postacie. Gdy osłabną, nowa dołączy za bilety, a znana zostawi monety i czasem przedmiot.",
               tab([(RZADKOSCI[i], f"{G.CENA_BILETOW[i]} {G.odmiana(G.CENA_BILETOW[i], 'bilet', 'bilety', 'biletów')}") for i in range(4)]), "W sklepie ustawisz, na kogo bilety mają się wydawać."),
+        dzial(ikona("zeton", 36), "Automat", f"Kapsuły z postaciami kupujesz za żetony. Jeden żeton wpada co {round(G.PKT_ZETON * s['tempo'])} punktów, kolejne za zadania dnia, nowy poziom i przeciwnika tygodnia. Dziesięć losów naraz kosztuje {G.DZIESIEC} żetonów.",
+              tab([("Stary automat", "wszystkie otwarte kolekcje"), ("Automat tygodnia", "jedna kolekcja i dwie gwiazdy; epicka lub legendarna to w połowie przypadków gwiazda, a po pudle następna na pewno"), ("Automat dnia", "codziennie inna zasada i jeden los za darmo")]),
+              f"Szanse: {', '.join(f'{RZADKOSCI[i]} {x}%' for i, x in enumerate(G.KAPSULA))}. Epicka wypada najpóźniej w {G.GWARANCJA[2]}. kapsule z rzędu, legendarna w {G.GWARANCJA[3]}. Licznik jest wspólny dla wszystkich automatów.",
+              f"Co {G.CO_ILE_WYBOR}. kapsuła daje kapsułę wyboru, z której bierzesz jedną z trzech postaci. Tropiona postać wypada {G.TROP_RAZY} razy częściej niż inne tej samej rzadkości."),
         dzial(jaj("rzadkie"), "Jajka", f"Wykluwają się od punktów, a im krótszy zwykle masz dzień nauki, tym mniej ich potrzebują. Szanse na postać {', '.join(('zwykłą', 'rzadką', 'epicką', 'legendarną'))}:",
               tab([(e(v[0]), " / ".join(f"{x}%" for x in v[2])) for v in G.JAJKA.values()]), f"Epicka trafi się najpóźniej w {G.PECH[2]}. jajku z rzędu, a legendarna w {G.PECH[3]}."),
-        dzial(ikona("slady", 36), "Tropienie", f"Każde spotkanie zostawia {G.SLAD_SPOTKANIE} ślad, a wyklute jajko {G.SLAD_JAJKO}. W zakładce „Postacie” wybierz brakującą postać. Gdy uzbierasz dość śladów, dołączy na pewno.",
+        dzial(ikona("slady", 36), "Tropienie", f"Każde spotkanie zostawia {G.SLAD_SPOTKANIE} ślad, a wyklute jajko {G.SLAD_JAJKO}. Ślady zostawiają też powtórki z automatu. W zakładce „Postacie” wybierz brakującą postać. Gdy uzbierasz dość śladów, dołączy na pewno.",
               tab([(RZADKOSCI[i], f"{G.SLADY[i]} śladów") for i in range(4)]), "Zmiana tropu nic nie kosztuje, ślady zostają."),
         dzial(ikona("mapy", 36), "Wyprawy", f"Codziennie są {G.OFERT} nowe. Wyślij na nie do {G.ZALOGA} postaci spoza drużyny. Wracają same, gdy zbierzesz dość punktów, zawsze z nagrodą i doświadczeniem.",
               "Właściwy typ, rzadkość i poziom załogi zwiększają szansę na świetny wynik, czyli lepszą nagrodę."),
@@ -556,7 +712,7 @@ def jak(s: dict, _f: dict, _w: dict) -> str:
               f"Jedna na {G.ZLOTA} postaci jest złota. Od poziomu {G.POZLOTA[0]} możesz też pozłocić postać za {G.POZLOTA[1]} monet. To tylko ozdoba."),
         dzial(ikona("sakiewka", 36), "Sklep i wyposażenie", f"Cukierek daje postaci {G.CUKIEREK_XP} doświadczenia, termofor {G.TERMOFOR_PKT} punktów pierwszemu jajku. Postać dnia zmienia się codziennie.",
               "Wyposażenie działa na stałe:", tab([(e(n), f"{G.PREMIE[co]}, {st}% za stopień") for n, co, st in G.WYPOSAZENIE.values()])),
-        dzial(ikona("klodka", 36), "Co się otworzy", f"Poziom gracza rośnie od punktów. Każdy nowy daje 20 monet i bilet, a co piąty rzadkie jajko.", tab(otw)),
+        dzial(ikona("klodka", 36), "Co się otworzy", f"Poziom gracza rośnie od punktów. Każdy nowy daje 20 monet, bilet i żeton, a co piąty rzadkie jajko.", tab(otw)),
         dzial(ikona("notatnik", 36), "Telefon i drugi komputer", "Karty zrobione na telefonie doliczą się, gdy Anki na komputerze zsynchronizuje się z AnkiWeb. Spóźnione odpowiedzi liczą się do 30 dni wstecz."),
     ]) + "</div>"
 
@@ -584,5 +740,5 @@ def strona(s: dict | None, f: dict | None, w: dict) -> str:
     akt = w.get("strona", "oddzial")
     nav = "".join(f'<button class="{"t" if k == akt else ""}" data-a="strona:{k}">{t}</button>' for k, t in STRONY)
     dni = s["seria"][0]
-    st = f'<span title="Do następnego: {gra.prog_gracza(n + 1) - s["pkt"]} pkt">poziom {n}</span><span title="Rekord {s["seria"][2]}, wolne dni w zapasie: {s["seria"][1]}">{dni} {gra.odmiana(dni, "dzień", "dni", "dni")} z rzędu</span><span class="w" style="gap:7px" title="Monety">{ikona("moneta")}{s["monety"]}</span><span class="w" style="gap:7px" title="Bilety">{ikona("bilet")}{s["bilety"]}</span>'
-    return f'<div class="nag"><h1>{TYTUL}</h1><div class="w" style="gap:22px;font-size:23px">{st}</div></div><nav>{nav}</nav>' + {"oddzial": oddzial, "postacie": postacie, "jajka": jajka, "sklep": sklep, "odznaki": odznaki, "ustawienia": ustawienia, "druzyna": druzyna, "wyprawy": wyprawy, "jak": jak}[akt](s, f, w)
+    st = f'<span title="Do następnego: {gra.prog_gracza(n + 1) - s["pkt"]} pkt">poziom {n}</span><span title="Rekord {s["seria"][2]}, wolne dni w zapasie: {s["seria"][1]}">{dni} {gra.odmiana(dni, "dzień", "dni", "dni")} z rzędu</span><span class="w" style="gap:7px" title="Monety">{ikona("moneta")}{s["monety"]}</span><span class="w" style="gap:7px" title="Bilety">{ikona("bilet")}{s["bilety"]}</span><span class="w" style="gap:7px" title="Żetony do automatu">{ikona("zeton")}{s["zetony"]}</span>'
+    return f'<div class="nag"><h1>{TYTUL}</h1><div class="w" style="gap:22px;font-size:23px">{st}</div></div><nav>{nav}</nav>' + {"oddzial": oddzial, "postacie": postacie, "jajka": jajka, "sklep": sklep, "odznaki": odznaki, "ustawienia": ustawienia, "druzyna": druzyna, "wyprawy": wyprawy, "jak": jak, "automat": automat}[akt](s, f, w)
