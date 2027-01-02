@@ -1,8 +1,13 @@
-"""Łączy grę z Anki: kiedy doliczać naukę, kiedy zapisywać i co pokazać. Zasady są w gra.py, okno w okno_gry.py, pasek pod kartą w pasek_gry.py."""
+"""Łączy grę z Anki: kiedy doliczać naukę, kiedy zapisywać i co pokazać. Zasady są w gra.py, okno w okno_gry.py, pasek pod kartą w pasek_gry.py,
+panel na liście talii w widok_gry.panel_talii.
+
+Podczas nauki gra jest cicha: drobne zdarzenia widać tylko na pasku, a resztę zbiera jedno podsumowanie po wyjściu z powtórek.
+"""
 
 from __future__ import annotations
 
 import html
+import json
 
 from aqt import gui_hooks, mw
 from aqt.qt import QAction, QTimer, qconnect
@@ -11,7 +16,9 @@ from aqt.utils import tooltip
 from . import gra, rdzen
 
 CO_ILE = 5  # co tyle odpowiedzi sprawdza w trakcie nauki, czy zrobione są powtórki i plan (punkty dolicza po każdej, zapis dopiero po wyjściu z nauki)
-W_DYMKU = {"nowa", "gwiazdka", "forma", "awans", "boss", "odznaka", "seria", "zadanie", "wyprawa"}
+W_TRAKCIE = {"oddzial", "forma"}  # tylko to przerywa naukę powiadomieniem
+W_PODSUMOWANIU = ("oddzial", "forma", "awans", "seria", "odznaka", "konsylium", "poziom")
+OD_ILU_KART = 5  # po krótszej nauce nie ma podsumowania
 
 
 class Gra:
@@ -22,6 +29,8 @@ class Gra:
         self.zmiana = False
         self.odpowiedzi = 0
         self.okno = self.pasek = self.dymek = None
+        self.sesja: dict | None = None  # stan z początku nauki, do podsumowania
+        self.ostatnia = ""
         self.stan_dnia: tuple = (None, None)
 
     @property
@@ -29,7 +38,7 @@ class Gra:
         return self.L.ust.get("gra_dymki", True)
 
     def wczytaj(self) -> None:
-        self.s, self.f, self.zmiana, self.odpowiedzi = gra.wczytaj(mw.col, self.L.ust.get("gra")), None, False, 0
+        self.s, self.f, self.zmiana, self.odpowiedzi = gra.wczytaj(mw.col, self.L.ust.get("gra2"), self.L.ust.get("gra")), None, False, 0
 
     def _stan_dnia(self) -> tuple:
         """(czy zrobione wszystkie powtórki, czy zrobione fiszki z planera albo None, gdy planu na dziś nie znamy)"""
@@ -48,63 +57,122 @@ class Gra:
         if zapis:
             self.odpowiedzi = 0
         self.f = gra.fakty(mw.col, self.s, *self.stan_dnia)
-        formy = self._formy()
-        przed = (self.s["pkt"], self.s["licz"]["karty"])
-        ev = gra.rozlicz(self.s, self.f)
-        self.zmiana = self.zmiana or bool(ev) or przed != (self.s["pkt"], self.s["licz"]["karty"])
+        nauka = mw.state == "review"
+        if self.sesja is None:
+            self.sesja = self._migawka()
+        przed, slad = (self.s["en"], self.s["ul"], self.s["licz"]["karty"]), {}
+        ev = gra.rozlicz(self.s, self.f, slad=slad)
+        self.sesja["ev"] += ev
+        self.zmiana = self.zmiana or bool(ev) or not self.s["rev"] or przed != (self.s["en"], self.s["ul"], self.s["licz"]["karty"])
         if zapis:
             self.zapisz()
-        self.pokaz(ev, formy)
+        if nauka:
+            self._w_trakcie(ev, slad)
+        else:
+            self._podsumuj()
+        self.odswiez_okno()
 
-    def _formy(self) -> dict:
-        return {i: gra.opis(self.s, i)["forma"] for i in self.s["postacie"] if i in gra.POSTACIE}
+    def _migawka(self) -> dict:
+        s = self.s
+        return {"karty": s["licz"]["karty"], "wyl": s["wyl"], "zetony": s["zetony"], "odpowiedzi": self.odpowiedzi, "ev": [], "nauka": mw.state == "review"}
+
+    def _w_trakcie(self, ev: list, slad: dict) -> None:
+        self.odswiez_pasek()
+        if self.pasek and self.pasek.isVisible():
+            self.pasek.uderzenie(set(slad.get("uzyli", ())), [x for r, x in ev if r not in W_TRAKCIE])
+        wazne = [x for r, x in ev if r in W_TRAKCIE]
+        if wazne and self.dymki:
+            self._powiadom(next((r for r, _ in ev if r == "forma"), "oddzial"), wazne)
+
+    def _podsumuj(self) -> None:
+        """Jedno powiadomienie po nauce albo po doliczeniu kart z telefonu."""
+        a, s = self.sesja, self.s
+        self.sesja = None
+        karty, wyl, zet = s["licz"]["karty"] - a["karty"], s["wyl"] - a["wyl"], s["zetony"] - a["zetony"]
+        if karty < OD_ILU_KART:
+            return
+        cz = [f"{karty} {gra.odmiana(karty, 'karta', 'karty', 'kart')}"]
+        if wyl > 0:
+            cz.append(f"{wyl} {gra.odmiana(wyl, 'pacjent', 'pacjentów', 'pacjentów')}")
+        if zet > 0:
+            cz.append(gra.ile_czego("zetony", zet))
+        self.ostatnia = "Ostatnia nauka: " + ", ".join(cz)
+        if not self.dymki or (self.okno and self.okno.isVisible()):
+            return
+        wazne = sorted((x for x in a["ev"] if x[0] in W_PODSUMOWANIU), key=lambda x: W_PODSUMOWANIU.index(x[0]))
+        t = [", ".join(cz), *(x for _, x in wazne[:3])]
+        if len(wazne) > 3:
+            t.append(f"i jeszcze {len(wazne) - 3}, wszystko jest w oknie dyżuru")
+        self._powiadom("koniec" if a["nauka"] else "telefon", t, 9000)
 
     def zapisz(self) -> None:
         if self.zmiana and self.s and mw.col:
-            self.L.ust["gra"] = gra.zapisz(mw.col, self.s)
+            self.L.ust["gra2"] = gra.zapisz(mw.col, self.s)
             self.zmiana = False
 
     def akcja(self, fn) -> None:
         """Decyzja gracza z okna: fn(stan) → zdarzenia."""
-        formy = self._formy()
         try:
             ev = fn(self.s) or []
         except gra.NieMozna as e:
-            tooltip(str(e), parent=self.okno or mw)
+            tooltip(html.escape(str(e)), parent=self.okno or mw)
             return
         self.zmiana = True
         self.zapisz()
-        self.pokaz(ev, formy, zawsze=True)
+        if ev:
+            tooltip("<br>".join(html.escape(x) for _, x in ev[:5]), period=3000, parent=self.okno or mw)
+        self.odswiez_okno()
 
     def zacznij(self, starter: str) -> None:
-        self.s = gra.zacznij(mw.col, starter, self.L.ust.get("gra"))
+        self.s = gra.zacznij(mw.col, starter, self.L.ust.get("gra2"))
         self.zmiana = True
         self.dolicz()
 
     def skasuj(self) -> None:
-        self.L.ust["gra"] = gra.skasuj(mw.col, self.L.ust.get("gra"))
-        self.s = self.f = None
-        self.pokaz([])
+        self.L.ust["gra2"] = gra.skasuj(mw.col, self.L.ust.get("gra2"))
+        self.s = self.f = self.sesja = None
+        self.ostatnia = ""
+        self.odswiez_okno()
 
-    def pokaz(self, ev: list, formy: dict | None = None, zawsze: bool = False) -> None:
-        t = [x for r, x in ev if zawsze or r in W_DYMKU]
-        if t and (zawsze or self.dymki):
-            reszta = f"i jeszcze {len(t) - 4}" if len(t) > 4 else ""
-            if self.okno and self.okno.isVisible():
-                tooltip("<br>".join(html.escape(x) for x in (*t[:4], reszta) if x), period=3000, parent=self.okno)
-            else:
-                self._powiadom([x for x in (*t[:4], reszta) if x], formy or {})
+    def odswiez_okno(self) -> None:
         if self.okno and self.okno.isVisible():
             self.okno.odswiez()
         self.odswiez_pasek()
+        self.odswiez_panel()
 
-    def _powiadom(self, t: list, formy: dict) -> None:
-        from .pasek_gry import Powiadomienie, nowosc
+    def _powiadom(self, rodzaj: str, t: list, ms: int = 5000) -> None:
+        from .pasek_gry import Powiadomienie
 
         if self.dymek is None:
-            self.dymek = Powiadomienie()
+            self.dymek = Powiadomienie(self)
         dol = (mw.bottomWeb.height() if mw.bottomWeb.isVisible() else 0) + (self.pasek.height() if self.pasek and self.pasek.isVisible() else 0)
-        self.dymek.pokaz(*nowosc(formy, self.s), t, dol)
+        self.dymek.pokaz(rodzaj, t, dol, ms)
+
+    # ---------- panel na liście talii
+
+    def panel(self) -> str:
+        if not (self.s and mw.col and self.L.ust.get("gra_panel", True)):
+            return ""
+        from . import widok_gry
+
+        return widok_gry.panel_talii(self.s, self.f or gra.fakty(mw.col, self.s), self.ostatnia)
+
+    def na_liscie(self, _db, tresc) -> None:
+        def dodaj() -> None:
+            tresc.stats += f'<div id="stetoskop-dyzur">{self.panel()}</div>'
+
+        self._bezpiecznie(dodaj)
+
+    def odswiez_panel(self) -> None:
+        if mw.state == "deckBrowser":
+            mw.deckBrowser.web.eval(f"(function(d){{if(d)d.innerHTML={json.dumps(self.panel())}}})(document.getElementById('stetoskop-dyzur'))")
+
+    def wiadomosc(self, obsluzone: tuple, tekst: str, _kto) -> tuple:
+        if not tekst.startswith("stetoskop_gra:"):
+            return obsluzone
+        strona = tekst.split(":", 1)[1]
+        QTimer.singleShot(0, lambda: self.otworz(strona))
+        return True, None
 
     def odswiez_pasek(self) -> None:
         """Pasek widać tylko podczas powtórek, gdy gra jest zaczęta i nie wyłączono go w ustawieniach."""
@@ -140,6 +208,8 @@ class Gra:
             self._bezpiecznie(lambda: self.dolicz(zapis=False))
 
     def po_zmianie_ekranu(self, nowy: str, stary: str) -> None:
+        if nowy == "review" and stary != "review" and self.s:
+            self.sesja = self._migawka()
         if stary == "review" and nowy != "review" and mw.col and (self.odpowiedzi or self.zmiana):
             self._bezpiecznie(self.dolicz)
         elif nowy == "review" and self.s and self.f is None:
@@ -153,7 +223,8 @@ class Gra:
             self.okno.hide()
         if self.dymek:
             self.dymek.hide()
-        self.s = self.f = None
+        self.s = self.f = self.sesja = None
+        self.ostatnia = ""
         self._bezpiecznie(self.odswiez_pasek)
 
     def _bezpiecznie(self, fn) -> None:
@@ -163,7 +234,7 @@ class Gra:
         except Exception as e:
             print("Stetoskop (gra):", repr(e))
 
-    def otworz(self) -> None:
+    def otworz(self, strona: str = "") -> None:
         from .okno_gry import OknoGry
 
         if not mw.col:
@@ -171,6 +242,8 @@ class Gra:
         if self.okno is None:
             self.okno = OknoGry(self)
         self.dolicz(zapis=mw.state != "review")
+        if strona:
+            self.okno.w["strona"] = strona
         self.okno.odswiez()
         self.okno.show()
         self.okno.raise_()
@@ -186,8 +259,10 @@ def podepnij(lacznik) -> Gra:
     gui_hooks.reviewer_did_answer_card.append(g.po_odpowiedzi)
     gui_hooks.state_did_change.append(g.po_zmianie_ekranu)
     gui_hooks.profile_will_close.append(g.przy_zamykaniu)
-    gui_hooks.top_toolbar_did_init_links.append(lambda linki, pasek: linki.append(pasek.create_link("stetoskop_gra", "Kolekcja", g.otworz, tip="Postacie, jajka i nagrody za naukę", id="stetoskop_gra")))
-    a = QAction("Stetoskop: kolekcja postaci…", mw)
-    qconnect(a.triggered, g.otworz)
+    gui_hooks.deck_browser_will_render_content.append(g.na_liscie)
+    gui_hooks.webview_did_receive_js_message.append(g.wiadomosc)
+    gui_hooks.top_toolbar_did_init_links.append(lambda linki, pasek: linki.append(pasek.create_link("stetoskop_gra", "Dyżur", g.otworz, tip="Gra: postacie i nagrody za naukę", id="stetoskop_gra")))
+    a = QAction("Stetoskop: nocny dyżur (gra)…", mw)
+    qconnect(a.triggered, lambda: g.otworz())
     mw.form.menuTools.addAction(a)
     return g

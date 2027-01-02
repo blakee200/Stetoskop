@@ -7,7 +7,7 @@
        zad: { id zadania: { t: razem, n: nowe, u: w nauce, tal: [talie], pw: 0 = niepewne dopasowanie, k: [[treść, 0 nowa | 1 w nauce | 2 poznana]] } } } */
 (function () {
   'use strict';
-  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '1.10', PLIK = '/planer/stetoskop.ankiaddon';
+  const S = window.Stetoskop, P = window.StkPlan, WERSJA = '2.0', PLIK = '/planer/stetoskop.ankiaddon';
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const ODM = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
   let tekst = null, dane = null;
