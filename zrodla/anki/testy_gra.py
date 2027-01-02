@@ -14,8 +14,8 @@ TU = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(TU, "stetoskop_planer"))
 import gra as G  # noqa: E402
 import walka  # noqa: E402
-from postacie import DAWNE, EKIPY, POSTACIE, ROLE, STARTERY, TYPY  # noqa: E402
-from krainy import BOSSY, ILE, KLATWY, KRAINY, SCENY, starcie  # noqa: E402
+from postacie import EKIPY, POSTACIE, ROLE, STARTERY, TYPY, ZYWIOLY  # noqa: E402
+from krainy import BOSSY, ILE, KLATWY, KRAINY, OTCHLAN, SCENY, fragment, starcie  # noqa: E402
 
 D0 = "2027-01-01"
 
@@ -27,12 +27,12 @@ def dz(i: int) -> str:
 def fakty(dni: dict, dzis: int, **kw) -> dict:
     """dni: {numer dnia: (punkty, karty)}"""
     w = {dz(i): {"p": p, "k": k, "pow": k} for i, (p, k) in dni.items()}
-    return {"dzis": dz(dzis), "dni": {d: x for d, x in w.items() if d >= dz(dzis - G.OKNO_DNI)}, "karty": {d: x["k"] for d, x in w.items()}, "czysto": kw.get("czysto"), "plan": kw.get("plan")}
+    return {"dzis": dz(dzis), "dni": {d: x for d, x in w.items() if d >= dz(dzis - G.OKNO_DNI)}, "karty": {d: x["k"] for d, x in w.items()}, "czysto": kw.get("czysto"), "plan": kw.get("plan"), "czesci": kw.get("czesci", [])}
 
 
 def gracz(poziom: int = 12, ile: int = 30, x: int = 5000) -> dict:
     """Gra w toku: staż, postacie, zapasy i trochę sprzętu."""
-    s = G.nowa_gra("hinata", D0, 5)
+    s = G.nowa_gra("zephra", D0, 5)
     s["en"] = G.prog_gracza(poziom)
     for i in list(POSTACIE)[:ile]:
         s["postacie"].setdefault(i, {**G._nowa_postac(D0), "x": x})
@@ -41,16 +41,6 @@ def gracz(poziom: int = 12, ile: int = 30, x: int = 5000) -> dict:
     for n in range(24):
         G._nowy_sprzet(s, r, n % 3)
     return s
-
-
-def dawny() -> dict:
-    """Zapis, jaki zostawiała wersja 1.10."""
-    p = {"itachi": {"x": 5000, "e": 2, "d": D0}, "geralt": {"x": 90, "e": 0, "d": D0, "z": 1}, "aomine": {"x": 300, "e": 1, "d": D0}, "iruka": {"x": 20, "e": 0, "d": D0}}
-    return {
-        "v": 1, "rev": 7, "ziarno": 11, "start": D0, "pkt": 2600, "roz": {D0: [500, 200]}, "monety": 300, "bilety": 5, "cukierki": 3, "termofory": 2, "postacie": p, "druzyna": ["aomine", "itachi"],
-        "jajka": [{"n": 1, "r": "zwykle", "k": "gry", "p": 10, "c": 90}, {"n": 2, "r": "rzadkie", "k": None, "p": 0, "c": 200}], "cele": {D0: 80}, "zad": {D0: ["rozgrzewka", "cel"]}, "seria": [4, 1, 4], "sn": [D0 + ":3"],
-        "licz": {"karty": 900, "czysto": 2, "plan": 3, "cele": 4}, "wyp": {"lampy": 2}, "slady": 65, "zetony": 9, "gacha": {"wybor": 1}, "log": [],
-    }  # fmt: skip
 
 
 def nie(fn) -> None:
@@ -62,26 +52,34 @@ def nie(fn) -> None:
 
 
 def test_dane():
-    assert len(POSTACIE) == 60 and sorted({p["r"] for p in POSTACIE.values()}) == [0, 1, 2]
+    assert len(POSTACIE) == 24 and all(sum(p["r"] == r for p in POSTACIE.values()) == 8 for r in range(3))
     for p in POSTACIE.values():
-        assert p["typ"] in TYPY and p["rola"] in ROLE and p["um"] in walka.UMIEJETNOSCI and 2 <= len(p["formy"]) <= 3 and p["kw"] and p["un"], p["id"]
+        assert p["typ"] in TYPY and p["rola"] in ROLE and p["zy"] in ZYWIOLY and p["um"] in walka.UMIEJETNOSCI and len(p["formy"]) == len(p["at"]) == 3 and p["kw"] and p["prz"] and p["hist"], p["id"]
         assert (p["tal"] in walka.TALENTY) == (p["r"] == 2), p["id"]
     assert all(i in POSTACIE for e in EKIPY.values() for i in e[3]) and {i for e in EKIPY.values() for i in e[3]} == set(POSTACIE)
-    assert len(DAWNE) == 299 and set(STARTERY) <= set(POSTACIE)
+    assert set(STARTERY) <= set(POSTACIE) and len(walka.REAKCJE) == 15 and {v[1] for v in walka.REAKCJE.values()} == set(walka.EFEKTY)
+    nazwy = [x for p in POSTACIE.values() for x in (*p["at"], *p["formy"], p["prz"])] + [v[0] for v in walka.REAKCJE.values()]
+    assert len(set(nazwy)) == len(nazwy), [x for x in nazwy if nazwy.count(x) > 1]
     assert all(typ in TYPY and rys for o in KRAINY for _, typ, rys in o[2]) and all(x in KLATWY for o in KRAINY for x in o[1])
     assert starcie(ILE)["runda"] == 1 and starcie(7)["szef"]
     assert all(len(f) == len(c) >= 1 for f, c in BOSSY) and [x["od"] for x in SCENY] == sorted(x["od"] for x in SCENY)
+    assert all(bool(fragment(c)[1]) == bool(c % 8) for c in range(1, ILE + 40)) and len({fragment(c)[1] for c in range(ILE) if c % 8}) == 70
     for n in range(1, 60):
         assert G.poziom_gracza(G.prog_gracza(n)) == n and G.poziom_gracza(G.prog_gracza(n + 1) - 1) == n
 
 
 def test_figurki():
     import figurki as F
+    import sylwetki as S
 
-    for i, p in POSTACIE.items():
-        for n in range(len(p["formy"])):
+    for i in POSTACIE:
+        rozne = set()
+        for n in range(3):
             g = F.siatka(i, n)
-            assert len({len(w) for w in g}) == 1 and F.png(g)[:4] == b"\x89PNG"
+            assert len(g) == len(g[0]) == 32 and F.png(g)[:4] == b"\x89PNG" and len(F.portret(i, n)) == 16
+            rozne.add(json.dumps(g))
+        assert len(rozne) == 3, i
+    assert set(S.WYGLAD) == set(POSTACIE)
     import demony as M
 
     cien = M.siatka_demona("nieznany")
@@ -96,7 +94,7 @@ def test_figurki():
 def test_porcje():
     """Ten sam dzień doliczony naraz i po kawałku daje ten sam stan."""
     a, b = gracz(4, 8, 300), gracz(4, 8, 300)
-    a["kamp"] = b["kamp"] = 2
+    a["kamp"] = b["kamp"] = 7
     G.rozlicz(a, fakty({0: (900, 300)}, 0), 1)
     for p in (1, 7, 90, 91, 400, 655, 900):
         G.rozlicz(b, fakty({0: (p, p // 3)}, 0), 1)
@@ -106,7 +104,7 @@ def test_porcje():
 
 def test_dwa_razy():
     s = gracz()
-    f = fakty({0: (600, 240)}, 0, czysto=True, plan=True)
+    f = fakty({0: (600, 240)}, 0, czysto=True, plan=True, czesci=[("z1", "Dna moczanowa")])
     assert G.rozlicz(s, f, 1)
     k = copy.deepcopy(s)
     assert G.rozlicz(s, f, 2) == [] and s == k
@@ -116,12 +114,13 @@ def test_dwa_razy():
 
 def test_telefon():
     """Dzień z telefonu doliczony później daje to samo co na bieżąco: energię, rozgrzewkę i cel dnia."""
-    a, b = G.nowa_gra("grace", D0, 2), G.nowa_gra("grace", D0, 2)
+    a, b = G.nowa_gra("gideon", D0, 2), G.nowa_gra("gideon", D0, 2)
     G.rozlicz(a, fakty({0: (300, 120)}, 0), 1)
     G.rozlicz(a, fakty({0: (300, 120), 1: (400, 160)}, 1), 1)
     G.rozlicz(b, fakty({0: (300, 120), 1: (400, 160)}, 1), 1)
-    for k in ("en", "zetony", "monety", "kamp", "zad", "odlamki"):
+    for k in ("en", "zetony", "kamp", "zad"):
         assert a[k] == b[k], k
+    assert abs(a["monety"] - b["monety"]) < 30  # łup zależy od kroku, na którym była drużyna
     assert b["zad"][dz(0)] == ["rozgrzewka", "cel"]
 
 
@@ -131,7 +130,7 @@ def test_seria_i_cel():
     assert G.seria(k, D0, dz(9))["ile"] == 7 and G.seria(k, D0, dz(10))["ile"] == 0
     assert G.cel_dnia({}, D0) == 40 and G.cel_dnia({dz(i): 200 for i in range(5)}, dz(5)) == 140
     assert G.mnoznik({dz(i): 60 for i in range(5)}, dz(5)) > G.mnoznik({dz(i): 200 for i in range(5)}, dz(5))
-    s, h = G.nowa_gra("grace", D0, 1), {}
+    s, h = G.nowa_gra("gideon", D0, 1), {}
     for i in range(8):
         h[i] = (100, 50)
         ev = G.rozlicz(s, fakty(h, i), 1)
@@ -141,7 +140,7 @@ def test_seria_i_cel():
 def test_walka():
     """Prognoza jest dokładna, a walka podjęta przez grę zawsze kończy się wygraną."""
     s = gracz(x=2000)
-    for c in (0, 7, 15, 31, 47, 63, 79, 95):
+    for c in (7, 15, 31, 47, 63, 79, 95):
         s["kamp"] = c
         d, b = G.zespol(s)
         wr = G.wrog(c)
@@ -152,27 +151,66 @@ def test_walka():
             if k is not None:
                 break
         assert (k, n) == (p["ok"], p["t"]), c
-        ob = G._patrol(s)
-        assert walka.prognoza(d, b, ob)["ok"], c
-    sam = G.nowa_gra("grace", D0, 1)
-    for i in POSTACIE:  # patrol udaje się nawet jednej najsłabszej osobie
-        sam["postacie"] = {i: G._nowa_postac(D0)}
-        sam["druzyna"] = [i]
-        for w_ in range(6):
-            sam["wyl"] = w_
-            assert walka.prognoza(*G.zespol(sam), G._patrol(sam))["ok"], i
+        assert walka.prognoza(d, b, G._patrol(s))["ok"], c
+    sam = G.nowa_gra("gideon", D0, 1)
+    for c in (0, 40, 79, 130):  # z demonami krainy radzi sobie nawet jedna najsłabsza osoba
+        sam["kamp"] = c
+        for i in POSTACIE:
+            sam["postacie"] = {i: G._nowa_postac(D0)}
+            sam["druzyna"] = [i]
+            sam["wyl"] = c + len(i)
+            assert walka.prognoza(*G.zespol(sam), G._patrol(sam))["ok"], (i, c)
+
+
+def _bij(d: list, wr: dict, ile: int) -> tuple:
+    w, zd, suma = walka.nowa(wr), [], 0.0
+    for _ in range(ile):
+        suma += walka.tyk(w, d, {"znawca": False, "ratunek": False, "odporn": 0}, wr, zd)[0]
+    return w, zd, suma
+
+
+def test_umiejetnosci():
+    """Każda umiejętność, żywioł i przebudzenie naprawdę coś zmienia."""
+    wr = {"c": 7, "hp": 10**9, "sl": 1.0, "typ": "U", "pow": [], "szef": True, "formy": []}
+    s = gracz(ile=24)
+    for i, p in POSTACIE.items():
+        d = [z for z in G.zespol(s, [i, "gideon" if i != "gideon" else "mila"])[0]]
+        w, zd, suma = _bij(d, wr, 60)
+        d2 = [{**d[0], "co": 999}, d[1]]
+        w2, _, suma2 = _bij(d2, wr, 60)
+        assert suma > suma2 * 1.02 or w["st"] > w2["st"] + 1, i
+        assert any(x[0] == "um" and x[1] == i for x in zd)
+    # druga forma zostawia ślad żywiołu
+    for i in ("bram", "hyoran", "finn", "zephra", "lirael", "sable"):
+        a = G.zespol(s, [i, "greta", "pik"])[0]
+        b = [{**a[0], "f": 2}, *a[1:]]
+        (w, _, x), (v, _, y) = _bij(a, wr, 240), _bij(b, wr, 240)
+        assert y > x * 1.005 or v["st"] > w["st"] + 1, i
+    # dwa różne żywioły dają reakcję, a dwa takie same nie
+    naz = {x[2] for x in _bij(G.zespol(s, ["bram", "hyoran"])[0], wr, 80)[1] if x[0] == "reakcja"}
+    assert naz == {"Gejzer"} and not any(x[0] == "reakcja" for x in _bij(G.zespol(s, ["bram", "pik"])[0], wr, 80)[1])
+    assert len(walka.reakcje(G.zespol(s, ["bram", "hyoran", "finn", "mila"])[0])) == 6
+    # przebudzenie: od drugiego awansu, raz na walkę, po kolei i mocniej po piątym
+    def prz(aw):
+        d = [{**z, "aw": aw} for z in G.zespol(s, ["bram", "seren"])[0]]
+        return _bij(d, wr, 99)
+
+    w0, z0, x0 = prz(1)
+    w2, z2, x2 = prz(2)
+    w5, z5, x5 = prz(5)
+    assert [x[1] for x in z2 if x[0] == "przeb"] == ["bram", "seren"] and not any(x[0] == "przeb" for x in z0) and x0 < x2 < x5
 
 
 def test_bossowie():
     """Boss zmienia formę po każdej części życia, uderza przy tym popisowym ciosem, a wieść trafia na pasek."""
-    s = gracz(60, 60, 99999)
+    s = gracz(60, 24, 99999)
     G.uloz_druzyne(s)
     d, b = G.zespol(s)
+    d = [{**x, "zy": "mrok", "aw": 0} for x in d if x["um"] not in ("lecz", "tarcza", "spowolnij", "brama", "kopia")]
+    b = {**b, "odporn": 0, "ratunek": False}
     for c, n in ((7, 1), (79, 2)):
         wr = {**G.wrog(c), "pow": [], "sl": 0.1}
         bez, z = walka.nowa(wr), walka.nowa(wr)
-        b = {**b, "odporn": 0, "ratunek": False}
-        d = [x for x in d if x["um"] not in ("lecz", "tarcza", "spowolnij")]
         while walka.tyk(z, d, b, wr)[2] is None:
             pass
         while walka.tyk(bez, d, b, {**wr, "formy": []})[2] is None:
@@ -183,65 +221,73 @@ def test_bossowie():
     G.uloz_druzyne(s)
     ev = []
     G._energia(s, 200, D0, ev)
-    assert ("faza", "Echon Rozszalały: Tysiąc Korzeni!") in ev and s["kamp"] > 7
+    assert ("faza", "Echon Rozszalały: Tysiąc Korzeni!") in ev and s["kamp"] == 8
 
 
-def test_swiat_z_2_0():
-    """Zapis z wersji 2.0 (świat szpitala) zachowuje cały postęp, a nazwy i rysunki dostaje nowe."""
-    s = gracz()
-    G.rozlicz(s, fakty({0: (900, 300)}, 0), 1)
-    stary = copy.deepcopy(s)
-    for k in ("swiat", "scena"):
-        del stary[k]
-    wr = G.wrog(stary["kamp"])
-    stary["walka"] = {**walka.nowa(wr), "hp": 50.0, "wr": {k: v for k, v in {**wr, "nazwa": "Zawał serca", "oddzial": "Kardiologia", "rys": "serce"}.items() if k not in ("formy", "ciosy")}}
-    del stary["walka"]["faza"]
-    stary["tyg"][G.tydzien(D0)].update(nazwa="Sepsa", rys="ziarniak")
-    stary["log"] = [[1, "Grypa: pacjent zdrowy"]]
-    n = G.uzupelnij(copy.deepcopy(stary))
-    for k in ("postacie", "druzyna", "sprzet", "kamp", "wyl", "monety", "zetony", "odlamki", "notatki", "skrypty", "prep", "odzn", "licz", "en", "roz", "gacha", "dyz"):
-        assert n[k] == stary[k], k
-    assert n["walka"]["hp"] == 50.0 and n["walka"]["wr"]["nazwa"] == starcie(n["kamp"])["nazwa"] and n["tyg"][G.tydzien(D0)]["o"] == stary["tyg"][G.tydzien(D0)]["o"]
-    assert n["scena"] == 0 and G.sceny(n) > 1 and len(n["nowosci"]) == 1
-    tekst = json.dumps(n, ensure_ascii=False)
-    assert not any(x in tekst for x in ("Zawał", "Kardiologia", "Sepsa", "ziarniak", "pacjent zdrowy"))
-    G.rozlicz(n, fakty({0: (1800, 600)}, 0), 2)
-    assert n["kamp"] >= stary["kamp"] and G.uzupelnij(copy.deepcopy(n)) == n
+def test_partie():
+    """Każda skończona talia to krok naprzód, a za silny boss słabnie, aż da się go pokonać."""
+    s = G.nowa_gra("zephra", D0, 3)
+    dni = {0: (60, 25)}
+    ev = G.rozlicz(s, fakty(dni, 0, czysto=False, plan=False, czesci=[("a", "Dna moczanowa")]), 1)
+    assert s["kamp"] == 1 and any(r == "krok" and x.startswith("Dna moczanowa") for r, x in ev) and sum(r == "droga" for r, _ in ev) == 1
+    assert not any(r == "krok" for r, _ in G.rozlicz(s, fakty(dni, 0, czysto=False, plan=False, czesci=[("a", "Dna moczanowa")]), 1))
+    G.rozlicz(s, fakty(dni, 0, czysto=True, plan=True, czesci=[("a", "Dna moczanowa"), ("b", "Lipidy")]), 1)
+    assert s["kamp"] == 3 and s["cz"][D0] == ["a", "b", f"p:{D0}"]
+    # następny dzień tylko na telefonie: liczy się cel dnia, a talia przeniesiona w planerze nie liczy się drugi raz
+    dni[1] = (200, 90)
+    dni[2] = (0, 0)
+    G.rozlicz(s, fakty(dni, 2, czysto=False, plan=False, czesci=[("a", "Dna moczanowa")]), 1)
+    assert s["kamp"] == 4, s["cz"]
+    # bez planera partiami są powtórki i cel dnia
+    b = G.nowa_gra("gideon", D0, 3)
+    G.rozlicz(b, fakty({0: (100, 45)}, 0, czysto=True), 1)
+    assert b["kamp"] == 2
+    # przed bossem: bez siły nie ma walki, ale każda talia go osłabia i w końcu pada
+    s["kamp"], s["walka"] = 79, None
+    s["tyg"] = {}
+    hp = G.boss(s)["hp"]
+    n = 0
+    while s["kamp"] == 79:
+        n += 1
+        G.krok(s, "Talia", [])
+        G._energia(s, 150, D0, [])
+        assert n < 60
+    assert n > 3 and s["kamp"] == 80 and s["os"] == 0 and hp > G.wrog(79, 3)["hp"]
 
 
-SZPITAL = re.compile(r"pacjent|oddzia[łl]|dyżur|szpital|chorob|lekarz|recept|stażyst|fartuch|konsyli|obchod|obchód|przypad(?:ek|ki|ków|ku)\b|powikłan|preparat|skrypt|notatk|żeton|kapsuł|automat|stetoskop", re.I)
+OBCE = re.compile(r"pacjent|oddzia[łl]|dyżur|szpital|chorob|lekarz|recept|stażyst|fartuch|konsyli|obchod|obchód|przypad(?:ek|ki|ków|ku)\b|powikłan|preparat|skrypt|notatk|żeton|kapsuł|automat|stetoskop|innych światów|None", re.I)
 
 
 def test_fabula():
     """Każda scena się składa, każdy mówiący ma portret, a w całej grze nie ma już szpitala."""
     import widok_gry as W
 
-    s = gracz(40, 60, 99999)
+    s = gracz(40, 24, 99999)
     s["kamp"] = ILE
     assert G.sceny(s) == len(SCENY) and G.sceny({"kamp": 0}) == 2
     h = "".join(W.strona(s, fakty({0: (0, 0)}, 0), {"scena": n}) for n in range(len(SCENY)))
     assert h.count('class="kwe') == sum(len(x["kwestie"]) for x in SCENY)
     G.rozlicz(s, fakty({0: (900, 300)}, 0), 1)
-    strony = [W.start()] + [W.strona(x, fakty({0: (100, 40)}, 0), {"strona": k}) for x in (s, G.nowa_gra("hinata", D0, 1)) for k, _ in W.STRONY] + [W.panel_talii(s, fakty({0: (100, 40)}, 0))]
-    dane = [json.dumps([p["kw"], p["un"], p["formy"]], ensure_ascii=False) for p in POSTACIE.values()] + [json.dumps([walka.UMIEJETNOSCI, walka.TALENTY, [x[:2] for x in G.ODZNAKI.values()], G.ZLECENIA and [x[0] for x in G.ZLECENIA.values()], list(EKIPY)], ensure_ascii=False)]
+    strony = [W.start()] + [W.strona(x, fakty({0: (100, 40)}, 0), {"strona": k}) for x in (s, G.nowa_gra("zephra", D0, 1)) for k, _ in W.STRONY] + [W.panel_talii(s, fakty({0: (100, 40)}, 0))]
+    dane = [json.dumps([p["kw"], p["at"], p["formy"], p["hist"]], ensure_ascii=False) for p in POSTACIE.values()] + [json.dumps([walka.UMIEJETNOSCI, walka.TALENTY, [x[:2] for x in G.ODZNAKI.values()], [x[0] for x in G.ZLECENIA.values()], list(EKIPY), OTCHLAN], ensure_ascii=False)]
     for x in (h, *strony, *dane):
         t = re.sub(r"<style>.*?</style>|<[^>]+>", " ", x, flags=re.S) + " ".join(re.findall(r'title="([^"]*)"', x))
-        assert not SZPITAL.search(t), SZPITAL.search(t)
+        assert not OBCE.search(t), OBCE.search(t)
 
 
 def test_mocniejsza_druzyna():
     """Poziom, awans, gwiazdki, umiejętność, sprzęt i ekipa naprawdę coś dają."""
     s = gracz(x=0)
-    s["druzyna"] = ["naruto", "itachi", "paul", "thorfinn"]
+    s["druzyna"] = ["kael", "ishara", "orwen", "gideon"]
     m = G.moc(s)
-    w = s["postacie"]["naruto"]
+    w = s["postacie"]["kael"]
     for k, v in (("x", 4000), ("a", 1), ("g", 2), ("u", 4)):
         w[k] = v
         assert (n := G.moc(s)) > m, k
         m = n
     G.zaloz_najlepsze(s)
     assert G.moc(s) > m
-    assert G.premie(["naruto", "sasuke", "kakashi"])["atak"] == 20 and G.premie(["naruto", "sasuke"])["atak"] == 10
+    assert G.premie(["kael", "seren", "hyoran"])["atak"] == 20 and G.premie(["kael", "seren"])["atak"] == 10
     s["kamp"] = 30
     p = G.prognoza(s)
     G.uloz_druzyne(s)
@@ -250,7 +296,7 @@ def test_mocniejsza_druzyna():
 
 
 def test_losy():
-    s = G.nowa_gra("hinata", D0, 9)
+    s = G.nowa_gra("zephra", D0, 9)
     s["zetony"] = 10000
     od, naj, n, leg, tyg = [0, 0], [0, 0], 0, 0, []
     for i in range(600):
@@ -266,9 +312,9 @@ def test_losy():
             assert x["id"] in POSTACIE and POSTACIE[x["id"]]["r"] == x["r"]
     assert naj[0] < 10 and naj[1] < 60 and 0.018 < leg / n < 0.04, (naj, leg / n)
     assert not any(not a and not b for a, b in zip(tyg, tyg[1:])) and sum(tyg) / len(tyg) > 0.6
-    assert s["zetony"] >= 10000 - 600 * G.DZIESIEC and len(s["postacie"]) == 60
+    assert s["zetony"] >= 10000 - 600 * G.DZIESIEC and len(s["postacie"]) == 24
     # darmowy los raz dziennie, a to samo ziarno daje te same kapsuły
-    a, b = G.nowa_gra("grace", D0, 4), G.nowa_gra("grace", D0, 4)
+    a, b = G.nowa_gra("gideon", D0, 4), G.nowa_gra("gideon", D0, 4)
     assert G.losuj(a, "staly", 1, D0)[0] == G.losuj(b, "staly", 1, D0)[0] and a["zetony"] == 10
     G.losuj(a, "staly", 1, D0)
     assert a["zetony"] == 9 and G.darmowy(a, dz(1))
@@ -278,52 +324,61 @@ def test_losy():
 
 
 def test_zyczenia_i_wymiana():
-    s = gracz(ile=14)
-    G.zyczenie(s, "rocky")
-    G.zyczenie(s, "aizen")
-    assert s["gacha"]["zycz"] == ["aizen"]
-    nie(lambda: G.zyczenie(s, "gru"))
-    for i in ("ciri", "cloud", "joker"):
+    s = gracz(ile=9)
+    G.zyczenie(s, "dorn")
+    G.zyczenie(s, "ruo")
+    assert s["gacha"]["zycz"] == ["ruo"]
+    nie(lambda: G.zyczenie(s, "pik"))
+    for i in ("seren", "bram", "corvin"):
         G.zyczenie(s, i)
-    assert s["gacha"]["zycz"] == ["aizen", "cloud", "joker"]
-    G.zyczenie(s, "joker")
-    assert "joker" not in s["gacha"]["zycz"]
+    assert s["gacha"]["zycz"] == ["ruo", "bram", "corvin"]
+    G.zyczenie(s, "corvin")
+    assert "corvin" not in s["gacha"]["zycz"]
     ma = s["odlamki"]
-    G.wymien(s, "ciri", D0)
-    assert "ciri" in s["postacie"] and s["odlamki"] == ma - G.WYMIANA[1]
-    G.wymien(s, "ciri", D0)
-    assert s["postacie"]["ciri"]["g"] == 1
+    G.wymien(s, "seren", D0)
+    assert "seren" in s["postacie"] and s["odlamki"] == ma - G.WYMIANA[1]
+    G.wymien(s, "seren", D0)
+    assert s["postacie"]["seren"]["g"] == 1
     s["odlamki"] = 0
-    nie(lambda: G.wymien(s, "joker", D0))
+    nie(lambda: G.wymien(s, "corvin", D0))
 
 
 def test_rozwoj():
     s = gracz(x=0)
-    s["druzyna"] = ["naruto", "itachi"]
-    w = s["postacie"]["naruto"]
-    nie(lambda: G.awansuj(s, "naruto"))
-    w["x"] = G.prog_postaci(20)
-    assert G.moze_awans(s, "naruto")
-    G.awansuj(s, "naruto")
-    assert w["a"] == 1 and G.opis(s, "naruto")["nazwa"] == "Uczeń Jiraiyi" and G.opis(s, "naruto")["maks"] == 30
-    nie(lambda: G.awansuj(s, "naruto"))
+    s["druzyna"] = ["kael", "ishara"]
+    w = s["postacie"]["kael"]
+    nie(lambda: G.awansuj(s, "kael"))
+    w["x"] = G.prog_postaci(10)
+    assert G.moze_awans(s, "kael")
+    G.awansuj(s, "kael")
+    o = G.opis(s, "kael")
+    assert w["a"] == 1 and o["nazwa"] == "Kael, Przebudzone Ostrze" and o["atak"] == "Cięcie krwawej kwadry" and o["maks"] == 20
+    nie(lambda: G.awansuj(s, "kael"))
     for _ in range(G.max_um(1) - 1):
-        G.ulepsz_um(s, "naruto")
-    nie(lambda: G.ulepsz_um(s, "naruto"))
+        G.ulepsz_um(s, "kael")
+    nie(lambda: G.ulepsz_um(s, "kael"))
+    moc = []
+    for a in range(len(G.AWANSE) + 1):  # każdy awans widać w sile, a formy przychodzą po 1. i 3.
+        w["a"] = a
+        moc.append(G.moc_postaci(s, "kael"))
+        assert G.opis(s, "kael")["forma"] == (0, 1, 1, 2, 2, 2)[a] and G.opis_um(s, "kael")
+    assert all(b > a * 1.05 for a, b in zip(moc, moc[1:])), moc
+    assert G.najwyzszy(5) == G.MAX_POZIOM and len(G.CO_DAJE_AWANS) == len(G.AWANSE)
+    w["a"] = 1
     k = copy.deepcopy(s)
     G.rozwin_druzyne(s, na_sucho=True)
     assert s == k
     assert G.rozwin_druzyne(s) and s["notatki"] == 0 and all(v >= 0 for v in (s["monety"], s["skrypty"], *s["prep"].values()))
-    # bez awansu doświadczenie nie przepada, tylko zamienia się w notatki
-    z = G.nowa_gra("grace", D0, 1)
-    z["postacie"]["grace"]["x"] = G.prog_postaci(20)
+    # bez awansu doświadczenie nie przepada, tylko zamienia się w zwoje
+    z = G.nowa_gra("gideon", D0, 1)
+    z["postacie"]["gideon"]["x"] = G.prog_postaci(10)
     G._energia(z, 2 * G.NOTATKA_XP, D0, [])
-    assert z["notatki"] >= 3 and z["postacie"]["grace"]["x"] == G.prog_postaci(20)
+    assert z["notatki"] >= 3 and z["postacie"]["gideon"]["x"] == G.prog_postaci(10)
 
 
 def test_sprzet():
     s = gracz()
-    a, b = s["druzyna"][0], "itachi"
+    a, b = s["druzyna"][0], "ishara"
     i = next(j for j, x in s["sprzet"].items() if x["m"] == "a")
     G.zaloz(s, i, a)
     G.zaloz(s, i, b)
@@ -341,7 +396,7 @@ def test_sprzet():
     for m, j in zestaw.items():
         s["sprzet"][j] = {"m": m, "z": "chir", "r": 0, "l": 0, "p": ["lecz", 2]}
     assert G.premie_sprzetu(s, zestaw)["atak"] == 6 + 20
-    z = G.nowa_gra("grace", D0, 1)
+    z = G.nowa_gra("gideon", D0, 1)
     nie(lambda: G.zaloz_najlepsze(z))
 
 
@@ -356,30 +411,15 @@ def test_dyzury():
     nie(lambda: G.ustaw_druzyne(s, next(iter(zaj)), 0))
     G._energia(s, 600, D0, [])
     assert not s["dyz"] and s["licz"]["dyzury"] == 3
-    nie(lambda: G.obsadz(G.nowa_gra("grace", D0, 1), D0))
+    nie(lambda: G.obsadz(G.nowa_gra("gideon", D0, 1), D0))
 
 
 def test_konsylium():
-    s = gracz(20, 60, 20000)
+    s = gracz(20, 24, 20000)
     G.uloz_druzyne(s)
     ev = G.rozlicz(s, fakty({0: (3000, 900)}, 0), 1)
     t = s["tyg"][G.tydzien(D0)]
     assert t["e"] >= 3 and sum(r == "konsylium" for r, _ in ev) == t["e"] and t["o"] < G.prog_arcydemona(t["e"])
-
-
-def test_przeniesienie():
-    st = dawny()
-    k = copy.deepcopy(st)
-    s = G.przenies(st, dz(1))
-    assert st == k and set(s["postacie"]) == {"itachi", "geralt"} and s["druzyna"][0] == "itachi"
-    assert s["postacie"]["itachi"]["g"] == 2 and G.poziom_postaci(s["postacie"]["itachi"]) == 20 and G.opis(s, "geralt")["zlota"]
-    assert s["en"] == 2600 and s["zetony"] == 9 + 8 + 1 + (1 + 3) + 3 + 2 + 5 and s["monety"] == 300 + 150 + 300 + 80
-    en = s["en"]
-    G.rozlicz(s, fakty({0: (500, 200)}, 1), 1)  # dzień rozliczony w starej grze nie liczy się drugi raz
-    assert s["en"] == en and all(isinstance(x, str) for x in s["nowosci"]) and len(s["nowosci"]) == 4
-    st["postacie"] = {"iruka": {"x": 1, "e": 0, "d": D0}}
-    st["druzyna"] = ["iruka"]
-    assert list(G.przenies(st, dz(1))["postacie"]) == [STARTERY[0]]
 
 
 def test_widok():
@@ -387,12 +427,12 @@ def test_widok():
     import widok_gry as W
 
     okno = open(os.path.join(TU, "stetoskop_planer", "okno_gry.py"), encoding="utf-8").read()
-    for s in (G.nowa_gra("hinata", D0, 1), G.przenies(dawny(), D0), gracz(4, 7, 200), gracz(), gracz(40, 60, 99999)):
+    for s in (G.nowa_gra("zephra", D0, 1), gracz(4, 7, 200), gracz(), gracz(40, 24, 99999)):
         f = fakty({0: (100, 40)}, 0)
         G.rozlicz(s, f, 1)
         kaps = G.losuj(s, "staly", 1, D0)[0] + (G.losuj(s, "sprzet", 10, D0)[0] if G.otwarte(s, "sprzet") else [])
         for k, _ in W.STRONY:
-            for w in ({}, {"kaps": kaps, "ot": {0}, "przy": ["x"], "pid": "geralt"}, {"pid": s["druzyna"][0], "rzecz": next(iter(s["sprzet"]), None), "filtr": "C"}):
+            for w in ({}, {"kaps": kaps, "ot": {0}, "przy": ["x"], "pid": "dorn"}, {"pid": s["druzyna"][0], "rzecz": next(iter(s["sprzet"]), None), "filtr": "C"}):
                 h = W.strona(s, f, {"strona": k, **w})
                 assert h.count("<div") == h.count("</div>") and h.count("<span") == h.count("</span>") and "None" not in h, k
                 for a in re.findall(r'data-[az]="([^":]+)', h):
@@ -411,7 +451,7 @@ def test_anki():
         n["Front"] = str(i)
         col.add_note(n, 1)
     dzis = G.dzis_anki(col)
-    s = G.nowa_gra("hinata", dzis, 1)
+    s = G.nowa_gra("zephra", dzis, 1)
     for ocena in (1, 3):
         k = col.sched.getCard()
         k.timer_started = time.time() - 5
@@ -443,39 +483,37 @@ def test_anki():
     assert G.wczytaj(col)["monety"] != 777 and G.wczytaj(col, kopia)["monety"] == 777
     G.skasuj(col, kopia)
     assert G.wczytaj(col) is None and G.wczytaj(col, kopia) is None
-    s = G.zacznij(col, "grace", kopia)
+    s = G.zacznij(col, "gideon", kopia)
     G.zapisz(col, s)
-    assert G.wczytaj(col, kopia)["druzyna"] == ["grace"]
-    # zapis sprzed 2.0: przenosi się raz, a sam zostaje nietknięty
+    assert G.wczytaj(col, kopia)["druzyna"] == ["gideon"]
+    # dawne gry zostają nietknięte i nikt ich nie czyta
     col.remove_config(G.KLUCZ)
+    for k, v in (("stetoskop:gra", 1), ("stetoskop:gra2", 2)):
+        col.set_config(k, {"v": v, "rev": 50, "postacie": {"kael": {}}})
     assert G.wczytaj(col) is None
-    st = dawny()
-    st["start"] = (date.fromisoformat(dzis) - timedelta(days=5)).isoformat()
-    col.set_config(G.STARY, st)
-    n = G.wczytaj(col)
-    assert n["v"] == 2 and "itachi" in n["postacie"] and n["zetony"] > st["zetony"]
+    n = G.zacznij(col, "azrel")
     G.zapisz(col, n)
-    n = G.wczytaj(col)
-    G.rozlicz(n, G.fakty(col, n))
-    G.zapisz(col, n)
-    assert col.get_config(G.STARY) == st and G.wczytaj(col, None, st)["rev"] == 2
-    col.set_config(G.STARY, {"v": 0, "rev": 9})  # dawna gra skasowana przez gracza nie wraca
-    col.remove_config(G.KLUCZ)
-    assert G.wczytaj(col) is None
+    assert G.wczytaj(col)["rev"] == 1 and list(G.wczytaj(col)["postacie"]) == ["azrel"] and col.get_config("stetoskop:gra2")["rev"] == 50
     col.close()
 
 
-def symulacja(dni: int = 90, kart: int = 230, ziarno: int = 1, druk: bool = False) -> dict:
-    """Gracz, który codziennie losuje i używa przycisków „ułóż”, „rozwiń”, „załóż najlepsze” i „obsadź”."""
+def symulacja(dni: int = 90, kart: int = 230, ziarno: int = 1, druk: bool = False, talii: int = 2) -> dict:
+    """Gracz, który codziennie losuje i używa przycisków „ułóż”, „rozwiń”, „załóż najlepsze” i „obsadź”. Ma codziennie powtórki i `talii` talii z planera."""
     r = random.Random(ziarno)
-    s = G.nowa_gra("hinata", D0, ziarno)
+    s = G.nowa_gra("zephra", D0, ziarno)
     h = {-i: (round(kart * 2.2), kart) for i in range(1, 15)}
     slad = []
     for i in range(dni):
         d = date.fromisoformat(dz(i))
         k = 0 if r.random() < 0.04 else round(kart * r.uniform(0.6, 1.3) * (0.5 if d.weekday() == 6 else 1))
-        h[i], t = (round(k * 2.6), k), dz(i)
-        G.rozlicz(s, fakty(h, i, czysto=r.random() < 0.85, plan=r.random() < 0.75), 1)
+        t, cz = dz(i), []
+        czesci = [(f"{i}-{n}", f"Talia {n + 1}") for n in range(talii) if k and d.weekday() < 6 and r.random() < 0.9]
+        ile = len(czesci) + 1
+        czysto = r.random() < 0.85
+        for n in range(ile):  # dzień składa się z partii, a po każdej fabuła idzie dalej
+            h[i] = (round(k * 2.6 * (n + 1) / ile), round(k * (n + 1) / ile))
+            cz = czesci[: n + 1]
+            G.rozlicz(s, fakty(h, i, czysto=czysto and n == ile - 1, plan=len(czesci) == talii and n == ile - 1, czesci=cz), 1)
         G.losuj(s, "staly", 1, t)
         while s["zetony"] >= G.DZIESIEC:
             G.losuj(s, "tydzien", 10, t)
@@ -491,17 +529,18 @@ def symulacja(dni: int = 90, kart: int = 230, ziarno: int = 1, druk: bool = Fals
         G.rozwin_druzyne(s)
         if G.mozna_obsadzic(s, t):
             G.obsadz(s, t)
-        slad.append((len(s["postacie"]), s["kamp"]))
-        if druk and i + 1 in (1, 2, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180):
+        slad.append((len(s["postacie"]), s["kamp"], s["os"]))
+        if druk and i + 1 in (1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180):
             n = [sum(POSTACIE[x]["r"] == q for x in s["postacie"]) for q in range(3)]
-            print(f"dzień {i + 1:3}: poziom {G.staz(s):2}, postaci {len(s['postacie']):2} {n}, kampania {s['kamp']:3}, wygrane {s['wyl']:4}, moc {G.moc(s):5}, przyzwania {s['licz']['losy']:4}, monety {s['monety']:5}, stan {len(json.dumps(s)) // 1024} KB")
+            dr = " ".join(f"{G.poziom_postaci(s['postacie'][x])}/{s['postacie'][x]['a']}" for x in s["druzyna"])
+            print(f"dzień {i + 1:3}: poziom {G.staz(s):2}, postaci {len(s['postacie']):2} {n}, krok {s['kamp']:3} (osł. {s['os']}), walki {s['wyl']:4}, moc {G.moc(s):5}, drużyna {dr}, przyzw. {s['licz']['losy']:4}, monety {s['monety']:5}, reak. {s['licz']['reakcje']:5} przeb. {s['licz']['przeb']:3}, {len(json.dumps(s)) // 1024} KB")
     return {"s": s, "slad": slad}
 
 
 def test_tempo():
     w = symulacja(45)
-    p, k = zip(*w["slad"])
-    assert p[0] >= 5 and 25 <= p[13] <= 45 and 45 <= p[44] and k[6] >= 10 and 25 <= k[13] <= 60 and 70 <= k[44] <= 125, (p[0], p[13], p[44], k[6], k[13], k[44])
+    p, k, _ = zip(*w["slad"])
+    assert p[0] >= 4 and 10 <= p[13] <= 21 and 16 <= p[44] and k[0] >= 2 and k[6] >= 10 and 25 <= k[13] <= 45 and 70 <= k[44] <= 130, (p[0], p[13], p[44], k[6], k[13], k[44])
     assert len(json.dumps(w["s"])) < 40000
 
 

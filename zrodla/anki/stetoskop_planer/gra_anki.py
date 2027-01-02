@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import html
 import json
+import re
+from datetime import date, timedelta
 
 from aqt import gui_hooks, mw
 from aqt.qt import QAction, QTimer, qconnect
@@ -16,8 +18,9 @@ from aqt.utils import tooltip
 from . import gra, rdzen
 
 CO_ILE = 5  # co tyle odpowiedzi sprawdza w trakcie nauki, czy zrobione są powtórki i plan (punkty dolicza po każdej, zapis dopiero po wyjściu z nauki)
-W_TRAKCIE = {"oddzial", "forma"}  # tylko to przerywa naukę powiadomieniem
-W_PODSUMOWANIU = ("oddzial", "forma", "awans", "seria", "odznaka", "konsylium", "poziom")
+W_TRAKCIE = {"oddzial"}  # tylko to przerywa naukę powiadomieniem
+W_PODSUMOWANIU = ("droga", "oddzial", "konsylium", "seria", "odznaka", "poziom")
+WSTECZ = 30  # skończone talie starsze niż tyle dni już nie dają kroku
 OD_ILU_KART = 5  # po krótszej nauce nie ma podsumowania
 
 
@@ -31,23 +34,31 @@ class Gra:
         self.okno = self.pasek = self.dymek = None
         self.sesja: dict | None = None  # stan z początku nauki, do podsumowania
         self.ostatnia = ""
-        self.stan_dnia: tuple = (None, None)
+        self.stan_dnia: tuple = (None, None, [])
 
     @property
     def dymki(self) -> bool:
         return self.L.ust.get("gra_dymki", True)
 
     def wczytaj(self) -> None:
-        self.s, self.f, self.zmiana, self.odpowiedzi = gra.wczytaj(mw.col, self.L.ust.get("gra2"), self.L.ust.get("gra")), None, False, 0
+        self.s, self.f, self.zmiana, self.odpowiedzi = gra.wczytaj(mw.col, self.L.ust.get("gra3")), None, False, 0
 
     def _stan_dnia(self) -> tuple:
-        """(czy zrobione wszystkie powtórki, czy zrobione fiszki z planera albo None, gdy planu na dziś nie znamy)"""
+        """(czy zrobione wszystkie powtórki, czy zrobione fiszki z planera albo None, gdy planu na dziś nie znamy, [(id, nazwa)] skończonych talii)"""
         L, dz = self.L, []
         znany = L.token and L.plan and L.dzis == gra.dzis_anki(mw.col)
         if znany:
             dz = rdzen.na_dzis(L.plan, L.dzis)
         zad = [w for w in L.plan if w["d"] == L.dzis] if znany else []
-        return not rdzen.karty_powtorek(mw.col, rdzen.w_zadaniach(dz)), all(w["x"] for w in zad) if zad else None
+        gotowe = self._skonczone(dz, L.dzis) if znany and self.s else {}
+        return not rdzen.karty_powtorek(mw.col, rdzen.w_zadaniach(dz)), all(w["x"] or w["id"] in gotowe for w in zad) if zad else None, list(gotowe.items())
+
+    def _skonczone(self, dz: list, dzis: str) -> dict:
+        """Talie z planera skończone od początku gry: odhaczone albo takie, w których właśnie nie została żadna karta do poznania."""
+        od = max(self.s["start"], (date.fromisoformat(dzis) - timedelta(days=WSTECZ)).isoformat())
+        ids = {w["id"] for w in self.L.plan if w["x"] and od <= w["d"] <= dzis}
+        ids |= {w["id"] for w in dz if not mw.col.db.scalar(f"select count() from cards where queue in (0, 1) and id in ({','.join(map(str, w['cidy']))})")}
+        return {w["id"]: re.sub(r"^\s*(fiszki|talia)\b\s*:?\s*", "", w["t"], flags=re.I).strip() or "Talia" for w in self.L.plan if w["id"] in ids}
 
     def dolicz(self, zapis: bool = True) -> None:
         if not mw.col or not self.s:
@@ -74,40 +85,49 @@ class Gra:
 
     def _migawka(self) -> dict:
         s = self.s
-        return {"karty": s["licz"]["karty"], "wyl": s["wyl"], "zetony": s["zetony"], "odpowiedzi": self.odpowiedzi, "ev": [], "nauka": mw.state == "review"}
+        return {"karty": s["licz"]["karty"], "wyl": s["wyl"], "zetony": s["zetony"], "ev": [], "nauka": mw.state == "review", "dr": {i: (gra.opis(s, i)["poziom"], gra.moc_postaci(s, i)) for i in s["druzyna"]}}
 
     def _w_trakcie(self, ev: list, slad: dict) -> None:
         self.odswiez_pasek()
         if self.pasek and self.pasek.isVisible():
-            self.pasek.uderzenie(set(slad.get("uzyli", ())), [x for r, x in ev if r not in W_TRAKCIE])
+            self.pasek.uderzenie(slad, [x for r, x in ev if r not in W_TRAKCIE])
         wazne = [x for r, x in ev if r in W_TRAKCIE]
         if wazne and self.dymki:
-            self._powiadom(next((r for r, _ in ev if r == "forma"), "oddzial"), wazne)
+            self._powiadom("oddzial", wazne)
 
     def _podsumuj(self) -> None:
         """Jedno powiadomienie po nauce albo po doliczeniu kart z telefonu."""
         a, s = self.sesja, self.s
         self.sesja = None
         karty, wyl, zet = s["licz"]["karty"] - a["karty"], s["wyl"] - a["wyl"], s["zetony"] - a["zetony"]
-        if karty < OD_ILU_KART:
+        kroki = sum(r == "krok" for r, _ in a["ev"])
+        if karty < OD_ILU_KART and not kroki:
             return
         cz = [f"{karty} {gra.odmiana(karty, 'karta', 'karty', 'kart')}"]
+        if kroki:
+            cz.append(f"{kroki} {gra.odmiana(kroki, 'krok', 'kroki', 'kroków')} naprzód" if any(r == "droga" for r, _ in a["ev"]) else "boss słabnie")
         if wyl > 0:
             cz.append(f"{wyl} {gra.odmiana(wyl, 'wygrana walka', 'wygrane walki', 'wygranych walk')}")
         if zet > 0:
             cz.append(gra.ile_czego("zetony", zet))
+        rosl = []  # kto urósł: to jedyne miejsce, w którym po nauce widać rozwój drużyny
+        for i, (poz, moc) in a["dr"].items():
+            if i in s["druzyna"] and (o := gra.opis(s, i))["poziom"] > poz:
+                rosl.append(f"{o['nazwa'].split(',')[0]}: poziom {o['poziom']} (+{o['poziom'] - poz}), moc +{gra.moc_postaci(s, i) - moc}")
         self.ostatnia = "Ostatnia nauka: " + ", ".join(cz)
         if not self.dymki or (self.okno and self.okno.isVisible()):
             return
         wazne = sorted((x for x in a["ev"] if x[0] in W_PODSUMOWANIU), key=lambda x: W_PODSUMOWANIU.index(x[0]))
-        t = [", ".join(cz), *(x for _, x in wazne[:3])]
-        if len(wazne) > 3:
-            t.append(f"i jeszcze {len(wazne) - 3}, wszystko jest w oknie gry")
-        self._powiadom("koniec" if a["nauka"] else "telefon", t, 9000)
+        droga = [x for r, x in wazne if r == "droga"][-1:]  # kilka kroków naraz to jeden, ostatni fragment historii
+        wazne = [x for r, x in wazne if r not in ("droga", "krok")]
+        t = [*droga, ", ".join(cz), *rosl, *wazne[:2]]
+        if len(wazne) > 2:
+            t.append(f"i jeszcze {len(wazne) - 2}, wszystko jest w oknie gry")
+        self._powiadom("krok" if kroki else "koniec" if a["nauka"] else "telefon", t, 14000 if droga else 9000)
 
     def zapisz(self) -> None:
         if self.zmiana and self.s and mw.col:
-            self.L.ust["gra2"] = gra.zapisz(mw.col, self.s)
+            self.L.ust["gra3"] = gra.zapisz(mw.col, self.s)
             self.zmiana = False
 
     def akcja(self, fn) -> None:
@@ -124,12 +144,12 @@ class Gra:
         self.odswiez_okno()
 
     def zacznij(self, starter: str) -> None:
-        self.s = gra.zacznij(mw.col, starter, self.L.ust.get("gra2"))
+        self.s = gra.zacznij(mw.col, starter, self.L.ust.get("gra3"))
         self.zmiana = True
         self.dolicz()
 
     def skasuj(self) -> None:
-        self.L.ust["gra2"] = gra.skasuj(mw.col, self.L.ust.get("gra2"))
+        self.L.ust["gra3"] = gra.skasuj(mw.col, self.L.ust.get("gra3"))
         self.s = self.f = self.sesja = None
         self.ostatnia = ""
         self.odswiez_okno()
@@ -245,8 +265,12 @@ class Gra:
         if strona.startswith("scena-"):
             self.okno.w["scena"] = int(strona[6:])
         elif strona:
-            self.okno.w.pop("scena", None)
-            self.okno.w["strona"] = strona
+            for k in ("scena", "ewo", "pokaz"):
+                self.okno.w.pop(k, None)
+            strona, _, pid = strona.partition("-")
+            self.okno.w["strona"] = "postacie" if pid else strona
+            if pid:
+                self.okno.w.update(pid=pid, filtr="")
         self.okno.odswiez()
         self.okno.show()
         self.okno.raise_()

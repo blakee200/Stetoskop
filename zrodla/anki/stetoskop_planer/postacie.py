@@ -1,8 +1,7 @@
-"""Postacie do gry (gra.py). Same dane, żeby dało się je zmieniać bez ruszania zasad.
-Nazwy form nie zdradzają dalszych sezonów serii, które jeszcze wychodzą (Haikyū!! po 2. sezonie, Magi, zielarka).
+"""Postacie do gry (gra.py). Same dane, żeby dało się je zmieniać bez ruszania zasad. Cała ekipa jest wymyślona na potrzeby gry.
 
-Postać: (identyfikator, rzadkość 0–2, typ, rola, tytuł, [formy], rodzaj umiejętności, jej nazwa, talent, kwestia).
-Kolejne formy odsłania awans. Rodzaje umiejętności, role i talenty opisuje walka.py. Kwestie są wymyślone, to nie cytaty.
+Postać: (identyfikator, rzadkość 0–2, typ, rola, żywioł, klasa, [trzy formy], rodzaj umiejętności, [trzy odmiany ataku], przebudzenie, talent, kwestia, historia).
+Drugą formę i drugą odmianę ataku daje 1. awans, trzecią 3. awans, a przebudzenie 2. Rodzaje umiejętności, żywioły, role i talenty opisuje walka.py, rysunki są w sylwetki.py.
 Identyfikator postaci jest zapisany w postępie gracza, więc raz wydanego NIE zmieniaj ani nie używaj ponownie.
 """
 
@@ -11,105 +10,78 @@ from __future__ import annotations
 RZADKOSCI = ["rzadka", "epicka", "legendarna"]
 TYPY = {"U": "Umysł", "S": "Siła", "C": "Cień"}  # Umysł > Siła > Cień > Umysł
 ROLE = {"N": "Natarcie", "K": "Kontrola", "W": "Wsparcie", "O": "Opieka"}
-STARTERY = ["hinata", "grace", "kakashi"]
+ZYWIOLY = {"ogien": "Ogień", "mroz": "Mróz", "grom": "Grom", "wicher": "Wicher", "blask": "Blask", "mrok": "Mrok"}
+STARTERY = ["zephra", "gideon", "azrel"]
 
 LISTA = [
     # legendarne
-    ("naruto", 2, "S", "N", "Naruto", ["Naruto Uzumaki", "Uczeń Jiraiyi", "Tryb mędrca"], "seria", "Wir klonów", "rozped", "Jeszcze raz. Aż wejdzie."),
-    ("itachi", 2, "C", "K", "Naruto", ["Itachi Uchiha", "Akatsuki", "Prawda o Itachim"], "oslab", "Krucza iluzja", "echo", "Zrozum to raz, a nie będzie trzeba tego wkuwać."),
-    ("ichigo", 2, "S", "N", "Bleach", ["Ichigo Kurosaki", "Bankai", "Maska pustego"], "cios", "Kieł księżyca", "boss", "Nie ma czasu na strach. Dawaj następną."),
-    ("aizen", 2, "U", "K", "Bleach", ["Kapitan Aizen", "Bez okularów", "Władca Hueco Mundo"], "spowolnij", "Doskonała hipnoza", "start", "Ten wynik był do przewidzenia."),
-    ("kaneki", 2, "C", "N", "Tokyo Ghoul", ["Ken Kaneki", "Przepaska na oku", "Białe włosy"], "trucizna", "Szkarłatne ostrza", "ratunek", "Jedna strona, potem druga. Tak się czyta grube książki."),
-    ("johan", 2, "U", "W", "Monster", ["Johan Liebert", "Bezimienny potwór", "Krajobraz końca"], "wzmocnij", "Cichy szept", "echo", "Diabeł też się czegoś boi. Zapytam go czego."),
-    ("thorfinn", 2, "S", "O", "Vinland Saga", ["Thorfinn", "Nie mam wrogów", "Droga do Winlandii"], "tarcza", "Bez wrogów", "lider", "Najtrudniej jest zacząć. Dalej niesie już morze."),
-    ("maomao", 2, "U", "O", "The Apothecary Diaries", ["Maomao", "Testerka trucizn", "Aptekarka z pałacu"], "lecz", "Antidotum", "znawca", "Dawka czyni truciznę. Przerwa czyni naukę."),
-    ("paul", 2, "U", "W", "Dune", ["Paul Atreides", "Muad'Dib", "Imperator Atreides"], "wzmocnij", "Widzenie przyszłości", "start", "Widzę wiele dróg. Na każdej trzeba zrobić powtórki."),
-    ("rocky", 2, "U", "W", "Project Hail Mary", ["Rocky", "Inżynier z Erid", "Najlepszy przyjaciel"], "przyspiesz", "Naprawa w biegu", "mentor", "Dobra robota! Dobra, dobra, dobra!"),
-    ("godzilla", 2, "S", "N", "Godzilla Minus One", ["Stwór z wyspy Odo", "Godzilla", "Oddech atomowy"], "zryw", "Oddech atomowy", "boss", "(Niski pomruk. Chyba z aprobatą.)"),
-    ("smierc", 2, "C", "N", "The Seventh Seal", ["Śmierć", "Przeciwnik przy szachownicy", "Prowadząca taniec"], "dobicie", "Szach i mat", "start", "Na razie twój ruch."),
-    ("geralt", 2, "S", "K", "Wiedźmin 3", ["Geralt z Rivii", "Biały Wilk", "Mistrz Szkoły Wilka"], "przelam", "Srebrny miecz", "znawca", "Hmm. Najpierw bestiariusz, potem miecz."),
-    ("sephiroth", 2, "C", "N", "Final Fantasy VII", ["Sephiroth", "Legenda SOLDIER", "Jednoskrzydły anioł"], "seria", "Ostrze długie jak noc", "rozped", "Rozpacz? Nie. Porządny plan powtórek."),
+    ("kael", 2, "S", "N", "blask", "Upadły rycerz", ["Kael Bezimienny", "Kael, Przebudzone Ostrze", "Kael, Pusty Księżyc"], "cios", ["Cięcie nowiu", "Cięcie krwawej kwadry", "Zaćmienie"], "Miecz mówi swoje imię", "boss",
+     "Mój miecz ma imię. Zdradzi je, gdy na nie zasłużę.", "Zakon skreślił jego imię, a on nosi ostrze, w którym mieszka czyjś duch."),
+    ("ruo", 2, "S", "N", "wicher", "Małpi wojownik", ["Ruo Kamienne Serce", "Ruo Złota Obręcz", "Ruo, Król Chmur"], "klony", ["Kij i trzy cienie", "Taniec dziesięciu odbić", "Armia z jednego włosa"], "Pęknięta obręcz", "rozped",
+     "Jeden ja wystarczy. Ale po co się ograniczać?", "Wykluł się ze skały na szczycie świata i od razu zapytał, kto tu rządzi."),
+    ("ishara", 2, "C", "K", "grom", "Łowczyni", ["Ishara Łowczyni", "Ishara, Szkarłatne Oko", "Ishara, Ostatnia Noc Łowów"], "oslab", ["Spojrzenie przez krew", "Trzy szkarłatne łzy", "Księżyc w źrenicy"], "Oko otwiera się całe", "echo",
+     "Widzę, gdzie pękniesz. Ty też zaraz zobaczysz.", "Poluje od nocy, która się nie skończyła. Jej prawe oko pamięta każdą zwierzynę."),
+    ("dorn", 2, "C", "N", "mrok", "Wojownik bez magii", ["Dorn Bez Iskry", "Dorn, Pożeracz Zaklęć", "Dorn, Czarny Róg"], "przelam", ["Cisza stali", "Cięcie, które gasi czary", "Świat bez magii"], "Jedno czarne skrzydło", "znawca",
+     "Nie mam ani krzty magii. Wy za chwilę też nie.", "Urodził się bez iskry. Znalazł miecz, którego żaden mag nie mógł podnieść."),
+    ("eldrin", 2, "U", "N", "ogien", "Czarny mag", ["Eldrin Zmierzch", "Eldrin Trzech Żywiołów", "Eldrin, Który Woła Gwiazdy"], "seria", ["Iskra, szron i grom", "Potrójne zaklęcie", "Ostatnia gwiazda"], "Cień bez kapelusza", "start",
+     "Pod kapeluszem nie ma twarzy. Są za to dobre maniery.", "Nikt nie wie, kto go uszył ani po co. On sam szuka odpowiedzi w gwiazdach."),
+    ("yselle", 2, "U", "W", "mroz", "Przyzywaczka", ["Yselle z Mgieł", "Yselle Czterech Paktów", "Yselle, Królowa Głębin"], "przyzwij", ["Pakt z wielorybem mgieł", "Pakt z jeleniem burz", "Wszystkie pakty naraz"], "Bestie przychodzą same", "lider",
+     "Nie rozkazuję im. Proszę, a one pamiętają.", "Zawiera pakty z istotami starszymi od morza. Każda wzięła od niej jedno wspomnienie."),
+    ("aurelia", 2, "S", "O", "blask", "Święta", ["Aurelia Jasna", "Aurelia Złotego Kręgu", "Aurelia, Skrzydła Świtu"], "lecz", ["Kropla świtu", "Złoty krąg", "Drzewo, które pamięta"], "Korzenie pod całym światem", "ratunek",
+     "Połamane da się złożyć. Zapomniane da się przypomnieć.", "Ostatnia kapłanka złotego drzewa. Nosi w dłoni jego jedyne nasienie."),
+    ("orwen", 2, "U", "W", "grom", "Mag czasu", ["Orwen Zegarmistrz", "Orwen Cofniętych Godzin", "Orwen, Strażnik Jutra"], "przyspiesz", ["Skradziona sekunda", "Pożyczona godzina", "Dzień, którego nie było"], "Zegar bije trzynastą", "mentor",
+     "Spokojnie, mamy czas. Sprawdziłem, ile.", "Widział koniec tej historii. Twierdzi, że za drugim razem był lepszy."),
     # epickie
-    ("kakashi", 1, "U", "K", "Naruto", ["Kakashi Hatake", "Kopiujący ninja"], "oslab", "Skopiowana technika", "", "Przepraszam za spóźnienie. Zabłądziłem na ścieżce życia."),
-    ("sasuke", 1, "C", "N", "Naruto", ["Sasuke Uchiha", "Przeklęta pieczęć", "Mangekyō Sharingan"], "cios", "Tysiąc ptaków", "", "Nie potrzebuję pomocy. No dobrze, może trochę."),
-    ("rukia", 1, "U", "K", "Bleach", ["Rukia Kuchiki", "Taniec białego śniegu"], "spowolnij", "Taniec białego śniegu", "", "Narysuję ci schemat. Z królikami."),
-    ("urahara", 1, "U", "W", "Bleach", ["Kisuke Urahara", "Sklepikarz w kapeluszu"], "przyspiesz", "Coś z zaplecza sklepu", "", "Mam coś w sam raz na demona. Drugi gratis."),
-    ("tenma", 1, "U", "O", "Monster", ["Kenzō Tenma", "Uciekinier", "Każde życie jest równe"], "lecz", "Pewna ręka", "", "Najpierw ratujemy. Potem pytamy kogo."),
-    ("hinata", 1, "S", "N", "Haikyū!!", ["Shōyō Hinata", "Szybki atak", "Najlepsza przynęta"], "seria", "Szybki atak", "", "Jeszcze jedna! Ostatnia! No, przedostatnia!"),
-    ("kageyama", 1, "U", "W", "Haikyū!!", ["Tobio Kageyama", "Król boiska", "Rozgrywający Karasuno"], "wzmocnij", "Idealne wystawienie", "", "Podam ci to dokładnie tam, gdzie trzeba."),
-    ("kuroko", 1, "C", "W", "Kuroko no Basket", ["Tetsuya Kuroko", "Szósty gracz widmo", "Cień światła"], "przyspiesz", "Niewidoczne podanie", "", "Jestem tu od początku wyprawy."),
-    ("akashi", 1, "U", "K", "Kuroko no Basket", ["Seijūrō Akashi", "Oko cesarza", "Ten prawdziwy"], "przelam", "Oko cesarza", "", "Wiem, która karta będzie następna."),
-    ("isagi", 1, "U", "N", "Blue Lock", ["Yoichi Isagi", "Świadomość przestrzeni", "Pożeracz boiska"], "dobicie", "Strzał bez przyjęcia", "", "Widzę, jak te wszystkie fakty się łączą."),
-    ("askeladd", 1, "C", "K", "Vinland Saga", ["Askeladd", "Dowódca bandy", "Prawowity król Brytanii"], "oslab", "Plan w zanadrzu", "", "Z diabłem też można się dogadać. A potem go ograć."),
-    ("okabe", 1, "C", "W", "Steins;Gate", ["Rintarō Okabe", "Hōōin Kyōma", "Wrota Steina"], "wzmocnij", "Operacja Ostatni Płomień", "", "Organizacja nazywa go Diabłem. Ja go nazywam królikiem doświadczalnym."),
-    ("saiki", 1, "U", "K", "Saiki K.", ["Kusuo Saiki", "Bez ograniczników", "Galaretka kawowa"], "przelam", "Zdjęte ograniczniki", "", "Znam odpowiedź. Nie powiem."),
-    ("grace", 1, "U", "O", "Project Hail Mary", ["Ryland Grace", "Samotny astronauta", "Nauczyciel z Erid"], "tarcza", "Improwizacja z taśmą", "", "Dobra, zastanówmy się nad tym jak naukowcy."),
-    ("batty", 1, "S", "N", "Blade Runner", ["Roy Batty", "Nexus-6", "Łzy w deszczu"], "zryw", "Łzy w deszczu", "", "Widziałem rzeczy, których nie ma na żadnej mapie."),
-    ("batman", 1, "C", "N", "The Batman", ["Bruce Wayne", "Zemsta", "Nadzieja Gotham"], "dobicie", "Z ciemności", "", "Piekło też działa nocą. Dobrze się składa."),
-    ("peter", 1, "S", "K", "Spider-Man", ["Peter Parker", "Spider-Man", "Iron Spider"], "spowolnij", "Sieć", "", "Przyjazny pająk z sąsiedniego wymiaru, do usług!"),
-    ("lecktor", 1, "C", "K", "Manhunter", ["Hannibal Lecktor", "Więzień z białej celi", "Głos w słuchawce"], "oslab", "Trafne pytanie", "", "Proszę mówić dalej. Demony tak rzadko mówią o dzieciństwie."),
-    ("ciri", 1, "S", "N", "Wiedźmin 3", ["Ciri", "Starsza Krew", "Jaskółka"], "cios", "Skok przez światy", "", "Zdążę. Zawsze zdążam."),
-    ("joker", 1, "C", "N", "Persona 5", ["Joker", "Zamaskowany złodziej", "Przywódca złodziei serc"], "trucizna", "Atak z zaskoczenia", "", "Ruszamy po wiedzę. Dosłownie."),
-    ("cloud", 1, "S", "N", "Final Fantasy VII", ["Cloud Strife", "Najemnik z wielkim mieczem", "Przełamany limit"], "cios", "Przełamany limit", "", "Nie interesuje mnie to. Dobra, interesuje."),
-    ("aerith", 1, "S", "O", "Final Fantasy VII", ["Aerith Gainsborough", "Kwiaciarka ze slumsów"], "lecz", "Uzdrawiający wiatr", "", "Nawet w piekle coś kiedyś zakwitnie."),
-    ("maelle", 1, "S", "N", "Expedition 33", ["Maelle", "Szermierka", "Ekspedycja 33"], "seria", "Tańcząca szpada", "", "Dla tych, którzy przyjdą po nas."),
+    ("rhaen", 1, "S", "N", "grom", "Smoczy rycerz", ["Rhaen, Smoczy Hełm", "Rhaen, Jeździec Burzy", "Rhaen, Smocza Krew"], "skok", ["Skok pod chmury", "Skok za chmury", "Smok spada z nieba"], "Łuski pod zbroją", "",
+     "Jeśli mnie nie widzisz, to znaczy, że już spadam.", "Zawarł przymierze ze smokiem, a smok zamieszkał w jego włóczni."),
+    ("hyoran", 1, "U", "K", "mroz", "Samuraj", ["Hyoran Wędrowiec", "Hyoran, Biały Oddech", "Hyoran, Kwiat Mrozu"], "spowolnij", ["Pierwszy śnieg", "Biały smok z oddechu", "Zima bez końca"], "Kwitnie trzynasty płatek", "",
+     "Zatrzymaj się na chwilę. Albo na zimę.", "Wyszedł z domu po wodę dziesięć zim temu. Wciąż twierdzi, że wraca."),
+    ("seren", 1, "C", "N", "wicher", "Szermierka róż", ["Seren z Rodu Róż", "Seren, Rozsypane Ostrze", "Seren, Ogród Krwi"], "trucizna", ["Pierwszy płatek", "Sto czerwonych płatków", "Ogród ostrzy"], "Ostrze rozkwita", "",
+     "To nie płatki. Ale ładnie pachną, prawda?", "Ostatnia z rodu, którego rapiery rozsypują się na płatki i same wracają."),
+    ("bram", 1, "S", "N", "ogien", "Mnich", ["Bram Kamienna Pięść", "Bram Płonący Oddech", "Bram, Ostatnia Brama"], "brama", ["Pierwsza brama", "Piąta brama", "Brama, za którą nic nie ma"], "Serce jak piec", "",
+     "Wysiłek też jest talentem. Moim jedynym.", "Nie miał daru, więc codziennie uderzał w skałę. Skała przeprosiła."),
+    ("zephra", 1, "U", "N", "wicher", "Elfka wiatru", ["Zephra z Wysokich Traw", "Zephra, Wybrana Wiatru", "Zephra, Skrzydła Wichury"], "cios", ["Nóż wiatru", "Taniec czterech wichrów", "Oko cyklonu"], "Wiatr odpowiada", "",
+     "Wiatr zna drogę. Ja znam wiatr. Idziemy?", "Wiatr wybrał ją, zanim nauczyła się chodzić. Od tamtej pory się kłócą."),
+    ("corvin", 1, "U", "W", "mrok", "Błękitny mag", ["Corvin, Kruczy Płaszcz", "Corvin, Złodziej Ciosów", "Corvin Tysiąca Mieczy"], "kopia", ["Już to widziałem", "Pożyczone i ulepszone", "Lustro wszystkich ciosów"], "Tysiąc cudzych pamięci", "",
+     "Ładny cios. Teraz jest też mój.", "Nigdy nie wymyślił własnej techniki. Zna za to wszystkie pozostałe."),
+    ("gideon", 1, "S", "O", "blask", "Paladyn", ["Gideon, Żelazna Przysięga", "Gideon, Tarcza Króla", "Gideon, Niezłomny Bastion"], "tarcza", ["Za moją tarczą", "Mur z przysiąg", "Bastion świtu"], "Przysięga trwa", "",
+     "Stań za mną. Od tego jest ta tarcza.", "Złożył tyle przysiąg, że jego zbroja waży już tylko tyle co słowa."),
+    ("azrel", 1, "C", "N", "mrok", "Mroczny rycerz", ["Azrel Pusty", "Azrel, Pęknięta Maska", "Azrel, Bestia z Porożem"], "zryw", ["Głód pod maską", "Pęknięta maska", "Ten drugi bierze ster"], "Maska spada", "",
+     "Jest nas dwóch. Ten drugi lubi demony. Na śniadanie.", "Oddał połowę duszy, żeby przeżyć. Druga połowa założyła maskę."),
     # rzadkie
-    ("touka", 0, "C", "N", "Tokyo Ghoul", ["Tōka Kirishima", "Królik"], "seria", "Deszcz kryształów", "", "Kawa stoi na ladzie. Pij, póki ciepła."),
-    ("gru", 0, "C", "W", "Minions", ["Mały Gru", "Uczeń złoczyńców", "Superzłoczyńca"], "przyspiesz", "Genialny plan", "", "Mam plan. Są na nim strzałki."),
-    ("juuzou", 0, "S", "N", "Tokyo Ghoul", ["Jūzō Suzuya", "Trzynastka"], "dobicie", "Trzynaście noży", "", "Ten demon ma szwy. Mogę je popruć?"),
-    ("lunge", 0, "U", "K", "Monster", ["Inspektor Lunge", "Komputer w głowie"], "przelam", "Pamięć jak komputer", "", "Zapisuję. Wszystko zapisuję."),
-    ("oikawa", 0, "C", "W", "Haikyū!!", ["Tōru Oikawa", "Wielki król", "Serwis nie do przyjęcia"], "wzmocnij", "Przegląd boiska", "", "Talent się rozwija, a instynkt poleruje. Powtórkami."),
-    ("nagi", 0, "S", "K", "Blue Lock", ["Seishirō Nagi", "Leniwy geniusz"], "spowolnij", "Leniwe przyjęcie", "", "Ale to męczące. Ile jeszcze?"),
-    ("bachira", 0, "C", "N", "Blue Lock", ["Meguru Bachira", "Potwór z dryblingu"], "seria", "Taniec z potworem", "", "Coś mi mówi, że ta karta będzie fajna!"),
-    ("thorkell", 0, "S", "N", "Vinland Saga", ["Thorkell Wysoki", "Radość z bitwy"], "zryw", "Rzut toporem", "", "Ha! Dawajcie coś trudniejszego!"),
-    ("kurisu", 0, "U", "W", "Steins;Gate", ["Kurisu Makise", "Asystentka"], "przyspiesz", "Poprawka do teorii", "", "Nie żebym się martwiła, ale wyśpij się dzisiaj."),
-    ("mayuri", 0, "U", "O", "Steins;Gate", ["Mayuri Shiina", "Zakładniczka laboratorium"], "lecz", "Herbata dla zakładników", "", "Trzymam kciuki. Obydwa."),
-    ("jinshi", 0, "C", "K", "The Apothecary Diaries", ["Jinshi", "Zarządca tylnego pałacu"], "spowolnij", "Zniewalający uśmiech", "", "Mam dla ciebie drobną sprawę do wyjaśnienia."),
-    ("yui", 0, "S", "W", "K-ON!", ["Yui Hirasawa", "Gitah", "Koncert Hōkago Tea Time"], "wzmocnij", "Solówka na Gitah", "", "Zróbmy to, a potem ciasto!"),
-    ("asta", 0, "S", "N", "Black Clover", ["Asta", "Antymagia", "Czarna forma"], "cios", "Miecz antymagii", "", "Nie mam talentu. Mam za to powtórki!"),
-    ("aladdin", 0, "U", "O", "Magi", ["Aladdin", "Chłopiec z fletem"], "tarcza", "Duch z fletu", "", "Opowiesz mi, czego się dziś uczymy?"),
-    ("chani", 0, "S", "N", "Dune", ["Chani", "Fedajkinka"], "trucizna", "Cios krysnożem", "", "Pustynia uczy cierpliwości. Piekło ma tylko gorszy piasek."),
-    ("bob", 0, "S", "O", "Minions", ["Bob", "Król Bob"], "lecz", "Uścisk misia", "", "Banana? Banana!"),
-    ("block", 0, "C", "O", "The Seventh Seal", ["Antonius Block", "Rycerz z krucjaty", "Szachista"], "tarcza", "Odroczenie partii", "", "Póki gramy, płomień nie zgaśnie."),
-    ("wokulski", 0, "S", "W", "Lalka", ["Stanisław Wokulski", "Kupiec", "Marzyciel z Paryża"], "wzmocnij", "Kapitał i upór", "", "Za dnia sklep, nocą książki. Znam to."),
-    ("yennefer", 0, "U", "N", "Wiedźmin 3", ["Yennefer z Vengerbergu", "Bez i agrest"], "cios", "Błyskawica z obsydianu", "", "Tylko bez błędów, proszę."),
-    ("gustave", 0, "U", "K", "Expedition 33", ["Gustave", "Inżynier z Lumière"], "oslab", "Przeciążenie", "", "Jutro będzie komuś łatwiej, bo dziś robimy to."),
-    ("owieczka", 0, "C", "O", "Cult of the Lamb", ["Owieczka", "Czerwona Korona", "Głowa kultu"], "lecz", "Rytuał ozdrowienia", "", "Wierni są nakarmieni. Możemy zaczynać."),
-    ("leon", 0, "S", "N", "Resident Evil", ["Leon Kennedy", "Pierwszy dzień w pracy", "Agent specjalny"], "dobicie", "Celny strzał", "", "Pierwszy dzień w piekle. Co może pójść źle?"),
-    ("selina", 0, "C", "K", "The Batman", ["Selina Kyle", "Kobieta-Kot"], "oslab", "Kocie pazury", "", "Wejdę po cichu, wyjdę z wynikami."),
+    ("finn", 0, "C", "N", "grom", "Łotrzyk", ["Finn Zwinny", "Finn Cichy Krok", "Finn, Król Złodziei"], "dobicie", ["Cios zza pleców", "Dwa sztylety, jeden cień", "Nikt nic nie widział"], "Szybszy niż grom", "",
+     "Ukradłem mu miecz. I buty. I chwilę nieuwagi.", "Okradł kiedyś Diabła. Do dziś nie wie, co właściwie zabrał."),
+    ("greta", 0, "S", "W", "ogien", "Kowalka run", ["Greta Młotoręka", "Greta Kująca Runy", "Greta, Matka Kuźni"], "wzmocnij", ["Runa w ostrzu", "Rozgrzana stal", "Kuźnia w sercu"], "Młot pradziadów", "",
+     "Tępe? Dawaj. Oddam ostre i trochę obrażone.", "Wykuła każdą broń w tej drużynie. O każdej wciąż mówi „moja”."),
+    ("lirael", 0, "U", "N", "blask", "Łuczniczka", ["Lirael Srebrny Liść", "Lirael, Łuk z Promieni", "Lirael, Spadająca Gwiazda"], "seria", ["Strzała ze światła", "Deszcz srebrnych strzał", "Tysiąc i jedna gwiazda"], "Cięciwa bez końca", "",
+     "Celuję w to, co najjaśniejsze. Potem gasną inne.", "Jej łuk nie ma strzał. Zbiera światło, które i tak by się zmarnowało."),
+    ("mila", 0, "U", "O", "wicher", "Druidka", ["Mila Ziółko", "Mila Zielona Dłoń", "Mila, Serce Lasu"], "lecz", ["Zielona dłoń", "Ogród na dłoni", "Wszystko odrasta"], "Las oddycha razem z nią", "",
+     "Nie ruszaj tego grzyba. Tamtego też. Najlepiej stój.", "Mały las zamieszkał w jej kapeluszu. Płaci czynsz herbatą."),
+    ("oswin", 0, "C", "O", "mroz", "Bard", ["Oswin Złotousty", "Oswin, Pieśniarz Bitew", "Oswin, Głos Umarłych"], "tarcza", ["Ballada na dobranoc", "Refren, który niesie", "Pieśń bez końca"], "Chór zza mgły", "",
+     "Ta zwrotka jest o was. Postarajcie się, żeby miała ciąg dalszy.", "Pamięta pieśni, które Diabeł kazał światu zapomnieć. Fałszuje tylko w jednej."),
+    ("ragna", 0, "S", "N", "mroz", "Berserkerka", ["Ragna Wilcza Skóra", "Ragna Krwawy Kieł", "Ragna, Matka Watahy"], "zryw", ["Wycie", "Stado w jednym gardle", "Wilk połyka księżyc"], "Wataha przychodzi", "",
+     "Policzcie do trzech i zamknijcie drzwi.", "Wychowały ją wilki z północy. Do dziś mówi, że mają lepsze maniery."),
+    ("pik", 0, "C", "K", "ogien", "Goblin alchemik", ["Pik Bombiarz", "Pik, Mistrz Mikstur", "Pik, Wielki Wybuch"], "oslab", ["Mikstura, której nie pij", "Kociołek w plecaku", "Wielkie bum"], "Przepis bez zabezpieczeń", "",
+     "To miało zmienić kolor. O. Zmieniło.", "Wyrzucili go z trzech gildii. Dwie z nich jeszcze stoją."),
+    ("sable", 0, "C", "K", "mrok", "Wiedźma cieni", ["Sable Bez Twarzy", "Sable, Tkaczka Cieni", "Sable, Żywa Noc"], "spowolnij", ["Przyszpilony cień", "Sieć z cieni", "Noc w dłoni"], "Cień wstaje sam", "",
+     "Nie odwracaj się. Twój cień już się odwrócił.", "Oddała twarz za sekret. Nie powie, czy było warto."),
 ]  # fmt: skip
 
-POSTACIE: dict = {i: {"id": i, "r": r, "typ": t, "rola": ro, "z": z, "formy": f, "um": um, "un": un, "tal": tal, "kw": kw} for i, r, t, ro, z, f, um, un, tal, kw in LISTA}
+POSTACIE: dict = {i: {"id": i, "r": r, "typ": t, "rola": ro, "zy": zy, "z": z, "formy": f, "um": um, "at": at, "prz": prz, "tal": tal, "kw": kw, "hist": hist} for i, r, t, ro, zy, z, f, um, at, prz, tal, kw, hist in LISTA}
 
 # ekipy: nazwa → (premia, procent za dwie osoby, za trzy lub więcej, kto)
 EKIPY = {
-    "Drużyna siódma": ("atak", 10, 20, "naruto sasuke kakashi"),
-    "Bracia Uchiha": ("umiej", 15, 15, "sasuke itachi"),
-    "Społeczność Dusz": ("umiej", 10, 20, "ichigo rukia urahara aizen"),
-    "Tokijska noc": ("atak", 10, 20, "kaneki touka juuzou"),
-    "Boisko": ("szybkosc", 8, 16, "hinata kageyama oikawa kuroko akashi isagi nagi bachira"),
-    "Uzdrowiciele": ("lecz", 15, 30, "tenma maomao aerith grace"),
-    "Laboratorium": ("xp", 15, 30, "grace rocky okabe kurisu mayuri gustave gru"),
-    "Wikingowie i rycerze": ("odporn", 10, 20, "thorfinn askeladd thorkell block"),
-    "Wielkie miecze": ("atak", 8, 16, "cloud sephiroth geralt asta maelle ichigo"),
-    "Wiedźmiński szlak": ("umiej", 10, 20, "geralt ciri yennefer"),
-    "Kwiaty z Midgaru": ("lecz", 12, 24, "cloud aerith sephiroth"),
-    "Ekspedycja 33": ("atak", 12, 12, "maelle gustave"),
-    "Zamaskowani": ("szybkosc", 7, 14, "batman joker selina peter kakashi"),
-    "Ciemne umysły": ("umiej", 8, 16, "johan lecktor lunge tenma"),
-    "Pustynia": ("monety", 15, 30, "paul chani aladdin"),
-    "Słodki chaos": ("monety", 12, 25, "yui bob gru mayuri saiki owieczka"),
-    "Partia szachów": ("odporn", 10, 20, "smierc block akashi aizen"),
-    "Potwory": ("atak", 8, 16, "godzilla kaneki owieczka batty sephiroth"),
-    "Sami przeciw wszystkim": ("odporn", 8, 16, "leon batty thorfinn okabe wokulski"),
-    "Salony": ("monety", 12, 25, "jinshi wokulski yennefer lecktor aizen"),
+    "Krąg ostrzy": ("atak", 10, 20, "kael seren hyoran corvin"),
+    "Bestie": ("atak", 10, 20, "ruo azrel ragna rhaen"),
+    "Nocne łowy": ("szybkosc", 8, 16, "ishara finn sable corvin"),
+    "Akademia gwiazd": ("umiej", 12, 24, "eldrin orwen yselle lirael"),
+    "Święte przysięgi": ("odporn", 10, 20, "gideon aurelia kael"),
+    "Dzieci lasu": ("lecz", 15, 30, "zephra lirael mila"),
+    "Wielka kuźnia": ("monety", 15, 30, "greta pik bram"),
+    "Wędrowna kompania": ("xp", 12, 25, "finn oswin mila hyoran"),
+    "Bez magii": ("atak", 12, 24, "dorn bram ragna"),
+    "Przeklęci": ("umiej", 10, 20, "azrel dorn ishara sable"),
+    "Ludzie nieba": ("szybkosc", 8, 16, "rhaen zephra ruo"),
+    "Pieśń i popiół": ("odporn", 10, 20, "oswin greta yselle gideon"),
 }  # fmt: skip
 EKIPY = {n: (co, a, b, kto.split()) for n, (co, a, b, kto) in EKIPY.items()}
-
-# dawna rzadkość (0–3) wszystkich 299 postaci sprzed wersji 2.0; potrzebna tylko do przeniesienia starego zapisu (gra.przenies)
-DAWNE = {i: r for r, l in enumerate((
-    "iruka konohamaru kon hanataro magna gauche yamaguchi tanaka sugawara daichi riko hyuga gagamaru igaguri hide hinami dieter leif bjorn moeka ui nodoka tonchan xiaolan lihaku hairo kuboyasu gurney hawat kynes ian pris gaff theo alfred ned may happy noda gretchen otto herb nefario reg mandy iris arno shiherlis marcus mathis mia przysiegly9 ochocki starski thao steven ricky deszcz kasjer producent mellotron jaskier plotka sojiro chocobo gestral ratau wyznawca marvin",
-    "sakura lee shikamaru hinatahyuga renji ishida orihime chad noelle alibaba morgiana tsukishima asahi kuroo kiyoshi takao chigiri reo kunigami ego amon yoshimura tsukiyama nina eva einar mayuri daru suzuha ritsu mugi sawako gaoshun gyokuyo luomen nendo kaidou chani stilgar duncan stratt abbott costello rachael anderton agatha kee pingwin gordon mj vulture mysterio noriko kevin stuart belle jerry pilat gittes evelyn cross mido tanner toby lechiffre kujo aoki jons jof kruszynski przysiegly3 rzecki penelopa telemach lester krolik mgielka latarnik ksiaze neon triss vesemir morgana ryuji ann yusuke barret redxiii yuffie lune sciel monoco claire kupiec ethan",
-    "naruto kakashi jiraiya gaara rukia byakuya zaraki urahara asta yuno yami aladdin hinata nishinoya kenma bokuto ushijima kagami midorima murasakibara kise bachira nagi barou kaneki touka rize juuzou lunge grimmer thorkell canute thors kurisu mio azusa jinshi teruhashi jessica feyd baron grace louise deckard selina riddler peter octopus koichi donnie frank bob scarlet knuckles mabel brian howard graham dollarhyde neil hanna woojin vesper szelestowski przysiegly8 izabela atena polifem walt michael nick piwniczny senny duet czarny geek yennefer makoto futaba tifa aerith gustave malarka esquie leshy jill ada dimitrescu",
-    "sasuke itachi ichigo aizen kageyama oikawa kuroko aomine akashi isagi rin tenma johan thorfinn askeladd okabe yui maomao saiki paul czerw rocky batty batman goblin godzilla gru george travis lecktor daesu bond block smierc wokulski odys szaman lodowy karmazyn geralt ciri joker cloud sephiroth maelle owieczka leon",
-)) for i in l.split()}  # fmt: skip
