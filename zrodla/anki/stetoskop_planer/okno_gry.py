@@ -32,12 +32,15 @@ class OknoGry(QDialog):
 
     def odswiez(self, gora: bool = False) -> None:
         s = self.g.s
-        h = widok_gry.strona(s, self.g.f, {**self.w, **{k: self.g.L.ust.get("gra_" + k, True) for k in ("pasek", "dymki", "panel")}})
+        if not s:  # kto grał w dawną wersję, dowie się, że to nowa gra
+            self.w["stara"] = bool(mw.col and (mw.col.get_config("stetoskop:gra2") or mw.col.get_config("stetoskop:gra")))
+        h = widok_gry.strona(s, self.g.f, {**self.w, **{k: self.g.L.ust.get("gra_" + k, True) for k in ("pasek", "ruch", "dymki", "panel")}})
         self.web.eval(f"pokaz({json.dumps(h)}, {json.dumps(gora)})")
 
     def idz(self, strona: str) -> None:
         self._schowaj_kapsuly()
-        self.w.pop("scena", None)
+        for k in ("scena", "ewo", "pokaz"):
+            self.w.pop(k, None)
         self.w.update(strona=strona, miejsce=None)
         self.odswiez(True)
 
@@ -59,6 +62,22 @@ class OknoGry(QDialog):
         self.g.akcja(los)
         if kaps:
             self.web.eval("window.scrollTo(0,0);swieze()")
+
+    def _rozwoj(self, fn) -> None:
+        """Ulepszenie, po którym ktoś mógł awansować: każdy awans dostaje własny ekran z tym, co urosło."""
+        przed = {i: widok_gry.migawka(self.g.s, i) for i in self.g.s["postacie"] if i in POSTACIE}
+
+        def zrob(s: dict) -> list:
+            ev = fn(s)
+            self.w["ewo"] = [(i, p) for i, p in przed.items() if s["postacie"][i]["a"] > p["a"]]
+            return [] if self.w["ewo"] else ev
+
+        self.g.akcja(zrob)
+        if self.w.get("ewo"):
+            self._odslon()
+
+    def _odslon(self) -> None:
+        self.web.eval("window.scrollTo(0,0);rusz()")
 
     def reject(self) -> None:  # Esc chowa okno
         self.hide()
@@ -84,8 +103,17 @@ class OknoGry(QDialog):
             if nr >= s["scena"]:
                 g.akcja(lambda s: s.update(scena=min(nr + 1, gra.sceny(s))))
             self.odswiez(True)
-        elif n == "witaj":
-            g.akcja(lambda s: s.update(nowosci=[]))
+        elif n == "pokaz" and a[0] in POSTACIE and a[1] in ("0", "1", "2"):
+            self.w["pokaz"] = (a[0], int(a[1]))
+            self.odswiez(True)
+        elif n == "pokaz_koniec":
+            self.w.pop("pokaz", None)
+            self.odswiez(True)
+        elif n == "ewo_koniec":
+            self.w["ewo"] = (self.w.get("ewo") or [])[1:]
+            self.odswiez(True)
+            if self.w["ewo"]:
+                self._odslon()
         elif n == "filtr" and a[0] in ("", *TYPY):
             self.w["filtr"] = a[0]
             self.odswiez()
@@ -103,7 +131,7 @@ class OknoGry(QDialog):
         elif n == "uloz":
             g.akcja(gra.uloz_druzyne)
         elif n == "rozwin":
-            g.akcja(gra.rozwin_druzyne)
+            self._rozwoj(gra.rozwin_druzyne)
         elif n == "los":
             self.w["strona"] = "automat"
             self._losuj(a[0], int(a[1]), dzis)
@@ -113,7 +141,7 @@ class OknoGry(QDialog):
             self._schowaj_kapsuly()
             self.odswiez(True)
         elif n == "awans":
-            g.akcja(lambda s: gra.awansuj(s, a[0]))
+            self._rozwoj(lambda s: gra.awansuj(s, a[0]))
         elif n == "um":
             g.akcja(lambda s: gra.ulepsz_um(s, a[0]))
         elif n == "notatka":
@@ -140,7 +168,7 @@ class OknoGry(QDialog):
             g.akcja(gra.zaloz_najlepsze)
         elif n == "slabe":
             g.akcja(gra.rozloz_slabe)
-        elif n in ("pasek", "dymki", "panel"):
+        elif n in ("pasek", "ruch", "dymki", "panel"):
             g.L.ust["gra_" + n] = a[0] == "1"
             g.odswiez_pasek()
             g.odswiez_panel()

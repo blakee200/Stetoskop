@@ -1,13 +1,21 @@
-"""Rysunki świata gry: demony 16×16, bossowie, Iskra i tła krain. Własne, robione w locie, bez okien i bez zasad gry.
+"""Rysunki świata gry: demony 16×16, Iskra i tła krain; bossowie 48×48 są w bossowie.py. Własne, robione w locie, bez okien i bez zasad gry.
 
 Wzory są połówkami, bo prawa strona to lustrzane odbicie lewej, a ciemny kontur dokłada `obrysuj`.
-Rysunek demona nazywa się „wzór.barwa”, np. „wilk.szar”; boss ma własną paletę, a po kropce może mieć jej odmianę: „2”, „3” (kolejne formy), „noc”, „zlo”.
+Rysunek demona nazywa się „wzór.barwa”, np. „wilk.szar”, a boss może mieć po kropce odmianę: „2”, „3” (kolejne formy), „noc” albo „zlo”.
 """
 
 from __future__ import annotations
 
-import colorsys
 import random
+
+try:
+    from . import bossowie
+    from .bossowie import ODMIANY
+    from .bossowie import RYSUNKI as WIELKIE
+except ImportError:  # testy wczytują ten plik bez pakietu
+    import bossowie
+    from bossowie import ODMIANY
+    from bossowie import RYSUNKI as WIELKIE
 
 KONTUR = "#1c1430"
 BARWY = {  # a kolor, b cień, c jaśniejszy
@@ -61,50 +69,8 @@ b...... bb..aaa .bbaaaa ..aaaaa ..azzaa ..azkaa a.aaaaa aa.aaww baa.aaa bbaaaaa 
 ....... ...cccc ..ccccc ..cssss ..cskss ..cssss ...cccc ....ccc ..aaacc .aaaaac .aabaaz .sabaaz ...baaa ...aaaa ...aaaa ..bbbbb""",
 }.items()}  # fmt: skip
 
-WIELKIE = {k: (dict(zip("abcde", p.split())), v.split()) for k, (p, v) in {
-"dab": ("#5c8a3c #3b5f30 #c9965a #8a5a34 #5a3a26", """
-..a...a..a. .aa.a.aa.aa aaaaaaaaaaa abaaaabaaaa aaaaaaaaaba .aabaaaaaaa ..aaaabaaaa ...aaaaaaab ....bdddddd .....ddcddd d....drrddd dd...drzdde
-.dd..dddddd ..ddddddkkk ....ddckzkz .....ddkkkk ....dddddcd ....ddedddd ...dddedded ..ddd.dd.dd .dde.dd..dd ee..ee...ee"""),
-"roj": ("#7bb33c #4a7a2e #d4f0c8 #b0602c #6e3820", """
-....z...... .....z..zzz ......zzzrz ......aaaaa .....aarraa .....arrkaa .....aaaaaa ......aakka ccc....abba cwccc.aaaaa .cwwccaabza
-..cwwcaaazz ...cccbaaza .aa..bbaaaa a..aaabbddd a....bddddd .....eeeeee ..a.edddddd .a.aeeeeeee .a...eddddd .......eeee .........ee"""),
-"lewiatan": ("#2f9fc4 #1d5f94 #b4f2e8 #f27a6a #1a3c70", """
-.d.......d. .dd.....ddd ..ddd..aaaa ...dddaaaca ..dddaaacca ...daawwaaa ....aawzaaa ....aaaaaaa .....aaacca .....akkkkk ......wkwkk
-......akkkk .......wawa ......bbccc d....bbaacc dd..bbaaccc .ddbbaaabbb ..bbaaacccc .cbaaab.bbb ccaaabb..cc .ccaaabbbbb ...cccbbbbb"""),
-"smok": ("#5a55b8 #332c78 #c8c0f0 #ffd84a #fff6c0", """
-a......d... aa.....dd.. aaa.....da. aaaa....aaa aabaa..aaaa abbba.aakka abbbbaaazzk abbbbaaaaab abb.bb.aaab ab..bb.aaak ab...b.akwk
-a......arrr .......awrw .....aabccc ...aaabcccc ..aaaabcccc ..aab.bcccc ..aab.abccc ..dd.aabccc ....aaabbcc ....aaa.bbb ...ddd....."""),
-"wiedzma": ("#7a3c9c #4c2468 #c88ae0 #3c9a5c #f0509c", """
-.........aa ........aaa .......aaaa .......aaab ......aaaab ......zzzzz ..aaaaaaaaa aaaaaaaaaaa .bb.dd.ssss ....ddsssss ....ddskrss
-....ddsssss ...dddsssrr ...dd..ssss ..e.aaaaaza .ezeaaaaaaa ..eaaabaaaa ..saabbaaab ....abaaaab ....baaaaab ...baaaaaab ..bbbbbbbbb"""),
-"wampir": ("#2e2644 #1c1430 #e6dcf0 #54487c #a81c38", """
-........... .....ddddd. ....ddddddd ....ddddddd ....dcccddd bb..dkkcccd bbb.dcrkccc .bbbbcccccc ..bbbbcckkk ..bbbbbcwkk ..bbebbwwzw
-.bbeebbawww .bbeebaaawz .bbeebaaaaw bbbeebaaaaa bbeeebaaaaa bbeeebbaaab bbeeeebaab. bbeeeebaab. bbeeeeebaab bbbeeee.aab b.bbee.ddd."""),
-"krolowa": ("#8cc8f0 #5088c8 #e4f8ff #b8c4f0 #3c5ca0", """
-....c....c. ....c.c..cc ....cccc.cz ....ccccccc ....ddsssss ...dddsssss ...ddsskbss ...ddssssss ...dd.sssbb ..ddd..ssss ..dd.aacccw
-..d.aaacccw c...aaaacza cc.ssaaaaaa .csss.aaaaa ..c..aaacaa ....aaaacaa ....aaacaab ...aaaacaab ..aaaacaaab .aaaaacaabb ccccccccccc"""),
-"ksiaze": ("#4858b0 #2c3478 #c0e8ff #e86ab0 #8c3c80", """
-..c......zz .cwc...zzzz ..c....zdzz ......eeeee .....ewwwbb .....ewwwww .....ewkkww .....ewwdww .....ewwwww ......wwkkw c......wwww
-wc...zzbbbb c..zzaabbzb ...aaaabbbb ..aaabaabzb ..aab.aabbb .ssa..aabzb .s....aabbb c....aaabbb wc...aaaabb cwc..aa.abb .c...ee.eee"""),
-"lisz": ("#3c6c64 #234440 #7cf0b4 #e8e0c8 #a89c84", """
-....z..z..z ....zz.zz.z ....zzzzzcz ....ddddddd ...dddddddd ...ddkkkddd ...ddkckddd ...ddkkkddk ....ddddddd .....dkdkdk ..aa.ddkdkd
-.aaaa.eeeee aaabaaaazza aabbaaaazcz aab.aaabazz dd..aaabaaa d.d.aaabaab ....aabaaab ...aaabaaab ...aabaaabb ..aaabaabab ..a.aa.aa.a"""),
-"diabel": ("#d8324a #5c1440 #ff8a5c #e8d8b0 #ffb02e", """
-......d........ .....dd........ .....dd........ b....ddd....... bb....ddd..z..z bb....dddd.zz.z bbb....dddzzzzz bbbb....daaaaaa bbbbb...aaaaaaa brbbbb..aazzaaa
-brrbbbb.aazkzaa brrrbbbbaaaaaab brrrrbbb.aaaaaa brrrrrbb.aakkkk brrbrrrbb.awkwk brrbrrrbbaaaaaa brb.brrbaaaaacc brb.bbraaabaacc bb..b.aaabaaaac b...b.aa.baaacc
-b....aaa.baaaaa .....aa..bbbbbb ....ddd..bbbebb .....d..bbbbeeb ........bbbbbbb .......bbbb.bbb .......bbb..bbb ......bbbb..bbb ..e...bbb....bb .ee..dddd...ddd eeee.ee.eee.eee"""),
-}.items()}  # fmt: skip
-assert all(len({len(x) for x in w}) == 1 for w in MALE.values()) and all(len({len(x) for x in w}) == 1 for _, w in WIELKIE.values())
+assert all(len({len(x) for x in w}) == 1 for w in MALE.values())
 SPECJALNE = {"iskra": ("#ff8a2e", "#d84a2e", "#ffe07a"), "nihael": ("#5a4c8c", "#3a2f64", "#c8c4d8")}
-
-# odmiany bossów: (obrót barwy, nasycenie razy, jasność razy, kolor poświaty)
-ODMIANY = {"2": (0.0, 1.25, 1.06, "#ffd84a"), "3": (0.5, 0.55, 1.35, "#ffffff"), "noc": (0.0, 0.55, 0.5, "#a06aff"), "zlo": (0.46, 1.2, 1.25, "#ff6a3d")}
-
-
-def _przekrec(k: str, o: tuple) -> str:
-    h, s, v = colorsys.rgb_to_hsv(*(int(k[i : i + 2], 16) / 255 for i in (1, 3, 5)))
-    return "#" + "".join(f"{round(255 * x):02x}" for x in colorsys.hsv_to_rgb((h + o[0]) % 1, min(1, s * o[1]), min(1, v * o[2])))
-
 
 def obrysuj(g: list, kolor: str = KONTUR) -> list:
     """Powiększa rysunek o piksel z każdej strony i obwodzi go."""
@@ -117,16 +83,10 @@ def siatka_demona(rys: str) -> list:
     """Kwadrat z kolorami. Nieznana nazwa (np. z zapisu innej wersji) daje cień, żeby gra nigdy się na tym nie zatrzymała."""
     n, _, odm = rys.partition(".")
     if n in WIELKIE:
-        pal, w = WIELKIE[n]
-        o = ODMIANY.get(odm)
-        pal = {**STALE, **({k: _przekrec(v, o) for k, v in pal.items()} if o else pal)}
-        poswiata = o[3] if o else ""
-    else:
-        w, poswiata = MALE.get(n, MALE["duch"]), ""
-        pal = {**STALE, **dict(zip("abc", SPECJALNE.get(n) or BARWY.get(odm, BARWY["czar"])))}
+        return bossowie.rysuj(n, odm if odm in ODMIANY else "")
+    w = MALE.get(n, MALE["duch"])
+    pal = {**STALE, **dict(zip("abc", SPECJALNE.get(n) or BARWY.get(odm, BARWY["czar"])))}
     g = obrysuj([[pal.get(z) for z in x + x[::-1]] for x in w])
-    if poswiata:
-        g = obrysuj(g, poswiata)
     bok = max(len(g), len(g[0]))  # do kwadratu, z nogami na dole
     lewo = (bok - len(g[0])) // 2
     return [[None] * bok for _ in range(bok - len(g))] + [[None] * lewo + r + [None] * (bok - len(g[0]) - lewo) for r in g]

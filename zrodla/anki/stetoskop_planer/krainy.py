@@ -100,7 +100,7 @@ PROLOG = [
     ("", "Pewnej nocy Diabeł Nihael zgasił go jednym tchem. Od tamtej pory świat zapomina."),
     ("", "Lasy zapominają ścieżek, rzeki brzegów, a ludzie własnych twarzy."),
     (I, "Słyszycie mnie? Dobrze. Jestem Iskra. Tyle zostało z Wielkiego Płomienia, więc proszę na mnie nie chuchać."),
-    (I, "Sprowadzam bohaterów z innych światów, bo tutejsi zapomnieli, że nimi byli."),
+    (I, "Dawni bohaterowie Lumarii śpią za bramami. Świat zapomniał ich imiona, ale ja pamiętam. Mogę ich wezwać."),
     (I, "Diabeł żywi się tym, co zapomniane. Dlatego każda rzecz, której się uczycie, parzy go jak ogień."),
     (I, "Przed nami dziesięć krain, a na dnie piekła jego tron. Weźcie mnie ze sobą. Beze mnie będzie ciemno."),
 ]
@@ -242,6 +242,45 @@ EPILOG = [
     (I, "Otchłań nie ma dna. Ale wy przecież dopiero się rozgrzewacie."),
 ]
 assert len(ROZDZIALY) == len(KRAINY)
+
+# Fragmenty drogi: po każdej skończonej talii drużyna idzie krok dalej i widać jedno zdanie lub dwa. Dla każdej krainy siedem kroków, ostatni prowadzi pod bossa.
+# Kto mówi: "" narrator, I Iskra, "*" pierwszy bohater z drużyny (kwestia musi pasować do każdego), inaczej imię.
+DROGA = [
+    [("", "Ścieżka za wami znika. Ta przed wami dopiero się namyśla."), (I, "Echo powtórzyło moje imię, zanim je powiedziałam. Nie lubię tego lasu."), ("", "Na korze ktoś wyrył strzałkę. Wszystkie drzewa mają taką samą, każda w inną stronę."),
+     ("*", "Zostawiam znaki na kamieniach. Jeśli je zapomnimy, kamienie nie."), ("", "Mijacie chatę z nakrytym stołem. Zupa dawno wystygła, łyżka wciąż się kołysze."), (I, "Czuję żywicę i dym. Ktoś tu kiedyś palił ogniska dla zgubionych."), ("", "Drzewa rozstępują się same. W środku polany jedno z nich otwiera oczy.")],
+    [("", "Pomost kończy się w połowie bagna. Dalej niosą was kępy trawy, które chyba oddychają."), (I, "Nie strącajcie tych światełek. To moi dalecy kuzyni, bardzo niewychowani."), ("", "W opuszczonej wiosce wszystkie drzwi są zabite deskami od środka."),
+     ("*", "Coś idzie za nami od rana. Sądząc po krokach, ma stanowczo za dużo nóg."), ("", "Znajdujecie pustą kołyskę uplecioną z trzciny. Jest jeszcze ciepła."), (I, "Słyszycie to brzęczenie? To nie muchy. To kołysanka."), ("", "Mgła opada. Cała dolina jest jednym wielkim gniazdem.")],
+    [("", "Schodzicie po schodach ratusza. Na czterdziestym stopniu zaczyna się morze."), ("", "Ryby pływają między straganami. Sprzedawca waży jedną z nich i prosi o trzy miedziaki."), (I, "Bąbel powietrza wokół nas trzyma się na mojej silnej woli. Mówcie do mnie miłe rzeczy."),
+     ("", "Na rynku stoi pomnik bez głowy. Ktoś co roku kładzie pod nim świeże wodorosty."), ("*", "Ludzie machają do nas z okien. Nie wiem, czy witają, czy proszą o pomoc."), ("", "Dzwonnica jest zamknięta na siedem łańcuchów. Ostatni pękł dawno temu."), ("", "Cień nad miastem się porusza. To nie jest chmura. Chmury nie mają zębów.")],
+    [("", "Szlak prowadzi po grani. Po obu stronach jest tylko niebo."), (I, "Liczcie od błysku do huku. Jeśli nie zdążycie powiedzieć „raz”, padnijcie."), ("", "Mijacie pole stopionych mieczy. Ktoś już tu kiedyś przyszedł walczyć ze smokiem."),
+     ("*", "Wysoko. Pięknie. Nie patrzę w dół."), ("", "W jaskini znajdujecie ludzkie siodło, zrobione na smoczy grzbiet."), (I, "Kto jeździ na burzy? I dlaczego przestał?"), ("", "Grzmot nie milknie, tylko nabiera powietrza. Na szczycie rozkładają się skrzydła.")],
+    [("", "Brama ogrodu jest otwarta. Kwiaty odwracają głowy w waszą stronę."), (I, "Czy ktoś pamięta, po co tu przyszliśmy? Żartuję. Chyba."), ("", "Wśród róż stoją posągi z filiżankami w dłoniach. Mają bardzo spokojne twarze."),
+     ("", "Strumień płynie tu herbatą. Nikt nie pije, choć pachnie jak dom."), ("*", "Na wszelki wypadek noszę swoje imię zapisane na dłoni."), (I, "Pod tym krzewem ktoś zakopał listy. Setki listów, wszystkie zaczynają się od „Kochana”."), ("", "Na końcu alejki stoi stolik nakryty dla was. Zgadza się nawet liczba krzeseł.")],
+    [("", "Kareta bez woźnicy czeka na rozdrożu. Drzwiczki otwierają się same."), (I, "Świece zapalają się, gdy przechodzimy. Jedna próbowała mnie poderwać."), ("", "W bibliotece księgi szepczą przez sen. Każda innym głosem."),
+     ("*", "Na tym portrecie jesteśmy my. Farba jest jeszcze mokra."), ("", "W galerii brakuje jednego obrazu. Na ścianie został po nim jaśniejszy prostokąt i zaschnięta róża."), (I, "Ktoś powyrywał tu strony. Zawsze tę samą, w każdym egzemplarzu."), ("", "Zegar wybija północ trzeci raz z rzędu. Ktoś na górze zaczyna grać na organach.")],
+    [("", "Śnieg pada tu do góry. Płatki wracają do chmur."), ("", "Na zamarzniętym jeziorze trwa bal. Tancerze stoją w pół kroku od stu zim."), (I, "Zimno mi. To znaczy: ja świecę z zimna. To bardzo zły znak u ognika."),
+     ("*", "Ślady na śniegu prowadzą przed nami. Zgadza się nawet rozmiar naszych butów."), ("", "Pod lodem ktoś trzyma uniesioną rękę, jakby chciał o coś zapytać."), (I, "Nie patrzcie w tafle. Ja nie patrzę. Wam też nie radzę."), ("", "Wrota cytadeli są z jednego kawałka lodu. Pękają, zanim ktokolwiek zapuka.")],
+    [("", "Wieża nie ma drzwi. Ma za to wasze odbicie, które wchodzi pierwsze."), ("", "Na każdym piętrze jesteście trochę starsi. Na siódmym ktoś z was się nie pojawia."), ("*", "Moje odbicie mrugnęło. Ja nie."),
+     (I, "Szepczą do mnie jakimś imieniem. Nie moim. Nie słuchajcie ich."), ("", "Jedno lustro jest zasłonięte płótnem. Ktoś wyszył na nim małe, krzywe gwiazdy."), ("", "Schody prowadzą w dół, choć cały czas idziecie w górę."), ("", "Ostatnie lustro niczego nie odbija. Ktoś stoi po drugiej stronie i klaszcze.")],
+    [("", "Ulice są puste, ale latarnie zapalają się jedna po drugiej. Ktoś was oczekuje."), (I, "Od kiedy znacie moje imię, jaśniej świecę. Zauważyliście? Ja tak."), ("", "Stara kobieta pyta każdego z was o godzinę. Zegarek nosi na własnej szyi."),
+     ("", "Na murze ciągną się imiona. Ostatnie trzysta lat jest puste, bo nikt ich nie pamiętał."), ("*", "Jeden z umarłych ukłonił mi się jak staremu znajomemu."), (I, "Jest tu mały grób bez napisu. Możemy chwilę postać? Dziękuję."), ("", "Dzwony milkną. Na schodach katedry siedzi król i liczy dusze na liczydle z kości.")],
+    [("", "Popiół pod stopami jest jeszcze ciepły. Każdy krok zostawia ślad, a ślad od razu znika."), (I, "Tam był mój pokój. Teraz jest tam jezioro lawy. Widok się poprawił."), ("", "Demony schodzą wam z drogi. Patrzą na Iskrę i nie wiedzą, czemu się boją."),
+     ("*", "Cokolwiek czeka na dole, pamiętam, po co tu jestem. To już więcej niż on."), ("", "Na ścianach ktoś wydrapał kreski. Jedna na każdy dzień bez ognia. Jest ich ponad sto tysięcy."), (I, "Kiedyś zbiegałam po tych schodach boso. Miały siedemdziesiąt siedem stopni. Policzmy razem."), ("", "Ostatnie drzwi nie są zamknięte. Nigdy nie były. Nikt po prostu nie zapukał.")],
+]  # fmt: skip
+OTCHLAN = [
+    ("", "Otchłań nie ma podłogi, ale ma bardzo stanowcze poglądy na temat gości."), (N, "Idę z przodu. Znam tu każdy cień. Sam je kiedyś karmiłem."), (I, "Im głębiej schodzimy, tym jaśniej świecę. Ktoś tu dobrze powtarza."), ("*", "Byliśmy tu już? Nie. Tamten kamień był bardziej zielony."),
+    ("", "W ciemności ktoś liczy po cichu. Gdy się zatrzymujecie, on też przerywa."), (N, "Lira śpi w latarni. Mówcie ciszej. Albo głośniej, ona to lubi."), (I, "Zapominanie wraca co noc. My też."), ("", "Na dnie przepaści jest druga przepaść. Ktoś ustawił przy niej ławkę z widokiem."),
+]  # fmt: skip
+assert len(DROGA) == len(KRAINY) and all(len(x) == W_KRAINIE - 1 for x in DROGA)
+
+
+def fragment(c: int) -> tuple:
+    """(kto, tekst) po dojściu na krok c; po bossie fragmentu nie ma, bo jest cała scena."""
+    o, n = divmod(c, W_KRAINIE)
+    if not n:
+        return ("", "")
+    return DROGA[o][n - 1] if c < ILE else OTCHLAN[(c - ILE) % len(OTCHLAN)]
+
 
 # Sceny po kolei: {tytul, o (numer krainy albo None), od (ile walk kampanii trzeba wygrać), kwestie, boss (czy na scenie stoi boss), po (czy już pokonany)}
 PO_WALCE = ("Ścieżka do źródła", "Siedem imion", "Dzwon", "Najgorszy dzień", "Pusty dzban", "Wyrwana strona", "Odbicie", "Lira", "Brama", "Imię")
