@@ -47,10 +47,10 @@ MAX_POZIOM = 50
 XP_POSTACI = (2, 3, 4, 5)  # doświadczenie na poziom n = XP_POSTACI[rzadkość] · (n − 1)²
 PROGI_FORM = {2: (20,), 3: (16, 36)}  # poziom postaci, na którym pojawia się kolejna forma
 SPOTKANIA = (62, 28, 8, 2)
-CENA_BILETOW = (1, 2, 3, 5)  # ile biletów kosztuje dołączenie spotkanej postaci
+CENA_BILETOW = (2, 3, 5, 8)  # ile biletów kosztuje dołączenie spotkanej postaci
 MONETY_ZA_DUPLIKAT = (5, 12, 30, 80)
 CENA_POSTACI = (150, 300, 700, 1800)
-SKLEP = {"bilet": ("Bilet do drużyny", 25), "cukierek": ("Cukierek treningowy", 30), "termofor": ("Termofor do jajka", 40), "zwykle": ("Zwykłe jajko", 90), "rzadkie": ("Rzadkie jajko", 220), "wybrane": ("Jajko z wybranej kolekcji", 130)}
+SKLEP = {"bilet": ("Bilet do drużyny", 25), "cukierek": ("Cukierek treningowy", 30), "termofor": ("Termofor do jajka", 40), "zwykle": ("Zwykłe jajko", 90), "rzadkie": ("Rzadkie jajko", 220), "zeton": ("Żeton do automatu", 80), "wybrane": ("Jajko z wybranej kolekcji", 130)}
 CUKIEREK_XP, TERMOFOR_PKT = 120, 100
 SERIA_KART = 10  # tyle kart dziennie podtrzymuje serię
 SERIA_NAGRODY = {3: "bilety", 7: "rzadkie", 14: "rzadkie", 30: "epickie", 60: "epickie", 100: "legendarne"}  # potem co 50 dni epickie
@@ -59,7 +59,7 @@ PRZEWAGA = {"U": "S", "S": "C", "C": "U"}
 
 # premie w procentach. Każda postać w drużynie daje zdolność swojego typu: wartość według rzadkości, a gwiazdka dodaje 1/5 tej wartości
 ZDOLNOSCI = {"S": ("atak", (4, 6, 9, 14)), "U": ("xp", (4, 6, 9, 14)), "C": ("monety", (6, 9, 13, 20))}
-PREMIE = {"atak": "siła ataku", "xp": "doświadczenie drużyny", "monety": "monety z walk i wypraw", "jajka": "tempo wykluwania", "radar": "rzadsze spotkania", "wyprawy": "krótsze wyprawy"}
+PREMIE = {"atak": "siła ataku", "xp": "doświadczenie drużyny", "monety": "monety z walk i wypraw", "jajka": "tempo wykluwania", "radar": "rzadsze spotkania", "wyprawy": "krótsze wyprawy", "zetony": "tempo zbierania żetonów"}
 WIEZ = {2: 6, 3: 15}  # tyle postaci z tego samego tytułu w drużynie → premia do tempa wykluwania
 MIESZANA = 8  # trzy różne typy w drużynie → premia do ataku i doświadczenia
 WYPOSAZENIE = {  # id: (nazwa, premia, procent za każdy stopień)
@@ -68,6 +68,7 @@ WYPOSAZENIE = {  # id: (nazwa, premia, procent za każdy stopień)
     "sakiewka": ("Sakiewka", "monety", 6),
     "radar": ("Radar", "radar", 10),
     "mapy": ("Mapy okolicy", "wyprawy", 5),
+    "skarbonka": ("Skarbonka", "zetony", 6),
 }
 CENY_WYP = (150, 300, 500, 800, 1200)
 
@@ -79,7 +80,7 @@ SLAD_SPOTKANIE, SLAD_JAJKO = 1, 2
 # wyprawy: postacie spoza drużyny. Długość w punktach (przy celu 160 kart, skaluje się jak jajka); nagroda: (co, ile), a świetny wynik daje drugą
 WYPRAWY = {
     "dyzur": ("Nocny dyżur", 260, ("monety", 25), ("monety", 60)),
-    "targ": ("Targ staroci", 320, ("bilety", 1), ("bilety", 3)),
+    "targ": ("Targ staroci", 380, ("zetony", 1), ("zetony", 2)),
     "oboz": ("Obóz treningowy", 320, ("cukierki", 1), ("cukierki", 3)),
     "zrodla": ("Gorące źródła", 380, ("termofory", 1), ("termofory", 3)),
     "slady": ("Świeże ślady", 420, ("slady", 5), ("slady", 12)),
@@ -89,7 +90,20 @@ MIEJSCA_WYPRAW = (2, 6, 12)  # poziom gracza
 OFERT, ZALOGA = 3, 3
 BOSS_OSLABIENIE = 8  # o tyle setnych karty mocniej trafia każdy punkt za każdą postać w drużynie z przewagą nad przeciwnikiem tygodnia
 BOSS_ETAPY = (("bilety", 2), ("cukierki", 2))  # nagrody po 1/3 i 2/3 życia
-RZECZ = {"monety": ("moneta", "monety", "monet"), "bilety": ("bilet", "bilety", "biletów"), "cukierki": ("cukierek", "cukierki", "cukierków"), "termofory": ("termofor", "termofory", "termoforów"), "slady": ("ślad", "ślady", "śladów")}
+RZECZ = {"monety": ("moneta", "monety", "monet"), "bilety": ("bilet", "bilety", "biletów"), "cukierki": ("cukierek", "cukierki", "cukierków"), "termofory": ("termofor", "termofory", "termoforów"), "slady": ("ślad", "ślady", "śladów"), "zetony": ("żeton", "żetony", "żetonów")}
+
+
+# automaty z kapsułami: postacie za żetony zdobywane nauką (nigdy za prawdziwe pieniądze)
+KAPSULA = (62, 29, 8, 1)  # szanse na rzadkości 0–3
+PKT_ZETON = 400  # żeton za tyle punktów (przy celu 160 kart, skaluje się jak jajka)
+DZIESIEC = 9  # tyle żetonów kosztuje dziesięć losów
+GWARANCJA = {2: 10, 3: 80}  # najpóźniej w tylu kapsułach z rzędu pojawia się epicka / legendarna; licznik wspólny dla automatów
+CO_ILE_WYBOR = 25  # co tyle kapsuł jest kapsuła wyboru: jedna z trzech pokazanych postaci
+SLADY_ZA_DUPLIKAT = (1, 2, 4, 10)
+TROP_RAZY = 3  # tyle razy częściej wypada tropiona postać
+AUTOMATY = {"staly": "Stary automat", "tydzien": "Automat tygodnia", "dzien": "Automat dnia"}
+ODMIANY_DNIA = ("typ", "tytul", "zloto", "nowe")  # co potrafi automat dnia
+ZLOTA_W_ZLOTYM = 10
 
 
 def odmiana(n: int, jeden: str, dwa: str, piec: str) -> str:
@@ -153,9 +167,9 @@ def nowa_gra(starter: str, dzis: str, ziarno: int | None = None) -> dict:
 
 def uzupelnij(s: dict) -> dict:
     """Dokłada pola, których nie ma w zapisie ze starszej wersji. „v” zostaje, żeby starszy dodatek na drugim komputerze dalej czytał ten sam stan."""
-    for k, v in {"wyp": {}, "slady": 0, "trop": None, "wypr": [], "wzlec": {}, "nwyp": 0, "ak": {"xp": 0, "jajka": 0}}.items():
-        s.setdefault(k, v if not isinstance(v, (dict, list)) else type(v)(v))
-    for k in ("wyprawy", "swietne", "tropy"):
+    for k, v in {"wyp": {}, "slady": 0, "trop": None, "wypr": [], "wzlec": {}, "nwyp": 0, "ak": {"xp": 0, "jajka": 0}, "zetony": 10, "zp": 0, "gacha": {"n": 0, "pech": [0, 0], "gw": [], "wybor": 0, "opcje": [], "nw": 0, "darmo": "", "dz": None, "tyg": None}}.items():
+        s.setdefault(k, v)
+    for k in ("wyprawy", "swietne", "tropy", "losy", "losy3", "wybory"):
         s["licz"].setdefault(k, 0)
     return s
 
@@ -223,9 +237,9 @@ def _losuj_postac(s: dict, r: random.Random, rz: int, kol: list, nowa_szansa: bo
     return r.choice(pula) if nowa_szansa and x in s["postacie"] else x  # druga próba, gdy trafi się powtórka
 
 
-def _zdobadz(s: dict, pid: str, dzien: str, r: random.Random, skad: str, ev: list) -> None:
+def _zdobadz(s: dict, pid: str, dzien: str, r: random.Random, skad: str, ev: list, zlota_na: int = ZLOTA) -> None:
     p, w = POSTACIE[pid], s["postacie"].get(pid)
-    zlota = r.randrange(ZLOTA) == 0
+    zlota = r.randrange(zlota_na) == 0
     n = p["formy"][0]
     if w is None:
         s["postacie"][pid] = {"x": 0, "e": 0, "d": dzien, **({"z": 1} if zlota else {})}
@@ -341,6 +355,7 @@ def _punkty(s: dict, ile: int, dzien: str, ev: list, tyg: dict | None = None) ->
     poz = poziom_gracza(s["pkt"])
     obr = pr = oslab = None
     stan: tuple = ()
+    zeton = round(PKT_ZETON * s["tempo"]) * 100
     for _ in range(ile):
         s["pkt"] += 1
         if s["pkt"] >= prog_gracza(poz + 1):
@@ -353,6 +368,10 @@ def _punkty(s: dict, ile: int, dzien: str, ev: list, tyg: dict | None = None) ->
         for k in ("xp", "jajka"):
             s["ak"][k] += pr[k]
             dod[k], s["ak"][k] = divmod(s["ak"][k], 100)
+        s["zp"] += 100 + pr["zetony"]
+        if s["zp"] >= zeton:
+            s["zp"] -= zeton
+            s["zetony"] += 1
         if oslab:
             tyg["d"] = tyg.get("d", 0) + oslab
         for i, pid in enumerate(s["druzyna"]):
@@ -380,11 +399,12 @@ def _punkty(s: dict, ile: int, dzien: str, ev: list, tyg: dict | None = None) ->
 def _awans(s: dict, n: int, ev: list) -> None:
     s["monety"] += 20
     s["bilety"] += 1
+    s["zetony"] += 1
     if n % 5 == 0:
         dodaj_jajko(s, "rzadkie")
     nowe = [x[0] for x in KOLEKCJE.values() if x[1] == n]
     extra = [f"nowa kolekcja „{x}”" for x in nowe] + (["kolejny inkubator"] if n in INKUBATORY else []) + (["miejsce w drużynie"] if n in DRUZYNA else []) + (["miejsce na wyprawę"] if n in MIEJSCA_WYPRAW else []) + (["rzadkie jajko"] if n % 5 == 0 else [])
-    ev.append(("awans", f"Poziom gracza {n}: 20 monet, bilet" + "".join(", " + x for x in extra)))
+    ev.append(("awans", f"Poziom gracza {n}: 20 monet, bilet, żeton" + "".join(", " + x for x in extra)))
 
 
 # ---------------------------------------------------------------- wyprawy
@@ -460,6 +480,152 @@ def _koniec_wyprawy(s: dict, w: dict, dzien: str, ev: list) -> None:
         _slady(s, ile, dzien, ev)
 
 
+# ---------------------------------------------------------------- automaty
+
+
+def automat_dnia(s: dict, dzis: str) -> list:
+    """[dzień, odmiana, szczegół]: codziennie inna zasada losowania."""
+    x = s["gacha"]["dz"]
+    if x and x[0] == dzis:
+        return x
+    r, otwarte = los(s, "automat", dzis), kolekcje(s)
+    co = ODMIANY_DNIA[(date.fromisoformat(dzis).toordinal() + s["ziarno"]) % len(ODMIANY_DNIA)]
+    ile: dict = {}
+    for p in POSTACIE.values():
+        if p["k"] in otwarte:
+            ile.setdefault(p["z"], set()).add(p["r"])
+    tytuly = sorted(z for z, rz in ile.items() if len(rz) == 4)
+    tytuly = [z for z in tytuly if any(p["z"] == z and i not in s["postacie"] for i, p in POSTACIE.items())] or tytuly  # najpierw niepełne
+    return [dzis, co, r.choice("USC") if co == "typ" else r.choice(tytuly) if co == "tytul" else ""]
+
+
+def automat_tygodnia(s: dict, dzis: str) -> list:
+    """[poniedziałek, kolekcja, epicka, legendarna]: jedna kolekcja i dwie gwiazdy tygodnia, w miarę możliwości takie, których jeszcze nie ma."""
+    pon, x = tydzien(dzis), s["gacha"]["tyg"]
+    if x and x[0] == pon:
+        return x
+    r = los(s, "gwiazdy", pon)
+    kol = r.choice([k for k in kolekcje(s) if any(x[0] not in s["postacie"] for x in KOLEKCJE[k][2])] or kolekcje(s))  # najpierw niepełne
+
+    def gwiazda(rz: int) -> str:
+        pula = [i for i, p in POSTACIE.items() if p["k"] == kol and p["r"] == rz]
+        return r.choice([i for i in pula if i not in s["postacie"]] or pula)
+
+    return [pon, kol, gwiazda(2), gwiazda(3)]
+
+
+def pula_automatu(s: dict, ktory: str, dzis: str) -> list:
+    otwarte = kolekcje(s)
+    if ktory == "tydzien":
+        kol = automat_tygodnia(s, dzis)[1]
+        return [i for i, p in POSTACIE.items() if p["k"] == kol]
+    _, co, arg = automat_dnia(s, dzis) if ktory == "dzien" else ("", "", "")
+    return [i for i, p in POSTACIE.items() if p["k"] in otwarte and (co != "typ" or p["typ"] == arg) and (co != "tytul" or p["z"] == arg)]
+
+
+def darmowy(s: dict, dzis: str) -> bool:
+    return s["gacha"]["darmo"] != dzis
+
+
+def cena_losu(s: dict, ktory: str, ile: int, dzis: str) -> int:
+    return 0 if ktory == "dzien" and ile == 1 and darmowy(s, dzis) else DZIESIEC if ile == 10 else ile
+
+
+def do_gwarancji(s: dict) -> tuple:
+    """Za ile kapsuł najpóźniej będzie epicka i legendarna."""
+    a, b = s["gacha"]["pech"]
+    return GWARANCJA[2] - a, GWARANCJA[3] - b
+
+
+def _kapsula(s: dict, ktory: str, pula: list, dzis: str, ev: list) -> dict:
+    g = s["gacha"]
+    g["n"] += 1
+    s["licz"]["losy"] += 1
+    r = los(s, "kapsula", g["n"])
+    rz = _losuj_rzadkosc(r, KAPSULA)
+    if g["pech"][1] + 1 >= GWARANCJA[3]:
+        rz = 3
+    elif g["pech"][0] + 1 >= GWARANCJA[2]:
+        rz = max(rz, 2)
+    g["pech"] = [0 if rz >= 2 else g["pech"][0] + 1, 0 if rz == 3 else g["pech"][1] + 1]
+    wybor = [i for i in pula if POSTACIE[i]["r"] == rz]
+    co = automat_dnia(s, dzis)[1] if ktory == "dzien" else ""
+    gwiazda = automat_tygodnia(s, dzis)[rz] if ktory == "tydzien" and rz >= 2 else ""
+    szczescie = r.random()
+    if gwiazda and gwiazda not in s["postacie"]:  # pół na pół, a po przegranej następnym razem na pewno
+        if rz in g["gw"] or szczescie < 0.5:
+            pid, g["gw"] = gwiazda, [x for x in g["gw"] if x != rz]
+        else:
+            pid, g["gw"] = r.choice([i for i in wybor if i != gwiazda] or [gwiazda]), [*g["gw"], rz]
+    elif s["trop"] in wybor and szczescie < TROP_RAZY / (len(wybor) + TROP_RAZY - 1):
+        pid = s["trop"]
+    else:
+        for _ in range(4 if co == "nowe" else 2):  # powtórka daje kolejną próbę
+            pid = r.choice(wybor)
+            if pid not in s["postacie"]:
+                break
+    nowa, gw, zl = pid not in s["postacie"], gwiazdki(s["postacie"].get(pid, {}).get("e", 0)), s["postacie"].get(pid, {}).get("z")
+    _zdobadz(s, pid, dzis, r, "Automat", ev, ZLOTA_W_ZLOTYM if co == "zloto" else ZLOTA)
+    slad = 0 if nowa else SLADY_ZA_DUPLIKAT[rz]
+    _slady(s, slad, dzis, ev)
+    s["licz"]["losy3"] += rz == 3
+    if g["n"] % CO_ILE_WYBOR == 0:
+        g["wybor"] += 1
+        _opcje(s)
+    w = s["postacie"][pid]
+    # kapsuła czasem udaje gorszą i zmienia kolor dopiero przy otwieraniu
+    return {"id": pid, "r": rz, "kolor": rz - 1 if rz and r.random() < 0.35 else rz, "nowa": nowa, "gw": gwiazdki(w["e"]) if gwiazdki(w["e"]) > gw else 0, "zl": bool(w.get("z")) and not zl, "slady": slad}
+
+
+def losuj(s: dict, ktory: str, ile: int, dzis: str) -> tuple:
+    """Zwraca (kapsuły, pozostałe zdarzenia). Wynik zależy od ziarna i numeru kapsuły, więc ponowne otwarcie okna go nie zmieni."""
+    if ktory not in AUTOMATY or ile not in (1, 10):
+        raise NieMozna("Nie ma takiego automatu.")
+    cena, g = cena_losu(s, ktory, ile, dzis), s["gacha"]
+    if s["zetony"] < cena:
+        raise NieMozna(f"Brakuje {ile_czego('zetony', cena - s['zetony'])}.")
+    g["dz"], g["tyg"] = automat_dnia(s, dzis), automat_tygodnia(s, dzis)
+    if not cena:
+        g["darmo"] = dzis
+    s["zetony"] -= cena
+    ev: list = []
+    pula = pula_automatu(s, ktory, dzis)
+    kaps = [_kapsula(s, ktory, pula, dzis, ev) for _ in range(ile)]
+    _odznaki(s, None, ev)
+    _zapisz_log(s, ev)
+    return kaps, [(r, x) for r, x in ev if not x.startswith("Automat: ")]
+
+
+def _opcje(s: dict) -> None:
+    """Trzy postacie do kapsuły wyboru: rzadka, epicka i jeszcze jedna, czasem legendarna. Najpierw takie, których nie ma."""
+    g = s["gacha"]
+    if not g["wybor"] or g["opcje"]:
+        return
+    g["nw"] += 1
+    r, out = los(s, "wybor", g["nw"]), []
+    for rz in (1, 2, 3 if r.random() < 0.25 else 2):
+        pula = [i for i, p in POSTACIE.items() if p["r"] == rz and p["k"] in kolekcje(s) and i not in out]
+        out.append(r.choice([i for i in pula if i not in s["postacie"]] or pula))
+    g["opcje"] = out
+
+
+def wybierz(s: dict, pid: str, dzis: str) -> list:
+    g = s["gacha"]
+    if not g["wybor"] or pid not in g["opcje"]:
+        raise NieMozna("Nie ma teraz kapsuły wyboru.")
+    ev: list = []
+    nr = g["nw"]
+    g["wybor"] -= 1
+    g["opcje"] = []
+    s["licz"]["wybory"] += 1
+    _zdobadz(s, pid, dzis, los(s, "wybrana", nr), "Kapsuła wyboru", ev)
+    _slady(s, 0, dzis, ev)
+    _opcje(s)
+    _odznaki(s, None, ev)
+    _zapisz_log(s, ev)
+    return ev
+
+
 # ---------------------------------------------------------------- zadania dnia, tygodnia, seria, odznaki
 
 
@@ -491,13 +657,14 @@ def cel_dnia(karty: dict, dzien: str) -> int:
     return max(20, min(250, round(0.7 * median(x) / 5) * 5)) if len(x) >= 3 else 40
 
 
-def _nagroda(s: dict, dzien: str, co: str, ev: list, tekst: str, monety: int = 0, bilety: int = 0, jajko: str = "", kol: str | None = None) -> None:
+def _nagroda(s: dict, dzien: str, co: str, ev: list, tekst: str, monety: int = 0, bilety: int = 0, jajko: str = "", kol: str | None = None, zetony: int = 0) -> None:
     s["zad"].setdefault(dzien, []).append(co)
     s["monety"] += monety
     s["bilety"] += bilety
+    s["zetony"] += zetony
     if jajko:
         dodaj_jajko(s, jajko, kol)
-    cz = ([f"{monety} monet"] if monety else []) + ([f"bilety: {bilety}"] if bilety else []) + ([JAJKA[jajko][0].lower()] if jajko else [])
+    cz = ([f"{monety} monet"] if monety else []) + ([f"bilety: {bilety}"] if bilety else []) + ([ile_czego("zetony", zetony)] if zetony else []) + ([JAJKA[jajko][0].lower()] if jajko else [])
     ev.append(("zadanie", f"{tekst}: " + ", ".join(cz)))
 
 
@@ -517,7 +684,7 @@ def zadania(s: dict, f: dict, dzien: str) -> list:
     return out
 
 
-NAGRODY = {"rozgrzewka": dict(monety=10, bilety=1), "cel": dict(monety=20, jajko="zwykle"), "czysto": dict(monety=25, bilety=1), "plan": dict(monety=25, jajko="zwykle")}
+NAGRODY = {"rozgrzewka": dict(monety=10, bilety=1), "cel": dict(monety=20, jajko="zwykle"), "czysto": dict(monety=25, bilety=1, zetony=1), "plan": dict(monety=25, zetony=1)}
 
 
 def tydzien(dzien: str) -> str:
@@ -569,6 +736,11 @@ ODZNAKI = {  # id: (nazwa, opis, warunek(s, f), nagroda)
     "swietne10": ("Zgrana załoga", "10 wypraw ze świetnym wynikiem", _l("swietne", 10), dict(jajko="rzadkie")),
     "trop1": ("Dobry nos", "Pierwsza wytropiona postać", _l("tropy", 1), dict(monety=50)),
     "trop10": ("Detektyw", "10 wytropionych postaci", _l("tropy", 10), dict(jajko="epickie")),
+    "los1": ("Pierwsza kapsuła", "Jeden los w automacie", _l("losy", 1), dict(monety=20)),
+    "los100": ("Stały klient", "100 kapsuł", _l("losy", 100), dict(jajko="epickie")),
+    "los500": ("Kolekcjoner kapsuł", "500 kapsuł", _l("losy", 500), dict(jajko="legendarne")),
+    "los3": ("Szczęściarz", "Legendarna postać z automatu", _l("losy3", 1), dict(monety=80)),
+    "wybor5": ("Własny gust", "5 kapsuł wyboru", _l("wybory", 5), dict(jajko="rzadkie")),
     "wiez": ("Zgrana paczka", "Trzy postacie z jednego tytułu w drużynie", lambda s, f: len(s["druzyna"]) == 3 and len({POSTACIE[i]["z"] for i in s["druzyna"] if i in POSTACIE}) == 1, dict(monety=60)),
     "sprzet": ("Oddział marzeń", "Całe wyposażenie na najwyższym stopniu", lambda s, f: all(s["wyp"].get(k, 0) >= len(CENY_WYP) for k in WYPOSAZENIE), dict(jajko="legendarne")),
     "legenda": ("Legenda", "Pierwsza legendarna postać", lambda s, f: any(POSTACIE[i]["r"] == 3 for i in s["postacie"] if i in POSTACIE), dict(monety=50)),
@@ -616,8 +788,9 @@ def rozlicz(s: dict, f: dict, teraz: int | None = None) -> list:
                 t["ok"], t["e"] = 1, 3
                 s["licz"]["boss"] += 1
                 s["monety"] += 80
+                s["zetony"] += 3
                 dodaj_jajko(s, "rzadkie", POSTACIE[b["id"]]["k"])
-                ev.append(("boss", f"Przeciwnik tygodnia pokonany: {POSTACIE[b['id']]['formy'][-1]} (80 monet, rzadkie jajko z jego kolekcji)"))
+                ev.append(("boss", f"Przeciwnik tygodnia pokonany: {POSTACIE[b['id']]['formy'][-1]} (80 monet, 3 żetony, rzadkie jajko z jego kolekcji)"))
     se = seria(f["karty"], s["start"], f["dzis"])
     s["seria"] = [se["ile"], se["zapas"], max(s["seria"][2], se["rekord"])]
     for n in [n for n in (*SERIA_NAGRODY, *range(150, se["ile"] + 1, 50)) if n <= se["ile"]]:
@@ -629,6 +802,7 @@ def rozlicz(s: dict, f: dict, teraz: int | None = None) -> list:
             else:
                 dodaj_jajko(s, co)
             ev.append(("seria", f"Seria {n} dni: " + ("2 bilety" if co == "bilety" else JAJKA[co][0].lower())))
+    s["gacha"]["dz"], s["gacha"]["tyg"] = automat_dnia(s, f["dzis"]), automat_tygodnia(s, f["dzis"])  # zamrożone, bo awans otwiera kolekcje
     _odznaki(s, f, ev)
     stare = (date.fromisoformat(f["dzis"]) - timedelta(days=OKNO_DNI + 7)).isoformat()
     for k in ("roz", "cele", "zad", "tyg", "kup", "wzlec"):
@@ -781,7 +955,7 @@ def kup(s: dict, co: str, dzis: str, kol: str | None = None) -> list:
     elif co == "wybrane":
         dodaj_jajko(s, "zwykle", kol)
     else:
-        s[{"bilet": "bilety", "cukierek": "cukierki", "termofor": "termofory"}[co]] += 1
+        s[{"bilet": "bilety", "cukierek": "cukierki", "termofor": "termofory", "zeton": "zetony"}[co]] += 1
     _odznaki(s, None, ev)
     _zapisz_log(s, ev)
     return ev

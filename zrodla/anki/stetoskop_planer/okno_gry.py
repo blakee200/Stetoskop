@@ -35,6 +35,25 @@ class OknoGry(QDialog):
         h = widok_gry.strona(s, self.g.f, {**self.w, "pasek": self.g.L.ust.get("gra_pasek", True), "dymki": self.g.dymki})
         self.web.eval(f"pokaz({json.dumps(h)}, {json.dumps(gora)})")
 
+    def _schowaj_kapsuly(self) -> None:
+        for k in ("kaps", "ot", "przy"):
+            self.w.pop(k, None)
+
+    def _losuj(self, ktory: str, ile: int, dzis: str) -> None:
+        """Losuje i zapisuje od razu, a kapsuły otwiera się potem w oknie; dymek z nagrodami zepsułby niespodziankę."""
+        kaps: list = []
+
+        def los(s: dict) -> list:
+            k, ev = gra.losuj(s, ktory, ile, dzis)
+            self._schowaj_kapsuly()
+            self.w.update(kaps=k, ot=set(), przy=[x for _, x in ev])
+            kaps.extend(k)
+            return []
+
+        self.g.akcja(los)
+        if kaps:
+            self.web.eval("window.scrollTo(0,0);swieze()")
+
     def reject(self) -> None:  # Esc chowa okno
         self.hide()
 
@@ -47,6 +66,7 @@ class OknoGry(QDialog):
             return
         dzis = gra.dzis_anki(mw.col)
         if n == "strona":
+            self._schowaj_kapsuly()
             self.w["strona"] = a[0]
             self.odswiez(True)
         elif n == "kol" and a[0] in KOLEKCJE:
@@ -58,6 +78,15 @@ class OknoGry(QDialog):
             self.odswiez(gora)
         elif n == "druzyna":
             g.akcja(lambda s: gra.ustaw_druzyne(s, a[0], int(a[1])))
+        elif n == "los":
+            self._losuj(a[0], int(a[1]), dzis)
+        elif n == "kaps":  # strona już pokazała zawartość, tu tylko zapamiętujemy, co jest otwarte
+            self.w.setdefault("ot", set()).add(int(a[0]))
+        elif n == "kaps_koniec":
+            self._schowaj_kapsuly()
+            self.odswiez(True)
+        elif n == "wybor":
+            g.akcja(lambda s: gra.wybierz(s, a[0], dzis))
         elif n == "wiez":
             g.akcja(lambda s: gra.ustaw_wiez(s, ":".join(a)))
         elif n == "trop":
