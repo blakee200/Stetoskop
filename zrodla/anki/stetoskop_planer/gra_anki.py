@@ -93,7 +93,7 @@ class Gra:
             return
         cz = [f"{karty} {gra.odmiana(karty, 'karta', 'karty', 'kart')}"]
         if wyl > 0:
-            cz.append(f"{wyl} {gra.odmiana(wyl, 'pacjent', 'pacjentów', 'pacjentów')}")
+            cz.append(f"{wyl} {gra.odmiana(wyl, 'wygrana walka', 'wygrane walki', 'wygranych walk')}")
         if zet > 0:
             cz.append(gra.ile_czego("zetony", zet))
         self.ostatnia = "Ostatnia nauka: " + ", ".join(cz)
@@ -102,7 +102,7 @@ class Gra:
         wazne = sorted((x for x in a["ev"] if x[0] in W_PODSUMOWANIU), key=lambda x: W_PODSUMOWANIU.index(x[0]))
         t = [", ".join(cz), *(x for _, x in wazne[:3])]
         if len(wazne) > 3:
-            t.append(f"i jeszcze {len(wazne) - 3}, wszystko jest w oknie dyżuru")
+            t.append(f"i jeszcze {len(wazne) - 3}, wszystko jest w oknie gry")
         self._powiadom("koniec" if a["nauka"] else "telefon", t, 9000)
 
     def zapisz(self) -> None:
@@ -242,7 +242,10 @@ class Gra:
         if self.okno is None:
             self.okno = OknoGry(self)
         self.dolicz(zapis=mw.state != "review")
-        if strona:
+        if strona.startswith("scena-"):
+            self.okno.w["scena"] = int(strona[6:])
+        elif strona:
+            self.okno.w.pop("scena", None)
             self.okno.w["strona"] = strona
         self.okno.odswiez()
         self.okno.show()
@@ -261,8 +264,8 @@ def podepnij(lacznik) -> Gra:
     gui_hooks.profile_will_close.append(g.przy_zamykaniu)
     gui_hooks.deck_browser_will_render_content.append(g.na_liscie)
     gui_hooks.webview_did_receive_js_message.append(g.wiadomosc)
-    gui_hooks.top_toolbar_did_init_links.append(lambda linki, pasek: linki.append(pasek.create_link("stetoskop_gra", "Dyżur", g.otworz, tip="Gra: postacie i nagrody za naukę", id="stetoskop_gra")))
-    a = QAction("Stetoskop: nocny dyżur (gra)…", mw)
+    gui_hooks.top_toolbar_did_init_links.append(lambda linki, pasek: linki.append(pasek.create_link("stetoskop_gra", "Wyprawa", g.otworz, tip="Gra „Ostatni Płomień”: walka z Diabłem za naukę", id="stetoskop_gra")))
+    a = QAction("Stetoskop: Ostatni Płomień (gra)…", mw)
     qconnect(a.triggered, lambda: g.otworz())
     mw.form.menuTools.addAction(a)
     return g

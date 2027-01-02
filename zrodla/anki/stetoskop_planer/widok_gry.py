@@ -6,108 +6,114 @@ Przyciski wysyłają „gra:działanie:argumenty” przez pycmd; odbiera je okno
 from __future__ import annotations
 
 import base64
+import math
 import pathlib
 import time
 from html import escape as e
 
 try:
     from . import gra, walka
+    from .demony import ODMIANY, obrysuj
     from .figurki import KONTUR, adres, png
     from .postacie import EKIPY, POSTACIE, ROLE, RZADKOSCI, STARTERY, TYPY
-    from .przypadki import ILE, NA_ODDZIALE, ODDZIALY, POWIKLANIA
+    from .krainy import ILE, KLATWY, KRAINY, SCENY, W_KRAINIE
 except ImportError:  # podglad_gry.py wczytuje ten plik bez pakietu
     import gra
     import walka
+    from demony import ODMIANY, obrysuj
     from figurki import KONTUR, adres, png
     from postacie import EKIPY, POSTACIE, ROLE, RZADKOSCI, STARTERY, TYPY
-    from przypadki import ILE, NA_ODDZIALE, ODDZIALY, POWIKLANIA
+    from krainy import ILE, KLATWY, KRAINY, SCENY, W_KRAINIE
 
-TYTUL = "Nocny dyżur"
-STRONY = (("dyzur", "Dyżur"), ("automat", "Automat"), ("druzyna", "Drużyna"), ("postacie", "Postacie"), ("oddzialy", "Oddziały"), ("sprzet", "Sprzęt"), ("odznaki", "Odznaki"), ("jak", "Jak grać"), ("ustawienia", "Ustawienia"))
+TYTUL = "Ostatni Płomień"
+STRONY = (("dyzur", "Wyprawa"), ("automat", "Przyzwania"), ("druzyna", "Drużyna"), ("postacie", "Postacie"), ("oddzialy", "Mapa"), ("kronika", "Kronika"), ("sprzet", "Sprzęt"), ("odznaki", "Odznaki"), ("jak", "Jak grać"), ("ustawienia", "Ustawienia"))
 TLO_RZ = ("#bfe6df", "#dccbf5", "#ffe08a")
 
 IKONY = {k: v.strip("\n").split("\n") for k, v in {
 "odlamki": """
-.....k.....
-....kck....
-...kcwck...
-..kcwwcdk..
-.kcwwccddk.
-kcwwcccdddk
-.kcccccddk.
-..kcccddk..
-...kccdk...
-....kdk....
-.....k.....""",
+......k....
+.....kck...
+....kcwdk..
+....kcwdk..
+.k..kcwdk..
+kck.kcddk..
+kcdk.kdk.k.
+kcdk.kk.kck
+kcdk...kcwd
+.kk....kcdk
+........kk.""",
 "skrypty": """
-.kkkkkkkk..
-.kwwwwwkwk.
-.kwwwwwkkkk
-.kwkkkwwwwk
-.kwwwwwwwwk
-.kwkkkkkkwk
-.kwwwwwwwwk
-.kwkkkkkkwk
-.kwwwwwwwwk
-.kwkkkkwwwk
-.kkkkkkkkkk""",
-"energia": """
-......kkk..
-.....kzzk..
-....kzzk...
-...kzzk....
-..kzzzkkk..
-.kzzzzzzk..
-..kkkzzk...
-....kzk....
-...kzk.....
-...kk......""",
-"a": """
-.kk.....kk.
-kbbk...kbbk
-kbk.....kbk
-kbk.....kbk
-kbbk...kbbk
-.kbbkkkbbk.
-..kbbbbbk..
-...kkbkk...
-....kbk.kkk
-....kbbkwwk
-.....kkkkk.""",
-"b": """
-...kkkkk...
-.kkwckcwkk.
-kwwwckcwwwk
-kwwwwkwwwwk
-kwkwwkwwkwk
-kwkwwkwwkwk
-kkkwwkwwkkk
-..kwwkwrk..
-..kwwkwwk..
-..kwwkwwk..
-..kkkkkkk..""",
-"c": """
-....kkk....
-...kk.kk...
-...kk.kk...
 .kkkkkkkkk.
-.kcccccccck
-.kwkkkwwwwk
-.kwkpkwkkwk
-.kwkkkwwwwk
-.kwbbbwkkwk
-.kwwwwwwwwk
-.kkkkkkkkkk""",
-"ksiezyc": """
-..kkkk...
-.kwwkk...
-kwwk.....
-kwwk.....
-kwwk.....
-kwwwk..kk
-.kwwwkkwk
-..kwwwwk.
-...kkkk..""",
+ksssssssssk
+kssscsssiik
+ksscccssiik
+kscscscsiik
+kssscsssiik
+ksssccssiik
+kssscscsiik
+kssscsssiik
+kiiiiiiiiik
+.kkkkkkkkk.""",
+"energia": """
+.....k.....
+....kqk....
+....kqqk...
+...kqoqk.k.
+.k.kqoqkkqk
+kqkqoooqqqk
+kqqoozooqqk
+kqoozzzooqk
+kqoozwzooqk
+.kqozwzoqk.
+..kkkkkkk..""",
+"a": """
+........kkk
+.......kwwk
+......kwwck
+.....kwwck.
+....kwwck..
+.kkkwwck...
+kzzkwck....
+.kzzkk.....
+.kokzzk....
+kokkkzk....
+kk...kk....""",
+"b": """
+.kk.....kk.
+kwwk...kwwk
+kwccwkwccdk
+kcccczccddk
+.kcczzzcdk.
+.kccczccdk.
+.kccccccdk.
+..kcccddk..
+..kbbbbbk..
+.kccdkccdk.
+.kkkkkkkkk.""",
+"c": """
+..kkkkkkk..
+.kzk...kzk.
+kzk.....kzk
+kzk.....kzk
+.kzk...kzk.
+..kzkkkzk..
+...kkkkk...
+..krwrrqk..
+..krrrrqk..
+...kqqqk...
+....kkk....""",
+"zlecenia": """
+kkkkkkkkkkk
+kozzzzzzzok
+.kzkkkkkzk.
+.kzzzzzzzk.
+.kzkkkkzzk.
+.kzzzzzzzk.
+.kzkkkkkzk.
+.kzzzzrrzk.
+.kzzzzrrzk.
+kozzzzzzzok
+kkkkkkkkkkk""",
 "moneta": """
 ...kkkkk...
 ..kzzzzzk..
@@ -143,17 +149,17 @@ kzzzzzzzk
 ..kooooook.
 ...kkkkkk..""",
 "zeton": """
-...kkkkk...
-..krrrrrk..
-.krrrwrrqk.
-.krrrwrrqk.
-krrwwwwwrqk
-krrrwwwrrqk
-krrwwrwwrqk
-.krwrrrwqk.
-.krrrrrqqk.
-..kqqqqqk..
-...kkkkk...""",
+.....k.....
+....kwk....
+...kwpqk...
+..kwpprqk..
+.kwppprrqk.
+kwpppprrrqk
+.kpppprrqk.
+..kppprqk..
+...kpprk...
+....kpk....
+.....k.....""",
 "monety": """
 ...kkkkkk..
 ..kzzwzzok.
@@ -167,17 +173,17 @@ kkkkkkkkkk.
 .kzzwzzzzok
 ..kkkkkkkk.""",
 "notatnik": """
-.kkkkkkkk..
-kkbbbbbbbk.
-.kbwwwwwbk.
-kkbwkkkwbk.
-.kbwwwwwbk.
-kkbbbbbbbk.
-.kbbbbbbbk.
-kkbbbbbbbk.
-.kbbbbbbbk.
+kkkkkkkkkk.
+kozzzzzzzok
 .kkkkkkkkk.
-..kwwwwwwk.""",
+..kwwwwwk..
+..kwkkkwk..
+..kwwwwwk..
+..kwkkwwk..
+..kwwwwwk..
+.kkkkkkkkk.
+kozzzzzzzok
+.kkkkkkkkkk""",
 "mapy": """
 kkk.kkk.kkk
 kcckwwwkcck
@@ -201,15 +207,15 @@ kzzzzzook
 kkkkkkkkk""",
 }.items()}  # fmt: skip
 PROBOWKA = ["..kkkkk..","..kwwwk..","...kwk...","...kwk...","...kxk...","..kxwxk..","..kxxxk..",".kxwxxxk.",".kxxxxxk.",".kkkkkkk."]
-KOLOR_TYPU = {"U": "#58c8f0", "S": "#ff9a3c", "C": "#b07aff"}  # preparaty
-PALETA = {"k": KONTUR, "z": "#ffc42e", "o": "#e0902a", "w": "#ffffff", "r": "#ff6f61", "b": "#3566c8", "p": "#f48fb1", "q": "#d43a8a", "c": "#58c8f0", "d": "#2b86b8"}
+KOLOR_TYPU = {"U": "#58c8f0", "S": "#ff9a3c", "C": "#b07aff"}  # esencje
+PALETA = {"k": KONTUR, "z": "#ffc42e", "o": "#e0902a", "w": "#ffffff", "r": "#ff6f61", "b": "#3566c8", "p": "#f48fb1", "q": "#d43a8a", "c": "#58c8f0", "d": "#2b86b8", "s": "#a9a3c9", "i": "#736c98"}
 _ikony: dict = {}
 
 
 # tło tylko na body: kolory nocne są na body.nightMode, więc html z własnym tłem świeciłby na żółto pod długą listą
 CSS = """
-:root{--sl:#2a2140;--tlo:#ffd873;--pan:#fff6e6;--te:#26807c;--ko:#ff6f61;--tx:#2a2140;--sl2:#5a4c78;--pus:#d8cbb8;--szk:#dff5f0;--sc:#9fdcd6;--po:#e09a6a;--po2:#f2b98a;--wyb:#2a2140;--wybt:#fff}
-.nightMode{--sl:#0f0a1f;--tlo:#2b2346;--pan:#41356a;--te:#1f6d6a;--tx:#fff3dc;--sl2:#cfc3ec;--pus:#63558f;--szk:#35586a;--sc:#2f4f78;--po:#7a4f58;--po2:#97656a;--wyb:#ffd873;--wybt:#2a2140}
+:root{--sl:#1c1a3c;--tlo:#b9bfe8;--pan:#f3f2ff;--te:#3348ac;--ko:#ff8a3c;--tx:#1c1a3c;--sl2:#4a4a80;--pus:#c9c8e2;--szk:#dff5f0;--sc:#9fdcd6;--po:#e09a6a;--po2:#f2b98a;--wyb:#2a2140;--wybt:#fff}
+.nightMode{--sl:#05040f;--tlo:#15122b;--pan:#292450;--te:#3c52c4;--ko:#ff8a3c;--tx:#f4f0ff;--sl2:#b9b4e4;--pus:#4a447c;--szk:#35586a;--sc:#2f4f78;--po:#7a4f58;--po2:#97656a;--wyb:#ffc86a;--wybt:#1c1a3c}
 *{box-sizing:border-box}
 html{background:none!important}body{margin:0!important;min-height:100vh;background:var(--tlo)!important}
 body{font:21px/1.2 'Jersey 15',sans-serif!important;color:var(--tx)!important;-webkit-font-smoothing:none;user-select:none;overflow-x:hidden}
@@ -225,11 +231,11 @@ button,select{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:0
 .g.c{background:var(--te);color:#fff}.g.m{padding:7px 11px;font-size:20px}
 button:focus,select:focus{outline:none}.kb :focus-visible{outline:3px solid #58c8f0;outline-offset:5px}
 .nag{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nag h1{flex:1}
-nav{display:flex;gap:4px;margin:14px 0 20px;flex-wrap:wrap}
-nav button{background:none;color:var(--tx);padding:7px 11px;font-size:23px;line-height:1}nav button.t{background:var(--wyb);color:var(--wybt)}nav button:hover:not(.t){background:var(--pan)}
+nav{display:flex;gap:2px;margin:14px 0 20px;flex-wrap:wrap}
+nav button{background:none;color:var(--tx);padding:7px 8px;font-size:22px;line-height:1}nav button.t{background:var(--wyb);color:var(--wybt)}nav button:hover:not(.t){background:var(--pan)}
 .dwa{display:grid;grid-template-columns:400px minmax(0,1fr);gap:30px}
-.pas{display:grid;gap:2px;height:12px}.pas i{background:var(--pus)}.pas i.p{background:var(--ko)}.pas.c i.p{background:#35a8a2}
-.scena{position:relative;overflow:hidden;background:linear-gradient(var(--sc) 0 180px,var(--po2) 180px 188px,var(--po) 188px)}
+.pas{display:grid;gap:2px;height:12px}.pas i{background:var(--pus)}.pas i.p{background:#e0344c}.pas.c i.p{background:#4a72e8}.pas.f i.p{background:#ff9a2e}
+.scena{position:relative;overflow:hidden;background:#1c1a3c center bottom/auto 100%;image-rendering:pixelated}
 .okno{position:absolute;left:24px;top:74px;width:120px;height:70px;margin:0;background:radial-gradient(circle at 88px 22px,#fff3b0 0 9px,transparent 10px),radial-gradient(circle at 20px 16px,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 42px 32px,#fff 0 1.5px,transparent 2px),linear-gradient(#27336b 0 52px,#1b2550 52px)}
 .okno:after{content:"";position:absolute;left:58px;top:0;width:4px;height:70px;background:var(--sl)}
 .cien{position:absolute;height:12px;background:rgba(42,33,64,.28)}
@@ -243,7 +249,7 @@ nav button{background:none;color:var(--tx);padding:7px 11px;font-size:23px;line-
 .kaf .pz{background:var(--sl);color:#fff;align-self:stretch;text-align:center;font-size:18px;line-height:1;padding:3px 0 4px;margin-top:4px}
 .kaf .t{box-shadow:0 -4px 0 var(--ko),0 4px 0 var(--ko),-4px 0 0 var(--ko),4px 0 0 var(--ko)}.kaf .t .pz{background:var(--ko);color:#2a2140}.zl{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 6px,transparent 6px 14px)!important}
 .zad{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:14px 16px;font-size:21px;line-height:1.1}
-.pole{width:14px;height:14px;margin:3px;box-shadow:0 -3px 0 var(--sl),0 3px 0 var(--sl),-3px 0 0 var(--sl),3px 0 0 var(--sl)}.pole.p{background:#35a8a2}
+.pole{width:14px;height:14px;margin:3px;box-shadow:0 -3px 0 var(--sl),0 3px 0 var(--sl),-3px 0 0 var(--sl),3px 0 0 var(--sl)}.pole.p{background:#4a72e8}
 .typ{padding:2px 8px 3px;color:#2a2140;font-size:19px;line-height:1}.typ.U{background:#8fdcf5}.typ.S{background:#ffbd80}.typ.C{background:#d3b5ff}
 .kol{display:flex;flex-direction:column;gap:2px}.kol button{background:none;color:var(--tx);text-align:left;padding:5px 10px 6px;display:flex;justify-content:space-between;gap:8px;line-height:1.05}.kol button.t{background:var(--wyb);color:var(--wybt)}.kol span+span{white-space:nowrap}.kol button:hover:not(.t){background:var(--pan)}
 .trzy{display:grid;grid-template-columns:212px minmax(0,1fr) 262px;gap:20px;height:calc(100vh - 176px);min-height:470px}.sc{overflow-y:auto;padding:0 6px 6px 0}
@@ -252,7 +258,7 @@ nav button{background:none;color:var(--tx);padding:7px 11px;font-size:23px;line-
 select{background:var(--pan);padding:7px 10px;box-shadow:0 -3px 0 var(--sl),0 3px 0 var(--sl),-3px 0 0 var(--sl),3px 0 0 var(--sl);margin:3px;max-width:100%}
 .od{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}.od .r{padding:10px 14px;display:flex;gap:14px;align-items:center;line-height:1.1}.od .brak{background:none;box-shadow:0 -4px 0 var(--pus),0 4px 0 var(--pus),-4px 0 0 var(--pus),4px 0 0 var(--pus)}.od .brak .px{filter:grayscale(1);opacity:.4}
 .log{font-size:20px;line-height:1.15;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;padding:12px 16px}
-label{display:flex;gap:12px;align-items:center;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#26807c}
+label{display:flex;gap:12px;align-items:center;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#3348ac}
 ::-webkit-scrollbar{width:14px}::-webkit-scrollbar-thumb{background:var(--sl2)}::-webkit-scrollbar-track{background:var(--pan)}
 .skl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dwr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
 .czl{display:flex;flex-direction:column}.czl .tlo{display:flex;justify-content:center;align-items:flex-end;height:134px;padding-top:12px}.czl .tlo>*{margin-bottom:10px}.czl .tr{display:flex;flex-direction:column;gap:9px;padding:13px 15px 15px;flex:1;align-items:flex-start}.czl .g{margin-top:auto}
@@ -274,23 +280,30 @@ label{display:flex;gap:12px;align-items:center;cursor:pointer}input[type=checkbo
 @media (prefers-reduced-motion:no-preference){.swieze .kap .zam{animation:spad .32s steps(5) backwards;animation-delay:calc(var(--i)*70ms)}.kap:not(.ot):hover .zam img{animation:drg .3s steps(3) infinite}.kap.ul .k2{animation:wysk .35s steps(6)}.kap.swk .wn img{animation:wysk .35s steps(6)}}
 @media (max-width:760px){.stan{grid-template-columns:1fr}.skl3,.dwr{grid-template-columns:1fr}.jaki{columns:1}}
 @media (max-width:900px){.dwa{grid-template-columns:1fr}.trzy{grid-template-columns:190px minmax(0,1fr);height:auto}.trzy>:last-child{grid-column:1/-1}}
-.scena{height:252px}.stany{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:flex-end;gap:10px}.st{width:158px;padding:6px 10px 9px;font-size:20px;line-height:1.1;margin:0}.st .pas{margin-top:5px}
-.czl1{position:absolute;animation:odd 1.6s steps(2) infinite}.wrg{position:absolute;right:16px;bottom:22px;animation:odd 1.3s steps(2) infinite}.podpis{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.15;margin-top:8px}
+.scena{height:264px}.stany{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:flex-end;gap:10px}.st{width:158px;padding:6px 10px 9px;font-size:20px;line-height:1.1;margin:0}.st .pas{margin-top:5px}
+.czl1{position:absolute;animation:odd 1.6s steps(2) infinite}.wrg{position:absolute;right:16px;bottom:26px;animation:odd 1.3s steps(2) infinite}.podpis{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.15;margin-top:8px}
 .karta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;align-items:stretch}.karta p{line-height:1.25}.karta>.g{align-self:flex-start}.kw{line-height:1.2}
 .wiersz{display:flex;align-items:center;gap:12px;padding:9px 12px;line-height:1.15}.wiersz>.op{flex:1}
 .typ.R{background:var(--pus);color:var(--tx)}nav b{display:inline-block;width:9px;height:9px;background:var(--ko);margin-left:7px;vertical-align:middle}
 .g .cena{display:inline-flex;gap:12px;margin-left:12px;vertical-align:middle}.los .g{display:inline-flex;align-items:center;gap:7px}
 .tn{padding:3px;box-shadow:0 -3px 0 var(--sl),0 3px 0 var(--sl),-3px 0 0 var(--sl),3px 0 0 var(--sl);margin:3px;line-height:1;display:flex;align-items:center;justify-content:center}.tn.pust{background:var(--pus);min-width:54px;min-height:54px;font-size:26px;color:var(--sl2)}.tn.pust img{opacity:.3}.tn.t{box-shadow:0 -4px 0 var(--ko),0 4px 0 var(--ko),-4px 0 0 var(--ko),4px 0 0 var(--ko)}.tny{gap:8px;flex-wrap:wrap;justify-content:center;align-items:flex-end}.aut .tny{min-height:76px;align-items:center}
 .skl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.czl.t{box-shadow:0 -4px 0 var(--ko),0 4px 0 var(--ko),-4px 0 0 var(--ko),4px 0 0 var(--ko)}
-.eki{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.ek{padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}.ek .tny{justify-content:flex-start;gap:2px}.ek.ma{box-shadow:0 -4px 0 #35a8a2,0 4px 0 #35a8a2,-4px 0 0 #35a8a2,4px 0 0 #35a8a2}
+.eki{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.ek{padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}.ek .tny{justify-content:flex-start;gap:2px}.ek.ma{box-shadow:0 -4px 0 #4a72e8,0 4px 0 #4a72e8,-4px 0 0 #4a72e8,4px 0 0 #4a72e8}
 .dwp{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;height:calc(100vh - 214px);min-height:470px}.dwp>*{min-height:0}h3{font-size:23px;margin:0 4px 8px}.kaf+h3{margin-top:18px}
 .znak{position:absolute;right:3px;top:3px;background:var(--ko);width:17px;height:19px;font-size:19px;line-height:1;text-align:center}.nosi{position:absolute;right:0;top:0}
 .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.odd{padding:11px 14px 13px;display:flex;flex-direction:column;gap:9px}.odd.zam{opacity:.6}.odd.tu{box-shadow:0 -4px 0 var(--ko),0 4px 0 var(--ko),-4px 0 0 var(--ko),4px 0 0 var(--ko)}
-.pola{display:flex;gap:4px;margin-top:7px;align-items:center}.pola i{width:14px;height:14px;background:var(--pus)}.pola i.sz{width:20px;height:20px}.pola i.p{background:#35a8a2}.pola i.a{background:var(--ko)}
+.pola{display:flex;gap:4px;margin-top:7px;align-items:center}.pola i{width:14px;height:14px;background:var(--pus)}.pola i.sz{width:20px;height:20px}.pola i.p{background:#4a72e8}.pola i.a{background:var(--ko)}
 .kapsuly.jedna{grid-template-columns:minmax(180px,230px)}
 @media (max-width:900px){.skl4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.dwp{grid-template-columns:1fr;height:auto}}
 @keyframes odd{50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.czl1,.wrg{animation:none}}
+.isk{position:absolute;animation:odd 1.1s steps(3) infinite}.dial{background:linear-gradient(#3a52c8,#141c66);color:#fff;box-shadow:0 -4px 0 #eef0ff,0 4px 0 #eef0ff,-4px 0 0 #eef0ff,4px 0 0 #eef0ff,0 -8px 0 var(--sl),0 8px 0 var(--sl),-8px 0 0 var(--sl),8px 0 0 var(--sl);margin:8px}
+.fab{max-width:960px;margin:0 auto}.fab .scena{height:min(432px,calc(100vh - 330px));min-height:250px;cursor:pointer}.fab .dial{margin-top:22px;padding:16px 20px 14px;min-height:164px;display:flex;gap:18px;cursor:pointer;font-size:25px;line-height:1.25}
+.fab .kwe{display:none;gap:18px;flex:1}.fab .kwe.t{display:flex}.fab .kwe>div{flex:1}.fab .kto{color:#ffd37a;display:block;margin-bottom:6px;line-height:1}.fab .dalej{align-self:flex-end;animation:odd .8s steps(2) infinite}.fab .nap{color:#dfe4ff}
+.fab .mow{filter:none}.fab .stoi{position:absolute;animation:odd 1.6s steps(2) infinite}.fab .drg{animation:drg .3s steps(3) 2}
+.noc1{background:linear-gradient(#3a52c8,#141c66);color:#fff}.noc1 .ja{color:#ccd4ff}
+.rozd{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.rozd .r{display:flex;flex-direction:column}.rozd .ob{height:96px;background:center 88%/cover;image-rendering:pixelated;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 8px}.rozd .zam .ob{filter:grayscale(1) brightness(.5)}
+.rozd .op{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1;line-height:1.15}.rozd .tron{grid-column:1/-1}.rozd .tron .ob{height:150px}
+@media (prefers-reduced-motion:reduce){.czl1,.wrg,.isk,.fab .stoi,.fab .dalej{animation:none}}
 """
 
 JS = """
@@ -302,12 +315,24 @@ function otworz(b){if(b.classList.contains('ot'))return;if(b.dataset.rz!=b.datas
 b.classList.remove('ul');b.classList.add('ot','swk');gra('kaps:'+b.dataset.kap);if(!document.querySelector('.kap:not(.ot)'))document.querySelector('.wyniki').classList.add('gotowe')}
 document.addEventListener('click',function(z){var b=z.target.closest('[data-kap]');if(b)otworz(b);
 if(z.target.closest('[data-wsz]'))document.querySelectorAll('.kap:not(.ot)').forEach(function(x){x.classList.add('ul');otworz(x)})});
+var fabStan=null;
+function fab(d){var f=document.querySelector('.fab');if(!f){fabStan=null;return}
+if(!fabStan||fabStan.nr!=f.dataset.fab)fabStan={nr:f.dataset.fab,i:0};
+var k=f.querySelectorAll('.kwe');if(d){if(fabStan.pisze){clearInterval(fabStan.pisze);fabStan.pisze=null;fabTekst(k[fabStan.i],1e9);return}
+if(fabStan.i+1>=k.length){gra('scena_koniec:'+f.dataset.fab);return}fabStan.i++}
+var b=k[fabStan.i];k.forEach(function(x){x.classList.toggle('t',x==b)});
+f.querySelectorAll('[data-stoi]').forEach(function(x){var mowi=x.dataset.stoi==b.dataset.kto;x.style.filter=mowi||!b.dataset.kto?'':'brightness(.6)';x.classList.toggle('drg',mowi&&!!d)});
+clearInterval(fabStan.pisze);fabStan.pisze=null;
+if(d&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var n=0;fabTekst(b,0);fabStan.pisze=setInterval(function(){n+=2;if(fabTekst(b,n)){clearInterval(fabStan.pisze);fabStan.pisze=null}},28)}else fabTekst(b,1e9)}
+function fabTekst(b,n){var x=b.querySelector('.tek'),c=x.dataset.c||(x.dataset.c=x.textContent);x.textContent=c.slice(0,n);var r=document.createElement('span');r.style.visibility='hidden';r.textContent=c.slice(n);x.appendChild(r);return n>=c.length}
+document.addEventListener('click',function(z){if(z.target.closest('.fab')&&!z.target.closest('[data-a]'))fab(1)});
+document.addEventListener('keydown',function(z){if(document.querySelector('.fab')&&(z.key==' '||z.key=='Enter'||z.key=='ArrowRight')&&!(document.activeElement&&document.activeElement.dataset.a)){z.preventDefault();fab(1)}});
 function swieze(){document.querySelector('.wyniki').classList.add('swieze')}
 function pokaz(h,gora){var s={};document.querySelectorAll('[data-sc]').forEach(function(x){s[x.dataset.sc]=x.scrollTop});
 var f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.a:null,y=window.scrollY;
 document.getElementById('app').innerHTML=h;
 document.querySelectorAll('[data-sc]').forEach(function(x){if(s[x.dataset.sc])x.scrollTop=s[x.dataset.sc]});window.scrollTo(0,gora?0:y);
-if(f){var n=Array.from(document.querySelectorAll('[data-a]')).find(function(x){return x.dataset.a==f});if(n)n.focus({preventScroll:true})}}
+if(f){var n=Array.from(document.querySelectorAll('[data-a]')).find(function(x){return x.dataset.a==f});if(n)n.focus({preventScroll:true})}fab(0)}
 """
 
 
@@ -362,7 +387,7 @@ def gwiazdki(n: int) -> str:
 def ile(co: str, n, w: int = 22, tyt: str = "") -> str:
     """Ikona z liczbą, np. cena albo zapas."""
     ik = {"monety": "moneta", "zetony": "zeton", "notatki": "notatnik"}.get(co, co)
-    return f'<span class="w" style="gap:6px" title="{tyt or gra.RZECZ.get(co, ("", "", "preparaty"))[1]}">{ikona(ik, w)}{n}</span>'
+    return f'<span class="w" style="gap:6px" title="{tyt or gra.RZECZ.get(co, ("", "", "esencje"))[1]}">{ikona(ik, w)}{n}</span>'
 
 
 def pct(x: float) -> str:
@@ -396,57 +421,80 @@ def _adres(klucz: tuple, siatka) -> str:
     return _rys[klucz]
 
 
-def _obrys(g: list) -> list:
-    """Dokłada ciemny kontur wokół narysowanych pikseli."""
-    w, h = len(g[0]), len(g)
-    pelne = lambda x, y: 0 <= x < w and 0 <= y < h and g[y][x]  # noqa: E731
-    return [[g[y][x] or (KONTUR if any(pelne(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) else None) for x in range(w)] for y in range(h)]
+def _siatka_krysztalu(rz: int) -> list:
+    """Kryształ 14×14, a jego barwa mówi o rzadkości."""
+    (j, c), g = KOLOR_RZ[rz], []
+    for y in range(12):
+        s = min(y + 1, 4, (13 - y) // 2)
+        g.append([None if not 6 - s <= x < 6 + s else "#ffffff" if x == 7 - s and 2 <= y <= 6 else ("#fff6e6" if y < 3 else j) if x < 7 else c for x in range(12)])
+    return obrysuj(g)
 
 
-def _siatka_kapsuly(rz: int) -> list:
-    """Kula 14×14: kolorowa góra mówi o rzadkości, dół jest jasny."""
-    (j, c), g = KOLOR_RZ[rz], [[None] * 14 for _ in range(14)]
-    for y in range(1, 13):
-        for x in range(1, 13):
-            if (x - 6.5) ** 2 + (y - 6.5) ** 2 <= 34:
-                g[y][x] = KONTUR if y == 7 else (c if x + y > 14 else j) if y < 7 else ("#d8cbb8" if x + y > 18 else "#fff6e6")
-    for x, y in ((4, 3), (5, 3), (3, 4), (3, 5)):
-        g[y][x] = "#ffffff"
-    return _obrys(g)
+def _siatka_skrzyni(rz: int) -> list:
+    """Skrzynia z kuźni; okucia w barwie rzadkości."""
+    (j, c), g = KOLOR_RZ[rz], []
+    for y in range(11):
+        g.append([None if y == 0 and x in (0, 11) else KONTUR if y == 5 and x not in (5, 6) else (j if y < 5 else c) if x in (0, 1, 10, 11) or 5 <= x <= 6 and 4 <= y <= 7 else ("#b07a48" if y < 5 else "#8a5a34") if y % 3 else "#7e4e30" for x in range(12)])
+    return obrysuj([[None] * 12, *g])
 
 
-def _siatka_automatu(jasny: str, ciemny: str) -> list:
-    """Automat 24×32: szklana kopuła z kapsułami, pokrętło i otwór."""
-    g = [[None] * 24 for _ in range(32)]
+def _siatka_bramy(jasny: str, ciemny: str) -> list:
+    """Kamienna brama 24×32 z wirem gwiazd w środku."""
+    g = [[None] * 22 for _ in range(30)]
+    for y in range(28):
+        for x in range(22):
+            dx, dy = x - 10.5, min(0, y - 11)
+            q = (dx * dx + dy * dy) ** 0.5
+            if q > 10.6:
+                continue
+            if q > 7.2:
+                g[y][x] = "#6e6894" if (x + 2 * (y // 4)) % 5 and y % 4 else "#4a4570"
+                if q > 9.6 and x < 11:
+                    g[y][x] = "#9892bc"
+            else:  # wir: pasma skręcają wokół środka
+                r = (dx * dx + (y - 14) ** 2 * 0.5) ** 0.5
+                k = math.sin(1.5 * r - 2 * math.atan2(y - 14, dx))
+                g[y][x] = "#ffffff" if r < 1.3 else jasny if k > 0.1 else ciemny if k > -0.75 else "#241c4c"
+    for x in range(22):
+        g[28][x] = "#9892bc"
+        g[29][x] = "#6e6894"
+    for x, y in ((10, 1), (11, 1), (10, 2), (11, 2)):
+        g[y][x] = "#ffd84a"
+    return obrysuj(g)
+
+
+def _siatka_kuzni(jasny: str, ciemny: str) -> list:
+    """Kowadło przed paleniskiem, 24×32."""
+    g = [[None] * 22 for _ in range(30)]
 
     def prost(x0: int, y0: int, x1: int, y1: int, k: str) -> None:
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
                 g[y][x] = k
 
-    prost(8, 1, 15, 2, jasny)
-    prost(5, 3, 18, 3, "#dff5f0")
-    prost(3, 4, 20, 15, "#dff5f0")
-    for n, (x, y) in enumerate(((4, 12), (8, 12), (12, 12), (16, 12), (6, 9), (10, 9), (14, 9), (17, 9), (8, 6), (13, 6))):
-        j, c = KOLOR_RZ[(n * 2 + 1) % 3]
-        prost(x, y, x + 2, y, j)
-        prost(x, y + 1, x + 2, y + 1, c)
-        prost(x, y + 2, x + 2, y + 2, "#fff6e6")
-    prost(4, 5, 4, 9, "#ffffff")
-    prost(2, 16, 21, 17, ciemny)
-    prost(3, 18, 20, 28, jasny)
-    prost(18, 18, 20, 28, ciemny)
-    prost(5, 20, 9, 24, "#fff6e6")
-    prost(7, 19, 7, 25, KONTUR)
-    prost(12, 21, 17, 26, KONTUR)
-    prost(13, 24, 16, 26, "#5a4c78")
-    prost(4, 29, 6, 30, ciemny)
-    prost(17, 29, 19, 30, ciemny)
-    return _obrys(g)
+    prost(7, 0, 14, 7, "#4a4570")
+    prost(3, 7, 18, 25, "#6e6894")
+    prost(1, 10, 20, 25, "#6e6894")
+    for y in range(8, 25, 4):
+        prost(1 if y > 9 else 3, y, 20 if y > 9 else 18, y, "#4a4570")
+    prost(5, 12, 16, 25, "#2a1a2c")
+    prost(6, 11, 15, 11, "#2a1a2c")
+    for x, h in zip(range(6, 16), (3, 6, 5, 9, 11, 8, 10, 6, 7, 3)):
+        prost(x, 22 - h, x, 22, "#e0502c")
+        prost(x, 22 - h // 2, x, 22, "#ffb02e")
+    prost(3, 20, 18, 22, jasny)
+    prost(0, 20, 3, 21, jasny)
+    prost(6, 23, 15, 23, ciemny)
+    prost(8, 24, 13, 26, ciemny)
+    prost(5, 27, 16, 29, ciemny)
+    prost(4, 20, 17, 20, "#ffffff")
+    return obrysuj(g)
 
 
-def kapsula(rz: int, w: int, klasa: str = "") -> str:
-    return f'<img class="px {klasa}" src="{_adres(("k", rz), lambda: _siatka_kapsuly(rz))}" style="width:{w}px;height:{w}px" alt="">'
+def zamkniete(co: str, rz: int, w: int, klasa: str = "") -> str:
+    """Kryształ przed rozbiciem albo zamknięta skrzynia."""
+    siatka = _siatka_skrzyni if co == "sprzet" else _siatka_krysztalu
+    return f'<img class="px {klasa}" src="{_adres((co, rz), lambda: siatka(rz))}" style="width:{w}px;height:{w}px" alt="">'
 
 
 # ---------------------------------------------------------------- początek
@@ -457,47 +505,98 @@ def start(_s=None, _f=None, _w=None) -> str:
         f'<div class="r" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;width:230px;text-align:center">{obraz(adres("postac", p, 0, False), 160)}<h2 style="margin:0">{e(POSTACIE[p]["formy"][0])}</h2><div class="w">{typ(POSTACIE[p]["typ"])}{rola(POSTACIE[p]["rola"])}</div><p class="ja" style="line-height:1.2;flex:1">„{e(POSTACIE[p]["kw"])}”</p>{guzik("start:" + p, "Wybieram")}</div>'
         for p in STARTERY
     )
-    return f"""<h1>{TYTUL}</h1><p style="max-width:720px;line-height:1.3;font-size:23px;margin:16px 0 24px">Twoje postacie mają nocny dyżur w szpitalu. Każda karta w Anki, także na telefonie, pomaga im leczyć pacjentów, a za naukę dostajesz żetony do automatu z kolejnymi postaciami. Ocena karty nie ma znaczenia, więc odpowiadaj szczerze.</p>
-<h2>Kto zaczyna dyżur?</h2><div style="display:flex;gap:18px;flex-wrap:wrap">{k}</div><p class="ja" style="margin-top:22px;font-size:22px">Pozostałą dwójkę też możesz potem zdobyć.</p>"""
+    return f"""<h1>{TYTUL}</h1><p style="max-width:720px;line-height:1.3;font-size:23px;margin:16px 0 24px">Diabeł zgasił Wielki Płomień, który pamiętał wszystko, i świat zaczął zapominać. Została jedna iskra i Twoja drużyna. Każda karta w Anki, także na telefonie, to cios w jego demony, a za naukę dostajesz kryształy, którymi przyzwiesz kolejnych bohaterów. Ocena karty nie ma znaczenia, więc odpowiadaj szczerze.</p>
+<h2>Kto wyrusza pierwszy?</h2><div style="display:flex;gap:18px;flex-wrap:wrap">{k}</div><p class="ja" style="margin-top:22px;font-size:22px">Pozostałą dwójkę też możesz potem zdobyć.</p>"""
 
 
-# ---------------------------------------------------------------- dyżur
+# ---------------------------------------------------------------- wyprawa
+
+
+def rys_wroga(rys: str, faza: int) -> str:
+    """Rysunek bossa w kolejnej formie. Odmiana wpisana na stałe (np. „noc”) zostaje."""
+    return f"{rys}.{faza + 1}" if faza and "." not in rys and str(faza + 1) in ODMIANY else rys
+
+
+def _tlo(o: int) -> str:
+    return f"background-image:url({adres('tlo', o)})"
 
 
 def _scena(s: dict) -> str:
-    """Drużyna po lewej, choroba po prawej, nad nimi siły pacjenta i choroby."""
+    """Drużyna z Iskrą po lewej, demon po prawej, nad nimi płomień drużyny i życie demona."""
     w = s["walka"]
-    dr = "".join(f'<span style="left:{14 + 54 * i}px;bottom:{12 + 14 * (i % 2)}px;animation-delay:{-i * 400}ms" class="czl1">{figurka(s, p, 64)}</span>' for i, p in enumerate(s["druzyna"]))
+    dr = "".join(f'<span style="left:{14 + 54 * i}px;bottom:{14 + 14 * (i % 2)}px;animation-delay:{-i * 400}ms" class="czl1">{figurka(s, p, 64)}</span>' for i, p in enumerate(s["druzyna"]))
+    dr += f'<span class="isk" style="left:{max(70, 36 * len(s["druzyna"]))}px;bottom:98px">{obraz(adres("demon", "iskra"), 36, "Iskra")}</span>'
     if not w:
-        return f'<div class="r scena"><div class="r okno"></div>{dr}<div class="r dymek">Następny pacjent przyjdzie przy pierwszej karcie.</div></div>'
+        return f'<div class="r scena" style="{_tlo(gra.starcie(s["kamp"])["o"])}">{dr}<div class="r dymek">Wyruszycie przy pierwszej karcie.</div></div>'
     wr = w["wr"]
-    kamp, nr = wr["c"] >= 0, wr["n"] + 1
-    pow_ = ", ".join(POWIKLANIA[x][0].lower() for x in wr["pow"])
-    gora = f"""<div class="stany"><div class="r st"><div class="w mb"><span>Pacjent</span><span>{max(0, round(w["st"]))}</span></div>{pasek(w["st"], 100, 14, "c")}</div>
-<div class="r st"><div class="w mb"><span>Choroba</span><span>{max(1, round(100 * w["hp"] / w["max"]))}%</span></div>{pasek(w["hp"], w["max"], 14)}</div></div>"""
-    return f"""<div><div class="r scena"><div class="r okno"></div>{gora}{dr}<span class="wrg">{obraz(adres("choroba", wr["rys"]), 112, wr["nazwa"])}</span></div>
-<div class="r podpis"><div><span style="font-size:24px">{e(wr["nazwa"])}</span><div class="ja">{e(wr["oddzial"]) + f", przypadek {nr} z {NA_ODDZIALE}" if kamp else "obchód na oddziałach"}{", " + pow_ if pow_ else ""}</div></div>{typ(wr["typ"])}</div></div>"""
+    kamp, nr, faza = wr["c"] >= 0, wr["n"] + 1, w.get("faza", 0)
+    formy = wr.get("formy") or []
+    klatwy = ", ".join(KLATWY[x][0].lower() for x in wr["pow"])
+    gora = f"""<div class="stany"><div class="r st"><div class="w mb"><span>Płomień</span><span>{max(0, round(w["st"]))}</span></div>{pasek(w["st"], 100, 14, "f")}</div>
+<div class="r st"><div class="w mb"><span>{"Boss" if wr["szef"] else "Demon"}</span><span>{max(1, round(100 * w["hp"] / w["max"]))}%</span></div>{pasek(w["hp"], w["max"], 14)}</div></div>"""
+    return f"""<div><div class="r scena" style="{_tlo(wr["o"])}">{gora}{dr}<span class="wrg">{obraz(adres("demon", rys_wroga(wr["rys"], faza)), 144 if wr["szef"] else 96, wr["nazwa"])}</span></div>
+<div class="r podpis"><div><span style="font-size:24px">{e(formy[faza - 1] if faza and formy else wr["nazwa"])}</span><div class="ja">{e(wr["oddzial"]) + f", walka {nr} z {W_KRAINIE}" + (f", forma {faza + 1} z {len(formy) + 1}" if formy else "") if kamp else "patrol"}{", " + klatwy if klatwy else ""}</div></div>{typ(wr["typ"])}</div></div>"""
+
+
+PORTRETY = {"Iskra": "iskra", "Nihael": "diabel"}
+
+
+def _nowa_scena(s: dict) -> str:
+    """Zaproszenie do najstarszej nieobejrzanej sceny."""
+    nr = s["scena"]
+    if nr >= gra.sceny(s):
+        return ""
+    x = SCENY[nr]
+    gdzie = "Prolog" if not nr else "Epilog" if x["o"] is None else f"Rozdział {x['o'] + 1}, {KRAINY[x['o']][0]}"
+    wiecej = gra.sceny(s) - nr - 1
+    dop = f", a potem jeszcze {wiecej}" if wiecej else ""
+    return f'<div class="dial" style="margin-bottom:30px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">{obraz(adres("demon", "iskra"), 54, "Iskra")}<div style="flex:1;min-width:200px;line-height:1.2"><span style="font-size:26px">{e(x["tytul"])}</span><div style="color:#ccd4ff">{e(gdzie)}{dop}</div></div>{guzik(f"scena:{nr}", "Zobacz scenę")}</div>'
+
+
+def scena(s: dict, nr: int) -> str:
+    """Scena fabuły: tło krainy, drużyna i boss, a na dole okno dialogowe. Kwestie przewija JS (`fab`)."""
+    x = SCENY[nr]
+    o = x["o"]
+    t = (11 if x["po"] else 10) if o is None else 11 if o == len(KRAINY) - 1 and x["po"] else o
+    rys = {**PORTRETY}
+    if o is not None:
+        rys[KRAINY[o][2][-1][0].split(",")[0].split()[-1]] = KRAINY[o][2][-1][2]
+    if t == 11:  # Nihael odzyskał pamięć, a z nią twarz
+        rys["Nihael"] = "nihael"
+    dr = "".join(f'<span class="stoi" style="left:{28 + 66 * i}px;bottom:{18 + 16 * (i % 2)}px;animation-delay:{-i * 400}ms">{figurka(s, p, 80)}</span>' for i, p in enumerate(s["druzyna"]))
+    dr += f'<span class="isk" data-stoi="Iskra" style="left:{max(96, 42 * len(s["druzyna"]))}px;bottom:130px">{obraz(adres("demon", "iskra"), 54, "Iskra")}</span>'
+    kto = next((k for k, _ in x["kwestie"] if k and k != "Iskra"), "")
+    if kto:
+        duzy = rys[kto] != "nihael"
+        dr += f'<span class="stoi" data-stoi="{e(kto)}" style="right:{40 if duzy else 90}px;bottom:24px">{obraz(adres("demon", rys[kto]), 200 if duzy else 96, kto)}</span>'
+    kw = ""
+    for i, (k, tekst) in enumerate(x["kwestie"]):
+        buzia = obraz(adres("demon", rys[k]), 78, k) if k else ""
+        kw += f'<div class="kwe{" t" if not i else ""}" data-kto="{e(k)}">{buzia}<div>{f"<span class=kto>{e(k)}</span>" if k else ""}<span class="tek{"" if k else " nap"}">{e(tekst)}</span></div></div>'
+    nag = TYTUL if o is None else f"Rozdział {o + 1}"
+    return f"""<div class="fab" data-fab="{nr}"><div class="w mb" style="margin:0 4px 16px;flex-wrap:wrap"><div style="line-height:1.1"><span class="ja" style="font-size:23px">{nag}</span><h1>{e(x["tytul"])}</h1></div>{guzik(f"scena_koniec:{nr}", "Pomiń", "m c")}</div>
+<div class="r scena" style="{_tlo(t)}">{dr}</div><div class="dial" aria-live="polite">{kw}<span class="dalej" aria-hidden="true">▼</span></div></div>"""
 
 
 def _prognoza(s: dict, dzis: str) -> str:
     wr, p = gra.wrog(s["kamp"]), gra.prognoza(s)
     trwa = bool(s["walka"]) and s["walka"]["wr"]["c"] == s["kamp"]
-    nag = f'<div class="w mb"><h2 style="margin:0">{"Ten przypadek" if trwa else "Następny w kampanii"}</h2>{guzik("strona:oddzialy", "Oddziały", "m c")}</div>'
-    kto = "" if trwa else f'<div class="w">{obraz(adres("choroba", wr["rys"]), 48)}<div style="line-height:1.1;flex:1">{e(wr["nazwa"])}<div class="ja">{e(wr["oddzial"])}{", ostatni na oddziale" if wr["szef"] else ""}</div></div>{typ(wr["typ"])}</div>'
+    nag = f'<div class="w mb"><h2 style="margin:0">{"Ta walka" if trwa else "Następna walka"}</h2>{guzik("strona:oddzialy", "Mapa", "m c")}</div>'
+    kto = "" if trwa else f'<div class="w">{obraz(adres("demon", wr["rys"]), 52)}<div style="line-height:1.1;flex:1">{e(wr["nazwa"])}<div class="ja">{"boss, " if wr["szef"] else ""}{e(wr["oddzial"])}</div></div>{typ(wr["typ"])}</div>'
     if p["ok"]:
-        return f'<div class="r karta">{nag}{kto}<p>Drużyna da radę, pacjentowi zostanie {p["st"]} ze 100 sił.</p></div>'
+        return f'<div class="r karta">{nag}{kto}<p>Drużyna da radę, zostanie {p["st"]} ze 100 płomienia.</p></div>'
     co, akcja, napis = gra.rada(s, dzis)
-    return f'<div class="r karta">{nag}{kto}<p>Jeszcze za trudny: zostałoby {p["hp"]}% choroby. Do tego czasu drużyna robi obchód. {e(co)}</p>{guzik(akcja, napis) if akcja else ""}</div>'
+    return f'<div class="r karta">{nag}{kto}<p>Jeszcze za trudna: demonowi zostałoby {p["hp"]}% życia. Do tego czasu drużyna chodzi na patrol. {e(co)}</p>{guzik(akcja, napis) if akcja else ""}</div>'
 
 
 def _do_zrobienia(s: dict, f: dict, w: dict) -> str:
     dzis, k = f["dzis"], []
     if gra.darmowy(s, dzis):
-        k.append(("zeton", "Darmowa kapsuła na dziś", guzik("los:staly:1", "Otwórz", "m")))
+        k.append(("zeton", "Darmowe przyzwanie na dziś", guzik("los:staly:1", "Przyzwij", "m")))
     elif s["zetony"] >= gra.DZIESIEC:
-        k.append(("zeton", "Masz " + gra.ile_czego("zetony", s["zetony"]), guzik("strona:automat", "Do automatu", "m")))
+        k.append(("zeton", "Masz " + gra.ile_czego("zetony", s["zetony"]), guzik("strona:automat", "Do bram", "m")))
     if gra.mozna_obsadzic(s, dzis):
-        k.append(("mapy", "Są wolne dyżury", guzik("obsadz", "Obsadź", "m")))
+        k.append(("zlecenia", "Gildia ma zlecenia", guzik("obsadz", "Wyślij", "m")))
     if gra.prognoza(s)["ok"] and gra.rozwin_druzyne(s, True):
         k.append(("gwiazdka", "Masz zapasy na rozwój drużyny", guzik("rozwin", "Rozwiń", "m")))
     if not k:
@@ -512,15 +611,15 @@ def dyzur(s: dict, f: dict, w: dict) -> str:
         z += f'<span class="pole{" p" if ok else ""}"></span><span>{e(nazwa)}{f" <span class=ja>{jest} z {cel}</span>" if cel > 1 else ""}</span><span class="w{" ja" if ok else ""}" style="gap:12px">{"gotowe" if ok else nag}</span>'
     witaj = ""
     if s["nowosci"]:
-        witaj = f"""<div class="r karta" style="margin-bottom:22px"><h2 style="margin:0">Gra zaczyna się od nowa</h2><p>Jajek, spotkań i biletów już nie ma. Teraz drużyna leczy pacjentów na kolejnych oddziałach, a nowe postacie wypadają z automatu.</p><p>{"<br>".join(e(x) for x in s["nowosci"])}</p><div class="w">{guzik("strona:jak", "Jak grać", "c")}{guzik("witaj", "Zaczynam")}</div></div>"""
+        witaj = f"""<div class="r karta" style="margin-bottom:22px"><h2 style="margin:0">Nowy świat: Ostatni Płomień</h2><p>Drużyna schodzi teraz przez dziesięć krain do piekła, żeby pokonać Diabła. Po drodze czekają demony, bossowie i historia Iskry, a nowych bohaterów przyzywasz kryształami.</p><p>{"<br>".join(e(x) for x in s["nowosci"])}</p><div class="w">{guzik("strona:jak", "Jak grać", "c")}{guzik("witaj", "Ruszamy")}</div></div>"""
     lid = POSTACIE[s["druzyna"][0]]
     log = "".join(f'<span class="ja">{time.strftime("%d.%m %H:%M", time.localtime(t))}</span><span>{e(x)}</span>' for t, x in reversed(s["log"][-5:])) or "<span></span><span>Jeszcze nic się nie wydarzyło.</span>"
-    return f"""{witaj}<div class="dwa"><div class="k" style="gap:20px">{_scena(s)}{_prognoza(s, f["dzis"])}<p class="ja kw">{e(gra.opis(s, lid["id"])["nazwa"])}: „{e(lid["kw"])}”</p></div>
+    return f"""{witaj or _nowa_scena(s)}<div class="dwa"><div class="k" style="gap:20px">{_scena(s)}{_prognoza(s, f["dzis"])}<p class="ja kw">{e(gra.opis(s, lid["id"])["nazwa"])}: „{e(lid["kw"])}”</p></div>
 <div class="k" style="gap:24px">{_do_zrobienia(s, f, w)}<div><h2>Zadania na dziś</h2><div class="r zad">{z}</div></div>
 <div><h2>Ostatnie zdarzenia</h2><div class="r log">{log}</div></div></div></div>"""
 
 
-# ---------------------------------------------------------------- automat
+# ---------------------------------------------------------------- przyzwania
 
 
 def _wynik(s: dict, i: int, k: dict, otwarta: bool) -> str:
@@ -532,8 +631,8 @@ def _wynik(s: dict, i: int, k: dict, otwarta: bool) -> str:
         p = POSTACIE[k["id"]]
         rys, nazwa, opis = obraz(adres("postac", k["id"], 0, False), 84, p["formy"][0]), p["formy"][0], RZADKOSCI[p["r"]]
         pod = f'<span class="now">nowa!</span><span class="ja kw">„{e(p["kw"])}”</span>' if k["nowa"] else f'<span class="ja">{"kolejna gwiazdka" if k["gw"] else "powtórka"}, {gra.ile_czego("odlamki", k["odl"])}</span>'
-    return f"""<button class="r kap{" ot" if otwarta else ""}" style="--i:{i}" data-kap="{i}" data-rz="{k["r"]}" data-kol="{k["kolor"]}" aria-label="Kapsuła {i + 1}">
-<span class="zam">{kapsula(k["kolor"], 84, "k1")}{kapsula(k["r"], 84, "k2") if k["kolor"] != k["r"] else ""}</span>
+    return f"""<button class="r kap{" ot" if otwarta else ""}" style="--i:{i}" data-kap="{i}" data-rz="{k["r"]}" data-kol="{k["kolor"]}" aria-label="{"Skrzynia" if k["co"] == "sprzet" else "Kryształ"} {i + 1}">
+<span class="zam">{zamkniete(k["co"], k["kolor"], 84, "k1")}{zamkniete(k["co"], k["r"], 84, "k2") if k["kolor"] != k["r"] else ""}</span>
 <span class="wn" style="background-color:{TLO_RZ[k["r"]]}">{rys}</span><span class="op"><span class="nz">{e(nazwa)}</span><span>{opis}</span>{pod}</span></button>"""
 
 
@@ -543,25 +642,25 @@ def _kapsuly(s: dict, w: dict) -> str:
     ot = w.get("ot") or set()
     wszystkie = len(ot) >= len(w["kaps"])
     przy = f'<p class="przy">Przy okazji: {e("; ".join(w["przy"]))}</p>' if w.get("przy") else ""
-    return f"""<div class="wyniki{" gotowe" if wszystkie else ""}"><div class="w mb" style="margin-bottom:12px;flex-wrap:wrap"><h2 style="margin:0">{"Twoja kapsuła" if len(w["kaps"]) == 1 else "Twoje kapsuły"}</h2><div class="w"><button class="g m c" data-wsz="1">Otwórz wszystkie</button>{guzik("kaps_koniec", "Gotowe", "m kon")}</div></div>
+    return f"""<div class="wyniki{" gotowe" if wszystkie else ""}"><div class="w mb" style="margin-bottom:12px;flex-wrap:wrap"><h2 style="margin:0">{"Ktoś odpowiedział na wezwanie" if w["kaps"][0]["co"] == "postac" else "Prosto z kuźni"}</h2><div class="w"><button class="g m c" data-wsz="1">{"Rozbij wszystkie" if w["kaps"][0]["co"] == "postac" else "Otwórz wszystkie"}</button>{guzik("kaps_koniec", "Gotowe", "m kon")}</div></div>
 <div class="kapsuly{" jedna" if len(w["kaps"]) == 1 else ""}">{"".join(_wynik(s, i, k, i in ot) for i, k in enumerate(w["kaps"]))}</div>{przy}</div>"""
 
 
 def automat(s: dict, f: dict, w: dict) -> str:
     dzis, g = f["dzis"], s["gacha"]
-    _, leg, e1, e2 = gra.automat_tygodnia(s, dzis)
+    _, leg, e1, e2 = gra.brama_tygodnia(s, dzis)
     buzia = lambda i, x: f'<button class="tn" data-a="postac:{i}" title="{e(POSTACIE[i]["formy"][0])}, {RZADKOSCI[POSTACIE[i]["r"]]}{", już ją masz" if i in s["postacie"] else ""}" style="background:{TLO_RZ[POSTACIE[i]["r"]]}">{obraz(adres("postac", i, 0, False), x, POSTACIE[i]["formy"][0])}</button>'  # noqa: E731
     zycz = [*[i for i in g["zycz"] if POSTACIE[i]["r"] == 2], *[i for i in g["zycz"] if POSTACIE[i]["r"] == 1]]
     wolne = sum(gra.ZYCZENIA.values()) - len(zycz)
     dane = {
-        "tydzien": (("#35a8a2", "#1f7476"), f"Do niedzieli częściej wypada {e(POSTACIE[leg]['formy'][0])}", buzia(leg, 64) + buzia(e1, 48) + buzia(e2, 48), ""),
-        "staly": (("#ff6f61", "#c9473f"), "Częściej wypadają postacie z Twojej listy życzeń", "".join(buzia(i, 48) for i in zycz) + f'<button class="tn pust" data-a="strona:postacie" title="Dopisz kogoś w zakładce Postacie">+</button>' * wolne, ""),
-        "sprzet": (("#a877e8", "#7f52bd"), "Stetoskopy, fartuchy i identyfikatory dla drużyny", ikona("a", 44) + ikona("b", 44) + ikona("c", 44), ""),
+        "tydzien": (("#6ab8ff", "#3a58c8"), f"Do niedzieli częściej wypada {e(POSTACIE[leg]['formy'][0])}", buzia(leg, 64) + buzia(e1, 48) + buzia(e2, 48), ""),
+        "staly": (("#ffb04a", "#d84a3c"), "Częściej wypadają postacie z Twojej listy życzeń", "".join(buzia(i, 48) for i in zycz) + f'<button class="tn pust" data-a="strona:postacie" title="Dopisz kogoś w zakładce Postacie">+</button>' * wolne, ""),
+        "sprzet": (("#8d8aa8", "#565278"), "Ostrza, zbroje i amulety dla drużyny", ikona("a", 44) + ikona("b", 44) + ikona("c", 44), ""),
     }
     k = ""
-    for a, nazwa in gra.AUTOMATY.items():
+    for a, nazwa in gra.BRAMY.items():
         (j, c), opis, dod, _ = dane[a]
-        rys = f'<img class="px" src="{_adres(("a", j), lambda j=j, c=c: _siatka_automatu(j, c))}" style="width:120px;height:160px" alt="">'
+        rys = f'<img class="px" src="{_adres(("a", j), lambda a=a, j=j, c=c: (_siatka_kuzni if a == "sprzet" else _siatka_bramy)(j, c))}" style="width:120px;height:160px" alt="">'
         if a == "sprzet" and not gra.otwarte(s, "sprzet"):
             k += f'<div class="r wyp aut" style="opacity:.75">{rys}<span style="font-size:24px">{nazwa}</span><span class="ja">Otworzy się na poziomie {gra.OTWARCIA["sprzet"]}.</span></div>'
             continue
@@ -570,11 +669,11 @@ def automat(s: dict, f: dict, w: dict) -> str:
             co, cena = gra.cena_losu(s, a, n, dzis)
             prz += f'<button class="g m{"" if n == 1 else " c"}" data-a="los:{a}:{n}"{" disabled" if s[co] < cena else ""}>{"Za darmo" if not cena else f"{n} za {cena}"}{ikona("zeton" if co == "zetony" else "moneta", 20) if cena else ""}</button>'
         k += f'<div class="r wyp aut">{rys}<span style="font-size:24px">{nazwa}</span><span class="ja" style="min-height:44px">{opis}</span><div class="w tny">{dod}</div><div class="w los">{prz}</div></div>'
-    pelna = "na pewno" if g["gw"] else "w połowie przypadków"
+    pelna = "na pewno" if g["gw"] else "w połowie prób"
     stan = f"""<div class="r stan"><div class="w">{ikona("zeton", 44)}<div style="line-height:1.15"><span style="font-size:25px">{gra.ile_czego("zetony", s["zetony"])}</span><div class="ja">następny za {max(1, gra.PKT_ZETON - s["akt"]["zet"])} energii</div></div></div>
 <div class="gwar"><span>Epicka najpóźniej za</span>{pasek(g["pe"], gra.GWARANCJA[1], 10)}<span>{gra.GWARANCJA[1] - g["pe"]}</span><span>Legendarna najpóźniej za</span>{pasek(g["pl"], gra.GWARANCJA[2], 10)}<span>{gra.GWARANCJA[2] - g["pl"]}</span></div></div>"""
     sz = gra.szansa_legendarnej(g["pl"])
-    return f"""<div class="k" style="gap:26px">{_kapsuly(s, w)}{stan}<div class="skl3">{k}</div><p class="ja" style="line-height:1.3;max-width:880px">Szansa na epicką postać to {pct(gra.SZANSE[1])}%, a na legendarną teraz {f"{sz:.1f}".replace(".", ",")}%. Od {gra.MIEKKA}. kapsuły bez legendarnej rośnie ona z każdą następną. Legendarna z automatu tygodnia {pelna} będzie postacią tygodnia. Powtórka daje gwiazdkę i odłamki, za które wymienisz dowolną postać.</p></div>"""
+    return f"""<div class="k" style="gap:26px">{_kapsuly(s, w)}{stan}<div class="skl3">{k}</div><p class="ja" style="line-height:1.3;max-width:880px">Szansa na epicką postać to {pct(gra.SZANSE[1])}%, a na legendarną teraz {f"{sz:.1f}".replace(".", ",")}%. Od {gra.MIEKKA}. próby bez legendarnej rośnie ona z każdą następną. Legendarna z Bramy Tygodnia {pelna} będzie postacią tygodnia. Powtórka daje gwiazdkę i odłamki, za które wymienisz dowolną postać.</p></div>"""
 
 
 # ---------------------------------------------------------------- drużyna
@@ -609,7 +708,7 @@ def druzyna(s: dict, f: dict, w: dict) -> str:
         eki += f'<div class="r ek{" ma" if -t >= 2 else ""}"><div style="line-height:1.15"><span style="font-size:22px">{e(n)}</span><div class="ja">{gra.PREMIE[co]} +{a}%{f", we trójkę +{b}%" if len(kto) > 2 else ""}</div></div><div class="w tny">{buzie}</div></div>'
     p = gra.prognoza(s)
     wr = gra.wrog(s["kamp"])
-    prog = f"da radę, pacjentowi zostanie {p['st']} sił" if p["ok"] else f"jeszcze za trudny, zostałoby {p['hp']}% choroby"
+    prog = f"drużyna da radę, zostanie {p['st']} płomienia" if p["ok"] else f"jeszcze za trudna walka, zostałoby {p['hp']}% życia"
     sucho = gra.rozwin_druzyne(s, True)
     return f"""<div class="k" style="gap:26px"><div class="w mb" style="flex-wrap:wrap"><div style="line-height:1.2"><span style="font-size:27px">Moc drużyny {liczba(gra.moc(s))}</span><div class="ja">{e(wr["nazwa"])}: {prog}</div></div><div class="w" style="flex-wrap:wrap">{guzik("uloz", "Ułóż najlepszą")}{guzik("rozwin", "Rozwiń drużynę", "c", not sucho)}</div></div>
 <div class="skl4">{k}</div>{wybor}<div><h2>Premie drużyny</h2>{f'<div class="r prem">{tab}</div>' if tab else '<p class="ja">Na razie żadnych. Wstaw dwie osoby z jednej ekipy albo trzy jednego typu.</p>'}</div>
@@ -641,12 +740,12 @@ def _panel(s: dict, pid: str) -> str:
         w = s["postacie"][pid]
         baza = gra.prog_postaci(o["poziom"])
         szczyt = o["poziom"] >= o["maks"]
-        d += f'<div class="w mb"><span>poziom {o["poziom"]} z {o["maks"]}</span><span class="ja">moc {gra.moc_postaci(s, pid)}</span></div>{pasek(o["xp"] - baza, o["nast"] - baza, 16) if o["nast"] else pasek(1, 1, 16)}'
+        d += f'<div class="w mb"><span>poziom {o["poziom"]} z {o["maks"]}</span><span class="ja">moc {gra.moc_postaci(s, pid)}</span></div>{pasek(o["xp"] - baza, o["nast"] - baza, 16, "c") if o["nast"] else pasek(1, 1, 16, "c")}'
         c = gra.cena_awansu(w)
         if szczyt and c:
-            d += f'<button class="g m" data-a="awans:{pid}"{"" if gra.moze_awans(s, pid) else " disabled"}>Awans {o["a"] + 1}<span class="w cena">{ile(o["typ"], z_ilu(s["prep"][o["typ"]], c[0]), 18, "preparaty tego typu")}{ile("monety", c[1], 18)}</span></button>'
+            d += f'<button class="g m" data-a="awans:{pid}"{"" if gra.moze_awans(s, pid) else " disabled"}>Awans {o["a"] + 1}<span class="w cena">{ile(o["typ"], z_ilu(s["prep"][o["typ"]], c[0]), 18, "esencje tego typu")}{ile("monety", c[1], 18)}</span></button>'
         elif not szczyt:
-            d += f'<button class="g m c" data-a="notatka:{pid}"{"" if s["notatki"] else " disabled"}>Daj notatkę<span class="w cena">{ile("notatki", s["notatki"], 18)}</span></button>'
+            d += f'<button class="g m c" data-a="notatka:{pid}"{"" if s["notatki"] else " disabled"}>Daj zwój<span class="w cena">{ile("notatki", s["notatki"], 18)}</span></button>'
         d += um
         u = gra.cena_um(w)
         if u:
@@ -656,8 +755,8 @@ def _panel(s: dict, pid: str) -> str:
         d += tal + f'<div>{gwiazdki(o["gw"])}<div class="ja" style="margin-top:6px;line-height:1.15">{"Komplet gwiazdek" if o["gw"] >= gra.MAX_GW else "Następna: " + gra.GWIAZDKI[o["gw"]]}</div></div>'
         if gra.otwarte(s, "sprzet"):
             d += f'<div class="w" style="gap:8px">{_sprzet_kto(s, pid)}</div>'
-        if pid in gra.na_dyzurze(s):
-            d += '<span class="ja">Teraz na dyżurze.</span>'
+        if pid in gra.na_zleceniu(s):
+            d += '<span class="ja">Teraz na zleceniu.</span>'
         elif pid not in s["druzyna"]:
             d += guzik("strona:druzyna", "Ułóż drużynę", "m c")
     else:
@@ -683,55 +782,78 @@ def postacie(s: dict, _f: dict, w: dict) -> str:
         l = sorted((o for o in lista if o["r"] == r), key=lambda o: (not o["ma"], -o["poziom"], -o["gw"], o["nazwa"]))
         ma = sum(o["ma"] for o in l)
         grupy += f'<h3>{("Rzadkie", "Epickie", "Legendarne")[r]} <span class="ja">{ma} z {len(l)}</span></h3><div class="kaf">{"".join(_kafelek(s, o["id"], 64, o["id"] == pid) for o in l)}</div>'
-    zapas = ile("odlamki", s["odlamki"]) + ile("notatki", s["notatki"]) + ile("skrypty", s["skrypty"]) + "".join(ile(t, s["prep"][t], 20, f"preparaty typu {TYPY[t]}") for t in TYPY)
+    zapas = ile("odlamki", s["odlamki"]) + ile("notatki", s["notatki"]) + ile("skrypty", s["skrypty"]) + "".join(ile(t, s["prep"][t], 20, f"esencje typu {TYPY[t]}") for t in TYPY)
     return f'<div class="w mb" style="flex-wrap:wrap;margin-bottom:14px"><div class="w" style="gap:2px;flex-wrap:wrap">{filtry}</div><div class="w" style="gap:18px;flex-wrap:wrap">{zapas}</div></div><div class="dwp"><div class="sc" data-sc="kaf-{fl}">{grupy}</div>{_panel(s, pid)}</div>'
 
 
-# ---------------------------------------------------------------- oddziały
+# ---------------------------------------------------------------- mapa
 
 
 def oddzialy(s: dict, f: dict, _w: dict) -> str:
     dzis = f["dzis"]
-    t = gra.konsylium(s, gra.tydzien(dzis))
+    t = gra.arcydemon(s, gra.tydzien(dzis))
     if gra.otwarte(s, "konsylium"):
         n = t["e"]
         slaby = next(a for a, b in walka.PRZEWAGA.items() if b == t["typ"])
         ilu = sum(POSTACIE[i]["typ"] == slaby for i in s["druzyna"])
-        if n < len(gra.NAGRODY_KONSYLIUM):
-            od, do = (gra.prog_konsylium(n - 1) if n else 0), gra.prog_konsylium(n)
-            co, x = gra.NAGRODY_KONSYLIUM[n]
-            post = f'<div class="w mb"><span>próg {n + 1} z {len(gra.NAGRODY_KONSYLIUM)}</span>{ile(co, x)}</div>{pasek(t["o"] - od, do - od, 24)}'
+        if n < len(gra.NAGRODY_ARCYDEMONA):
+            od, do = (gra.prog_arcydemona(n - 1) if n else 0), gra.prog_arcydemona(n)
+            co, x = gra.NAGRODY_ARCYDEMONA[n]
+            post = f'<div class="w mb"><span>próg {n + 1} z {len(gra.NAGRODY_ARCYDEMONA)}</span>{ile(co, x)}</div>{pasek(t["o"] - od, do - od, 24)}'
         else:
-            post = "<div>Wszystkie progi zaliczone. Nowy przypadek w poniedziałek.</div>"
-        kons = f'<div class="r" style="display:flex;gap:16px;padding:14px 16px;align-items:center">{obraz(adres("choroba", t["rys"]), 80, t["nazwa"])}<div class="k" style="flex:1;gap:9px"><div style="font-size:23px">{e(t["nazwa"])}</div>{post}<div class="w" style="flex-wrap:wrap">Słaby punkt: {typ(slaby)}<span class="ja">{f"w drużynie: {ilu}" if ilu else "taka osoba w drużynie trafia mocniej"}</span></div></div></div>'
+            post = "<div>Pokonany. Następny pojawi się w poniedziałek.</div>"
+        kons = f'<div class="r" style="display:flex;gap:16px;padding:14px 16px;align-items:center">{obraz(adres("demon", t["rys"]), 80, t["nazwa"])}<div class="k" style="flex:1;gap:9px"><div style="font-size:23px">{e(t["nazwa"])}</div>{post}<div class="w" style="flex-wrap:wrap">Słaby punkt: {typ(slaby)}<span class="ja">{f"w drużynie: {ilu}" if ilu else "taka osoba w drużynie trafia mocniej"}</span></div></div></div>'
     else:
         kons = f'<p class="ja">Otworzy się na poziomie {gra.OTWARCIA["konsylium"]}.</p>'
     if gra.otwarte(s, "dyzury"):
-        miejsc, d = gra.miejsca(s, gra.MIEJSCA_DYZUROW), ""
+        miejsc, d = gra.miejsca(s, gra.MIEJSCA_ZLECEN), ""
         for x in s["dyz"]:
-            co, n = gra.nagroda_dyzuru(x, [i for i in x["zal"] if i in POSTACIE])
-            d += f'<div class="r wiersz"><div class="w" style="gap:2px">{"".join(figurka(s, i, 48) for i in x["zal"] if i in POSTACIE)}</div><div style="flex:1;line-height:1.1">{gra.DYZURY[x["id"]][0]}<div style="margin-top:7px">{pasek(x["p"], x["c"], 16, "c")}</div></div>{ile(x["typ"] if co == "prep" else co, n)}</div>'
+            co, n = gra.nagroda_zlecenia(x, [i for i in x["zal"] if i in POSTACIE])
+            d += f'<div class="r wiersz"><div class="w" style="gap:2px">{"".join(figurka(s, i, 48) for i in x["zal"] if i in POSTACIE)}</div><div style="flex:1;line-height:1.1">{gra.ZLECENIA[x["id"]][0]}<div style="margin-top:7px">{pasek(x["p"], x["c"], 16, "c")}</div></div>{ile(x["typ"] if co == "prep" else co, n)}</div>'
         for o in gra.oferty(s, dzis):
             if not o["wziety"]:
                 zal = gra.zaloga(s, o["typ"])
-                co, n = gra.nagroda_dyzuru(o, zal)
+                co, n = gra.nagroda_zlecenia(o, zal)
                 mozna = len(s["dyz"]) < miejsc and len(zal) == gra.ZALOGA
-                d += f'<div class="r wiersz"><div style="flex:1;line-height:1.15">{gra.DYZURY[o["id"]][0]}<div class="w ja" style="gap:8px;margin-top:4px">najlepiej {typ(o["typ"])}</div></div>{ile(o["typ"] if co == "prep" else co, n)}{guzik("wyslij:" + str(o["nr"]), "Wyślij", "m c", not mozna)}</div>'
-        kn = next((p for p in gra.MIEJSCA_DYZUROW if p > gra.staz(s)), None)
-        gl = guzik("obsadz", "Obsadź wszystkie", "m") if gra.mozna_obsadzic(s, dzis) else ""
-        dyz = f'<div class="w mb" style="margin-bottom:12px"><h2 style="margin:0">Dyżury <span class="ja">{len(s["dyz"])} z {miejsc}</span></h2>{gl}</div><div class="k" style="gap:10px">{d or "<p class=ja>Na dziś wszystkie dyżury są obsadzone.</p>"}</div>' + (f'<p class="ja" style="margin-top:10px">Kolejne miejsce na poziomie {kn}.</p>' if kn else "")
+                d += f'<div class="r wiersz"><div style="flex:1;line-height:1.15">{gra.ZLECENIA[o["id"]][0]}<div class="w ja" style="gap:8px;margin-top:4px">najlepiej {typ(o["typ"])}</div></div>{ile(o["typ"] if co == "prep" else co, n)}{guzik("wyslij:" + str(o["nr"]), "Wyślij", "m c", not mozna)}</div>'
+        kn = next((p for p in gra.MIEJSCA_ZLECEN if p > gra.staz(s)), None)
+        gl = guzik("obsadz", "Wyślij wszystkich", "m") if gra.mozna_obsadzic(s, dzis) else ""
+        dyz = f'<div class="w mb" style="margin-bottom:12px"><h2 style="margin:0">Zlecenia gildii <span class="ja">{len(s["dyz"])} z {miejsc}</span></h2>{gl}</div><div class="k" style="gap:10px">{d or "<p class=ja>Na dziś nie ma więcej zleceń.</p>"}</div>' + (f'<p class="ja" style="margin-top:10px">Kolejne miejsce na poziomie {kn}.</p>' if kn else "")
     else:
-        dyz = f'<h2>Dyżury</h2><p class="ja">Otworzą się na poziomie {gra.OTWARCIA["dyzury"]}.</p>'
+        dyz = f'<h2>Zlecenia gildii</h2><p class="ja">Otworzą się na poziomie {gra.OTWARCIA["dyzury"]}.</p>'
     runda, tu = divmod(s["kamp"], ILE)
     mapa = ""
-    for n, (nazwa, pow_, lista) in enumerate(ODDZIALY):
-        zr = max(0, min(NA_ODDZIALE, tu - n * NA_ODDZIALE))
-        stan = "zr" if zr == NA_ODDZIALE else "tu" if n == tu // NA_ODDZIALE else "zam"
-        pola = "".join(f'<i class="{"p" if i < zr else "a" if stan == "tu" and i == zr else ""}{" sz" if i == NA_ODDZIALE - 1 else ""}" title="{e(x[0])}"></i>' for i, x in enumerate(lista))
-        op = "; ".join(f"{POWIKLANIA[x][0]}: {POWIKLANIA[x][1]}" for x in pow_) or "bez powikłań"
-        mapa += f'<div class="r odd {stan}"><div class="w">{obraz(adres("choroba", lista[-1][2]), 48)}<div style="line-height:1.1;flex:1"><span style="font-size:22px">{e(nazwa)}</span><div class="pola">{pola}</div></div></div><div class="ja" style="line-height:1.15">{e(op)}</div></div>'
-    return f"""<div class="k" style="gap:28px"><div class="dwr"><div>{dyz}</div><div><h2>Konsylium tygodnia</h2>{kons}</div></div>
-<div><h2>Kampania{f", ostry dyżur {runda}" if runda else ""} <span class="ja">{tu} z {ILE}</span></h2><div class="mapa">{mapa}</div></div></div>"""
+    for n, (nazwa, pow_, lista) in enumerate(KRAINY):
+        zr = max(0, min(W_KRAINIE, tu - n * W_KRAINIE))
+        stan = "zr" if zr == W_KRAINIE else "tu" if n == tu // W_KRAINIE else "zam"
+        pola = "".join(f'<i class="{"p" if i < zr else "a" if stan == "tu" and i == zr else ""}{" sz" if i == W_KRAINIE - 1 else ""}" title="{e(x[0])}"></i>' for i, x in enumerate(lista))
+        op = "; ".join(f"{KLATWY[x][0]}: {KLATWY[x][1]}" for x in pow_) or "bez klątwy"
+        boss = lista[-1]
+        znany = runda or n <= tu // W_KRAINIE
+        kto = obraz(adres("demon", boss[2]) if znany else adres("cien_demona", boss[2], "#05040f"), 108 if n == len(KRAINY) - 1 else 72, boss[0] if znany else "nieznany boss")
+        mapa += f'<div class="r {stan}{" tron" if n == len(KRAINY) - 1 else ""}"{" style=" + chr(34) + "box-shadow:0 -4px 0 var(--ko),0 4px 0 var(--ko),-4px 0 0 var(--ko),4px 0 0 var(--ko)" + chr(34) if stan == "tu" else ""}><div class="ob" style="{_tlo(n)}">{kto}</div><div class="op"><div><span style="font-size:23px">{n + 1}. {e(nazwa)}</span><div class="pola">{pola}</div></div><div class="ja">{e(op)}</div></div></div>'
+    return f"""<div class="k" style="gap:28px"><div class="dwr"><div>{dyz}</div><div><h2>Arcydemon tygodnia</h2>{kons}</div></div>
+<div><h2>Droga do Diabła{f", Otchłań {runda}" if runda else ""} <span class="ja">{tu} z {ILE}</span></h2><div class="rozd">{mapa}</div></div></div>"""
+
+
+# ---------------------------------------------------------------- kronika
+
+
+def kronika(s: dict, _f: dict, _w: dict) -> str:
+    """Obejrzane i nowe sceny fabuły, rozdział po rozdziale."""
+    ile_, h = gra.sceny(s), ""
+    rozd: dict = {}
+    for nr, x in enumerate(SCENY):
+        rozd.setdefault("Prolog" if not nr else "Epilog" if x["o"] is None else x["o"], []).append(nr)
+    for r, numery in rozd.items():
+        if numery[0] >= ile_:
+            continue
+        o = r if isinstance(r, int) else 10 if r == "Prolog" else 11
+        g = "".join(guzik(f"scena:{nr}", ("Nowa: " if nr >= s["scena"] else "") + ("Wejście do krainy" if r == SCENY[nr]["o"] and nr == numery[0] else e(SCENY[nr]["tytul"])), "m" if nr >= s["scena"] else "m c") for nr in numery if nr < ile_)
+        nazwa = f"{r + 1}. {KRAINY[r][0]}" if isinstance(r, int) else r
+        h += f'<div class="r"><div class="ob" style="{_tlo(o)}"></div><div class="op"><span style="font-size:23px">{e(nazwa)}</span><div class="k" style="gap:6px">{g}</div></div></div>'
+    dalej = "" if ile_ >= len(SCENY) else '<p class="ja" style="margin-top:20px">Kolejne sceny odsłonisz, idąc dalej przez krainy.</p>'
+    return f'<h2>Historia Iskry</h2><div class="rozd">{h}</div>{dalej}'
 
 
 # ---------------------------------------------------------------- sprzęt
@@ -756,7 +878,7 @@ def sprzet(s: dict, _f: dict, w: dict) -> str:
 <div style="line-height:1.3">poziom {x["l"]} z {gra.MAX_SPRZET[x["r"]]}<br>{gra.PREMIE[gra.MIEJSCA_SPRZETU[x["m"]][1]]} +{pct(gra.glowna(x))}%<br>{gra.PREMIE[x["p"][0]]} +{x["p"][1]}%</div>{ulep}<div class="ja" style="line-height:1.2">Zestaw {e(z)}: dwie części to {gra.PREMIE[k]} +{a}%, trzy +{b}%.</div><div>Kto nosi<div class="w tny" style="margin-top:8px;justify-content:flex-start">{kto}</div></div></div></div>"""
     slabe = any(i not in zal and x["r"] == 0 and x["l"] == 0 for i, x in s["sprzet"].items())
     return f"""<div class="w mb" style="flex-wrap:wrap;margin-bottom:16px"><div class="w" style="flex-wrap:wrap">{guzik("najlepszy", "Załóż drużynie najlepszy", "", not lista)}{guzik("slabe", "Rozłóż nieużywany słaby", "c", not slabe)}</div><span class="ja">{len(lista)} z {gra.MAGAZYN}</span></div>
-{f'<div class="dwp"><div class="sc" data-sc="sprzet"><div class="kaf">{kaf}</div></div>{panel}</div>' if lista else '<p class="ja">Jeszcze nic tu nie ma. Sprzęt wypada na oddziałach i z automatu.</p>'}"""
+{f'<div class="dwp"><div class="sc" data-sc="sprzet"><div class="kaf">{kaf}</div></div>{panel}</div>' if lista else '<p class="ja">Jeszcze nic tu nie ma. Sprzęt zostawiają demony, a resztę wykujesz w kuźni.</p>'}"""
 
 
 # ---------------------------------------------------------------- zasady, odznaki, ustawienia
@@ -773,35 +895,36 @@ def jak(s: dict, _f: dict, _w: dict) -> str:
         return '<div class="tab" style="grid-template-columns:auto 1fr">' + "".join(f"<span>{x}</span>" for w in wiersze for x in w) + "</div>"
 
     lider = s["druzyna"][0]
-    otw = [(f"poziom {n}", ", ".join((["miejsce w drużynie"] if n in G.DRUZYNA else []) + [t for k, t in (("sprzet", "sprzęt"), ("dyzury", "dyżury"), ("konsylium", "konsylium tygodnia")) if G.OTWARCIA[k] == n] + (["miejsce na dyżur"] if n in G.MIEJSCA_DYZUROW[1:] else []))) for n in sorted({*G.DRUZYNA, *G.OTWARCIA.values(), *G.MIEJSCA_DYZUROW} - {1})]
+    otw = [(f"poziom {n}", ", ".join((["miejsce w drużynie"] if n in G.DRUZYNA else []) + [t for k, t in (("sprzet", "sprzęt"), ("dyzury", "zlecenia"), ("konsylium", "arcydemon tygodnia")) if G.OTWARCIA[k] == n] + (["miejsce na zlecenie"] if n in G.MIEJSCA_ZLECEN[1:] else []))) for n in sorted({*G.DRUZYNA, *G.OTWARCIA.values(), *G.MIEJSCA_ZLECEN} - {1})]
     kroki = "".join(f"<li>{x}</li>" for x in (
-        "Ucz się w Anki jak zwykle, na komputerze albo na telefonie. Każda karta to kilka uderzeń Twojej drużyny.",
-        "Drużyna sama leczy kolejnych pacjentów, zdobywa doświadczenie i łupy, a Ty zbierasz żetony.",
-        "Żetony wrzucasz do automatu. Nowe postacie i powtórki wzmacniają drużynę na trudniejsze oddziały.",
+        "Ucz się w Anki jak zwykle, na komputerze albo na telefonie. Każda karta to kilka ciosów Twojej drużyny.",
+        "Drużyna sama walczy z kolejnymi demonami, zdobywa doświadczenie i łupy, a Ty zbierasz kryształy.",
+        "Kryształami przyzywasz bohaterów z innych światów. Z nimi dojdziesz głębiej, aż do tronu Diabła.",
     ))  # fmt: skip
     return f"""<div class="r jak" style="margin-bottom:22px"><h2>W skrócie</h2><ol>{kroki}</ol><p>Jeśli nie chcesz w nic wnikać, raz na jakiś czas kliknij „Ułóż najlepszą” i „Rozwiń drużynę”. Gra nie ma kar. Po przerwie niczego nie stracisz poza serią dni.</p></div><div class="jaki">""" + "".join([
         dzial(ikona("energia", 30), "Nauka i energia", f"Nowa karta daje {G.PKT_NOWA} punkty, powtórka {G.PKT_POWTORKA}, karta w nauce {G.PKT_INNA}. Punkty zamieniają się w energię, a jednostka energii to jedno uderzenie drużyny. Kto zwykle robi mniej kart, dostaje z karty więcej energii.",
               "Ocena karty nie zmienia nagrody, więc odpowiadaj szczerze. Odpowiedzi szybsze niż 0,8 sekundy się nie liczą."),
-        dzial(ikona("zeton", 36), "Automat", f"Żeton wpada co {G.PKT_ZETON} energii, a kolejne za cel dnia, nowy poziom, oddziały, konsylium i serię. Dziesięć losów kosztuje {G.DZIESIEC} żetonów, a jeden dziennie w stałym automacie jest za darmo.",
+        dzial(ikona("zeton", 36), "Przyzwania", f"Kryształ wpada co {G.PKT_ZETON} energii, a kolejne za cel dnia, nowy poziom, bossów, arcydemona i serię. Dziesięć przyzwań kosztuje {G.DZIESIEC} kryształów, a jedno dziennie w Odwiecznej Bramie jest za darmo.",
               tab([(r, f"{pct(x)}%") for r, x in zip(RZADKOSCI, G.SZANSE)]),
-              f"Epicka postać wypada najpóźniej w {G.GWARANCJA[1]}. kapsule z rzędu, legendarna w {G.GWARANCJA[2]}. Od {G.MIEKKA}. kapsuły szansa na legendarną szybko rośnie.",
-              "Legendarna z automatu tygodnia to w połowie przypadków postać tygodnia, a po pudle następna na pewno. W stałym automacie częściej wypadają postacie z Twojej listy życzeń."),
+              f"Epicka postać przychodzi najpóźniej w {G.GWARANCJA[1]}. przyzwaniu z rzędu, legendarna w {G.GWARANCJA[2]}. Od {G.MIEKKA}. przyzwania szansa na legendarną szybko rośnie.",
+              "Legendarna z Bramy Tygodnia to w połowie prób postać tygodnia, a po pudle następna na pewno. Z Odwiecznej Bramy częściej wychodzą postacie z Twojej listy życzeń."),
         dzial(ikona("gwiazdka", 36), "Powtórki i odłamki", f"Druga i kolejne takie same postacie dają gwiazdki, najwyżej {G.MAX_GW}. Każda gwiazdka wzmacnia postać:", "<ol>" + "".join(f"<li>{x}</li>" for x in G.GWIAZDKI) + "</ol>",
               "Powtórki dają też odłamki. Wymienisz je w zakładce „Postacie” na kogo chcesz:", tab([(r, f"{x} odłamków") for r, x in zip(RZADKOSCI, G.WYMIANA)])),
-        dzial(obraz(adres("choroba", "serce"), 40), "Leczenie", "Drużyna osłabia chorobę, a pacjent powoli traci siły. Trzeba zdążyć, zanim spadną do zera. W walce nie ma losowania, więc gra z góry wie, czy się uda, i podejmuje tylko takie przypadki.",
-              "Gdy następny jest za trudny, drużyna robi obchód: leczy zwykłych pacjentów, rośnie i zbiera łupy. Okno podpowiada wtedy, co pomoże.",
+        dzial(obraz(adres("demon", "wilk.szar"), 40), "Walka", "Drużyna niesie płomień, który w walce powoli gaśnie. Trzeba pokonać demona, zanim zgaśnie całkiem. W walce nie ma losowania, więc gra z góry wie, czy się uda, i podejmuje tylko takie walki.",
+              "Gdy następna jest za trudna, drużyna chodzi na patrol: bije zwykłe demony, rośnie i zbiera łupy. Okno podpowiada wtedy, co pomoże.",
               "Umysł wygrywa z Siłą, Siła z Cieniem, a Cień z Umysłem. Przewaga wzmacnia ataki o jedną czwartą."),
-        dzial(figurka(s, lider, 40), "Drużyna", "Każda postać ma rolę:", tab([("Natarcie", "zadaje najwięcej obrażeń"), ("Kontrola", "osłabia chorobę albo spowalnia ją"), ("Wsparcie", "wzmacnia i przyspiesza pozostałych"), ("Opieka", "leczy i chroni pacjenta")]),
+        dzial(figurka(s, lider, 40), "Drużyna", "Każda postać ma rolę:", tab([("Natarcie", "zadaje najwięcej obrażeń"), ("Kontrola", "osłabia demona albo chroni płomień przed gaśnięciem"), ("Wsparcie", "wzmacnia i przyspiesza pozostałych"), ("Opieka", "podsyca i osłania płomień")]),
               "Dwie lub trzy osoby z jednej ekipy dają premię całej drużynie. Premia jest też za trzy osoby jednego typu, za wszystkie trzy typy i za cztery różne role.", "Legendarne postacie mają dodatkowo talent."),
-        dzial(obraz(adres("postac", lider, len(POSTACIE[lider]["formy"]) - 1, False), 40), "Rozwój postaci", f"Drużyna zdobywa doświadczenie z każdym uderzeniem. Na poziomie {G.najwyzszy(0)}, {G.najwyzszy(1)}, {G.najwyzszy(2)} i {G.najwyzszy(3)} potrzebny jest awans: preparaty typu tej postaci i monety. Awans wzmacnia, odsłania nowe formy i pozwala dalej ulepszać umiejętność.",
-              tab([(ikona("notatnik", 22), f"notatka daje {G.NOTATKA_XP} doświadczenia"), (ikona("skrypty", 22), "skrypty ulepszają umiejętność"), (ikona("U", 18), "preparaty są potrzebne do awansu")])),
-        dzial(ikona("mapy", 36), "Oddziały", f"Kampania ma {len(ODDZIALY)} oddziałów po {NA_ODDZIALE} przypadków. Każdy oddział ma inne powikłanie, więc czasem trzeba zmienić skład. Ostatni przypadek jest najtrudniejszy i daje najwięcej. Po całej kampanii zaczyna się ostry dyżur, który nie ma końca."),
-        dzial(ikona("a", 36), "Sprzęt", "Każda osoba nosi stetoskop, fartuch i identyfikator. Dwie lub trzy części jednego zestawu dają dodatkową premię. Sprzęt ulepszasz za monety, a niepotrzebny rozkładasz."),
-        dzial(ikona("ksiezyc", 36), "Dyżury i konsylium", "Osoby spoza drużyny możesz wysłać parami na dyżury. Wracają same, z nagrodą i doświadczeniem.",
-              "Konsylium to jeden bardzo trudny przypadek na cały tydzień. Trafia w niego każde uderzenie, a kolejne progi dają nagrody."),
+        dzial(obraz(adres("postac", lider, len(POSTACIE[lider]["formy"]) - 1, False), 40), "Rozwój postaci", f"Drużyna zdobywa doświadczenie z każdym uderzeniem. Na poziomie {G.najwyzszy(0)}, {G.najwyzszy(1)}, {G.najwyzszy(2)} i {G.najwyzszy(3)} potrzebny jest awans: esencje typu tej postaci i monety. Awans wzmacnia, odsłania nowe formy i pozwala dalej ulepszać umiejętność.",
+              tab([(ikona("notatnik", 22), f"zwój daje {G.NOTATKA_XP} doświadczenia"), (ikona("skrypty", 22), "runy ulepszają umiejętność"), (ikona("U", 18), "esencje są potrzebne do awansu")])),
+        dzial(ikona("mapy", 36), "Krainy i fabuła", f"Do tronu Diabła prowadzi {len(KRAINY)} krain po {W_KRAINIE} walk. Każda ma inną klątwę, więc czasem trzeba zmienić skład. Po drodze odsłaniają się sceny, które możesz potem obejrzeć jeszcze raz w Kronice.", "Po pokonaniu Diabła otwiera się Otchłań. Ona nie ma dna."),
+        dzial(obraz(adres("demon", "diabel"), 52), "Bossowie", f"Na końcu każdej krainy czeka boss. Gdy traci życie, przechodzi w kolejną formę i od razu uderza swoim popisowym ciosem, który zabiera {walka.CIOS} płomienia. Pomagają tarcze i spowalnianie.", "Za bossa dostajesz najwięcej kryształów, esencji i lepszy sprzęt."),
+        dzial(ikona("a", 36), "Sprzęt", "Każda osoba nosi ostrze, zbroję i amulet. Dwie lub trzy części jednego zestawu dają dodatkową premię. Sprzęt ulepszasz za monety, a niepotrzebny rozkładasz."),
+        dzial(ikona("zlecenia", 36), "Zlecenia i arcydemon", "Osoby spoza drużyny możesz wysłać parami na zlecenia gildii. Wracają same, z nagrodą i doświadczeniem.",
+              "Arcydemon to jeden potężny przeciwnik na cały tydzień. Trafia w niego każde uderzenie, a kolejne progi dają nagrody."),
         dzial(ikona("medal", 36), "Zadania i seria", "Codziennie masz rozgrzewkę, cel dnia, wszystkie powtórki i fiszki z planera. Cel to 70% Twojego zwykłego dnia, a gdy skończą się karty, zalicza się sam.",
               f"Serię podtrzymuje {G.SERIA_KART} kart dziennie. Masz jeden wolny dzień w zapasie i kolejny za każde 7 dni, najwyżej dwa."),
-        dzial(ikona("klodka", 36), "Co się otworzy", "Poziom rośnie od energii. Każdy daje 40 monet i żeton, a co piąty cztery żetony.", tab(otw)),
+        dzial(ikona("klodka", 36), "Co się otworzy", "Poziom rośnie od energii. Każdy daje 40 monet i kryształ, a co piąty cztery kryształy.", tab(otw)),
         dzial(ikona("notatnik", 36), "Telefon i drugi komputer", f"Karty zrobione na telefonie doliczą się, gdy Anki na komputerze zsynchronizuje się z AnkiWeb. Spóźnione odpowiedzi liczą się do {G.OKNO_DNI} dni wstecz."),
     ]) + "</div>"  # fmt: skip
 
@@ -818,21 +941,23 @@ def ustawienia(s: dict, _f: dict, w: dict) -> str:
     def pole(n: str, t: str) -> str:
         return f'<label><input type="checkbox" data-z="{n}"{" checked" if w.get(n, True) else ""}><span>{t}</span></label>'
 
-    return f"""<div class="k" style="gap:18px;max-width:640px;font-size:23px"><h2 style="margin:0">Gra w Anki</h2>{pole("panel", "Pokazuj dyżur na liście talii")}{pole("pasek", "Pokazuj pasek z drużyną pod kartą")}{pole("dymki", "Pokazuj podsumowanie po nauce i ważne nagrody")}
+    return f"""<div class="k" style="gap:18px;max-width:640px;font-size:23px"><h2 style="margin:0">Gra w Anki</h2>{pole("panel", "Pokazuj drużynę na liście talii")}{pole("pasek", "Pokazuj pasek z drużyną pod kartą")}{pole("dymki", "Pokazuj podsumowanie po nauce i ważne nagrody")}
 <h2 style="margin:14px 0 0">Nowa gra</h2><p style="line-height:1.25">Kasuje postacie i cały postęp w grze. Karty i postępy w Anki zostają bez zmian.</p><div>{guzik("od_nowa", "Zacznij od nowa…")}</div></div>"""
 
 
 def strona(s: dict | None, f: dict | None, w: dict) -> str:
-    """Całe wnętrze okna. w = {strona, pid, filtr, miejsce, rzecz, kaps, ot, przy, pasek, dymki, panel}."""
+    """Całe wnętrze okna. w = {strona, scena, pid, filtr, miejsce, rzecz, kaps, ot, przy, pasek, dymki, panel}."""
     if not s or not f:
         return start()
+    if w.get("scena") is not None and w["scena"] < gra.sceny(s):
+        return scena(s, w["scena"])
     n = gra.staz(s)
     akt = w.get("strona", "dyzur")
-    znak = {"automat": gra.darmowy(s, f["dzis"]) or s["zetony"] >= gra.DZIESIEC, "oddzialy": gra.mozna_obsadzic(s, f["dzis"])}
+    znak = {"automat": gra.darmowy(s, f["dzis"]) or s["zetony"] >= gra.DZIESIEC, "oddzialy": gra.mozna_obsadzic(s, f["dzis"]), "kronika": s["scena"] < gra.sceny(s)}
     nav = "".join(f'<button class="{"t" if k == akt else ""}" data-a="strona:{k}">{t}{"<b></b>" if znak.get(k) and k != akt else ""}</button>' for k, t in STRONY if k not in gra.OTWARCIA or gra.otwarte(s, k))
     dni, od = s["seria"][0], gra.prog_gracza(n)
     st = f'<span title="Do następnego: {gra.prog_gracza(n + 1) - s["en"]} energii">poziom {n}<span style="display:block;width:96px;margin-top:5px">{pasek(s["en"] - od, gra.prog_gracza(n + 1) - od, 8, "c")}</span></span><span title="Rekord {s["seria"][2]}, wolne dni w zapasie: {s["seria"][1]}">{dni} {gra.odmiana(dni, "dzień", "dni", "dni")} z rzędu</span>{ile("zetony", s["zetony"])}{ile("monety", liczba(s["monety"]))}{ile("odlamki", s["odlamki"])}'
-    return f'<div class="nag"><h1>{TYTUL}</h1><div class="w" style="gap:22px;font-size:23px;flex-wrap:wrap">{st}</div></div><nav>{nav}</nav>' + {"dyzur": dyzur, "automat": automat, "druzyna": druzyna, "postacie": postacie, "oddzialy": oddzialy, "sprzet": sprzet, "odznaki": odznaki, "jak": jak, "ustawienia": ustawienia}[akt](s, f, w)
+    return f'<div class="nag"><h1>{TYTUL}</h1><div class="w" style="gap:22px;font-size:23px;flex-wrap:wrap">{st}</div></div><nav>{nav}</nav>' + {"dyzur": dyzur, "automat": automat, "druzyna": druzyna, "postacie": postacie, "oddzialy": oddzialy, "kronika": kronika, "sprzet": sprzet, "odznaki": odznaki, "jak": jak, "ustawienia": ustawienia}[akt](s, f, w)
 
 
 # ---------------------------------------------------------------- panel na liście talii
@@ -851,21 +976,24 @@ center:has(>#stetoskop-dyzur){display:flex;flex-direction:column;align-items:cen
 
 
 def panel_talii(s: dict, f: dict, sesja: str = "") -> str:
-    """Pasek z dyżurem na głównym ekranie Anki. Krój i kolory bierze z motywu Anki, z gry są tylko figurki."""
+    """Drużyna i walka na głównym ekranie Anki. Krój i kolory bierze z motywu Anki, z gry są tylko figurki."""
     dr = "".join(f'<img src="{adres("postac", i, gra.opis(s, i)["forma"], gra.opis(s, i)["zlota"])}" width="48" height="48" alt="">' for i in s["druzyna"])
     _, _, ok, jest, cel = gra.zadania(s, f, f["dzis"])[1]
     w = s["walka"]
-    co = f'{e(w["wr"]["nazwa"])}, zostało {max(1, round(100 * w["hp"] / w["max"]))}% choroby' if w else "Pierwszy pacjent czeka na pierwszą kartę"
+    dem = f'<img src="{adres("demon", rys_wroga(w["wr"]["rys"], w.get("faza", 0)))}" width="48" height="48" alt="" style="margin-left:10px">' if w else ""
+    co = f'{e(w["wr"]["nazwa"])}, zostało {max(1, round(100 * w["hp"] / w["max"]))}% życia' if w else "Drużyna czeka na pierwszą kartę"
     lid = gra.opis(s, s["druzyna"][0])
     dol = e(sesja) if sesja else "Cel dnia zrobiony" if ok else f"Cel dnia: {jest} z {cel} kart" if jest else f'{e(lid["nazwa"])}: „{e(lid["kw"])}”'
     if s["nowosci"]:
-        g = ("", "Zobacz nową grę")
+        g = ("", "Zobacz nowy świat")
+    elif s["scena"] < gra.sceny(s):
+        g = (f"scena-{s['scena']}", "Nowa scena")
     elif gra.darmowy(s, f["dzis"]):
-        g = ("automat", "Darmowa kapsuła")
+        g = ("automat", "Darmowe przyzwanie")
     elif s["zetony"] >= gra.DZIESIEC:
-        g = ("automat", "Otwórz kapsuły")
+        g = ("automat", "Przyzwij bohaterów")
     elif gra.mozna_obsadzic(s, f["dzis"]):
-        g = ("oddzialy", "Obsadź dyżury")
+        g = ("oddzialy", "Wyślij na zlecenia")
     else:
-        g = ("", "Dyżur")
-    return f"""{CSS_PANELU}<div id="stetoskop-gra" onclick="pycmd('stetoskop_gra:')"><div class="sg-d">{dr}</div><div><p>{co}</p><p class="sg-s">{dol}</p><div class="sg-p"><i style="width:{round(100 * min(1, jest / cel)) if not ok else 100}%"></i></div></div><button onclick="event.stopPropagation();pycmd('stetoskop_gra:{g[0]}')">{g[1]}</button></div>"""
+        g = ("", "Wyprawa")
+    return f"""{CSS_PANELU}<div id="stetoskop-gra" onclick="pycmd('stetoskop_gra:')"><div class="sg-d">{dr}{dem}</div><div><p>{co}</p><p class="sg-s">{dol}</p><div class="sg-p"><i style="width:{round(100 * min(1, jest / cel)) if not ok else 100}%"></i></div></div><button onclick="event.stopPropagation();pycmd('stetoskop_gra:{g[0]}')">{g[1]}</button></div>"""

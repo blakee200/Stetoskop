@@ -37,6 +37,7 @@ class OknoGry(QDialog):
 
     def idz(self, strona: str) -> None:
         self._schowaj_kapsuly()
+        self.w.pop("scena", None)
         self.w.update(strona=strona, miejsce=None)
         self.odswiez(True)
 
@@ -45,7 +46,7 @@ class OknoGry(QDialog):
             self.w.pop(k, None)
 
     def _losuj(self, ktory: str, ile: int, dzis: str) -> None:
-        """Losuje i zapisuje od razu, a kapsuły otwiera się potem w oknie; dymek z nagrodami zepsułby niespodziankę."""
+        """Losuje i zapisuje od razu, a kryształy rozbija się potem w oknie; dymek z nagrodami zepsułby niespodziankę."""
         kaps: list = []
 
         def los(s: dict) -> list:
@@ -67,11 +68,22 @@ class OknoGry(QDialog):
         g, s = self.g, self.g.s
         if n == "start" and not s and a[0] in STARTERY:
             g.zacznij(a[0])
+            self.w["scena"] = 0  # fabuła od razu, zanim gracz trafi do okna z drużyną
+            self.odswiez(True)
         if not s:
             return
         dzis = gra.dzis_anki(mw.col)
         if n == "strona" and a[0] in dict(widok_gry.STRONY):
             self.idz(a[0])
+        elif n == "scena" and a[0].isdigit() and int(a[0]) < gra.sceny(s):
+            self.w["scena"] = int(a[0])
+            self.odswiez(True)
+        elif n == "scena_koniec" and a[0].isdigit():
+            nr = int(a[0])
+            self.w.pop("scena", None)
+            if nr >= s["scena"]:
+                g.akcja(lambda s: s.update(scena=min(nr + 1, gra.sceny(s))))
+            self.odswiez(True)
         elif n == "witaj":
             g.akcja(lambda s: s.update(nowosci=[]))
         elif n == "filtr" and a[0] in ("", *TYPY):
