@@ -165,29 +165,92 @@
     if (e.target.closest('.blad') || Date.now() - przesuniecie < 500) return;
     const r = kadr.getBoundingClientRect(); pokaz(nr + (e.clientX - r.left < r.width / 3 ? -1 : 1));
   });
-  /* pad (Xbox 360 i inne): A, RB, RT, krzyżak lub lewa gałka w prawo = następny; B, LB, LT, krzyżak lub gałka w lewo = poprzedni.
-     Przeglądarka pokazuje pad dopiero po pierwszym naciśnięciu; requestAnimationFrame staje, gdy karta jest ukryta. */
-  const NAST = [0, 5, 7, 15], POPRZ = [1, 4, 6, 14];
+  /* ---- pad (kabel i Bluetooth) ----
+     Domyślnie: A, RB, RT, krzyżak lub lewa gałka w prawo = następny; B, LB, LT, krzyżak lub gałka w lewo = poprzedni.
+     Przez Bluetooth (zwłaszcza na Macu) przeglądarka często nie zna układu pada (mapping ''), numery są wtedy surowe z HID:
+     - Xbox i 8BitDo: 0/1 = A/B, 6/7 = LB/RB, spusty na osiach 3 i 4 (w spoczynku -1), krzyżak na osi 9;
+     - Switch, PlayStation i większość innych: 4/5 = L/R, 6/7 = ZL/ZR, krzyżak na osi 9.
+     Dla pozostałych jest „Ustaw przyciski”; wybór zostaje w tej przeglądarce (pad-uklad), bo numery zależą od przeglądarki. */
+  const UKLAD = 'pad-uklad';
   const wcisniete = {}; // numer pada -> kierunek trzymany w poprzedniej klatce (1, -1, 0), żeby jedno naciśnięcie = jeden slajd
-  let petla = 0;
-  const pady = () => Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(g => g && g.connected);
+  const srodek = {};    // numer pada -> lewa gałka była już w środku (oś, która w spoczynku stoi na końcu, to nie gałka)
+  let petla = 0, pokazany = '', nauka = null; // nauka = { krok: 'n' | 'p', i: numer pada, baza: {numer pada: stan}, n }
+  let uklady = {}; try { uklady = JSON.parse(localStorage.getItem(UKLAD)) || {}; } catch (e) {}
+
+  function pady() { try { return Array.from(navigator.getGamepads()).filter(g => g && g.connected); } catch (e) { return []; } }
+  const wcis = (g, i) => !!g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.5);
+  const nazwaPada = g => g.id.replace(/\s*\(.*$/, '').replace(/^[0-9a-f]{1,4}-[0-9a-f]{1,4}-/i, '').replace(/( Extended)? Gamepad$/, '').trim() || 'bez nazwy';
+
   function kierunek(g, byl) {
-    const std = g.mapping === 'standard'; // bez tego układu numery spustów, krzyżaka i gałek są różne, pewne są tylko A, B, LB, RB
-    const jest = l => l.some(i => (std || i < 6) && g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > 0.5));
-    const os = std && g.axes[0] || 0, prog = byl ? 0.3 : 0.6; // niższy próg puszczenia: drżąca gałka nie przeskakuje dwa razy
-    return jest(NAST) || os > prog ? 1 : jest(POPRZ) || os < -prog ? -1 : 0;
+    const w = uklady[g.id], prog = byl ? 0.3 : 0.6; // niższy próg puszczenia: drżąca gałka nie przeskakuje dwa razy
+    if (w) return wybrany(g, w.n, prog) ? 1 : wybrany(g, w.p, prog) ? -1 : 0;
+    const jest = l => l.some(i => wcis(g, i)), x = g.axes[0] || 0;
+    if (Math.abs(x) < 0.3) srodek[g.index] = true;
+    let n = srodek[g.index] && x > prog, p = srodek[g.index] && x < -prog;
+    if (g.mapping === 'standard') { n = n || jest([0, 5, 7, 15]); p = p || jest([1, 4, 6, 14]); }
+    else {
+      const bitdo = /8bitdo|2dc8/i.test(g.id), xbox = bitdo || /xbox|045e/i.test(g.id), krz = g.axes[9];
+      n = n || jest(xbox ? [0, 7] : [0, 5, 7]) || Math.abs(krz + 3 / 7) < 0.1;
+      p = p || jest(xbox ? [1, 6] : [1, 4, 6]) || Math.abs(krz - 5 / 7) < 0.1;
+      if (xbox && g.axes.length > 9) { n = n || g.axes[bitdo ? 3 : 4] > prog; p = p || g.axes[bitdo ? 4 : 3] > prog; }
+    }
+    return n ? 1 : p ? -1 : 0;
   }
+  /* wybór użytkownika: { b: numer przycisku } albo { o: oś, r: położenie spoczynkowe, v: położenie po naciśnięciu } */
+  function wybrany(g, c, prog) {
+    if (c.b != null) return wcis(g, c.b);
+    const x = g.axes[c.o];
+    if (c.o === 9) return Math.abs(x - c.v) < 0.1; // krzyżak: każdy kierunek to inna wartość tej samej osi
+    return (x - c.r) * Math.sign(c.v - c.r) > prog;
+  }
+
+  const stan = g => ({ b: g.buttons.map((_, i) => wcis(g, i)), o: Array.from(g.axes) });
+  function ucz(g) {
+    if (nauka.i != null && nauka.i !== g.index) return;
+    const s = stan(g), baza = nauka.baza[g.index];
+    if (!baza) { if (!s.b.includes(true)) nauka.baza[g.index] = s; return; } // czekaj, aż wszystko będzie puszczone
+    let c = null, i = s.b.findIndex((x, k) => x && !baza.b[k]);
+    if (i >= 0) c = { b: i };
+    else if ((i = s.o.findIndex((x, k) => Math.abs(x - baza.o[k]) > 0.5)) >= 0) c = { o: i, r: baza.o[i], v: s.o[i] };
+    if (!c) { nauka.wolne = true; return; }
+    if (!nauka.wolne) return; // nadal trzymany przycisk z poprzedniego kroku
+    if (nauka.krok === 'n') { nauka = { krok: 'p', i: g.index, baza: { [g.index]: baza }, n: c }; }
+    else {
+      if (c.b != null ? c.b === nauka.n.b : c.o === nauka.n.o && Math.abs(c.v - nauka.n.v) < 0.3) return; // ten sam co „następny”
+      uklady[g.id] = { n: nauka.n, p: c }; zapiszUklady(); nauka = null; wcisniete[g.index] = -1;
+    }
+    opisPada(g);
+  }
+  function zapiszUklady() { try { localStorage.setItem(UKLAD, JSON.stringify(uklady)); } catch (e) {} }
+  function opisPada(g) {
+    pokazany = g ? g.id : ''; $('pady').hidden = !g; if (!g) return;
+    $('padt').textContent = !nauka ? 'Pad: ' + nazwaPada(g) + (uklady[g.id] ? ' (własne przyciski)' : '')
+      : nauka.krok === 'n' ? 'Naciśnij na padzie przycisk do następnego slajdu.' : 'Teraz naciśnij przycisk do poprzedniego slajdu.';
+    $('padu').textContent = nauka ? 'Anuluj' : 'Ustaw przyciski';
+    $('padd').hidden = !!nauka || !uklady[g.id];
+  }
+  const ostatniPad = () => pady().find(g => g.id === pokazany) || pady()[0];
+  $('padu').onclick = () => { nauka = nauka ? null : { krok: 'n', i: null, baza: {}, wolne: true }; opisPada(ostatniPad()); };
+  $('padd').onclick = () => { const g = ostatniPad(); if (g) { delete uklady[g.id]; zapiszUklady(); } opisPada(g); };
+
   function pad() {
     const l = pady();
+    if (!l.length) { petla = 0; nauka = null; opisPada(null); return; }
+    if (!l.some(g => g.id === pokazany)) opisPada(l[0]);
     for (const g of l) {
+      if (nauka) { ucz(g); continue; }
       const byl = wcisniete[g.index] || 0, k = wcisniete[g.index] = kierunek(g, byl);
-      if (k && !byl && t && nr + k >= pr.od && nr + k <= pr.do) pokaz(nr + k);
+      if (!k || byl) continue;
+      if (g.id !== pokazany) opisPada(g);
+      if (t && nr + k >= pr.od && nr + k <= pr.do) pokaz(nr + k);
     }
-    petla = l.length ? requestAnimationFrame(pad) : 0;
+    petla = requestAnimationFrame(pad);
   }
   const padStart = () => { if (!petla) petla = requestAnimationFrame(pad); };
   addEventListener('gamepadconnected', padStart);
-  addEventListener('gamepaddisconnected', e => { delete wcisniete[e.gamepad.index]; });
+  addEventListener('gamepaddisconnected', e => { delete wcisniete[e.gamepad.index]; delete srodek[e.gamepad.index]; });
+  /* zdarzenie bywa zgubione albo przychodzi, zanim pad jest na liście (Bluetooth, powrót z uśpienia), więc też sprawdzaj */
+  setInterval(() => { if (!petla && !document.hidden && pady().length) padStart(); }, 400);
   addEventListener('hashchange', trasa);
   S.on(ev => { if (ev.type === 'auth') { ciastko(); trasa(); } else if (ev.type === 'sync' && ev.synced && !t) lista(); });
   trasa();

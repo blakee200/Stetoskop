@@ -36,6 +36,8 @@
 .ster input{flex:1;accent-color:var(--he);min-height:44px;margin:0}
 .licz{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;white-space:nowrap}
 .opis{margin:8px 2px 0;font-size:14px;color:var(--mute)}
+.pady button{min-height:36px;margin-left:6px;padding:2px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--he);font-size:14px;font-weight:700;cursor:pointer}
+.pady button:hover{border-color:var(--he)}
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
 .minis button{position:relative;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--side);aspect-ratio:4/3;cursor:pointer}
 .minis button[aria-current=true]{border-color:var(--he)}
