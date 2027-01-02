@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(TU, "stetoskop_planer"))
 import gra as G  # noqa: E402
 import walka  # noqa: E402
 from postacie import DAWNE, EKIPY, POSTACIE, ROLE, STARTERY, TYPY  # noqa: E402
-from przypadki import ILE, ODDZIALY, POWIKLANIA, przypadek  # noqa: E402
+from krainy import BOSSY, ILE, KLATWY, KRAINY, SCENY, starcie  # noqa: E402
 
 D0 = "2027-01-01"
 
@@ -68,8 +68,9 @@ def test_dane():
         assert (p["tal"] in walka.TALENTY) == (p["r"] == 2), p["id"]
     assert all(i in POSTACIE for e in EKIPY.values() for i in e[3]) and {i for e in EKIPY.values() for i in e[3]} == set(POSTACIE)
     assert len(DAWNE) == 299 and set(STARTERY) <= set(POSTACIE)
-    assert all(typ in TYPY and rys for o in ODDZIALY for _, typ, rys in o[2]) and all(x in POWIKLANIA for o in ODDZIALY for x in o[1])
-    assert przypadek(ILE)["runda"] == 1 and przypadek(7)["szef"]
+    assert all(typ in TYPY and rys for o in KRAINY for _, typ, rys in o[2]) and all(x in KLATWY for o in KRAINY for x in o[1])
+    assert starcie(ILE)["runda"] == 1 and starcie(7)["szef"]
+    assert all(len(f) == len(c) >= 1 for f, c in BOSSY) and [x["od"] for x in SCENY] == sorted(x["od"] for x in SCENY)
     for n in range(1, 60):
         assert G.poziom_gracza(G.prog_gracza(n)) == n and G.poziom_gracza(G.prog_gracza(n + 1) - 1) == n
 
@@ -81,8 +82,15 @@ def test_figurki():
         for n in range(len(p["formy"])):
             g = F.siatka(i, n)
             assert len({len(w) for w in g}) == 1 and F.png(g)[:4] == b"\x89PNG"
-    for _, _, rys in (x for o in ODDZIALY for x in o[2]):
-        assert F.png(F.siatka_choroby(rys))
+    import demony as M
+
+    cien = M.siatka_demona("nieznany")
+    for _, _, rys in (x for o in (*(k[2] for k in KRAINY), G.ARCYDEMONY) for x in o):
+        n, _, b = rys.partition(".")
+        assert (n in M.WIELKIE and b in ("", *M.ODMIANY)) or (n in M.MALE and b in M.BARWY), rys
+        g = M.siatka_demona(rys)
+        assert g != cien and len(g) == len(g[0]) and F.png(g)
+    assert all(len(M.tlo(o)) == M.WYS for o in range(12))
 
 
 def test_porcje():
@@ -131,7 +139,7 @@ def test_seria_i_cel():
 
 
 def test_walka():
-    """Prognoza jest dokładna, a przypadek podjęty przez grę zawsze kończy się wyleczeniem."""
+    """Prognoza jest dokładna, a walka podjęta przez grę zawsze kończy się wygraną."""
     s = gracz(x=2000)
     for c in (0, 7, 15, 31, 47, 63, 79, 95):
         s["kamp"] = c
@@ -144,15 +152,81 @@ def test_walka():
             if k is not None:
                 break
         assert (k, n) == (p["ok"], p["t"]), c
-        ob = G._obchod(s)
+        ob = G._patrol(s)
         assert walka.prognoza(d, b, ob)["ok"], c
     sam = G.nowa_gra("grace", D0, 1)
-    for i in POSTACIE:  # obchód udaje się nawet jednej najsłabszej osobie
+    for i in POSTACIE:  # patrol udaje się nawet jednej najsłabszej osobie
         sam["postacie"] = {i: G._nowa_postac(D0)}
         sam["druzyna"] = [i]
         for w_ in range(6):
             sam["wyl"] = w_
-            assert walka.prognoza(*G.zespol(sam), G._obchod(sam))["ok"], i
+            assert walka.prognoza(*G.zespol(sam), G._patrol(sam))["ok"], i
+
+
+def test_bossowie():
+    """Boss zmienia formę po każdej części życia, uderza przy tym popisowym ciosem, a wieść trafia na pasek."""
+    s = gracz(60, 60, 99999)
+    G.uloz_druzyne(s)
+    d, b = G.zespol(s)
+    for c, n in ((7, 1), (79, 2)):
+        wr = {**G.wrog(c), "pow": [], "sl": 0.1}
+        bez, z = walka.nowa(wr), walka.nowa(wr)
+        b = {**b, "odporn": 0, "ratunek": False}
+        d = [x for x in d if x["um"] not in ("lecz", "tarcza", "spowolnij")]
+        while walka.tyk(z, d, b, wr)[2] is None:
+            pass
+        while walka.tyk(bez, d, b, {**wr, "formy": []})[2] is None:
+            pass
+        assert len(wr["formy"]) == n and z["faza"] <= n and bez["faza"] == 0 and abs(bez["st"] - z["st"] - z["faza"] * walka.CIOS) < 0.01, (c, z, bez)
+    s = gracz(8, 20, 3000)
+    s["kamp"] = 7
+    G.uloz_druzyne(s)
+    ev = []
+    G._energia(s, 200, D0, ev)
+    assert ("faza", "Echon Rozszalały: Tysiąc Korzeni!") in ev and s["kamp"] > 7
+
+
+def test_swiat_z_2_0():
+    """Zapis z wersji 2.0 (świat szpitala) zachowuje cały postęp, a nazwy i rysunki dostaje nowe."""
+    s = gracz()
+    G.rozlicz(s, fakty({0: (900, 300)}, 0), 1)
+    stary = copy.deepcopy(s)
+    for k in ("swiat", "scena"):
+        del stary[k]
+    wr = G.wrog(stary["kamp"])
+    stary["walka"] = {**walka.nowa(wr), "hp": 50.0, "wr": {k: v for k, v in {**wr, "nazwa": "Zawał serca", "oddzial": "Kardiologia", "rys": "serce"}.items() if k not in ("formy", "ciosy")}}
+    del stary["walka"]["faza"]
+    stary["tyg"][G.tydzien(D0)].update(nazwa="Sepsa", rys="ziarniak")
+    stary["log"] = [[1, "Grypa: pacjent zdrowy"]]
+    n = G.uzupelnij(copy.deepcopy(stary))
+    for k in ("postacie", "druzyna", "sprzet", "kamp", "wyl", "monety", "zetony", "odlamki", "notatki", "skrypty", "prep", "odzn", "licz", "en", "roz", "gacha", "dyz"):
+        assert n[k] == stary[k], k
+    assert n["walka"]["hp"] == 50.0 and n["walka"]["wr"]["nazwa"] == starcie(n["kamp"])["nazwa"] and n["tyg"][G.tydzien(D0)]["o"] == stary["tyg"][G.tydzien(D0)]["o"]
+    assert n["scena"] == 0 and G.sceny(n) > 1 and len(n["nowosci"]) == 1
+    tekst = json.dumps(n, ensure_ascii=False)
+    assert not any(x in tekst for x in ("Zawał", "Kardiologia", "Sepsa", "ziarniak", "pacjent zdrowy"))
+    G.rozlicz(n, fakty({0: (1800, 600)}, 0), 2)
+    assert n["kamp"] >= stary["kamp"] and G.uzupelnij(copy.deepcopy(n)) == n
+
+
+SZPITAL = re.compile(r"pacjent|oddzia[łl]|dyżur|szpital|chorob|lekarz|recept|stażyst|fartuch|konsyli|obchod|obchód|przypad(?:ek|ki|ków|ku)\b|powikłan|preparat|skrypt|notatk|żeton|kapsuł|automat|stetoskop", re.I)
+
+
+def test_fabula():
+    """Każda scena się składa, każdy mówiący ma portret, a w całej grze nie ma już szpitala."""
+    import widok_gry as W
+
+    s = gracz(40, 60, 99999)
+    s["kamp"] = ILE
+    assert G.sceny(s) == len(SCENY) and G.sceny({"kamp": 0}) == 2
+    h = "".join(W.strona(s, fakty({0: (0, 0)}, 0), {"scena": n}) for n in range(len(SCENY)))
+    assert h.count('class="kwe') == sum(len(x["kwestie"]) for x in SCENY)
+    G.rozlicz(s, fakty({0: (900, 300)}, 0), 1)
+    strony = [W.start()] + [W.strona(x, fakty({0: (100, 40)}, 0), {"strona": k}) for x in (s, G.nowa_gra("hinata", D0, 1)) for k, _ in W.STRONY] + [W.panel_talii(s, fakty({0: (100, 40)}, 0))]
+    dane = [json.dumps([p["kw"], p["un"], p["formy"]], ensure_ascii=False) for p in POSTACIE.values()] + [json.dumps([walka.UMIEJETNOSCI, walka.TALENTY, [x[:2] for x in G.ODZNAKI.values()], G.ZLECENIA and [x[0] for x in G.ZLECENIA.values()], list(EKIPY)], ensure_ascii=False)]
+    for x in (h, *strony, *dane):
+        t = re.sub(r"<style>.*?</style>|<[^>]+>", " ", x, flags=re.S) + " ".join(re.findall(r'title="([^"]*)"', x))
+        assert not SZPITAL.search(t), SZPITAL.search(t)
 
 
 def test_mocniejsza_druzyna():
@@ -180,7 +254,7 @@ def test_losy():
     s["zetony"] = 10000
     od, naj, n, leg, tyg = [0, 0], [0, 0], 0, 0, []
     for i in range(600):
-        gw = G.automat_tygodnia(s, D0)[1]
+        gw = G.brama_tygodnia(s, D0)[1]
         k, _ = G.losuj(s, "tydzien", 10, D0)
         for x in k:
             n += 1
@@ -277,7 +351,7 @@ def test_dyzury():
     G.obsadz(s, D0)
     assert len(s["dyz"]) == 3 and not G.mozna_obsadzic(s, D0)
     nie(lambda: G.obsadz(s, D0))
-    zaj = G.na_dyzurze(s)
+    zaj = G.na_zleceniu(s)
     assert len(zaj) == 6 and not zaj & set(s["druzyna"])
     nie(lambda: G.ustaw_druzyne(s, next(iter(zaj)), 0))
     G._energia(s, 600, D0, [])
@@ -290,7 +364,7 @@ def test_konsylium():
     G.uloz_druzyne(s)
     ev = G.rozlicz(s, fakty({0: (3000, 900)}, 0), 1)
     t = s["tyg"][G.tydzien(D0)]
-    assert t["e"] >= 3 and sum(r == "konsylium" for r, _ in ev) == t["e"] and t["o"] < G.prog_konsylium(t["e"])
+    assert t["e"] >= 3 and sum(r == "konsylium" for r, _ in ev) == t["e"] and t["o"] < G.prog_arcydemona(t["e"])
 
 
 def test_przeniesienie():
@@ -420,7 +494,7 @@ def symulacja(dni: int = 90, kart: int = 230, ziarno: int = 1, druk: bool = Fals
         slad.append((len(s["postacie"]), s["kamp"]))
         if druk and i + 1 in (1, 2, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180):
             n = [sum(POSTACIE[x]["r"] == q for x in s["postacie"]) for q in range(3)]
-            print(f"dzień {i + 1:3}: poziom {G.staz(s):2}, postaci {len(s['postacie']):2} {n}, kampania {s['kamp']:3}, wyleczeni {s['wyl']:4}, moc {G.moc(s):5}, kapsuły {s['licz']['losy']:4}, monety {s['monety']:5}, stan {len(json.dumps(s)) // 1024} KB")
+            print(f"dzień {i + 1:3}: poziom {G.staz(s):2}, postaci {len(s['postacie']):2} {n}, kampania {s['kamp']:3}, wygrane {s['wyl']:4}, moc {G.moc(s):5}, przyzwania {s['licz']['losy']:4}, monety {s['monety']:5}, stan {len(json.dumps(s)) // 1024} KB")
     return {"s": s, "slad": slad}
 
 

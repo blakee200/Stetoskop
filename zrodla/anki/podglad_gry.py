@@ -26,10 +26,24 @@ if gra.otwarte(s, "sprzet"):
 brak = next(i for i in gra.POSTACIE if i not in s["postacie"])
 stary = gra.przenies(T.dawny(), T.D0)
 gra.rozlicz(stary, T.fakty({0: (100, 40)}, 0), 1798800000)
+
+
+def w_walce(c: int, hp: float) -> dict:
+    """Gra w środku walki kampanii numer c."""
+    x = gra.json.loads(gra.json.dumps(t))
+    x["kamp"], x["nowosci"], x["scena"] = c, [], gra.sceny({"kamp": c})
+    wr = gra.wrog(c)
+    n = len(wr["formy"])
+    x["walka"] = {**gra.walka.nowa(wr), "wr": wr, "hp": wr["hp"] * hp, "st": 61.0, "faza": min(n, int((1 - hp) * (n + 1)))}
+    return x
+
+
+boss, koniec2, koniec = w_walce(31, 0.8), w_walce(79, 0.5), w_walce(80, 0.7)
 STANY = {  # nazwa pliku: (stan, dane okna)
     "start": (None, {}), "poczatek": (gra.nowa_gra("hinata", T.D0, 1), {}), "przeniesiona": (stary, {}), **{k: (s, {"strona": k}) for k, _ in W.STRONY},
-    "automat": (t, {"strona": "automat"}), "kapsuly": (s, {"strona": "automat", "kaps": kaps, "ot": set(range(8)) | {10}, "przy": [x for _, x in przy]}),
+    "automat": (t, {"strona": "automat"}), "kapsuly": (s, {"strona": "automat", "kaps": kaps, "ot": set(range(8)), "przy": [x for _, x in przy]}),
     "wybor": (s, {"strona": "druzyna", "miejsce": 1}), "brak": (s, {"strona": "postacie", "pid": brak}),
+    "prolog": (s, {"scena": 0}), "scena": (s, {"scena": 2}), "final": (koniec, {"scena": 30}), "epilog": (koniec, {"scena": 31}), "boss": (boss, {}), "diabel": (koniec2, {}), "mapa-koniec": (koniec, {"strona": "oddzialy"}), "kronika-koniec": (koniec, {"strona": "kronika"}),
 }  # fmt: skip
 for noc in (False, True):
     kl = "nightMode" if noc else ""
@@ -37,5 +51,5 @@ for noc in (False, True):
         ff = T.fakty({0: (0, 0)}, 0) if k == "poczatek" else T.fakty({0: (100, 40)}, 0) if k == "przeniesiona" else f
         (cel / f"{k}{'-noc' if noc else ''}.html").write_text(f'<!doctype html><meta charset="utf-8"><style>{W.styl()}</style><body class="{kl}"><div id="app">{W.strona(st, ff, w)}</div><script>function pycmd(x){{console.log(x)}}{W.JS}</script>', "utf-8")
     kol = "--canvas-elevated:#363636;--border:#202020;--fg-subtle:#858585;--border-subtle:#252525;background:#2c2c2c;color:#fcfcfc" if noc else "--canvas-elevated:#fff;--border:#c4c4c4;--fg-subtle:#737373;--border-subtle:#e4e4e4;background:#f5f5f5"
-    (cel / f"panel{'-noc' if noc else ''}.html").write_text(f'<!doctype html><meta charset="utf-8"><body style="font:15px sans-serif;{kol}"><center>{W.panel_talii(s, f)}{W.panel_talii(stary, T.fakty({0: (100, 40)}, 0))}{W.panel_talii(t, f, "Ostatnia nauka: 92 karty, 4 pacjentów, 2 żetony")}</center>', "utf-8")
+    (cel / f"panel{'-noc' if noc else ''}.html").write_text(f'<!doctype html><meta charset="utf-8"><body style="font:15px sans-serif;{kol}"><center>{W.panel_talii(s, f)}{W.panel_talii(stary, T.fakty({0: (100, 40)}, 0))}{W.panel_talii(t, f, "Ostatnia nauka: 92 karty, 4 wygrane walki, 2 kryształy")}</center>', "utf-8")
 print(cel, len(s["postacie"]), "postaci")

@@ -13,9 +13,11 @@ import struct
 import zlib
 
 try:
+    from .demony import siatka_demona, tlo
     from .figurki_czesci import CALE, CIALO, DODATKI, FRYZURY, STROJE
     from .postacie import POSTACIE
 except ImportError:  # testy wczytują ten plik bez pakietu
+    from demony import siatka_demona, tlo
     from figurki_czesci import CALE, CIALO, DODATKI, FRYZURY, STROJE
     from postacie import POSTACIE
 
@@ -221,238 +223,6 @@ NAD_WLOSAMI = {
 }  # fmt: skip
 
 
-# przeciwnicy: choroby jako stworki. a kolor, b cień, c jaśniejszy, k kontur, w biały
-CHOROBY = {k: (p, v.strip("\n").split("\n")) for k, (p, v) in {
-"kosc": (("#f3ecd0", "#c9bb94", "#ffffff"), """
-................
-..kkk......kkk..
-.kaaak....kaaak.
-.kacaak..kaaabk.
-.kaaaakkkkaaabk.
-..kaaaaaaaaabk..
-...kaaaaaaabk...
-...kawkaawkak...
-...kakkaakkbk...
-...kaaaaaaabk...
-..kaaakkkaaabk..
-.kaaaabbbbaaabk.
-.kaaabkkkkaaabk.
-.kaabk....kabbk.
-..kkk......kkk..
-................"""),
-"mozg": (("#f4a0b0", "#c86f8c", "#ffd0da"), """
-................
-....kkkkkkkk....
-..kkaaabaaaakk..
-.kaccabaabaaaak.
-.kacaabaabbaaak.
-kaabbaabaaabaaak
-kaaaabaaabaaabak
-kabaaaabbaaabbak
-kaawkaaaaawkaabk
-kabkkabbaakkaabk
-kaaaaaaaaaaaabbk
-.kaaakkkkkkaabk.
-.kkabbbbbbbbkkk.
-...kkkkkkkkbbk..
-.........kabk...
-..........kk...."""),
-"kropla": (("#58b4e8", "#2f78b8", "#bfe8ff"), """
-.......kk.......
-......kaak......
-......kaak......
-.....kacaak.....
-.....kcaaak.....
-....kacaaaak....
-...kacaaaaaak...
-...kaaaaaaaak...
-..kaawkaaawkak..
-..kaakkaaakkbk..
-..kaaaaaaaaabk..
-..kaaakkkkaabk..
-..kaaaaaaaabbk..
-...kaaaaaabbk...
-....kkbbbbkk....
-......kkkk......"""),
-"plomien": (("#ff8a3c", "#d9402f", "#ffd34d"), """
-.......k........
-......kak.......
-.....kaak..k....
-..k..kaaakkak...
-.kak.kaaaaaak...
-.kaakaaaaaaaak..
-.kaaaaacaaaaak..
-kaaaaaccaaaaaak.
-kaaaacccccaaaak.
-kaaawkcccwkaabk.
-kabakkccckkaabk.
-kabccccccccaabk.
-.kabcckkkccabk..
-.kbbacccccabbk..
-..kkbbbbbbbkk...
-....kkkkkkk....."""),
-"serce": (("#e04a5c", "#a02a44", "#ff9aa4"), """
-.....kkk.kk.....
-....kbbkkbbk....
-..kkkbbkkbbkkk..
-.kaaaabbbbaaaak.
-kaccaaaaaaaaaaak
-kacaaaaaaaaaaabk
-kaaaaaaaaaaaaabk
-kaaawkaaaawkaabk
-kaaakkaaaakkaabk
-.kaaaaaaaaaaabk.
-.kaaaakkkkaaabk.
-..kaaaaaaaaabk..
-...kaaaaaaabk...
-....kaaaaabk....
-.....kkbbkk.....
-.......kk......."""),
-"ziarniak": (("#a877e8", "#7449b4", "#dcc4ff"), """
-.....kkkk.......
-....kaaaakkkk...
-...kaccaakaaak..
-...kacaaakcaaak.
-.kkkaaaabkaaabk.
-kaaakabbkkkabbk.
-kacaakkkaaakkkk.
-kaaaakkacaaaaaak
-kaaabkaaawkawkak
-.kbbkkaaakkakkak
-..kkkkaaaaaaaabk
-.kaaakbaakkkaabk
-.kacaakaaaaaabk.
-.kaaabkkbbbbbk..
-..kbbk..kkkkk...
-...kk..........."""),
-"wirus": (("#6fc25a", "#3f8a48", "#c4f09a"), """
-...k...kk...k...
-..kbk..kbk.kbk..
-...kk..kk..kk...
-....kkkaakkk....
-.k..kaaaaaak..k.
-kbkkacaaaaaakkbk
-.kkaccaaaaaaakk.
-...kaaaaaaaaak..
-kk.kawkaaawkak..
-kbkkakkaaakkakkk
-.kkkaaaaaaaaakbk
-...kaaakkkaabkk.
-....kaaaaaabk...
-...kkkkbbkkkk...
-..kbk..kk..kbk..
-...k...kk...k..."""),
-"paleczka": (("#3fb8a8", "#23807a", "#b0f0e0"), """
-...k...k........
-..k...k..kkkk...
-...k.k.kkaaaak..
-....kkkaaaaaaak.
-...kkaaacaaaaak.
-..kaaaccaaawkak.
-..kaaccaaaakkak.
-.kaaaaaaaaaaaabk
-.kaaaawkaaaaabk.
-.kaaaakkaakabk..
-.kaaaaaaakabk...
-.kaaaaaaaabkk...
-..kaaaaabbk.k...
-...kbbbbkk...k..
-....kkkk.k..k...
-..........k..k.."""),
-"pluca": (("#f0909c", "#b85a72", "#ffc8cc"), """
-.......kk.......
-.......kk.......
-......kwwk......
-..kkk.kwwk.kkk..
-.kaaakkkkkkaaak.
-.kacaakkkkaaaak.
-kaccaaakkaaaaaak
-kacaaaakkaaaaabk
-kaawkaakkawkaabk
-kaakkaakkakkaabk
-kaaaaaakkaaaaabk
-kaaaaabkkaaaaabk
-kaaaabk..kaaaabk
-kaabbk....kaabbk
-.kkkk......kkkk.
-................"""),
-"nerka": (("#c8644c", "#8c3c38", "#f0a088"), """
-................
-...kkkkkk.......
-..kaaaaaakk.....
-.kaccaaaaaakk...
-.kacaaaaaaaaak..
-kaaaaaaaaaaaak..
-kaaaaaaaaaaakk..
-kaawkaawkaakkkk.
-kaakkaakkakzzzk.
-kaaaaaaaaakkkzk.
-kaaakkkaaaak.kzk
-.kaaaaaaaaabkkzk
-.kaaaaaaaaabk.kk
-..kabbaaabbk....
-...kkbbbbkk.....
-.....kkkk......."""),
-"krwinka": (("#d9404c", "#982a40", "#ff8c8c"), """
-................
-....kkkkkkkk....
-..kkaaaaaaaakk..
-.kaaccaaaaaaaak.
-kaaccaaaaaaaaaak
-kaacaaabbbbaaabk
-kaaaabbbbbbbaabk
-kaaabbwkbbwkbabk
-kaaabbkkbbkkbabk
-kaaabbbbbbbbbabk
-kaaaabbkkkbbaabk
-kaaaaabbbbbaaabk
-.kaaaaaaaaaaabk.
-..kkaaaaaaabkk..
-....kkbbbbkk....
-......kkkk......"""),
-"gruczol": (("#f0b848", "#b87c28", "#ffe8a0"), """
-..kkk......kkk..
-.kaaak....kaaak.
-kaacaak..kaaaaak
-kacaaaak.kaaaabk
-kacaaaakkkaaaabk
-kaaaaaaaaaaaaabk
-kaaaaaaaaaaaaabk
-kaaawkaaaawkaabk
-.kaakkaaaakkabk.
-.kaaaaaaaaaaabk.
-.kaaaakkkkaaabk.
-..kaaaaaaaaabk..
-..kaaaakkaaabk..
-...kaaak.kabk...
-....kkk...kk....
-................"""),
-"komorka": (("#8a86b8", "#565088", "#c4c0ea"), """
-.....kkk...kk...
-..kkkaaakkkaak..
-.kaaaaaaaaaaaak.
-.kacaaaaaaaaaabk
-kaccaabbbbaaaabk
-kaaaabrrrbbaaak.
-.kaabrrrrrrbaabk
-.kaabwkrrwkbaabk
-kaaabkkrrkkbaabk
-kaaabrrrrrrbaak.
-kaaaabrkkrbaaabk
-.kaaaabbbbaaaabk
-.kaaaaaaaaaaabk.
-..kabbaaaabbbk..
-...kkkkaabkkk...
-......kkkk......"""),
-}.items()}  # fmt: skip
-
-
-def siatka_choroby(n: str) -> list:
-    (a, b, c), w = CHOROBY[n]
-    pal = {"k": KONTUR, "a": a, "b": b, "c": c, "w": "#ffffff", "r": "#c85a9a", "z": "#f0d080"}
-    return [[pal.get(z) for z in x.ljust(16, ".")[:16]] for x in w]
-
-
 def cien_figurki(t: list, kolor: str) -> list:
     """Sama sylwetka: postać, której jeszcze nie ma."""
     return [[kolor if x else None for x in w] for w in t]
@@ -472,9 +242,9 @@ _pamiec: dict = {}
 
 
 def adres(rodzaj: str, *a) -> str:
-    """Adres data: do <img>. Rodzaje: postac(pid, forma, złota poświata), cien(pid, kolor), choroba(rysunek)."""
+    """Adres data: do <img>. Rodzaje: postac(pid, forma, złota poświata), cien(pid, kolor), demon(rysunek), cien_demona(rysunek, kolor), tlo(numer krainy)."""
     k = (rodzaj, *a)
     if k not in _pamiec:
-        t = siatka_choroby(*a) if rodzaj == "choroba" else cien_figurki(siatka(a[0]), a[1]) if rodzaj == "cien" else siatka(*a)
+        t = siatka_demona(*a) if rodzaj == "demon" else cien_figurki(siatka_demona(a[0]), a[1]) if rodzaj == "cien_demona" else tlo(*a) if rodzaj == "tlo" else cien_figurki(siatka(a[0]), a[1]) if rodzaj == "cien" else siatka(*a)
         _pamiec[k] = "data:image/png;base64," + base64.b64encode(png(t)).decode()
     return _pamiec[k]

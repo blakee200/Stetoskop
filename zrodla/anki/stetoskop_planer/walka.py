@@ -1,7 +1,7 @@
-"""Leczenie przypadku: drużyna osłabia chorobę, zanim pacjentowi skończą się siły. Czyste liczby, bez losowania, bez Anki i bez stanu gry.
+"""Walka z demonem: drużyna musi go pokonać, zanim zgaśnie jej płomień. Czyste liczby, bez losowania, bez Anki i bez stanu gry.
 
 Jedno uderzenie (tyk) to jedna jednostka nauki. Bez losowania wynik da się policzyć naprzód (`prognoza`),
-więc gra podejmuje tylko te przypadki, które się udadzą, a gracz od razu widzi, czego brakuje.
+więc gra podejmuje tylko te walki, które się udadzą, a gracz od razu widzi, czego brakuje.
 Drużyna to lista słowników z gra.zespol: {id, typ, rola, a (atak), u (moc umiejętności), co (co ile uderzeń), um, tal, gw}.
 """
 
@@ -13,34 +13,35 @@ CZAS = 10  # tyle uderzeń trwają osłabienia i wzmocnienia
 UMIEJETNOSCI = {  # rodzaj: (co ile uderzeń, siła, opis; {x} to siła już z mocą postaci)
     "cios": (12, 10, "zadaje {x}-krotność swojego ataku"),
     "seria": (8, 4, "zadaje {x}-krotność ataku, za każdym razem o ćwierć więcej (do 10 razy)"),
-    "dobicie": (14, 8, "zadaje {x}-krotność ataku, a podwójnie, gdy chorobie zostało mniej niż 40% sił"),
+    "dobicie": (14, 8, "zadaje {x}-krotność ataku, a podwójnie, gdy demonowi zostało mniej niż 40% życia"),
     "trucizna": (10, 0.6, "przez 20 kolejnych zadaje dodatkowo {x}-krotność ataku, efekty się sumują"),
     "zryw": (24, 1.6, "przez 10 kolejnych atakuje mocniej o {x}-krotność ataku"),
-    "oslab": (18, 22, "przez 10 kolejnych choroba dostaje o {x}% więcej obrażeń"),
-    "spowolnij": (18, 35, "przez 10 kolejnych pacjent słabnie o {x}% wolniej"),
-    "przelam": (20, 14, "na 10 kolejnych wyłącza powikłania i dokłada {x}% obrażeń"),
+    "oslab": (18, 22, "przez 10 kolejnych demon dostaje o {x}% więcej obrażeń"),
+    "spowolnij": (18, 35, "przez 10 kolejnych płomień przygasa o {x}% wolniej"),
+    "przelam": (20, 14, "na 10 kolejnych wyłącza klątwy i dokłada {x}% obrażeń"),
     "wzmocnij": (18, 26, "przez 10 kolejnych cała drużyna atakuje o {x}% mocniej"),
     "przyspiesz": (16, 3, "pozostali używają umiejętności o {x} uderzenia wcześniej"),
-    "lecz": (14, 8, "przywraca pacjentowi {x} sił"),
-    "tarcza": (18, 11, "chroni pacjenta przed utratą {x} sił"),
+    "lecz": (14, 8, "podsyca płomień o {x}"),
+    "tarcza": (18, 11, "osłania płomień przed utratą {x}"),
 }  # fmt: skip
 SUFIT = {"oslab": 90, "spowolnij": 80, "przelam": 60, "wzmocnij": 120, "przyspiesz": 8}
 TALENTY = {
     "rozped": ("Rozpęd", "z każdym uderzeniem atakuje mocniej, do 30%"),
     "echo": ("Echo", "co trzecia umiejętność działa podwójnie"),
-    "boss": ("Pogromca", "o 30% mocniej atakuje w ostatnim przypadku oddziału i na konsylium"),
-    "start": ("Gotowość", "zaczyna przypadek od umiejętności"),
-    "ratunek": ("Ostatnia szansa", "raz na przypadek przywraca 25 sił, gdy pacjentowi zostaje mniej niż 30"),
+    "boss": ("Pogromca", "o 30% mocniej atakuje bossów i arcydemona"),
+    "start": ("Gotowość", "zaczyna walkę od umiejętności"),
+    "ratunek": ("Ostatnia szansa", "raz na walkę podsyca płomień o 25, gdy zostaje go mniej niż 30"),
     "lider": ("Duch zespołu", "ekipy w drużynie dają o połowę większą premię"),
-    "znawca": ("Rozpoznanie", "powikłania są o połowę słabsze"),
+    "znawca": ("Łamacz klątw", "klątwy są o połowę słabsze"),
     "mentor": ("Nauczyciel", "cała drużyna zdobywa o 20% więcej doświadczenia"),
 }
-MAKS = 400  # bezpiecznik: dłużej niż tyle uderzeń żaden przypadek nie trwa
+MAKS = 400  # bezpiecznik: dłużej niż tyle uderzeń żadna walka nie trwa
+CIOS = 8  # tyle płomienia zabiera popisowy cios bossa przy zmianie formy, jeśli nie osłoni go tarcza
 
 
 def nowa(wrog: dict) -> dict:
-    """Stan przypadku. wrog = {c, hp, sl (ile sił traci pacjent na uderzenie), typ, pow, szef}"""
-    return {"c": wrog["c"], "hp": wrog["hp"], "max": wrog["hp"], "st": 100.0, "t": 0, "cd": {}, "uz": {}, "ef": {}, "dot": [], "tar": 0.0, "raz": []}
+    """Stan walki: hp to życie demona, st to płomień drużyny. wrog = {c, hp, sl (ile płomienia gaśnie na uderzenie), typ, pow (klątwy), szef, formy (kolejne formy bossa)}"""
+    return {"c": wrog["c"], "hp": wrog["hp"], "max": wrog["hp"], "st": 100.0, "t": 0, "cd": {}, "uz": {}, "ef": {}, "dot": [], "tar": 0.0, "raz": [], "faza": 0}
 
 
 def sila_umiejetnosci(z: dict) -> float:
@@ -49,7 +50,7 @@ def sila_umiejetnosci(z: dict) -> float:
 
 
 def tyk(w: dict, d: list, b: dict, wrog: dict) -> tuple:
-    """Jedno uderzenie. Zmienia w; zwraca (obrażenia, [kto użył umiejętności], koniec: None | True wyleczony | False)."""
+    """Jedno uderzenie. Zmienia w; zwraca (obrażenia, [kto użył umiejętności], koniec: None | True wygrana | False)."""
     w["t"] += 1
     t, ef, typ = w["t"], w["ef"], wrog["typ"]
     czynny = lambda k: ef[k][1] if k in ef and ef[k][0] >= t else 0  # noqa: E731
@@ -124,6 +125,10 @@ def tyk(w: dict, d: list, b: dict, wrog: dict) -> tuple:
         strata *= 1 + 0.9 * sila_pow
     if "zaostrzenie" in pow_ and t % 20 == 0:
         strata += 11 * sila_pow
+    formy = len(wrog.get("formy") or ())
+    while w.get("faza", 0) < formy and w["hp"] < w["max"] * (1 - (w.get("faza", 0) + 1) / (formy + 1)):
+        w["faza"] = w.get("faza", 0) + 1
+        strata += CIOS
     strata *= (1 - czynny("spowolnij") / 100) * (1 - b["odporn"] / 100)
     osl = min(w["tar"], strata)
     w["tar"] -= osl
@@ -135,7 +140,7 @@ def tyk(w: dict, d: list, b: dict, wrog: dict) -> tuple:
 
 
 def prognoza(d: list, b: dict, wrog: dict) -> dict:
-    """Cały przypadek naprzód: {ok, st (siły pacjenta na końcu), hp (ile % choroby zostało), t}."""
+    """Cała walka naprzód: {ok, st (płomień na końcu), hp (ile % życia zostało demonowi), t}."""
     w = nowa(wrog)
     while True:
         k = tyk(w, d, b, wrog)[2]

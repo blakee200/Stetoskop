@@ -9,11 +9,13 @@ from aqt.qt import QByteArray, QColor, QFont, QFontDatabase, QFontMetrics, QPain
 from aqt.theme import theme_manager
 
 from . import figurki, gra
+from .demony import siatka_demona
 from .postacie import POSTACIE
+from .widok_gry import rys_wroga
 
 _kroj: list = []
-JASNY = {"tlo": "#ffd873", "tx": "#2a2140", "kontur": "#2a2140", "pusty": "#e3b95a", "pelny": "#ff6f61", "pan": "#fff6e6", "dr": "#5a4c78"}
-CIEMNY = {"tlo": "#2b2346", "tx": "#fff3dc", "kontur": "#0f0a1f", "pusty": "#4d4173", "pelny": "#ff6f61", "pan": "#41356a", "dr": "#cfc3ec"}
+JASNY = {"tlo": "#b9bfe8", "tx": "#1c1a3c", "kontur": "#1c1a3c", "pusty": "#8e95c8", "pelny": "#e0344c", "pan": "#f3f2ff", "dr": "#4a4a80"}
+CIEMNY = {"tlo": "#15122b", "tx": "#f4f0ff", "kontur": "#05040f", "pusty": "#3c376a", "pelny": "#f0405a", "pan": "#292450", "dr": "#b9b4e4"}
 
 
 def kolory() -> dict:
@@ -44,7 +46,7 @@ def _postac(s: dict, pid: str) -> list:
 
 
 class Pasek(QWidget):
-    """Drużyna, przypadek, który właśnie leczy, i cel dnia. Kto użył umiejętności, podskakuje; zdarzenie na chwilę zastępuje nazwę przypadku. Kliknięcie otwiera okno."""
+    """Drużyna, demon, z którym właśnie walczy, i cel dnia. Kto użył umiejętności, podskakuje; zdarzenie na chwilę zastępuje nazwę demona. Kliknięcie otwiera okno."""
 
     def __init__(self, g) -> None:
         super().__init__(mw)
@@ -52,7 +54,7 @@ class Pasek(QWidget):
         self.setFixedHeight(60)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setToolTip("Otwórz „Nocny dyżur”")
+        self.setToolTip("Otwórz „Ostatni Płomień”")
         self.setAccessibleName("Pasek gry")
         self.skok: set = set()
         self.wiesci: list = []
@@ -111,7 +113,7 @@ class Pasek(QWidget):
                 break
         w = s["walka"]
         if w and pr - x > 120:
-            p.drawPixmap(pr - 40, 11, obraz(figurki.siatka_choroby(w["wr"]["rys"]), 40, sk))
+            p.drawPixmap(pr - 40, 11, obraz(siatka_demona(rys_wroga(w["wr"]["rys"], w.get("faza", 0))), 40, sk))
             pr -= 52
             cz = max(0.0, w["hp"] / w["max"])
             n = max(8, min(40, (pr - x) // 14))
@@ -119,7 +121,7 @@ class Pasek(QWidget):
             for i in range(n):
                 a = round(x + i * sz)
                 p.fillRect(a, 38, round(x + (i + 1) * sz) - a - 2, 10, QColor(k["pelny"] if i < cz * n else k["pusty"]))
-            stan = f"pacjent {max(0, round(w['st']))}"
+            stan = f"płomień {max(0, round(w['st']))}"
             szer = m.horizontalAdvance(stan)
             if self.wiesci or pr - x < szer + 150:
                 szer = -12
@@ -132,7 +134,7 @@ class Pasek(QWidget):
         p.end()
 
 
-TYTULY = {"oddzial": "Oddział wyleczony!", "forma": "Nowa forma!", "koniec": "Dyżur zaliczony", "telefon": "Doliczona nauka"}
+TYTULY = {"oddzial": "Kraina ocalona!", "forma": "Nowa forma!", "koniec": "Ognisko rozpalone", "telefon": "Doliczona nauka"}
 
 
 class Powiadomienie(QWidget):
