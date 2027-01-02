@@ -44,75 +44,104 @@ def _postac(s: dict, pid: str) -> list:
 
 
 class Pasek(QWidget):
-    """Prowadząca postać z postępem do kolejnego poziomu, cel dnia i pierwsze jajko. Kliknięcie otwiera okno gry."""
+    """Drużyna, przypadek, który właśnie leczy, i cel dnia. Kto użył umiejętności, podskakuje; zdarzenie na chwilę zastępuje nazwę przypadku. Kliknięcie otwiera okno."""
 
     def __init__(self, g) -> None:
         super().__init__(mw)
         self.g = g
-        self.setFixedHeight(64)
+        self.setFixedHeight(60)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setToolTip("Otwórz „Oddział jajek”")
+        self.setToolTip("Otwórz „Nocny dyżur”")
         self.setAccessibleName("Pasek gry")
+        self.skok: set = set()
+        self.wiesci: list = []
+        self.koniec_skoku, self.koniec_wiesci = QTimer(self), QTimer(self)
+        for c, fn in ((self.koniec_skoku, self._opadli), (self.koniec_wiesci, self._nastepna)):
+            c.setSingleShot(True)
+            c.timeout.connect(fn)
         self.hide()
 
     def mousePressEvent(self, _z) -> None:
         self.g.otworz()
 
+    def uderzenie(self, uzyli: set, wiesci: list) -> None:
+        if uzyli:
+            self.skok = uzyli
+            self.koniec_skoku.start(220)
+        if wiesci:
+            self.wiesci = (self.wiesci[:1] + wiesci)[-3:]  # najwyżej trzy, żeby nie mówił o dawnych sprawach
+            if not self.koniec_wiesci.isActive():
+                self.koniec_wiesci.start(3200)
+        self.update()
+
+    def _opadli(self) -> None:
+        self.skok = set()
+        self.update()
+
+    def _nastepna(self) -> None:
+        self.wiesci = self.wiesci[1:]
+        if self.wiesci:
+            self.koniec_wiesci.start(3200)
+        self.update()
+
     def paintEvent(self, _z) -> None:
         s, f = self.g.s, self.g.f
         if not s or not f:
             return
-        p, k, W, H = QPainter(self), kolory(), self.width(), self.height()
-        sk = self.devicePixelRatioF()
+        p, k, W = QPainter(self), kolory(), self.width()
+        sk, m = self.devicePixelRatioF(), QFontMetrics(pismo(20))
+        lewo, prawo = int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
         p.fillRect(self.rect(), QColor(k["tlo"]))
-        p.fillRect(0, 0, W, 4, QColor(k["kontur"]))
-        p.setFont(pismo(22))
-        m = QFontMetrics(pismo(22))
+        p.fillRect(0, 0, W, 3, QColor(k["kontur"]))
+        p.setFont(pismo(20))
         p.setPen(QColor(k["tx"]))
-        lid = s["druzyna"][0]
-        o = gra.opis(s, lid)
-        p.drawPixmap(14, 10, obraz(_postac(s, lid), 48, sk))
-        x = 72
-        sr = QRect(0, 4, W, H - 4)
-
-        def tekst(t: str, od: int) -> int:
-            p.drawText(QRect(od, sr.top(), m.horizontalAdvance(t) + 4, sr.height()), int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), t)
-            return m.horizontalAdvance(t)
-
-        prawa = W - 14
-        if s["jajka"]:
-            j = s["jajka"][0]
-            prawa -= 48
-            p.drawPixmap(prawa, 10, obraz(figurki.siatka_jajka(j["r"], j["p"] / j["c"]), 48, sk))
-            prawa -= 12
-        _, _, _, jest, cel = gra.zadania(s, f, f["dzis"])[1]
-        for t in (f"cel dnia {jest} z {cel}", f"{jest}/{cel}"):
-            if prawa - m.horizontalAdvance(t) > x + 210:
-                prawa -= m.horizontalAdvance(t)
-                tekst(t, prawa)
-                prawa -= 16
+        x = 12
+        for i in s["druzyna"]:
+            p.drawPixmap(x, 7 if i in self.skok else 14, obraz(_postac(s, i), 40, sk))
+            x += 36
+        x += 16
+        pr = W - 14
+        _, _, ok, jest, cel = gra.zadania(s, f, f["dzis"])[1]
+        for t in ("cel dnia zrobiony" if ok else f"cel dnia {jest} z {cel}", "" if ok else f"{jest}/{cel}"):
+            if t and pr - m.horizontalAdvance(t) > x + 260:
+                pr -= m.horizontalAdvance(t)
+                p.drawText(QRect(pr, 3, m.horizontalAdvance(t) + 4, 57), lewo, t)
+                pr -= 22
                 break
-        for t in (f"{o['nazwa']}, poz. {o['poziom']}", f"poz. {o['poziom']}"):
-            if m.horizontalAdvance(t) < (prawa - x) * 0.55:
-                x += tekst(t, x) + 16
-                break
-        if prawa - x > 60:
-            baza = gra.prog_postaci(o["r"], o["poziom"])
-            cz = (o["xp"] - baza) / (o["nast"] - baza) if o["nast"] else 1
-            n = max(6, min(30, (prawa - x) // 16))
-            sz = (prawa - x) / n
+        w = s["walka"]
+        if w and pr - x > 120:
+            p.drawPixmap(pr - 40, 11, obraz(figurki.siatka_choroby(w["wr"]["rys"]), 40, sk))
+            pr -= 52
+            cz = max(0.0, w["hp"] / w["max"])
+            n = max(8, min(40, (pr - x) // 14))
+            sz = (pr - x) / n
             for i in range(n):
                 a = round(x + i * sz)
-                p.fillRect(a, 27, round(x + (i + 1) * sz) - a - 2, 14, QColor(k["pelny"] if i < int(cz * n) else k["pusty"]))
+                p.fillRect(a, 38, round(x + (i + 1) * sz) - a - 2, 10, QColor(k["pelny"] if i < cz * n else k["pusty"]))
+            stan = f"pacjent {max(0, round(w['st']))}"
+            szer = m.horizontalAdvance(stan)
+            if self.wiesci or pr - x < szer + 150:
+                szer = -12
+            else:
+                p.setPen(QColor(k["dr"]))
+                p.drawText(QRect(pr - szer - 4, 8, szer + 4, 26), prawo, stan)
+                p.setPen(QColor(k["tx"]))
+            ile = pr - x - szer - 12
+            p.drawText(QRect(x, 8, ile, 26), lewo, m.elidedText(self.wiesci[0] if self.wiesci else w["wr"]["nazwa"], Qt.TextElideMode.ElideRight, ile))
         p.end()
+
+
+TYTULY = {"oddzial": "Oddział wyleczony!", "forma": "Nowa forma!", "koniec": "Dyżur zaliczony", "telefon": "Doliczona nauka"}
 
 
 class Powiadomienie(QWidget):
     """Figurka i ramka z tekstem w lewym dolnym rogu, nad paskiem. Nie zabiera klawiatury i znika sama albo po kliknięciu."""
 
-    def __init__(self) -> None:
+    def __init__(self, g) -> None:
         super().__init__(mw)
+        self.g = g
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.siatka: list | None = None
         self.tytul, self.wiersze = "", []
@@ -121,8 +150,13 @@ class Powiadomienie(QWidget):
         self.czas.timeout.connect(self.hide)
         self.hide()
 
-    def pokaz(self, siatka: list | None, tytul: str, wiersze: list, nad: int, ms: int = 4500) -> None:
-        self.siatka, self.tytul = siatka, tytul
+    def pokaz(self, rodzaj: str, wiersze: list, nad: int, ms: int) -> None:
+        s = self.g.s
+        kto = s["druzyna"][0]
+        if rodzaj == "forma":  # pokazuje tego, kto właśnie zmienił formę
+            kto = next((i for i in s["postacie"] if i in POSTACIE and wiersze[0].endswith("→ " + gra.opis(s, i)["nazwa"])), kto)
+        siatka, self.tytul = _postac(s, kto), TYTULY[rodzaj]
+        self.siatka = siatka
         c = mw.centralWidget()
         maks = max(160, min(460, c.width() - 190))
         m = QFontMetrics(pismo(20))
@@ -136,7 +170,7 @@ class Powiadomienie(QWidget):
                 else:
                     lin = f"{lin} {sl}".strip()
             self.wiersze.append(lin)
-        szer = max([QFontMetrics(pismo(26)).horizontalAdvance(tytul), *(m.horizontalAdvance(x) for x in self.wiersze)]) + 44
+        szer = max([QFontMetrics(pismo(26)).horizontalAdvance(self.tytul), *(m.horizontalAdvance(x) for x in self.wiersze)]) + 44
         wys = 50 + 23 * len(self.wiersze)
         self.lewo = 140 if siatka else 0
         self.resize(self.lewo + szer + 4, max(132 if siatka else 0, wys + 20))
@@ -150,6 +184,8 @@ class Powiadomienie(QWidget):
 
     def mousePressEvent(self, _z) -> None:
         self.hide()
+        if mw.state != "review":
+            self.g.otworz()
 
     def paintEvent(self, _z) -> None:
         p, k, r = QPainter(self), kolory(), self.ramka
@@ -166,14 +202,3 @@ class Powiadomienie(QWidget):
         for i, x in enumerate(self.wiersze):
             p.drawText(r.x() + 18, r.y() + 56 + 23 * i, x)
         p.end()
-
-
-def nowosc(przed: dict, s: dict) -> tuple:
-    """Co pokazać po doliczeniu: (figurka, tytuł) z porównania {id: forma} sprzed i po. Nowa postać jest ważniejsza od ewolucji."""
-    for pid in s["postacie"]:
-        if pid not in przed and pid in POSTACIE:
-            return _postac(s, pid), "Nowa postać!"
-    for pid, forma in przed.items():
-        if pid in s["postacie"] and gra.opis(s, pid)["forma"] > forma:
-            return _postac(s, pid), "Ewolucja!"
-    return None, "Nagroda"
